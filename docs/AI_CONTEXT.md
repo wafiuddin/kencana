@@ -12,7 +12,7 @@ Start with the [README](../README.md) for setup, [usage guide](usage.md) for con
 
 ## 1. Preserve the Malaysian identity
 
-The wau bulan illustration, its crescent tail, the floral mark and the songket-inspired border give Kencana a recognizable silhouette. The default Zamrud theme pairs a deep green ground with ivory, warm gold and terracotta. Marhey pairs the Rumi and Jawi title through `--kc-title`. Fraunces gives smaller headings their shape. DM Sans carries labels, instructions and longer passages.
+The wau bulan illustration, its crescent tail, the floral mark and the songket-inspired border give Kencana a recognizable silhouette. The default Zamrud theme pairs a deep green ground with ivory, warm gold and terracotta. Cormorant Upright sets the Rumi title through `--kc-title`. Noto Naskh Arabic sets Jawi through `--kc-jawi`. Keep Jawi spacing natural and isolate right-to-left runs. Cormorant Garamond sets smaller headings. DM Sans carries labels, instructions and longer passages.
 
 - Keep decorative detail in brand artwork and generous spaces. Leave room for short labels, focus rings, validation text and touch targets in dense controls.
 - Select colors by purpose. Use `--kc-gold-ink` for small accent text on a suitable surface. The decorative gold token has a different job. Check text against the actual background in both modes.
@@ -74,7 +74,7 @@ Review the generated [CSS](../assets/css/tokens.css) and [TypeScript](../composa
 
 - Type, space and radii mostly use `rem`. Preserve the browser’s base font preference. Test a larger root size, zoom, long names and a narrow viewport independently.
 - `KcIcon` takes a numeric size in CSS pixels and defaults to 24. Avoid changing the meaning of existing numeric props. Read rendered dimensions for positioning because a CSS value can contain relative units or a calculation.
-- [The CSS index](../assets/css/index.css) groups styles by family. [The full entry](../assets/styles.css) also loads the three variable font families. For partial imports include styles used by nested controls. For example, a dismissible alert uses content, action and icon rules alongside the foundations.
+- [The CSS index](../assets/css/index.css) groups styles by family. [The full entry](../assets/styles.css) also loads the four font families shown in the [type samples](../stories/ui/TypeSpecimen.vue). For partial imports include styles used by nested controls. For example, a dismissible alert uses content, action and icon rules alongside the foundations.
 - Selectors use the project prefix. There is no separate generated scoped bundle or runtime px/rem switch. If either becomes necessary, specify default behavior, overrides and compatibility first. Check unrelated page elements, nested components, popups outside their parent, keyframes and font faces.
 - Respect reduced motion. [Action styles](../assets/css/actions.css) animate the spinner only when motion is allowed. Feedback should still make sense when animation stops.
 

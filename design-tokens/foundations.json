@@ -1,7 +1,8 @@
 {
-  "font": "'DM Sans Variable', 'Avenir Next', system-ui, sans-serif",
-  "title": "'Marhey Variable', 'Fraunces Variable', Georgia, serif",
-  "display": "'Fraunces Variable', Georgia, serif",
+  "font": "'DM Sans Variable', 'Noto Naskh Arabic', 'Avenir Next', system-ui, sans-serif",
+  "title": "'Cormorant Upright', 'Noto Naskh Arabic', Georgia, serif",
+  "jawi": "'Noto Naskh Arabic', 'Geeza Pro', serif",
+  "display": "'Cormorant Garamond', 'Noto Naskh Arabic', Georgia, serif",
   "mono": "ui-monospace, 'SFMono-Regular', Consolas, monospace",
   "text-xs": "0.75rem",
   "text-sm": "0.875rem",

@@ -27,15 +27,25 @@ for (const entry of Object.values(entries).filter((e) => e.type === 'story')) {
 
 for (const mode of ['suria', 'purnama']) {
   test('overview, gallery and controls · ' + mode, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
     await visit(page, 'overview-welcome--explore', mode)
     const app = page.locator('.showcase')
     await expect(app).toHaveAttribute('data-kc-theme', 'zamrud')
     await expect(app).toHaveAttribute('data-kc-mode', mode)
     await expect(app.getByRole('heading', { name: 'Kencana', exact: true })).toHaveCSS(
       'font-family',
-      /Marhey/,
+      /Cormorant Upright/,
     )
-    await expect(app.locator('h1 bdi[lang="ms-Arab"]')).toHaveText('کنچان')
+    const jawi = app.locator('h1 bdi[lang="ms-Arab"]')
+    await expect(jawi).toHaveText('کنچان')
+    await expect(jawi).toHaveCSS('font-family', /Noto Naskh Arabic/)
+    await expect(jawi).toHaveCSS('letter-spacing', 'normal')
+    await page.evaluate(() => document.fonts.ready)
+    const aligned = await app.locator('h1').evaluate((title) => {
+      const [rumi, jawi] = Array.from(title.children, (el) => el.getBoundingClientRect())
+      return rumi.right <= jawi.left && rumi.bottom > jawi.top && jawi.bottom > rumi.top
+    })
+    expect(aligned).toBe(true)
     await expect(page.locator('.wau')).toHaveJSProperty('complete', true)
     expect(
       (await new AxeBuilder({ page }).include('.showcase').analyze()).violations.map((v) => v.id),
@@ -68,6 +78,28 @@ for (const mode of ['suria', 'purnama']) {
     ).toEqual([])
   })
 }
+test('Rumi and Jawi type samples can be tried and reset independently of the active palette', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await visit(page, 'design-system-foundations--tokens', 'purnama')
+  const rumi = page.getByRole('textbox', { name: /Rumi/ })
+  const jawi = page.getByRole('textbox', { name: /Jawi/ })
+  await expect(rumi).toHaveCSS('font-family', /Cormorant Upright/)
+  await expect(jawi).toHaveCSS('font-family', /Noto Naskh Arabic/)
+  await expect(jawi).toHaveCSS('direction', 'rtl')
+  await rumi.fill('Bunga Kenanga')
+  await expect(jawi).toHaveValue('کنچان')
+  await jawi.fill('چ ڠ ڤ ڽ ݢ ۏ')
+  await expect(rumi).toHaveValue('Bunga Kenanga')
+  await page.getByRole('button', { name: 'Reset samples' }).click()
+  await expect(rumi).toHaveValue('Kencana')
+  await expect(jawi).toHaveValue('کنچان')
+  await expect(page.locator('.kc-story').first()).toHaveAttribute('data-kc-mode', 'purnama')
+  expect(
+    (await new AxeBuilder({ page }).include('.specimen').analyze()).violations.map((v) => v.id),
+  ).toEqual([])
+})
 test('existing Malam links open in Purnama', async ({ page }) => {
   await page.goto('/?path=/story/overview-welcome--explore&globals=theme:malam')
   const preview = page.frameLocator('#storybook-preview-iframe')

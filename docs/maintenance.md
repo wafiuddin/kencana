@@ -47,4 +47,10 @@ npm pack
 - `test:consumer` installs a tarball of the current `dist/` build in a temporary Vue application. It checks module formats, SSR, strict declarations, production compilation, Rumi and Jawi font loading, every theme and mode, and dialog behavior in Chromium. It needs npm access or a populated cache.
 - `npm pack` rebuilds the library and validates its public entries. Review the file list before sharing. It does not publish anything.
 
-Marhey supplies `--kc-title`, Fraunces supplies `--kc-display` and DM Sans supplies `--kc-font`. To change the fonts, update the imports in `assets/styles.css`, the family names in the foundation tokens, and the bundled licenses in `THIRD-PARTY-NOTICES.md`.
+## Change the typography
+
+The [type samples](../stories/ui/TypeSpecimen.vue) show the [font roles and weights](themes.md#titles-in-rumi-and-jawi). The full entry in `assets/styles.css` loads variable DM Sans and the WOFF2 files for Cormorant Upright, Cormorant Garamond and Noto Naskh Arabic. Keep the partial entry in `assets/css/index.css` free of font files.
+
+When changing a face, update the dependencies, CSS sources, `design-tokens/foundations.json` and `THIRD-PARTY-NOTICES.md`. Regenerate the tokens. The Latin extended ranges come from the Fontsource packages’ `unicode.json` files. The Storybook wordmark in `assets/brand/wordmark.svg` uses the outlines of Cormorant Upright SemiBold so it can render outside the preview frame.
+
+Rebuild the package before running `npm run test:consumer`. It checks the fonts Chromium actually draws for the Rumi title, Jawi title, additional Jawi letters, heading and body, then checks that the partial entry works without embedded fonts. Inspect both scripts together at desktop and phone widths.

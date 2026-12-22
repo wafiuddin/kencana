@@ -101,6 +101,11 @@ function fromLocation() {
   theme.value = themeInCollection(collection.value, searchParams.get('theme'))
   mode.value = resolveMode(searchParams.get('mode'))
   const slug = hash.slice(1)
+  if (slug === 'typography' || slug === 'colors') {
+    page.value = 'foundations'
+    void nextTick(() => document.getElementById(slug)?.scrollIntoView())
+    return
+  }
   page.value = Object.hasOwn(items, slug) ? (slug as Page) : 'overview'
 }
 onMounted(() => {
@@ -116,10 +121,10 @@ onUnmounted(() => {
     window.removeEventListener('popstate', fromLocation)
   }
 })
-async function go(dest: Page, section?: string) {
+async function go(dest: Page, section?: 'colors' | 'typography') {
   page.value = dest
-  if (props.standalone && window.location.hash !== '#' + dest)
-    window.history.pushState(null, '', '#' + dest)
+  const hash = '#' + (section ?? dest)
+  if (props.standalone && window.location.hash !== hash) window.history.pushState(null, '', hash)
   await nextTick()
   main.value?.focus({ preventScroll: true })
   if (section) document.getElementById(section)?.scrollIntoView()
@@ -198,7 +203,8 @@ async function go(dest: Page, section?: string) {
               <span />Vue 3 design system <span class="version">v{{ version }}</span>
             </div>
             <h1 class="kc-title">
-              Kencana <bdi lang="ms-Arab" dir="rtl" aria-hidden="true">کنچان</bdi>
+              <span>Kencana</span>
+              <bdi lang="ms-Arab" dir="rtl" aria-hidden="true">کنچان</bdi>
             </h1>
             <p>
               Vue components, colors and icons inspired by the patterns of Malaysian textiles and
@@ -233,8 +239,10 @@ async function go(dest: Page, section?: string) {
             /></span>
             <span class="caption">Color palette<KcIcon name="arrow-up-right" :size="20" /></span>
           </button>
-          <button @click="go('foundations', 'type')">
-            <span class="sample type" aria-hidden="true"><span>Aa</span><i />Aa</span>
+          <button @click="go('foundations', 'typography')">
+            <span class="sample type" aria-hidden="true">
+              <span>Aa</span><i /><bdi lang="ms-Arab" dir="rtl">چ</bdi>
+            </span>
             <span class="caption">Typography<KcIcon name="arrow-up-right" :size="20" /></span>
           </button>
           <button @click="go('icons')">
@@ -334,8 +342,8 @@ button:not(.kc-button):focus-visible,
   outline-offset: 4px;
 }
 .top .brand {
-  font: 600 1.875rem/1 var(--kc-display);
-  letter-spacing: -0.054em;
+  font: 600 2.25rem/1 var(--kc-title);
+  letter-spacing: -0.02em;
   gap: 0.575rem;
   color: var(--kc-brand);
 }
@@ -493,26 +501,28 @@ main {
 }
 h2 {
   margin: 0;
-  font-family: var(--kc-display);
-  font-weight: 520;
-  letter-spacing: -0.05em;
-  line-height: 1.07;
+  font: 700 clamp(2rem, 3vw, 2.5rem) / 1.1 var(--kc-display);
+  letter-spacing: -0.02em;
 }
 .hero .kc-title {
-  font-size: clamp(3rem, 6.8vw, 5.8rem);
-  letter-spacing: -0.035em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.22em;
+  font-size: clamp(3rem, 7.8vw, 6.375rem);
+  line-height: 1.12;
   margin-top: 1rem;
 }
 .hero bdi {
   color: color-mix(in srgb, var(--hero-accent), white 20%);
-  font-size: 0.5em;
-  vertical-align: 0.14em;
+  font-size: 0.68em;
 }
 .hero p,
 .hint {
   font-size: clamp(1rem, 1.35vw, 1.17rem);
   max-width: 27rem;
   line-height: 1.62;
+  text-wrap: balance;
   color: #e2e9d9;
   margin: 1.05rem 0 1.85rem;
   letter-spacing: -0.005em;
@@ -554,10 +564,6 @@ h2 {
   margin: 2.6rem 0 1.25rem;
   flex-wrap: wrap;
 }
-h2 {
-  font-size: clamp(1.8rem, 2.75vw, 2.25rem);
-  letter-spacing: -0.04em;
-}
 .section-head button {
   gap: 0.5rem;
   color: var(--kc-brand);
@@ -591,8 +597,8 @@ h2 {
 }
 .caption {
   border-top: 1px solid var(--kc-line);
-  font: 550 1.25rem/1.25 var(--kc-display);
-  letter-spacing: -0.028em;
+  font: 700 1.375rem/1.2 var(--kc-display);
+  letter-spacing: -0.01em;
   padding: 1rem 0;
 }
 .caption svg {
@@ -612,13 +618,14 @@ h2 {
   box-shadow: 0 0 0 3px var(--kc-paper);
 }
 .type {
-  font: 540 clamp(2.75rem, 4.6vw, 3.8rem) / 1 var(--kc-font);
-  letter-spacing: -0.07em;
+  font: 600 clamp(3.25rem, 5.25vw, 4.5rem) / 1 var(--kc-title);
 }
 .type span {
-  font: 500 1.13em/1 var(--kc-display);
-  letter-spacing: -0.08em;
+  letter-spacing: -0.04em;
   color: var(--kc-clay);
+}
+.type bdi {
+  font: 500 0.9em/1.5 var(--kc-jawi);
 }
 .type i {
   width: 1px;
@@ -650,7 +657,7 @@ footer {
   flex-wrap: wrap;
 }
 footer span {
-  font: 550 1.25rem var(--kc-display);
+  font: 600 1.5rem var(--kc-title);
   gap: 0.55rem;
 }
 footer code {
@@ -709,7 +716,8 @@ footer code {
     margin: 1rem auto 1.375rem;
   }
   .hero .kc-title {
-    font-size: clamp(2.5rem, 14vw, 5rem);
+    font-size: clamp(2.5rem, 15.5vw, 5.5rem);
+    justify-content: center;
   }
   .wau {
     width: min(94%, 27rem);
@@ -731,7 +739,7 @@ footer code {
     min-height: 2.625rem;
   }
   .top .brand {
-    font-size: 1.55rem;
+    font-size: 1.875rem;
   }
   .top .brand img {
     width: 2rem;

@@ -45,14 +45,9 @@ import 'kencana-vue/css'
   margin-inline: auto;
 }
 h2 {
-  font: 700 clamp(2rem, 5vw, 3rem) / 1.15 var(--kc-display);
-  letter-spacing: -0.045em;
-  margin: 0;
-}
-h2 {
-  margin-top: 2rem;
-  font-size: 1.4rem;
-  letter-spacing: -0.03em;
+  margin: 2rem 0 0;
+  font: 700 1.625rem/1.2 var(--kc-display);
+  letter-spacing: -0.015em;
 }
 p {
   color: var(--kc-muted);

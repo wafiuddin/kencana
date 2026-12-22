@@ -17,11 +17,14 @@
 }
 .kc-title {
   margin: 0;
-  font: 500 clamp(2rem, 5vw, 3rem) / 1.35 var(--kc-title);
-  letter-spacing: -0.025em;
+  font: 600 clamp(2.375rem, 5.5vw, 3.5rem) / 1.15 var(--kc-title);
+  letter-spacing: -0.02em;
 }
 .kc-title:lang(ms-Arab),
 .kc-title :lang(ms-Arab) {
+  font-family: var(--kc-jawi);
+  font-weight: 500;
+  line-height: 1.5;
   letter-spacing: normal;
 }
 .kc-tone--brand {

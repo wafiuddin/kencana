@@ -94,19 +94,28 @@ function buildApp() {
   )
   write(
     'vite.config.mjs',
-    "import vue from '@vitejs/plugin-vue'; export default { plugins: [vue()] }",
+    `import vue from '@vitejs/plugin-vue'
+    export default {
+      plugins: [vue()],
+      build: { rolldownOptions: { input: ['index.html', 'partial.html'] } },
+    }`,
   )
   const form = readFileSync(join(consumer, 'form.html'), 'utf8')
-  write(
-    'index.html',
-    `<div id="app"></div><div id="booking">${form}</div><script type="module" src="/main.ts"></script>`,
-  )
+  for (const [file, css] of [
+    ['index.html', 'kencana-vue/css'],
+    ['partial.html', 'kencana-vue/css/index.css'],
+  ]) {
+    write(
+      file,
+      `<div id="app"></div><div id="booking">${form}</div>
+      <script type="module">import '${css}'; import './main.ts'</script>`,
+    )
+  }
   write(
     'main.ts',
     `
     import { createApp, createSSRApp, h } from 'vue'
     import { KcSelect } from 'kencana-vue'
-    import 'kencana-vue/css'
     import App from './App.vue'
     const booking = document.querySelector<HTMLElement>('#booking')!
     const props = {
@@ -137,7 +146,13 @@ function buildApp() {
         <KcButton :icon="icon" @click="open = true">View route</KcButton>
         <KcDialog v-model="open" title="Route">Teluk Bahang</KcDialog>
         <KcTheme :theme="theme" :mode="mode">
-          <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
+          <h1 class="kc-title">
+            <span id="rumi">Kencana</span>
+            <bdi id="jawi" lang="ms-Arab" dir="rtl">کنچان</bdi>
+            <bdi id="letters" lang="ms-Arab" dir="rtl">چ ڠ ڤ ڽ ݢ ۏ</bdi>
+          </h1>
+          <h2 id="heading" style="font-family: var(--kc-display)">Workshop</h2>
+          <p id="body-copy">Choose a theme</p>
           <select v-model="theme" aria-label="Theme" :title="themeCollections[theme]">
             <optgroup v-for="key in collectionNames" :key="key" :label="key">
               <option v-for="name in collections[key]" :key="name">{{ name }}</option>
@@ -152,6 +167,38 @@ function buildApp() {
   )
   run('npm', 'exec', '--offline', '--', 'vue-tsc', '--noEmit')
   run('npm', 'exec', '--offline', '--', 'vite', 'build')
+}
+
+// A loaded face can still fall back for individual glyphs. Inspect the actual rendered runs.
+async function checkFonts(page, embedded) {
+  await expect(page.locator('#rumi')).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  if (!embedded) assert.equal(await page.evaluate(() => document.fonts.size), 0)
+  const client = await page.context().newCDPSession(page)
+  await client.send('DOM.enable')
+  await client.send('CSS.enable')
+  const { root } = await client.send('DOM.getDocument')
+  for (const [selector, family, weight] of [
+    ['#rumi', /^Cormorant Upright/i, '600'],
+    ['#jawi', /^Noto Naskh Arabic/i, '500'],
+    ['#letters', /^Noto Naskh Arabic/i, '500'],
+    ['#heading', /^Cormorant Garamond/i, '700'],
+    ['#body-copy', /^DM Sans/i, '400'],
+  ]) {
+    await expect(page.locator(selector)).toHaveCSS('font-weight', weight)
+    const { nodeId } = await client.send('DOM.querySelector', { nodeId: root.nodeId, selector })
+    const { fonts } = await client.send('CSS.getPlatformFontsForNode', { nodeId })
+    assert.ok(
+      fonts.some((font) => font.glyphCount > 0),
+      'No rendered text in ' + selector,
+    )
+    for (const font of fonts) {
+      assert.equal(font.isCustomFont, embedded, selector + ' rendered with ' + font.familyName)
+      if (embedded)
+        assert.match(font.familyName, family, selector + ' rendered with ' + font.familyName)
+    }
+  }
+  await client.detach()
 }
 
 async function checkBrowser() {
@@ -176,7 +223,10 @@ async function checkBrowser() {
     const submittedSite = () => select.evaluate((el) => new FormData(el.form).get('site'))
     await page.setContent(readFileSync(join(consumer, 'form.html'), 'utf8'))
     assert.equal(await submittedSite(), 'ridge')
+    await page.goto(server.resolvedUrls.local[0] + 'partial.html')
+    await checkFonts(page, false)
     await page.goto(server.resolvedUrls.local[0])
+    await checkFonts(page, true)
     await expect(select).toHaveValue('ridge')
     assert.equal(await submittedSite(), 'ridge')
     await select.selectOption('fern')
@@ -197,12 +247,6 @@ async function checkBrowser() {
     await expect(trigger).toBeFocused()
     const picker = page.getByRole('combobox', { name: 'Theme' })
     const toggle = page.getByRole('button', { name: 'Toggle mode' })
-    await expect(page.locator('.kc-title')).toHaveCSS('font-family', /Marhey/)
-    const titleFonts = await page.evaluate(async () => {
-      const fonts = await document.fonts.load('500 32px "Marhey Variable"', 'Kencana کنچان')
-      return fonts.map((font) => font.status)
-    })
-    assert.deepEqual(titleFonts, ['loaded', 'loaded'])
     await expect(picker.locator('optgroup')).toHaveCount(6)
     const names = await picker.locator('option').allTextContents()
     assert.equal(names.length, 26)

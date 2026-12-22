@@ -279,8 +279,8 @@ const example = computed(
   align-items: baseline;
   gap: 0.25rem 0.875rem;
   margin: 0;
-  font: 575 1.875rem/1.15 var(--kc-display);
-  letter-spacing: -0.04em;
+  font: 700 2.125rem/1.15 var(--kc-display);
+  letter-spacing: -0.015em;
 }
 .collection h2 span {
   font: 600 0.875rem/1.35 var(--kc-font);
@@ -385,9 +385,9 @@ p {
 .heading {
   justify-content: space-between;
   gap: 0.5rem;
-  font: 570 1.625rem/1.15 var(--kc-display);
+  font: 700 1.875rem/1.15 var(--kc-display);
   color: var(--kc-brand);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
 }
 .kc-choice__face {
   border-radius: 50%;
@@ -451,7 +451,7 @@ code {
     width: 2.625rem;
   }
   .collection h2 {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
   }
   .browser :deep(.kc-tabs__tab) {
     flex: 1 0 20%;
@@ -462,7 +462,7 @@ code {
 }
 @container (max-width: 23rem) {
   .heading {
-    font-size: 1.375rem;
+    font-size: 1.5rem;
   }
   .strip {
     width: min(100%, 6rem);

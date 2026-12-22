@@ -1,6 +1,6 @@
 # Kencana
 
-Kencana is a Vue 3 design system inspired by Malaysian textiles and the wau bulan. A floral mark, woven borders and hand-drawn line icons give the interface its character. Marhey pairs Rumi and Jawi lettering in the title. Fraunces sets smaller headings and DM Sans carries body text. All three fonts ship in the full stylesheet.
+Kencana is a Vue 3 design system inspired by Malaysian textiles and the wau bulan. A floral mark, woven borders and hand-drawn line icons give the interface its character. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
 
 [![Kencana playground in Suria with a wau bulan illustration, color palette, typography and icons](docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
 
@@ -18,6 +18,10 @@ npm run dev
 ```
 
 Visit [the local playground](http://localhost:3000). Open **Themes** to choose a palette, **Foundations** to copy a CSS variable or **Icons** to copy Vue markup.
+
+## Typography
+
+Try your own Rumi and Jawi titles in the [interactive type samples](https://wafiuddin.github.io/kencana/#typography). Cormorant Garamond sets section headings, while DM Sans keeps labels, controls and paragraphs easy to read. The full stylesheet includes all four typefaces. See [titles in Rumi and Jawi](docs/themes.md#titles-in-rumi-and-jawi) for the CSS tokens and markup.
 
 ## Six collections, 26 themes, two modes
 

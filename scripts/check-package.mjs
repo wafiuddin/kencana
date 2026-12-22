@@ -29,11 +29,11 @@ for (const target of Object.values(manifest.exports).flatMap((item) =>
 )) {
   if (!target.includes('*')) assert.ok(existsSync(target), 'Missing export ' + target)
 }
-const css = read(manifest.style)
+const css = read(manifest.style).replaceAll(/\/\*[\s\S]*?\*\//g, '')
 assert.match(css, /data:font\/woff2;base64/)
 assert.match(css, /--kc-brand:/)
 assert.ok(
-  !/https?:\/\//.test(css.replaceAll(/\/\*[\s\S]*?\*\//g, '')),
+  !/@import\b|https?:\/\/|url\((?!\s*['"]?data:)/i.test(css),
   'Stylesheets must be self-contained',
 )
 console.log(

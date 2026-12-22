@@ -92,15 +92,27 @@ Every theme keeps the same type, scale, spacing and component shapes. Success, w
 
 ## Titles in Rumi and Jawi
 
-The title pairs **Kencana** with **کنچان**, the [Jawi spelling recorded by Dewan Bahasa dan Pustaka](https://prpm.dbp.gov.my/Cari1?d=243192&keyword=kencana). The sweeping ends of [Marhey’s hand lettering](https://github.com/namelatype/Marhey) echo the curves of the wau bulan. Both scripts use the same font.
+The title pairs **Kencana** with **کنچان**, the [Jawi spelling recorded by Dewan Bahasa dan Pustaka](https://prpm.dbp.gov.my/Cari1?d=243192&keyword=kencana). In Rumi, the fine strokes and curved ends of the lowercase letters echo the wings of the wau bulan. In Jawi, the dots beneath چ repeat the diamond shape in the woven border.
 
-Use the `.kc-title` class on a short heading, or use `var(--kc-title)` as a font family in your own CSS. For a mixed-script title, isolate the Jawi text and set its reading direction.
+[![Editable Rumi and Jawi title samples with the heading, body and code styles](images/typography-purnama.webp)](https://wafiuddin.github.io/kencana/?mode=purnama#typography)
+
+The [interactive samples](https://wafiuddin.github.io/kencana/#typography) let you type in each script independently. Switch themes or modes to check the contrast. Choose **Reset samples** to return both fields to Kencana.
+
+| Use                               | Typeface           | Weight  | CSS family     |
+| --------------------------------- | ------------------ | ------- | -------------- |
+| Short Rumi titles and wordmark    | Cormorant Upright  | 600     | `--kc-title`   |
+| Jawi titles                       | Noto Naskh Arabic  | 500     | `--kc-jawi`    |
+| Section, card and dialog headings | Cormorant Garamond | 700     | `--kc-display` |
+| Body text, forms and controls     | DM Sans            | 400–700 | `--kc-font`    |
+| Code and token names              | System monospace   | 400     | `--kc-mono`    |
+
+Use `.kc-title` for a short title. In mixed text, isolate Jawi with `<bdi>` and set its language and direction. The class uses `--kc-jawi` for `lang="ms-Arab"`, with normal letter spacing so the strokes join naturally.
 
 ```html
 <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
 ```
 
-The full `kencana-vue/css` bundle includes Marhey. The smaller `kencana-vue/css/index.css` entry leaves font loading to the application. Use Fraunces for section headings and DM Sans for longer text and controls. See the [typography samples](https://wafiuddin.github.io/kencana/#foundations) in Foundations.
+The full `kencana-vue/css` bundle embeds all four typefaces. The smaller `kencana-vue/css/index.css` entry leaves font loading to the application. Both use the same family tokens across all themes and modes.
 
 ## Use a theme in Vue
 

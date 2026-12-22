@@ -42,8 +42,8 @@ section {
 }
 h3 {
   margin: 0;
-  font: 650 1.2rem/1.15 var(--kc-display);
-  letter-spacing: -0.035em;
+  font: 700 1.375rem/1.2 var(--kc-display);
+  letter-spacing: -0.01em;
 }
 button {
   color: var(--kc-muted);
