@@ -13,7 +13,8 @@ import {
 } from '../../index'
 import { version } from '../../package.json'
 import bungaEmas from '../../assets/brand/mark.svg?raw'
-import flight from '../../assets/brand/flight.svg'
+import RiversideVillage from './RiversideVillage.vue'
+import WauFlight from './WauFlight.vue'
 import ComponentLab from './ComponentLab.vue'
 import StartGuide from './StartGuide.vue'
 import IconGallery from './IconGallery.vue'
@@ -43,6 +44,13 @@ const items = {
   start: 'Get started',
 }
 type Page = keyof typeof items
+const menuOpen = ref(false)
+const menu = useTemplateRef<HTMLButtonElement>('menu')
+function closeMenu() {
+  if (!menuOpen.value) return
+  menuOpen.value = false
+  menu.value?.focus()
+}
 const page = ref<Page>('overview')
 const { theme, mode, toggle } = useTheme(props.theme ?? 'zamrud', props.mode)
 const mark = computed(() => {
@@ -104,6 +112,7 @@ function updateLink() {
   window.history.replaceState(window.history.state, '', url)
 }
 function fromLocation() {
+  menuOpen.value = false
   const { hash, searchParams } = new URL(window.location.href)
   collection.value = resolveCollection(searchParams.get('collection'))
   theme.value = themeInCollection(collection.value, searchParams.get('theme'))
@@ -130,6 +139,7 @@ onUnmounted(() => {
   }
 })
 async function go(dest: Page, section?: 'colors' | 'typography') {
+  menuOpen.value = false
   page.value = dest
   const hash = '#' + (section ?? dest)
   if (props.standalone && window.location.hash !== hash) window.history.pushState(null, '', hash)
@@ -142,9 +152,18 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
 <template>
   <KcTheme :theme="theme" :mode="mode" class="showcase">
     <header>
-      <div class="container top">
+      <div class="container top" :class="{ expanded: menuOpen }" @keydown.esc="closeMenu">
         <button class="brand" @click="go('overview')">
           <img :src="mark" width="38" height="38" alt="" />Kencana
+        </button>
+        <button
+          ref="menu"
+          class="menu"
+          aria-label="Navigation menu"
+          :aria-expanded="menuOpen"
+          @click="menuOpen = !menuOpen"
+        >
+          <KcIcon :name="menuOpen ? 'close' : 'menu'" :size="23" />
         </button>
         <nav aria-label="Design system">
           <button
@@ -157,12 +176,15 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
           </button>
         </nav>
         <div class="appearance">
-          <label class="picker">
+          <label class="picker collection-picker">
             <KcIcon
               class="collection-icon"
               :name="collection === 'all' ? 'layers' : collectionGuide[collection].icon"
               :size="18"
             />
+            <span aria-hidden="true">{{
+              collection === 'all' ? 'All collections' : collectionGuide[collection].name
+            }}</span>
             <select v-model="selectedCollection" aria-label="Collection">
               <option value="all">All collections</option>
               <option v-for="key in collectionNames" :key="key" :value="key">
@@ -172,7 +194,11 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
             <KcIcon name="chevron-down" :size="16" />
           </label>
           <label class="picker">
-            <span aria-hidden="true" />
+            <span class="swatch" aria-hidden="true" /><span
+              class="theme-name"
+              aria-hidden="true"
+              >{{ themeGuide[theme].name }}</span
+            >
             <select v-model="selectedTheme" aria-label="Theme">
               <optgroup v-for="key in groups" :key="key" :label="collectionGuide[key].name">
                 <option v-for="name in collections[key]" :key="name" :value="name">
@@ -189,88 +215,86 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
             "
             @click="flip"
           >
-            <KcIcon :name="mode === 'suria' ? 'sun' : 'moon'" :size="19" />{{
+            <KcIcon :name="mode === 'suria' ? 'sun' : 'moon'" :size="21" /><span>{{
               mode === 'suria' ? 'Suria' : 'Purnama'
-            }}<span class="mode-track"><span /></span>
+            }}</span>
           </button>
         </div>
       </div>
     </header>
-    <main ref="main" class="container" tabindex="-1">
+    <main ref="main" :class="{ container: page !== 'overview' }" tabindex="-1">
       <template v-if="page === 'overview'">
-        <section
-          class="hero"
-          :style="{
-            '--hero-ink': palettes[theme].purnama.canvas,
-            '--hero-brand': palettes[theme].suria.brand,
-            '--hero-accent': palettes[theme].purnama.gold,
-          }"
-        >
-          <div class="intro">
-            <div class="overline">
-              <span />Vue 3 design system <span class="version">v{{ version }}</span>
+        <section class="cover">
+          <RiversideVillage />
+          <div class="container spread">
+            <div class="intro">
+              <div class="eyebrow"><i aria-hidden="true" />Vue 3 design system</div>
+              <h1 class="kc-title">
+                <span>Kencana</span>
+                <bdi lang="ms-Arab" dir="rtl" aria-hidden="true">کنچان</bdi>
+              </h1>
+              <p>
+                Components, colors and icons inspired by Malaysian craft, from the weave of
+                songket to the curve of a wau bulan.
+              </p>
+              <div class="actions">
+                <KcButton trailing-icon="arrow-right" @click="go('start')">Get started</KcButton>
+                <button class="jump" @click="go('components')">
+                  Explore components <KcIcon name="arrow-up-right" :size="18" />
+                </button>
+              </div>
             </div>
-            <h1 class="kc-title">
-              <span>Kencana</span>
-              <bdi lang="ms-Arab" dir="rtl" aria-hidden="true">کنچان</bdi>
-            </h1>
-            <p>
-              Vue components, colors and icons inspired by the patterns of Malaysian textiles and
-              the curves of the wau bulan.
-            </p>
-            <div class="hero-actions">
-              <KcButton trailing-icon="arrow-right" @click="go('start')">Get started</KcButton>
-              <KcButton variant="secondary" icon="grid" @click="go('components')"
-                >Components</KcButton
-              >
-            </div>
+            <WauFlight :night="mode === 'purnama'" />
           </div>
-          <img
-            class="wau"
-            :src="flight"
-            alt="A green, gold and terracotta wau bulan with floral ornament and a crescent tail"
-          />
         </section>
-        <div class="section-head">
-          <h2>Foundations</h2>
-          <button @click="go('foundations')">
-            All foundations <KcIcon name="arrow-right" :size="17" />
-          </button>
+        <div class="container">
+          <div class="section-head">
+            <h2>Foundations</h2>
+            <button class="jump" @click="go('foundations')">
+              All foundations <KcIcon name="arrow-right" :size="17" />
+            </button>
+          </div>
+          <div class="specimens">
+            <button @click="go('foundations', 'colors')">
+              <span class="sample colors" aria-hidden="true">
+                <span
+                  v-for="(role, i) in ['brand', 'tint', 'gold', 'clay', 'ink']"
+                  :key="role"
+                  :style="{ background: 'var(--kc-' + role + ')', '--tilt': i - 2 }"
+                />
+              </span>
+              <span class="caption"
+                >Color palette <KcIcon name="arrow-up-right" :size="18"
+              /></span>
+            </button>
+            <button @click="go('foundations', 'typography')">
+              <span class="sample type" aria-hidden="true">
+                <span>Aa</span><bdi lang="ms-Arab" dir="rtl">چ</bdi>
+              </span>
+              <span class="caption">Typography <KcIcon name="arrow-up-right" :size="18" /></span>
+            </button>
+            <button @click="go('icons')">
+              <span class="sample motifs" aria-hidden="true">
+                <KcIcon
+                  v-for="icon in ['wau', 'bunga', 'ketupat', 'perahu', 'pelita'] as const"
+                  :key="icon"
+                  :name="icon"
+                  :size="36"
+                />
+              </span>
+              <span class="caption"
+                >Icon library <KcIcon name="arrow-up-right" :size="18"
+              /></span>
+            </button>
+          </div>
+          <div class="section-head">
+            <h2>Components</h2>
+            <button class="jump" @click="go('components')">
+              All components <KcIcon name="arrow-right" :size="17" />
+            </button>
+          </div>
+          <ComponentLab compact />
         </div>
-        <div class="tiles">
-          <button @click="go('foundations', 'colors')">
-            <span class="sample colors"
-              ><span
-                v-for="role in ['brand', 'tint', 'gold', 'clay', 'ink']"
-                :key="role"
-                :style="{ background: 'var(--kc-' + role + ')' }"
-            /></span>
-            <span class="caption">Color palette<KcIcon name="arrow-up-right" :size="20" /></span>
-          </button>
-          <button @click="go('foundations', 'typography')">
-            <span class="sample type" aria-hidden="true">
-              <span>Aa</span><i /><bdi lang="ms-Arab" dir="rtl">چ</bdi>
-            </span>
-            <span class="caption">Typography<KcIcon name="arrow-up-right" :size="20" /></span>
-          </button>
-          <button @click="go('icons')">
-            <span class="sample motifs"
-              ><KcIcon
-                v-for="icon in ['wau', 'bunga', 'ketupat', 'perahu', 'pelita'] as const"
-                :key="icon"
-                :name="icon"
-                :size="34"
-            /></span>
-            <span class="caption">Icon library<KcIcon name="arrow-up-right" :size="20" /></span>
-          </button>
-        </div>
-        <div class="section-head">
-          <h2>Components</h2>
-          <button @click="go('components')">
-            All components <KcIcon name="arrow-right" :size="17" />
-          </button>
-        </div>
-        <ComponentLab compact />
       </template>
       <ThemeGallery
         v-else-if="page === 'themes'"
@@ -301,12 +325,12 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
   overflow-wrap: anywhere;
 }
 .container {
-  width: min(91%, 75rem);
+  width: min(89%, 75rem);
   margin-inline: auto;
 }
 header {
-  border-bottom: 1px solid var(--kc-line);
   background: var(--kc-paper);
+  border-bottom: 1px solid var(--kc-line);
 }
 .top,
 .brand,
@@ -315,8 +339,8 @@ nav,
 .picker,
 button,
 .section-head,
-.overline,
-.hero-actions,
+.eyebrow,
+.actions,
 .caption,
 .sample,
 footer,
@@ -326,28 +350,26 @@ footer span {
 }
 .top,
 .section-head,
-.caption,
 footer {
   justify-content: space-between;
 }
 .top {
-  width: min(95%, 75rem);
-  min-height: 5.25rem;
+  width: min(94%, 75rem);
+  min-height: 5rem;
   gap: 1rem;
   white-space: nowrap;
 }
 button:not(.kc-button) {
+  border: none;
+  padding: 0;
   background: none;
-  border: 0;
   color: inherit;
   cursor: pointer;
   font: inherit;
-  padding: 0;
 }
-button:not(.kc-button):focus-visible,
-.picker select:focus-visible {
+button:not(.kc-button):focus-visible {
   outline: 3px solid var(--kc-focus);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 .top .brand {
   font: 600 2.25rem/1 var(--kc-title);
@@ -355,8 +377,11 @@ button:not(.kc-button):focus-visible,
   gap: 0.575rem;
   color: var(--kc-brand);
 }
+.top .menu {
+  display: none;
+}
 nav {
-  gap: clamp(1rem, 1.35vw, 1.25rem);
+  gap: clamp(1.125rem, 1.9vw, 2rem);
 }
 nav button:not(.kc-button) {
   position: relative;
@@ -372,281 +397,252 @@ nav button:not(.kc-button):hover {
 nav button[aria-current]::after {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
+  inset: auto 0 0;
   background: var(--kc-gold);
+  height: 2px;
 }
 .appearance {
-  gap: 0.75rem;
+  gap: 1.25rem;
 }
 .picker {
   position: relative;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
-.picker span,
-.picker svg {
-  position: absolute;
-  pointer-events: none;
+.picker svg,
+.mode svg {
+  color: var(--kc-brand);
 }
-.picker span {
-  left: 0.75rem;
-  width: 1rem;
-  height: 1rem;
+.picker .swatch {
+  width: 1.125rem;
+  height: 1.125rem;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--kc-brand) 55%, var(--kc-gold) 55%);
 }
-.picker svg {
-  right: 0.65rem;
-}
-.picker .collection-icon {
-  left: 0.7rem;
-  right: auto;
-  color: var(--kc-brand);
-}
 .picker select {
-  appearance: none;
+  position: absolute;
+  width: 100%;
+  height: 2.75rem;
+  opacity: 0;
+  inset-inline: 0;
   cursor: pointer;
-  border: 1px solid var(--kc-line);
-  border-radius: var(--kc-round);
-  background: var(--kc-canvas);
-  padding: 0.5rem 1.95rem 0.5rem 2.15rem;
-  color: var(--kc-ink);
-  font: 600 0.925rem/1.5 var(--kc-font);
-  min-height: 2.5rem;
 }
-.picker select:hover {
-  border-color: var(--kc-brand);
+.picker:has(select:focus-visible) {
+  outline: 3px solid var(--kc-focus);
+  outline-offset: 3px;
 }
-@media (min-width: 46rem) {
-  .picker + .picker select {
-    width: 9rem;
-  }
+.picker:hover,
+.top .mode:hover {
+  color: var(--kc-brand);
 }
 .top .mode {
   gap: 0.5rem;
-  font-size: 0.925rem;
-  font-weight: 600;
   min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.mode::before {
+  content: '';
+  height: 1.5rem;
+  margin-right: 0.5rem;
+  width: 1px;
+  background: var(--kc-line);
 }
 .mode svg {
   color: var(--kc-gold-ink);
 }
-.mode-track {
-  width: 2rem;
-  box-sizing: content-box;
-  padding: 3px;
-  border-radius: 2rem;
-  background: var(--kc-tint);
-  border: 1px solid var(--kc-line);
-}
-.mode-track span {
-  display: block;
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: 50%;
-  background: var(--kc-brand);
-  transition: transform var(--kc-duration);
-}
-[data-kc-mode='purnama'] .mode-track span {
-  transform: translateX(1.125rem);
-}
 main {
-  padding-block: 2rem 4.5rem;
-  outline: 0;
+  padding-bottom: 4rem;
+  outline: none;
 }
-.hero {
+main.container {
+  padding-top: 2.5rem;
+}
+.cover {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: 1.02fr 1fr;
-  align-items: center;
-  background:
-    radial-gradient(ellipse at 80% 60%, var(--hero-brand) 0%, transparent 60%),
-    linear-gradient(
-      110deg,
-      color-mix(in srgb, var(--hero-ink) 70%, var(--hero-brand)),
-      var(--hero-ink)
-    );
-  border: 1px solid var(--hero-brand);
-  border-radius: 1.125rem;
   overflow: hidden;
-  color: #fffae8;
+  background: linear-gradient(
+    174deg,
+    var(--kc-paper) 6%,
+    var(--kc-canvas) 55%,
+    color-mix(in srgb, var(--kc-gold) 18%, var(--kc-canvas))
+  );
 }
-.hero::after {
+.cover::after {
   content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 24px;
-  background: url('../../assets/brand/songket.svg') repeat-x center/54px 24px;
-  opacity: 0.75;
+  display: block;
+  height: 16px;
+  position: relative;
+  background:
+    url('../../assets/brand/songket.svg') repeat-x center / 36px 16px,
+    var(--kc-ink);
+}
+.showcase[data-kc-mode='purnama'] .cover {
+  --near-bank: color-mix(in srgb, var(--kc-canvas), black 28%);
+  --roof-trim: var(--kc-brand);
+  --windows: #ffcf79;
+}
+.showcase[data-kc-mode='purnama'] .cover::after {
+  background-color: var(--kc-paper);
+}
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
 }
 .intro {
-  padding: clamp(2.875rem, 4.5vw, 4.25rem) 0 clamp(3.5rem, 5.4vw, 5rem) clamp(2.5rem, 5vw, 5rem);
+  position: relative;
   z-index: 1;
+  padding-block: 3.5rem 7.5rem;
 }
-.overline {
+.eyebrow {
   font: 650 0.75rem/1.3 var(--kc-font);
-  letter-spacing: 0.155em;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--hero-accent), white 35%);
-  gap: 0.825rem;
+  color: var(--kc-gold-ink);
+  gap: 0.95rem;
 }
-.overline span:first-child {
-  background: var(--hero-accent);
-  width: 2rem;
-  height: 1px;
-}
-.version {
-  font: 500 0.725rem/1.4 var(--kc-mono);
-  letter-spacing: 0;
-  text-transform: none;
-  border: 1px solid color-mix(in srgb, var(--hero-accent) 50%, transparent);
-  padding: 0.125rem 0.45rem;
-  border-radius: 0.25rem;
-}
-h2 {
-  margin: 0;
-  font: 700 clamp(2rem, 3vw, 2.5rem) / 1.1 var(--kc-display);
-  letter-spacing: -0.02em;
-}
-.hero .kc-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 0.22em;
-  font-size: clamp(3rem, 7.8vw, 6.375rem);
-  line-height: 1.12;
-  margin-top: 1rem;
-}
-.hero bdi {
-  color: color-mix(in srgb, var(--hero-accent), white 20%);
-  font-size: 0.68em;
-}
-.hero p,
-.hint {
-  font-size: clamp(1rem, 1.35vw, 1.17rem);
-  max-width: 27rem;
-  line-height: 1.62;
-  text-wrap: balance;
-  color: #e2e9d9;
-  margin: 1.05rem 0 1.85rem;
-  letter-spacing: -0.005em;
-}
-.hero-actions {
-  flex-wrap: wrap;
-  gap: 0.875rem;
-}
-.hero .kc-button {
-  min-height: 2.875rem;
-  background: color-mix(in srgb, var(--hero-accent), white 14%);
-  color: var(--hero-ink);
-  border-color: transparent;
-}
-.hero .kc-button:hover {
-  background: color-mix(in srgb, var(--hero-accent), white 35%);
-}
-.hero .kc-button--secondary {
-  color: #fff9e9;
-  background: transparent;
-  border-color: #f1ead999;
-}
-.hero .kc-button--secondary:hover {
-  background: #ffffff18;
-}
-.hero .kc-button:focus-visible {
-  outline-color: #f9db9e;
-}
-.wau {
+.eyebrow i {
   display: block;
-  width: 100%;
-  padding: 0 4% 3% 0;
-  box-sizing: border-box;
-  pointer-events: none;
-  align-self: center;
+  background: var(--kc-gold);
+  mask: url('../../assets/brand/songket.svg') center / 3.25rem 1.45rem;
+  width: 3.25rem;
+  height: 0.9rem;
 }
-.section-head {
-  gap: 0.75rem;
-  margin: 2.6rem 0 1.25rem;
+.cover h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.21em;
+  font-size: clamp(3rem, 8.9vw, 7.5rem);
+  color: var(--kc-brand);
+  margin: 0.5rem 0 0.95rem -0.03em;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.cover bdi {
+  font-size: 0.48em;
+  color: var(--kc-gold-ink);
+}
+.intro p,
+.hint {
+  font-size: clamp(1rem, 1.38vw, 1.2rem);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  max-width: 26em;
+  text-wrap: balance;
+  margin: 0;
+}
+.intro p {
+  max-width: 24em;
+}
+.actions {
   flex-wrap: wrap;
+  gap: 0.5rem 1.65rem;
+  margin-top: 1.85rem;
 }
-.section-head button {
+.actions .kc-button {
+  gap: 1.125rem;
+  padding-inline: 1.375rem;
+  min-height: 3rem;
+}
+.showcase .jump {
   gap: 0.5rem;
   color: var(--kc-brand);
   font-size: 0.9375rem;
   font-weight: 650;
-  min-height: 2.25rem;
+  min-height: 2.5rem;
 }
-.section-head button:hover {
+.jump:hover {
   text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
-.tiles {
+h2 {
+  margin: 0;
+  font: 700 clamp(2rem, 3.2vw, 2.75rem) / 1.1 var(--kc-display);
+  letter-spacing: -0.025em;
+}
+.section-head {
+  gap: 0.75rem;
+  margin: 2.75rem 0 1.5rem;
+  flex-wrap: wrap;
+}
+.specimens {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--kc-line);
+  padding-block: 1.5rem;
+}
+.specimens button {
+  flex-direction: column;
   gap: 1.125rem;
 }
-.tiles button {
-  display: block;
-  background: var(--kc-paper);
-  color: var(--kc-ink);
-  border: 1px solid var(--kc-line);
-  border-radius: var(--kc-radius-lg);
-  padding: 0 1.375rem;
-  text-align: left;
-  transition:
-    border-color var(--kc-duration),
-    box-shadow var(--kc-duration);
+.specimens button + button {
+  border-inline-start: 1px solid var(--kc-line);
 }
-.tiles button:hover {
-  border-color: var(--kc-gold);
-  box-shadow: var(--kc-shadow);
+.specimens button:hover {
+  color: var(--kc-brand);
 }
 .caption {
-  border-top: 1px solid var(--kc-line);
-  font: 700 1.375rem/1.2 var(--kc-display);
-  letter-spacing: -0.01em;
-  padding: 1rem 0;
+  font: 700 1.5rem/1.2 var(--kc-display);
+  letter-spacing: -0.015em;
+  gap: 0.875rem;
 }
 .caption svg {
   color: var(--kc-gold-ink);
+  transition: transform var(--kc-duration);
+}
+.specimens button:hover .caption svg {
+  transform: translate(2px, -2px);
 }
 .sample {
-  height: 8.125rem;
+  height: 6.25rem;
+  width: 85%;
   justify-content: center;
   color: var(--kc-brand);
 }
 .colors span {
+  width: 19%;
+  max-width: 3.4rem;
+  height: 76%;
+  border-radius: 0.18rem;
+  transform: rotate(calc(var(--tilt) * 9deg));
+  transform-origin: center 135%;
+  box-shadow: 0 0 0 2px var(--kc-canvas);
+  margin-inline: -0.6rem;
+  transition: transform var(--kc-duration);
+}
+.colors span::after {
+  content: '';
   display: block;
-  width: min(20%, 3.5rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  margin-inline: -0.16rem;
-  box-shadow: 0 0 0 3px var(--kc-paper);
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 100%;
+  background: var(--kc-canvas);
+  margin: 0.6rem auto;
+}
+.specimens button:hover .colors span {
+  transform: rotate(calc(var(--tilt) * 13deg));
 }
 .type {
   font: 600 clamp(3.25rem, 5.25vw, 4.5rem) / 1 var(--kc-title);
+  gap: 0.42em;
 }
 .type span {
   letter-spacing: -0.04em;
-  color: var(--kc-clay);
 }
 .type bdi {
+  color: var(--kc-clay);
   font: 500 0.9em/1.5 var(--kc-jawi);
 }
-.type i {
-  width: 1px;
-  background: var(--kc-line);
-  height: 38%;
-  margin-inline: 11%;
-}
 .motifs {
-  gap: min(8%, 1.6rem);
+  gap: 7%;
 }
 .motifs svg {
-  width: 14%;
-  max-width: 2.4rem;
+  width: 13%;
   height: auto;
 }
 .motifs svg:nth-child(even) {
@@ -671,177 +667,234 @@ footer span {
 footer code {
   font: 0.8rem var(--kc-mono);
 }
-@media (max-width: 79rem) {
+@media (max-width: 78rem) {
+  .mode span {
+    display: none;
+  }
+  .appearance {
+    gap: 0.9rem;
+  }
+  nav {
+    gap: 1.1rem;
+  }
+}
+@media (max-width: 72rem) {
   .top {
-    width: 91%;
+    width: 89%;
     flex-wrap: wrap;
-    gap: 0.1rem;
-    padding-top: 1rem;
+    gap: 0;
+    padding-top: 0.75rem;
   }
   nav {
     order: 3;
     width: 100%;
-    justify-content: center;
     gap: 4vw;
-    padding-top: 0.4rem;
+    margin-top: 0.35rem;
   }
-}
-@media (max-width: 960px) {
+  .mode span {
+    display: block;
+  }
   .intro {
-    padding: 2.5rem 0 3.5rem 2rem;
+    padding-block: 2.75rem 6rem;
   }
-  .hero {
-    grid-template-columns: 1.1fr 1fr;
+  .actions {
+    gap: 0.5rem 1rem;
   }
-  .hero .kc-button {
-    padding-inline: 0.8rem;
+  .actions .kc-button {
+    padding-inline: 0.95rem;
+    gap: 0.5rem;
+  }
+  .intro p {
+    max-width: 92%;
+  }
+  .showcase .jump {
     font-size: 0.875rem;
   }
-  .hero-actions {
-    gap: 0.625rem;
-  }
-  .tiles {
-    gap: 0.8rem;
-  }
-  .tiles button {
-    padding-inline: 1rem;
-  }
-  .sample {
-    height: 6.5rem;
-  }
 }
-@media (max-width: 760px) {
-  .hero {
-    display: flex;
-    flex-direction: column;
-  }
-  .intro {
-    text-align: center;
-    padding: 2.25rem 1.25rem 0;
-  }
-  .hero p {
-    font-size: 1rem;
-    margin: 1rem auto 1.375rem;
-  }
-  .hero .kc-title {
-    font-size: clamp(2.5rem, 15.5vw, 5.5rem);
-    justify-content: center;
-  }
-  .wau {
-    width: min(94%, 27rem);
-    padding: 0 3% 1.55rem 0;
-  }
-  .overline,
-  .hero-actions {
-    justify-content: center;
-  }
-  .overline {
-    font-size: 0.675rem;
-    gap: 0.6rem;
-  }
-  .overline span:first-child {
-    display: none;
-  }
-  .hero .kc-button {
-    padding: 0.625rem 0.825rem;
-    min-height: 2.625rem;
-  }
-  .top .brand {
-    font-size: 1.875rem;
-  }
-  .top .brand img {
-    width: 2rem;
-    height: 2rem;
-  }
-  .tiles {
-    grid-template-columns: 1fr;
-  }
-  .sample {
-    height: 6.75rem;
-  }
-  .section-head {
-    margin-top: 2.1rem;
-    margin-bottom: 0.9rem;
-    gap: 0.25rem;
-  }
-  .section-head button {
-    font-size: 0.825rem;
-    gap: 0.25rem;
-  }
-  main {
-    padding-block: 1rem 3rem;
-  }
-  nav {
-    flex-wrap: wrap;
-    gap: 0.1rem 0.75rem;
-    justify-content: space-between;
-  }
-  nav button:not(.kc-button) {
-    font-size: 0.82rem;
-  }
-}
-@media (max-width: 46rem) {
+@media (max-width: 48rem) {
   .top {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.65rem;
-    padding-top: 0.75rem;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 0 0.4rem;
+    padding-block: 0.5rem;
+    min-height: 3rem;
+  }
+  .top .brand {
+    font-size: 1.85rem;
+    gap: 0.375rem;
+  }
+  .top .brand img {
+    width: 1.9rem;
+    height: 1.9rem;
   }
   .appearance {
     display: contents;
   }
+  .top .menu {
+    display: flex;
+    order: 3;
+    width: 2.5rem;
+    height: 2.75rem;
+    justify-content: center;
+  }
   .top .mode {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    min-height: 2.25rem;
+    width: 2.5rem;
+    justify-content: center;
+    order: 2;
   }
-  .picker {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    width: calc(50% - 0.3rem);
+  .mode span,
+  .mode::before {
+    display: none;
   }
-  .picker + .picker {
-    justify-self: end;
+  nav,
+  .collection-picker {
+    display: none;
   }
-  .picker select {
-    width: 100%;
-    font-size: 0.875rem;
-    padding-inline: 2rem 1.6rem;
-  }
-  .picker span,
-  .picker .collection-icon {
-    left: 0.6rem;
-  }
-  .picker svg {
-    right: 0.5rem;
-  }
-  nav {
-    grid-column: 1 / -1;
-    padding-top: 0;
-  }
-}
-@media (max-width: 36rem) {
-  nav {
+  .expanded nav {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0;
+    grid-column: 1 / -1;
+    order: 4;
+    padding-block: 0.25rem 0.625rem;
+    border-block: 1px solid var(--kc-line);
   }
   nav button:not(.kc-button) {
     justify-content: center;
-    min-height: 2.35rem;
+    font-size: 0.875rem;
+  }
+  .expanded .collection-picker {
+    display: flex;
+    justify-content: center;
+    grid-column: 1 / -1;
+    order: 5;
+  }
+  .spread {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  .intro {
+    padding-block: 2.75rem 0;
+  }
+  .intro p {
+    max-width: 26em;
+    margin: 0 auto;
+    font-size: 1rem;
+  }
+  .cover h1 {
+    justify-content: center;
+    font-size: clamp(3rem, 16vw, 6rem);
+    margin: 0.6rem 0;
+  }
+  .eyebrow,
+  .actions {
+    justify-content: center;
+  }
+  .eyebrow {
+    font-size: 0.68rem;
+    gap: 0.6rem;
+  }
+  .eyebrow::after {
+    content: '';
+    width: 3.25rem;
+    height: 0.9rem;
+    background: var(--kc-gold);
+    mask: url('../../assets/brand/songket.svg') center / 3.25rem 1.45rem;
+  }
+  .actions {
+    margin-top: 1.25rem;
+    gap: 0.5rem 1rem;
+  }
+  .spread .flight {
+    width: min(100%, 29rem);
+    margin: 0.75rem auto 0;
+  }
+  .section-head {
+    margin: 2rem 0 1rem;
+    gap: 0.5rem;
+  }
+  .specimens {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .specimens button {
+    flex-direction: row;
+    padding-block: 0.75rem;
+    gap: 4%;
+    justify-content: space-between;
+  }
+  .specimens button + button {
+    border-inline-start: 0;
+    border-top: 1px solid var(--kc-line);
+  }
+  .sample {
+    width: 44%;
+    height: 4.75rem;
+  }
+  .motifs svg {
+    width: 16%;
+  }
+  .motifs {
+    gap: 4%;
+  }
+  .colors span {
+    margin-inline: -0.3rem;
+    height: 58%;
+    max-width: 2.2rem;
+  }
+  .colors span::after {
+    width: 0.25rem;
+    height: 0.25rem;
+    margin-top: 0.3rem;
+  }
+  .type {
+    font-size: 2.8rem;
+  }
+  .caption {
+    width: 50%;
+    justify-content: space-between;
+    font-size: 1.25rem;
+    gap: 0.25rem;
+  }
+  main {
+    padding-bottom: 2rem;
+  }
+  main.container {
+    padding-top: 1.5rem;
   }
 }
-@media (max-width: 370px) {
-  .picker .collection-icon,
-  .picker span {
+@media (max-width: 26rem) {
+  .theme-name {
     display: none;
   }
-  .picker select {
-    padding-left: 0.65rem;
+  .picker {
+    min-width: 2.75rem;
+    justify-content: center;
+    gap: 0.375rem;
   }
-  .hero .kc-button {
-    width: 100%;
+}
+@media (max-width: 25rem) {
+  .actions .kc-button {
+    padding-inline: 0.78rem;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+  }
+  .actions {
+    gap: 0.25rem 0.875rem;
+  }
+  .showcase .jump {
+    font-size: 0.8125rem;
+    gap: 0.2rem;
+  }
+  .eyebrow {
+    letter-spacing: 0.14em;
+  }
+  .cover h1 {
+    font-size: 17vw;
+  }
+  nav button:not(.kc-button) {
+    font-size: 0.8rem;
   }
 }
 </style>

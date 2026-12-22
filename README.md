@@ -2,7 +2,7 @@
 
 Kencana is a Vue 3 design system inspired by Malaysian textiles and the wau bulan. In the [Bunga Emas logo](assets/brand/mark.svg), four open petals alternate with four gold leaves around a diamond. The openings echo the cutouts of a carved screen. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
 
-[![Kencana playground in Suria with a wau bulan illustration, color palette, typography and icons](docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
+[![Kencana playground in Suria with a wau bulan flying above a riverside village](docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
 
 ## Explore the project
 
@@ -17,7 +17,9 @@ npm ci
 npm run dev
 ```
 
-Visit [the local playground](http://localhost:3000). Open **Themes** to choose a palette, **Foundations** to copy a CSS variable or **Icons** to copy Vue markup.
+Visit [the local playground](http://localhost:3000). Switch between Suria and Purnama to see the village by day and by night. The button beside the wau pauses or resumes its flight. The kite starts still if your device prefers reduced motion.
+
+Open **Themes** to browse the collections, **Foundations** to copy a CSS variable or **Icons** to copy Vue markup. On smaller screens, use the swatch to change themes and the menu to reach the collection picker. Under **Components**, choose a family and open **Code** beside an example to see its Vue markup.
 
 ## Typography
 
@@ -75,7 +77,7 @@ const { theme, mode, toggle } = useTheme('zamrud', 'suria')
 </template>
 ```
 
-In Nuxt, set `css: ['kencana-vue/css']` in `nuxt.config.ts` and import the components explicitly. The composable keeps state local to its caller, so each server render and each nested section can have its own theme. For a page-wide palette, set both attributes on the root element, such as `data-kc-theme="samudera" data-kc-mode="purnama"`. [Earlier mode names](docs/themes.md#earlier-mode-names) still work in Vue, CSS and shared links.
+In Nuxt, set `css: ['kencana-vue/css']` in `nuxt.config.ts` and import the components explicitly. The composable keeps state local to its caller, so each server render and each nested section can have its own theme. For a page-wide palette, set both attributes on the root element, such as `data-kc-theme="samudera" data-kc-mode="purnama"`.
 
 ## Public surface
 

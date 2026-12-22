@@ -188,11 +188,3 @@ function brandColor(theme: ThemeName, mode: Mode) {
   return palettes[theme][mode].brand
 }
 ```
-
-### Earlier mode names
-
-Existing `siang` values map to `suria` and `malam` values map to `purnama`. This includes Vue props, CSS attributes, playground links and Storybook bookmarks. The original `<KcTheme theme="malam">` still selects Zamrud in dark mode.
-
-Use `Mode` and the keys `suria` and `purnama` in new code. The source JSON files and enumerated palette keys use these names. For older consumers, the `Theme` type and direct token lookups such as `themes.siang` and `palettes.nila.malam` remain available. If you read the JSON files directly, update your keys.
-
-With `useTheme()` or `useTheme('malam')`, the original `theme` ref retains the old mode names. The `mode` ref always returns `suria` or `purnama`. Pass a palette name, such as `useTheme('zamrud')`, for independent palette and mode controls.

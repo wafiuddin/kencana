@@ -55,7 +55,13 @@ for (const mode of ['suria', 'purnama']) {
     const initialLogo = await readLogo()
     const footerLogo = app.locator('footer img')
     await expect(footerLogo).toHaveJSProperty('src', initialLogo)
-    await expect(page.locator('.wau')).toHaveJSProperty('complete', true)
+    const wau = app.getByRole('img', { name: /wau bulan/ })
+    await expect(wau).toBeVisible()
+    await wau.locator('image').evaluate(async (kite: SVGImageElement) => {
+      const image = new Image()
+      image.src = kite.href.baseVal
+      await image.decode()
+    })
     expect(
       (await new AxeBuilder({ page }).include('.showcase').analyze()).violations.map((v) => v.id),
     ).toEqual([])
@@ -90,6 +96,42 @@ for (const mode of ['suria', 'purnama']) {
     ).toEqual([])
   })
 }
+test('the wau follows the motion preference and can be paused and played', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await visit(page, 'overview-welcome--explore')
+  const wau = page.getByRole('img', { name: /wau bulan/ })
+  const states = () =>
+    wau.evaluate((scene) => [
+      ...new Set(scene.getAnimations({ subtree: true }).map((animation) => animation.playState)),
+    ])
+  await expect.poll(states).toEqual(['paused'])
+  await page.getByRole('button', { name: 'Play wau animation' }).click()
+  await expect.poll(states).toEqual(['running'])
+  await page.getByRole('button', { name: 'Pause wau animation' }).click()
+  await expect.poll(states).toEqual(['paused'])
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect.poll(states).toEqual(['running'])
+})
+
+test('mobile navigation keeps the theme and opens a family of examples', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await visit(page, 'overview-welcome--explore')
+  const menu = page.getByRole('button', { name: 'Navigation menu' })
+  await page.getByRole('combobox', { name: 'Theme' }).selectOption('tekat')
+  await menu.click()
+  const collection = page.getByRole('combobox', { name: 'Collection' })
+  await expect(collection).toBeVisible()
+  await collection.press('Escape')
+  await expect(menu).toBeFocused()
+  await menu.click()
+  await page.getByRole('navigation').getByRole('button', { name: 'Components' }).click()
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('.showcase')).toHaveAttribute('data-kc-theme', 'tekat')
+  await page.getByRole('button', { name: 'Forms', exact: true }).click()
+  await page.getByRole('button', { name: 'Show Form controls code' }).click()
+  await expect(page.locator('.showcase pre')).toContainText('KcSwitch')
+})
+
 test('Rumi and Jawi type samples can be tried and reset independently of the active palette', async ({
   page,
 }) => {
