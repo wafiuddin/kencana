@@ -4,23 +4,24 @@ Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository roo
 
 ## Source map
 
-| Path                                | Purpose                                                                                |
-| ----------------------------------- | -------------------------------------------------------------------------------------- |
-| `design-tokens/`                    | Scales in `foundations.json`, Zamrud in `themes.json` and overrides in `palettes.json` |
-| `components/`, `components/widget/` | Vue components, widgets and public barrels                                             |
-| `types/`, `composables/`, `utils/`  | Shared contracts, theme state and the SVG path registry                                |
-| `assets/brand/`, `assets/css/`      | Original artwork and component styles                                                  |
-| `stories/`, `.storybook/`           | Developer examples, interactive controls, matrices and foundations                     |
-| `playground/`                       | Nuxt app that shares the overview with Storybook                                       |
-| `design-system-coverage.json`       | Source, story, test and stylesheet paths for each public component                     |
-| `scripts/`, `tests/`                | Token generation, package checks, unit tests and browser tests                         |
+| Path                                | Purpose                                                                                                              |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `design-tokens/`                    | Scales in `foundations.json`, Zamrud in `themes.json`, overrides in `palettes.json` and groups in `collections.json` |
+| `components/`, `components/widget/` | Vue components, widgets and public barrels                                                                           |
+| `types/`, `composables/`, `utils/`  | Shared contracts, theme state and the SVG path registry                                                              |
+| `assets/brand/`, `assets/css/`      | Original artwork and component styles                                                                                |
+| `stories/`, `.storybook/`           | Developer examples, interactive controls, matrices and foundations                                                   |
+| `playground/`                       | Nuxt app that shares the overview with Storybook                                                                     |
+| `design-system-coverage.json`       | Source, story, test and stylesheet paths for each public component                                                   |
+| `scripts/`, `tests/`                | Token generation, package checks, unit tests and browser tests                                                       |
 
 ## Change a token
 
 1. Edit the source JSON. Each palette in `design-tokens/palettes.json` supplies overrides for both Suria and Purnama. The generator fills missing roles from the matching Zamrud mode in `design-tokens/themes.json`. This keeps status colors consistent.
-2. Run `npm run tokens:generate` to update `assets/css/tokens.css` and `composables/generated/tokens.ts`. Keep both generated files with their source changes.
-3. Run `npm run tokens:check` and `npm test`. Review both modes in the playground. Contrast assertions cover selected opaque combinations in every theme.
-4. Keep the [theme guide](themes.md), `stories/ui/themeGuide.ts` and the gallery illustrations in `stories/ui/ThemeGallery.vue` in sync. The playground and Storybook read their theme lists from the generated `themeNames` export.
+2. For a new theme, add its key to exactly one list in `design-tokens/collections.json`. Use the subject of the illustration and color story to choose the collection. Its first entry is the preview when switching from another group. The generator rejects unknown, repeated or missing theme keys, empty groups and the reserved filter name `all`.
+3. Run `npm run tokens:generate` to update `assets/css/tokens.css` and `composables/generated/tokens.ts`. Keep both generated files with their source changes. The playground and Storybook use `collections` for browsing. The flat `themeNames` list retains palette order.
+4. Keep the [theme guide](themes.md), README table, `stories/ui/themeGuide.ts` and gallery illustrations in `stories/ui/ThemeArt.vue` in sync. Describe the detail behind each color. Leave geographic and community labels out of the captions.
+5. Run `npm run tokens:check` and `npm test`. Review both modes in the playground. Contrast assertions cover selected opaque combinations in every theme. Check the gallery, search, toolbar and shared links after changing membership or order.
 
 ## Add a component
 

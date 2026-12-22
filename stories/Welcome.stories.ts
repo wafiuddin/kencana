@@ -13,7 +13,7 @@ export const Explore: StoryObj<typeof meta> = {
       components: { ShowcasePage },
       setup: () => selection,
       template: `
-        <ShowcasePage :theme="theme" :mode="mode" @change="setMode" @theme-change="setTheme" />
+        <ShowcasePage :collection="collection" @collection-change="setCollection" :theme="theme" :mode="mode" @change="setMode" @theme-change="setTheme" />
       `,
     }
   },

@@ -1,4 +1,52 @@
-import type { ThemeName } from '../../index'
+import type { CollectionName, IconName, ThemeName } from '../../index'
+
+export const collectionGuide: Record<
+  CollectionName,
+  { name: string; title: string; introduction: string; icon: IconName }
+> = {
+  warisan: {
+    name: 'Warisan',
+    title: 'Textile traditions',
+    introduction:
+      'Follow a length of cloth from the loom to the embroidery frame. Each palette begins with a way of weaving, stitching or dyeing.',
+    icon: 'songket',
+  },
+  nusantara: {
+    name: 'Nusantara',
+    title: 'Port to port',
+    introduction:
+      'Trace the old trading routes through the colors of a busy port, from the ships at anchor to the spices and painted porcelain on the quay.',
+    icon: 'compass',
+  },
+  alam: {
+    name: 'Alam',
+    title: 'Fields and gardens',
+    introduction:
+      'Look across the rice fields, then closer at a single grain, the seeds of a fruit and the changing colors of a petal.',
+    icon: 'padi',
+  },
+  pesisir: {
+    name: 'Pesisir',
+    title: 'Life by the sea',
+    introduction:
+      'Stand on the shore and watch the wind lift a sail. Beyond the boats, a quiet island holds a story of its own.',
+    icon: 'perahu',
+  },
+  rimba: {
+    name: 'Rimba',
+    title: 'Forests from ridge to root',
+    introduction:
+      'Walk from a misty mountain forest to a stand of mangroves. Watch how the light changes on the canopy, bark and exposed roots.',
+    icon: 'cloud',
+  },
+  pusaka: {
+    name: 'Pusaka',
+    title: 'The family home',
+    introduction:
+      'Climb the steps of a house passed down through the family. Its colors live on in the polished boards, a string of pearls and the vessels still in use.',
+    icon: 'home',
+  },
+}
 
 export const themeGuide: Record<ThemeName, { name: string; inspiration: string }> = {
   zamrud: {
@@ -9,12 +57,12 @@ export const themeGuide: Record<ThemeName, { name: string; inspiration: string }
   samudera: {
     name: 'Samudera',
     inspiration:
-      'Along the Malaysian coast, deep blue gives way to turquoise shallows. Warm sand softens the edges.',
+      'From the deck of a fishing boat, the sea shifts from deep blue to turquoise at the edge of the sand.',
   },
   delima: {
     name: 'Delima',
     inspiration:
-      'A cut pomegranate pairs ruby seeds with a burgundy rind. Champagne highlights give it a regal finish.',
+      'A split pomegranate reveals ruby seeds inside a burgundy rind. The pale membrane between them catches the light.',
   },
   nila: {
     name: 'Nila',
@@ -29,7 +77,7 @@ export const themeGuide: Record<ThemeName, { name: string; inspiration: string }
   tanah: {
     name: 'Tanah',
     inspiration:
-      'The dark terracotta of a fired pot warms the palette, with soft beige from the clay dust on the wheel.',
+      'A terracotta pot still warms the family table. Pale beige recalls the clay dust on the potter’s wheel.',
   },
   orkid: {
     name: 'Orkid',
@@ -54,31 +102,81 @@ export const themeGuide: Record<ThemeName, { name: string; inspiration: string }
   tekat: {
     name: 'Tekat',
     inspiration:
-      'In Perak’s tekat embroidery, gold thread shapes flowers on velvet. Here the petals glow against royal violet.',
+      'In tekat embroidery, gold thread lifts the petals of a flower above a bed of violet velvet.',
   },
   nyonya: {
     name: 'Nyonya',
     inspiration:
-      'A painted peony on a Peranakan porcelain plate brings rose pink and jade green to a milky white ground.',
+      'At a harbor stall, a rose-pink peony opens on a milky porcelain plate. Jade leaves curl around the rim.',
   },
   cengal: {
     name: 'Cengal',
     inspiration:
-      'Sunlight through a carved cengal screen draws honey-colored curls of foliage against deep brown wood.',
+      'In a carved screen, the honey-colored grain of cengal winds between dark brown leaves cut into the timber.',
   },
   pua: {
     name: 'Pua',
     inspiration:
-      'The pua kumbu cloth of Sarawak’s Iban weavers inspires bands of brick red, deep indigo and ivory.',
+      'On the loom, bands of brick red run through a length of pua kumbu. Indigo and ivory frame the weave.',
   },
   lepa: {
     name: 'Lepa',
     inspiration:
-      'Red and yellow pennants flutter above a Bajau lepa at the Semporna regatta. Cobalt blue recalls the sea off Sabah.',
+      'Red and yellow pennants flutter above a lepa at the regatta. The hull cuts through cobalt blue water.',
   },
   sayong: {
     name: 'Sayong',
     inspiration:
-      'The black finish of Perak’s gourd-shaped labu sayong water jar inspires smoky gray with a glint of copper.',
+      'The round belly of a labu sayong water jar fades from warm black to smoky gray, with a hint of copper.',
+  },
+  bendang: {
+    name: 'Bendang',
+    inspiration:
+      'Narrow banks divide flooded rice fields into strips of fresh green and straw gold. Pale sky fills the spaces between seedlings.',
+  },
+  cengkih: {
+    name: 'Cengkih',
+    inspiration:
+      'A spice seller tips a scoop of brown cloves onto a scale. Faded red shutters frame the stall.',
+  },
+  mahsuri: {
+    name: 'Mahsuri',
+    inspiration:
+      'An island legend lends this palette its name. A pearl-white crescent casts a path of light across still turquoise water.',
+  },
+  serambi: {
+    name: 'Serambi',
+    inspiration:
+      'Generations of bare feet have polished the teak steps. Afternoon light turns the shaded verandah a warm cream.',
+  },
+  selat: {
+    name: 'Selat',
+    inspiration:
+      'A trading ship drops anchor after crossing a deep blue strait. The last of the sun glints on the brass fittings.',
+  },
+  gunung: {
+    name: 'Gunung',
+    inspiration:
+      'At dawn, the nearest mountain ridge is pine green. Each ridge behind it fades a little further into silver-gray mist.',
+  },
+  mutiara: {
+    name: 'Mutiara',
+    inspiration:
+      'A pearl on a strand of tiny beads holds the colors of its shell. Turn it to see a hint of lilac under the seafoam sheen.',
+  },
+  gambir: {
+    name: 'Gambir',
+    inspiration:
+      'Follow a river from the deep green leaves of a gambir plot to the amber bundles stacked on the wharf.',
+  },
+  belian: {
+    name: 'Belian',
+    inspiration:
+      'Beneath the canopy, copper sunlight streaks the dark ironwood posts of a raised house. The shadows deepen to ebony.',
+  },
+  bayu: {
+    name: 'Bayu',
+    inspiration:
+      'A sea breeze draws long curls of white across a clear blue sky. A golden yellow sun shines through the gaps.',
   },
 }

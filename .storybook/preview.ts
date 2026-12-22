@@ -1,9 +1,9 @@
 import type { Preview } from '@storybook/vue3-vite'
 import { setup } from '@storybook/vue3'
-import { onMounted, watchEffect } from 'vue'
-import { KcTheme, themeNames } from '../index'
+import { watchEffect } from 'vue'
+import { KcTheme, collectionNames, collections } from '../index'
 import { useStoryTheme } from '../stories/ui/storyTheme'
-import { themeGuide } from '../stories/ui/themeGuide'
+import { collectionGuide, themeGuide } from '../stories/ui/themeGuide'
 import '../assets/styles.css'
 import './preview.css'
 let roots = 0
@@ -12,12 +12,30 @@ setup((app) => {
 })
 const preview: Preview = {
   globalTypes: {
+    collection: {
+      name: 'Collection',
+      description: 'Collection',
+      toolbar: {
+        icon: 'stacked',
+        items: [
+          { value: 'all', title: 'All collections' },
+          ...collectionNames.map((value) => ({ value, title: collectionGuide[value].name })),
+        ],
+        dynamicTitle: true,
+      },
+    },
     palette: {
       name: 'Theme',
       description: 'Theme',
       toolbar: {
         icon: 'paintbrush',
-        items: themeNames.map((value) => ({ value, title: themeGuide[value].name })),
+        items: collectionNames.flatMap((key) =>
+          collections[key].map((value) => ({
+            value,
+            title: themeGuide[value].name,
+            right: collectionGuide[key].name,
+          })),
+        ),
         dynamicTitle: true,
       },
     },
@@ -35,7 +53,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { palette: 'zamrud', theme: 'suria' },
+  initialGlobals: { collection: 'all', palette: 'zamrud', theme: 'suria' },
   parameters: {
     backgrounds: { disable: true },
     options: {
@@ -54,14 +72,11 @@ const preview: Preview = {
   },
   decorators: [
     (story, context) => {
-      const { theme, mode, setMode } = useStoryTheme()
+      const { theme, mode, syncToolbar } = useStoryTheme()
       return {
         components: { story, KcTheme },
         setup() {
-          // Give old bookmarks a matching toolbar selection as well as the right canvas colors.
-          if (context.globals.theme === 'siang' || context.globals.theme === 'malam') {
-            onMounted(() => setMode(mode.value))
-          }
+          syncToolbar()
           // Cover the area around centered stories without recoloring the surrounding Docs page.
           if (context.viewMode === 'story') {
             const { dataset } = document.body

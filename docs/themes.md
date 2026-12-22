@@ -4,35 +4,89 @@ A **theme** sets the colors. A **mode** sets the balance between light and dark.
 
 Start with **Zamrud** in **Suria** (light), the original Kencana look. Switch to **Purnama** (dark) and the emerald brightens against a deep green canvas. Switch to **Samudera** and the same controls take on the blues of the coast.
 
+## Browse the collections
+
+Each collection groups palettes by what inspired their colors. In the [playground gallery](https://wafiuddin.github.io/kencana/#themes), choose a **Collection**, then a **Theme**. Switching collections keeps your current mode. If the current theme belongs to another collection, the first card in the new collection becomes the preview. Choose **All** to see every theme without changing your selection.
+
+Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Copy the Vue example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
+
+[![Selat in Purnama with the four illustrated Nusantara palettes](images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
+
+In Storybook, use **Collection**, **Theme** and **Mode** on any story. The **Theme** menu lists every palette with its collection so you can jump between groups. Open [Foundations → Themes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--theme) to browse, or [Compare modes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--modes&globals=palette:bendang) to see one theme in both modes.
+
 ## Where the colors come from
 
-The illustrations in the [playground gallery](https://wafiuddin.github.io/kencana/#themes) show the starting point for each palette. Choose a card to apply its colors, then open **Foundations** to copy a CSS variable. The links below open each theme in Suria.
+The theme links open each palette in Suria. Both columns show the value of `--kc-brand`.
 
-| Theme                                                                             | Inspiration                                                                                                                                                                                                                                                            | Brand in Suria | Brand in Purnama |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------------- |
-| [Zamrud](https://wafiuddin.github.io/kencana/?theme=zamrud&mode=suria#themes)     | Emerald songket woven with gold thread inspired Kencana’s original green and gold. Ivory lines echo the fine detail on a wau bulan kite.                                                                                                                               | `#075449`      | `#9CE3C7`        |
-| [Samudera](https://wafiuddin.github.io/kencana/?theme=samudera&mode=suria#themes) | Looking out from a Malaysian beach, the water shifts from turquoise at the shore to deep blue beyond the boats. A sandy accent brings the warmth of the beach into the palette.                                                                                        | `#005E9C`      | `#82CFFF`        |
-| [Delima](https://wafiuddin.github.io/kencana/?theme=delima&mode=suria#themes)     | A split pomegranate reveals bright ruby seeds inside a burgundy rind. Champagne accents catch the light like the edges of the seeds.                                                                                                                                   | `#951240`      | `#FF91B2`        |
-| [Nila](https://wafiuddin.github.io/kencana/?theme=nila&mode=suria#themes)         | In a piece of indigo batik, dark dye meets fine lines drawn in wax. Lavender and silver carry those lighter details into the interface.                                                                                                                                | `#4334A0`      | `#B9B0FF`        |
-| [Padi](https://wafiuddin.github.io/kencana/?theme=padi&mode=suria#themes)         | A rice field changes color as it ripens. Olive stems, golden grain and the cream of husked rice sit together in this palette.                                                                                                                                          | `#526315`      | `#C5DF78`        |
-| [Tanah](https://wafiuddin.github.io/kencana/?theme=tanah&mode=suria#themes)       | The potter’s wheel leaves a dusting of pale clay. Beside it, a fired pot shows the richer terracotta and copper tones used for actions and accents.                                                                                                                    | `#984419`      | `#FFA974`        |
-| [Orkid](https://wafiuddin.github.io/kencana/?theme=orkid&mode=suria#themes)       | The eye travels from the soft pink edges of an orchid through magenta petals to a deep plum center. That shift in intensity separates quiet surfaces from prominent actions.                                                                                           | `#9A196F`      | `#FF9CDE`        |
-| [Kenanga](https://wafiuddin.github.io/kencana/?theme=kenanga&mode=suria#themes)   | The curling yellow petals of a kenanga blossom suggest honey and saffron. A leaf-green accent breaks up the warm yellows.                                                                                                                                              | `#865300`      | `#FFCE52`        |
-| [Timah](https://wafiuddin.github.io/kencana/?theme=timah&mode=suria#themes)       | A pewter cup catches a band of silver on its rim. The grooves stay graphite gray, giving this palette a quieter range of cool tones.                                                                                                                                   | `#384858`      | `#C2D2E2`        |
-| [Bakau](https://wafiuddin.github.io/kencana/?theme=bakau&mode=suria#themes)       | At low tide, copper-colored mangrove roots rise out of a dark teal channel. Glints of sea green on the water inspire the lighter accents.                                                                                                                              | `#006771`      | `#67DEDF`        |
-| [Tekat](https://wafiuddin.github.io/kencana/?theme=tekat&mode=suria#themes)       | Raised flowers catch the light in [Perak’s gold-thread embroidery](https://kraftangan.gov.my/en/info/master-craftsmen/allahyarhamah-puan-ainatisah-binti-bilal-din). Royal violet gives the gold a velvet ground, with a touch of rose at the edges.                   | `#642183`      | `#DFA3FF`        |
-| [Nyonya](https://wafiuddin.github.io/kencana/?theme=nyonya&mode=suria#themes)     | A peony painted on [Peranakan porcelain](https://www.roots.gov.sg/Collection-Landing/listing/1236731) inspired the pink accents. Jade green and milky white recall the glaze and the rim of the dish.                                                                  | `#007048`      | `#65E6A9`        |
-| [Cengal](https://wafiuddin.github.io/kencana/?theme=cengal&mode=suria#themes)     | Sunlight cuts through a carved timber screen. Deep brown and honey follow the curling leaves of [Malay architectural woodcarving](https://www.mkn.gov.my/web/ms/2023/01/11/balai-undang-tradisional-luak-sungei-ujong-bukti-seni-bina-melayu-negeri-sembilan/).        | `#57310F`      | `#DCA964`        |
-| [Pua](https://wafiuddin.github.io/kencana/?theme=pua&mode=suria#themes)           | The [pua kumbu of Sarawak’s Iban weavers](https://museum.sarawak.gov.my/web/subpage/webpage_view/109) inspired a loom illustration and bands of brick red, ivory and dark indigo.                                                                                      | `#A22421`      | `#FF8A77`        |
-| [Lepa](https://wafiuddin.github.io/kencana/?theme=lepa&mode=suria#themes)         | At [Semporna’s Regatta Lepa](https://sabahtourism.com/event/regatta-lepa-2025/), decorated Bajau boats gather on the water. Cobalt blue sets off the red and yellow of the pennants.                                                                                   | `#1543C2`      | `#85A0FF`        |
-| [Sayong](https://wafiuddin.github.io/kencana/?theme=sayong&mode=suria#themes)     | A [labu sayong water jar from Perak](https://www.heritage.gov.my/ms/kraf.html?catid=17&id=231%3Awarisan-tidak-ketara-seni-halus-ukiran&view=article) has a distinctive gourd silhouette. Warm black and smoky gray trace its curves, with copper as a small highlight. | `#242220`      | `#ECE7DC`        |
+### Warisan · Textile traditions
 
-[![The sixteen illustrated theme cards in Purnama with Tekat selected](images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?theme=tekat&mode=purnama#themes)
+The heritage here is a skill passed from hand to hand. The green of Zamrud comes from songket, the violet of Tekat from the fabric under raised stitches. Look for the different ways thread, wax and dye leave a pattern on cloth.
+
+| Theme                                                                                            | Inspiration                                                                                                                              | Suria     | Purnama   |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------- |
+| [Zamrud](https://wafiuddin.github.io/kencana/?collection=warisan&theme=zamrud&mode=suria#themes) | Emerald songket woven with gold thread inspired Kencana’s original green and gold. Ivory lines echo the fine detail on a wau bulan kite. | `#075449` | `#9CE3C7` |
+| [Tekat](https://wafiuddin.github.io/kencana/?collection=warisan&theme=tekat&mode=suria#themes)   | A raised flower in gold thread casts a small shadow on violet velvet. Pale rose accents pick out the edges of the petals.                | `#642183` | `#DFA3FF` |
+| [Pua](https://wafiuddin.github.io/kencana/?collection=warisan&theme=pua&mode=suria#themes)       | The shuttle crosses the loom, leaving a band of brick red in a length of pua kumbu. Ivory and indigo hold the edges of the weave.        | `#A22421` | `#FF8A77` |
+| [Nila](https://wafiuddin.github.io/kencana/?collection=warisan&theme=nila&mode=suria#themes)     | In a piece of indigo batik, dark dye meets fine lines drawn in wax. Lavender and silver carry those lighter details into the interface.  | `#4334A0` | `#B9B0FF` |
+
+### Nusantara · Port to port
+
+Picture a port where ships, goods and ideas meet. Selat follows a trading vessel into the harbor. Cengkih and Gambir take their colors from the cargo. Nyonya finds a painted flower among the dishes on a stall.
+
+| Theme                                                                                                | Inspiration                                                                                                                                                                        | Suria     | Purnama   |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------- |
+| [Selat](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=suria#themes)     | A deep blue [strait](https://prpm.dbp.gov.my/Cari1?d=246792&keyword=selat) leads a trading vessel toward the harbor. Polished brass on the deck brings warmth to the blue.         | `#132F61` | `#AAC4FF` |
+| [Cengkih](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=cengkih&mode=suria#themes) | A bowl of [cloves](https://prpm.dbp.gov.my/Cari1?d=243192&keyword=cengkih) sits in the shade of a spice stall. Deep brown buds and muted red shutters lend the palette its warmth. | `#632D38` | `#F5A0A4` |
+| [Gambir](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=gambir&mode=suria#themes)   | A riverside plot of gambir supplies the forest green. Downstream, amber light falls across bundles waiting at the wharf.                                                           | `#204F20` | `#A2D48B` |
+| [Nyonya](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=nyonya&mode=suria#themes)   | A rose-pink peony on a porcelain plate catches the eye at a market stall. Jade leaves curl around a rim of milky white glaze.                                                      | `#007048` | `#65E6A9` |
+
+### Alam · Fields and gardens
+
+Start with a whole field, then look at the plants themselves. [Bendang](https://prpm.dbp.gov.my/Cari1?d=244840&keyword=bendang) takes its name from the flooded rice field. Padi takes its colors from a single stalk. Delima, Orkid and Kenanga bring the garden into view.
+
+| Theme                                                                                           | Inspiration                                                                                                                                                                  | Suria     | Purnama   |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------- |
+| [Bendang](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang&mode=suria#themes) | Strips of fresh green and straw gold meet a pale blue horizon. Here and there the water between the seedlings reflects the sky.                                              | `#327216` | `#9AEB69` |
+| [Padi](https://wafiuddin.github.io/kencana/?collection=alam&theme=padi&mode=suria#themes)       | Olive stems, golden grain and the cream of husked rice sit together in this palette. The deeper green recalls the stalk as it bends under the weight of the grain.           | `#526315` | `#C5DF78` |
+| [Delima](https://wafiuddin.github.io/kencana/?collection=alam&theme=delima&mode=suria#themes)   | A split pomegranate reveals bright ruby seeds inside a burgundy rind. Champagne accents catch the light like the edges of the seeds.                                         | `#951240` | `#FF91B2` |
+| [Orkid](https://wafiuddin.github.io/kencana/?collection=alam&theme=orkid&mode=suria#themes)     | The eye travels from the soft pink edges of an orchid through magenta petals to a deep plum center. That shift in intensity separates quiet surfaces from prominent actions. | `#9A196F` | `#FF9CDE` |
+| [Kenanga](https://wafiuddin.github.io/kencana/?collection=alam&theme=kenanga&mode=suria#themes) | The curling yellow petals of a kenanga blossom suggest honey and saffron. A leaf-green accent breaks up the warm yellows.                                                    | `#865300` | `#FFCE52` |
+
+### Pesisir · Life by the sea
+
+These colors come from a day spent at the water’s edge. The wind, boats, open sea and an island story each give the coast a different character.
+
+| Theme                                                                                                | Inspiration                                                                                                                                                                                                       | Suria     | Purnama   |
+| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------- |
+| [Samudera](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=samudera&mode=suria#themes) | The water shifts from turquoise at the shore to deep blue beyond the boats. A sandy accent brings the warmth of the beach into the palette.                                                                       | `#005E9C` | `#82CFFF` |
+| [Lepa](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=lepa&mode=suria#themes)         | At a regatta, bright pennants fly above the hull of a lepa. Cobalt water makes their red and yellow stand out from a distance.                                                                                    | `#1543C2` | `#85A0FF` |
+| [Mahsuri](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=mahsuri&mode=suria#themes)   | An [island legend](https://www.lada.gov.my/ybhg-dato-kpe-lada-mendekati-budaya-dan-kisah-legenda-di-kota-mahsuri/) suggests a still night on the water. A pearl-white reflection shimmers across a turquoise bay. | `#007164` | `#4CEFD6` |
+| [Bayu](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=bayu&mode=suria#themes)         | A breeze stretches white clouds into long curves. Clear sky blue and a burst of sunlit yellow keep the mood bright.                                                                                               | `#006B8B` | `#52E4FF` |
+
+### Rimba · Forests from ridge to root
+
+Mist hides the higher slopes. Further down, a tree’s color runs from the canopy to the grain of its timber. Even where the sea reaches the forest, the tangled roots of Bakau draw the eye.
+
+| Theme                                                                                          | Inspiration                                                                                                                                   | Suria     | Purnama   |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------- |
+| [Gunung](https://wafiuddin.github.io/kencana/?collection=rimba&theme=gunung&mode=suria#themes) | The nearest ridge emerges from the dawn mist in deep pine green. Cool gray softens each successive peak until the mountains meet the sky.     | `#395348` | `#B1CBB7` |
+| [Belian](https://wafiuddin.github.io/kencana/?collection=rimba&theme=belian&mode=suria#themes) | Light breaks through the canopy and falls on the posts of a raised house. Copper traces the edges of the ironwood, nearly black in the shade. | `#321F2D` | `#D3B7BE` |
+| [Cengal](https://wafiuddin.github.io/kencana/?collection=rimba&theme=cengal&mode=suria#themes) | Sunlight cuts through a carved timber screen. Deep brown and honey follow the curling leaves in the grain of the wood.                        | `#57310F` | `#DCA964` |
+| [Bakau](https://wafiuddin.github.io/kencana/?collection=rimba&theme=bakau&mode=suria#themes)   | At low tide, copper-colored mangrove roots rise out of a dark teal channel. Glints of sea green on the water inspire the lighter accents.     | `#006771` | `#67DEDF` |
+
+### Pusaka · The family home
+
+A family can pass down a house, a string of pearls or a favorite pot. Here the marks left by daily use matter as much as the shine of an ornament.
+
+| Theme                                                                                             | Inspiration                                                                                                                                | Suria     | Purnama   |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------- | --------- |
+| [Serambi](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=serambi&mode=suria#themes) | The teak of the front steps has worn smooth over many years. Under the eaves, cream light spills onto the boards of the verandah.          | `#80472C` | `#F4BA86` |
+| [Mutiara](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=mutiara&mode=suria#themes) | A pearl turns on a fine strand of beads. Its lilac shadow and seafoam glint echo the changing light inside a shell.                        | `#65507D` | `#E3CCFF` |
+| [Timah](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=timah&mode=suria#themes)     | A pewter cup catches a band of silver on its rim. The grooves stay graphite gray, giving this palette a quieter range of cool tones.       | `#384858` | `#C2D2E2` |
+| [Tanah](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=tanah&mode=suria#themes)     | A well-used cooking pot brings terracotta and copper to the table. The pale beige surfaces recall the dusting of clay on a potter’s wheel. | `#984419` | `#FFA974` |
+| [Sayong](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=sayong&mode=suria#themes)   | A labu sayong water jar has a distinctive gourd silhouette. Warm black and smoky gray trace its curves, with copper as a small highlight.  | `#242220` | `#ECE7DC` |
 
 ## Compare themes and modes
-
-- In the playground, the header selector changes the palette on every page. The Suria and Purnama switch changes the mode. Copy the address to share the current combination, such as [Nila in Purnama on the components page](https://wafiuddin.github.io/kencana/?theme=nila&mode=purnama#components).
-- In Storybook, use **Theme** and **Mode** on any story. Open [Foundations → Themes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--theme) to see all sixteen palettes in one mode. Open [Compare modes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--modes&globals=palette:delima) to see one theme in both modes.
 
 Every theme keeps the same type, scale, spacing and component shapes. Success, warning and danger colors stay consistent across palettes in each mode. Use semantic roles for custom content. For example, pair `--kc-on-brand` text with a `--kc-brand` background. The `--kc-gold` role is decorative and varies by theme. In Samudera it is turquoise. Use `--kc-gold-ink` for accent text on the canvas or paper.
 
@@ -77,6 +131,25 @@ const { theme, mode, tokens, toggle } = useTheme('samudera', 'purnama')
 ```
 
 Each call owns its state. Assigning `theme.value` changes the palette. Calling `toggle()` changes only the mode. The composable leaves the URL, document and storage to the application.
+
+### Group a theme picker
+
+Collections organize the choices in your interface. Continue passing only `theme` and `mode` to `KcTheme`. Use `collectionNames` for display order and `themeCollections` to find the group for a saved selection.
+
+```ts
+import {
+  collections,
+  collectionNames,
+  themeCollections,
+  type CollectionName,
+} from 'kencana-vue/tokens'
+
+const groups = collectionNames.map((name) => ({ name, themes: collections[name] }))
+const current: CollectionName = themeCollections.mahsuri // 'pesisir'
+const choices = collections[current] // ['samudera', 'lepa', 'mahsuri', 'bayu']
+```
+
+The flat `themeNames` array still begins with `zamrud`. Changing collection order leaves that default in place.
 
 ### Nest sections
 

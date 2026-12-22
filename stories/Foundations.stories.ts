@@ -27,7 +27,8 @@ export const Theme: StoryObj<typeof meta> = {
     return {
       components: { ThemeGallery },
       setup: () => selection,
-      template: '<ThemeGallery :theme="theme" :mode="mode" @select="setTheme" />',
+      template:
+        '<ThemeGallery :collection="collection" @filter="setCollection" :theme="theme" :mode="mode" @select="setTheme" />',
     }
   },
 }

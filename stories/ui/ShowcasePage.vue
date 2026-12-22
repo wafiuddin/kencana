@@ -4,8 +4,9 @@ import {
   KcButton,
   KcIcon,
   KcTheme,
+  collectionNames,
+  collections,
   palettes,
-  themeNames,
   useTheme,
   type Mode,
   type ThemeName,
@@ -18,11 +19,21 @@ import StartGuide from './StartGuide.vue'
 import IconGallery from './IconGallery.vue'
 import FoundationsPanel from './FoundationsPanel.vue'
 import ThemeGallery from './ThemeGallery.vue'
-import { themeGuide } from './themeGuide'
+import { collectionGuide, themeGuide } from './themeGuide'
+import { resolveCollection, themeInCollection, type CollectionFilter } from './collection'
 import { resolveMode } from '../../composables/mode'
 
-const props = defineProps<{ standalone?: boolean; theme?: ThemeName; mode?: Mode }>()
-const emit = defineEmits<{ change: [mode: Mode]; themeChange: [theme: ThemeName] }>()
+const props = defineProps<{
+  standalone?: boolean
+  collection?: CollectionFilter
+  theme?: ThemeName
+  mode?: Mode
+}>()
+const emit = defineEmits<{
+  change: [mode: Mode]
+  themeChange: [theme: ThemeName]
+  collectionChange: [collection: CollectionFilter]
+}>()
 const items = {
   overview: 'Overview',
   themes: 'Themes',
@@ -34,8 +45,17 @@ const items = {
 type Page = keyof typeof items
 const page = ref<Page>('overview')
 const { theme, mode, toggle } = useTheme(props.theme ?? 'zamrud', props.mode)
+const collection = ref<CollectionFilter>(props.collection ?? 'all')
+const groups = computed(() => (collection.value === 'all' ? collectionNames : [collection.value]))
+const selectedCollection = computed({ get: () => collection.value, set: selectCollection })
 const selectedTheme = computed({ get: () => theme.value, set: selectTheme })
 const main = useTemplateRef<HTMLElement>('main')
+watch(
+  () => props.collection,
+  (value) => {
+    if (value) collection.value = value
+  },
+)
 watch(
   () => props.mode,
   (value) => {
@@ -49,6 +69,12 @@ watch(
   },
 )
 
+function selectCollection(value: CollectionFilter) {
+  collection.value = value
+  theme.value = themeInCollection(value, theme.value)
+  emit('collectionChange', value)
+  updateLink()
+}
 function selectTheme(name: ThemeName) {
   theme.value = name
   emit('themeChange', name)
@@ -63,13 +89,16 @@ function flip() {
 function updateLink() {
   if (!props.standalone) return
   const url = new URL(window.location.href)
+  if (collection.value === 'all') url.searchParams.delete('collection')
+  else url.searchParams.set('collection', collection.value)
   url.searchParams.set('theme', theme.value)
   url.searchParams.set('mode', mode.value)
   window.history.replaceState(window.history.state, '', url)
 }
 function fromLocation() {
   const { hash, searchParams } = new URL(window.location.href)
-  theme.value = themeNames.find((name) => name === searchParams.get('theme')) ?? 'zamrud'
+  collection.value = resolveCollection(searchParams.get('collection'))
+  theme.value = themeInCollection(collection.value, searchParams.get('theme'))
   mode.value = resolveMode(searchParams.get('mode'))
   const slug = hash.slice(1)
   page.value = Object.hasOwn(items, slug) ? (slug as Page) : 'overview'
@@ -116,11 +145,27 @@ async function go(dest: Page, section?: string) {
         </nav>
         <div class="appearance">
           <label class="picker">
+            <KcIcon
+              class="collection-icon"
+              :name="collection === 'all' ? 'layers' : collectionGuide[collection].icon"
+              :size="18"
+            />
+            <select v-model="selectedCollection" aria-label="Collection">
+              <option value="all">All collections</option>
+              <option v-for="key in collectionNames" :key="key" :value="key">
+                {{ collectionGuide[key].name }}
+              </option>
+            </select>
+            <KcIcon name="chevron-down" :size="16" />
+          </label>
+          <label class="picker">
             <span aria-hidden="true" />
             <select v-model="selectedTheme" aria-label="Theme">
-              <option v-for="name in themeNames" :key="name" :value="name">
-                {{ themeGuide[name].name }}
-              </option>
+              <optgroup v-for="key in groups" :key="key" :label="collectionGuide[key].name">
+                <option v-for="name in collections[key]" :key="name" :value="name">
+                  {{ themeGuide[name].name }}
+                </option>
+              </optgroup>
             </select>
             <KcIcon name="chevron-down" :size="16" />
           </label>
@@ -213,6 +258,8 @@ async function go(dest: Page, section?: string) {
       </template>
       <ThemeGallery
         v-else-if="page === 'themes'"
+        :collection="collection"
+        @filter="selectCollection"
         :theme="theme"
         :mode="mode"
         @select="selectTheme"
@@ -268,8 +315,10 @@ footer {
   justify-content: space-between;
 }
 .top {
+  width: min(95%, 75rem);
   min-height: 5.25rem;
   gap: 1rem;
+  white-space: nowrap;
 }
 button:not(.kc-button) {
   background: none;
@@ -291,7 +340,7 @@ button:not(.kc-button):focus-visible,
   color: var(--kc-brand);
 }
 nav {
-  gap: clamp(1rem, 2.3vw, 2.425rem);
+  gap: clamp(1rem, 1.35vw, 1.25rem);
 }
 nav button:not(.kc-button) {
   position: relative;
@@ -314,7 +363,7 @@ nav button[aria-current]::after {
   background: var(--kc-gold);
 }
 .appearance {
-  gap: 1rem;
+  gap: 0.75rem;
 }
 .picker {
   position: relative;
@@ -334,6 +383,11 @@ nav button[aria-current]::after {
 .picker svg {
   right: 0.65rem;
 }
+.picker .collection-icon {
+  left: 0.7rem;
+  right: auto;
+  color: var(--kc-brand);
+}
 .picker select {
   appearance: none;
   cursor: pointer;
@@ -347,6 +401,11 @@ nav button[aria-current]::after {
 }
 .picker select:hover {
   border-color: var(--kc-brand);
+}
+@media (min-width: 46rem) {
+  .picker + .picker select {
+    width: 9rem;
+  }
 }
 .top .mode {
   gap: 0.5rem;
@@ -597,8 +656,9 @@ footer span {
 footer code {
   font: 0.8rem var(--kc-mono);
 }
-@media (max-width: 72rem) {
+@media (max-width: 79rem) {
   .top {
+    width: 91%;
     flex-wrap: wrap;
     gap: 0.1rem;
     padding-top: 1rem;
@@ -704,29 +764,48 @@ footer code {
     font-size: 0.82rem;
   }
 }
-@media (max-width: 36rem) {
+@media (max-width: 46rem) {
+  .top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.65rem;
+    padding-top: 0.75rem;
+  }
   .appearance {
-    gap: 0.6rem;
-  }
-  .picker select {
-    font-size: 0.84rem;
-    padding-inline: 1.8rem 1.5rem;
-  }
-  .picker span {
-    left: 0.55rem;
-    width: 0.875rem;
-    height: 0.875rem;
-  }
-  .picker svg {
-    right: 0.4rem;
+    display: contents;
   }
   .top .mode {
-    font-size: 0.84rem;
-    gap: 0.25rem;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    min-height: 2.25rem;
   }
-  .mode-track {
-    display: none;
+  .picker {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: calc(50% - 0.3rem);
   }
+  .picker + .picker {
+    justify-self: end;
+  }
+  .picker select {
+    width: 100%;
+    font-size: 0.875rem;
+    padding-inline: 2rem 1.6rem;
+  }
+  .picker span,
+  .picker .collection-icon {
+    left: 0.6rem;
+  }
+  .picker svg {
+    right: 0.5rem;
+  }
+  nav {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+}
+@media (max-width: 36rem) {
   nav {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -737,30 +816,16 @@ footer code {
     min-height: 2.35rem;
   }
 }
-@media (max-width: 405px) {
-  .top .brand {
-    font-size: 1.3rem;
-    gap: 0.25rem;
-  }
-  .top .brand img {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-}
 @media (max-width: 370px) {
+  .picker .collection-icon,
   .picker span {
     display: none;
   }
   .picker select {
-    padding-left: 0.5rem;
+    padding-left: 0.65rem;
   }
   .hero .kc-button {
     width: 100%;
-  }
-}
-@media (max-width: 337px) {
-  .mode svg {
-    display: none;
   }
 }
 </style>

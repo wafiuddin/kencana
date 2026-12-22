@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
+import { collections, themeNames } from '../../composables/generated/tokens'
 
 const entries: Record<string, { id: string; type: string }> = JSON.parse(
   readFileSync('storybook-static/index.json', 'utf8'),
@@ -40,9 +41,9 @@ for (const mode of ['suria', 'purnama']) {
       (await new AxeBuilder({ page }).include('.showcase').analyze()).violations.map((v) => v.id),
     ).toEqual([])
     await page.getByRole('button', { name: 'Rename', exact: true }).click()
-    await page.getByRole('textbox', { name: 'Location', exact: true }).fill('Melaka')
+    await page.getByRole('textbox', { name: 'Location', exact: true }).fill('Meranti')
     await page.getByRole('button', { name: 'Save name' }).click()
-    await expect(page.getByText('Melaka', { exact: true })).toBeVisible()
+    await expect(page.getByText('Meranti', { exact: true })).toBeVisible()
     await page.getByRole('switch', { name: 'Wind alerts' }).uncheck()
     await page.getByRole('button', { name: 'Icon library' }).click()
     await page.getByLabel('Find an icon').fill('wau')
@@ -53,11 +54,13 @@ for (const mode of ['suria', 'purnama']) {
   test('illustrated theme gallery · ' + mode, async ({ page }) => {
     await visit(page, 'design-system-foundations--theme', mode)
     const gallery = page.getByRole('radiogroup', { name: 'Choose a theme' })
-    await expect(gallery.getByRole('radio')).toHaveCount(16)
+    await expect(gallery.getByRole('radio')).toHaveCount(themeNames.length)
     await expect(gallery.getByRole('radio', { name: 'Nila' })).toHaveAccessibleDescription(
       /batik/,
     )
-    await expect(gallery.locator('[data-kc-mode="' + mode + '"] .art svg')).toHaveCount(16)
+    await expect(gallery.locator('[data-kc-mode="' + mode + '"] .art svg > g')).toHaveCount(
+      themeNames.length,
+    )
     expect(
       (await new AxeBuilder({ page }).include('.theme-gallery').analyze()).violations.map(
         (v) => v.id,
@@ -119,4 +122,69 @@ test('manager and playground share independent theme and mode controls', async (
   await expect(page.getByRole('button', { name: 'Theme Padi' })).toBeVisible()
   await expect(preview.locator('body')).toHaveAttribute('data-kc-theme', 'padi')
   await expect(preview.locator('.theme-gallery pre')).toContainText('theme="padi" mode="suria"')
+})
+
+test('collection choices, mode and Vue example stay in sync across the toolbar and gallery', async ({
+  page,
+}) => {
+  await page.goto('/?path=/story/overview-welcome--explore&globals=theme:purnama')
+  const preview = page.frameLocator('#storybook-preview-iframe')
+  const collection = preview.getByRole('combobox', { name: 'Collection' })
+  const theme = preview.getByRole('combobox', { name: 'Theme', exact: true })
+  await preview.getByRole('button', { name: 'Themes', exact: true }).click()
+  await collection.selectOption('warisan')
+  await expect(theme.locator('option')).toHaveText(['Zamrud', 'Tekat', 'Pua', 'Nila'])
+  await expect(page.getByRole('button', { name: 'Theme Zamrud' })).toBeVisible()
+  await expect(preview.getByRole('tab', { name: 'Warisan' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
+  await preview.getByRole('radio', { name: 'Pua' }).check()
+  await expect(preview.locator('.theme-gallery pre')).toContainText('theme="pua" mode="purnama"')
+  await preview.getByRole('tab', { name: 'All', exact: true }).click()
+  await expect(theme).toHaveValue('pua')
+  await expect(theme.locator('option')).toHaveCount(themeNames.length)
+  const all = preview.getByRole('tab', { name: 'All', exact: true })
+  await expect(all).toHaveAttribute('aria-selected', 'true')
+  await all.press('End')
+  await expect(collection).toHaveValue('pusaka')
+  await expect(theme).toHaveValue('serambi')
+  await expect(preview.getByRole('radio')).toHaveCount(collections.pusaka.length)
+  await theme.selectOption('mutiara')
+  await expect(preview.getByRole('radio', { name: 'Mutiara' })).toBeChecked()
+  await expect(preview.locator('.theme-gallery pre')).toContainText(
+    'theme="mutiara" mode="purnama"',
+  )
+  await page.getByRole('button', { name: 'Collection Pusaka' }).click()
+  await page.getByText('Pesisir', { exact: true }).click()
+  await expect(theme).toHaveValue('samudera')
+  await page.getByRole('button', { name: 'Theme Samudera' }).click()
+  await page.getByText('Orkid', { exact: true }).click()
+  await expect(collection).toHaveValue('alam')
+  await expect(preview.getByRole('radio', { name: 'Orkid' })).toBeChecked()
+  await expect(preview.locator('.theme-gallery pre')).toContainText(
+    'theme="orkid" mode="purnama"',
+  )
+})
+
+test('search narrows collections without replacing the active theme', async ({ page }) => {
+  await visit(page, 'design-system-foundations--theme')
+  const search = page.getByRole('searchbox', { name: 'Find a theme' })
+  await search.fill('   RiMbA  ')
+  await expect(page.getByRole('radio')).toHaveCount(collections.rimba.length)
+  await expect(page.getByRole('radio', { name: 'Bakau' })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Gunung' })).toBeVisible()
+  await search.fill('straw gold')
+  await expect(page.getByRole('radio', { name: 'Bendang' })).toBeVisible()
+  await search.fill('velvet')
+  await expect(page.getByRole('radio')).toHaveCount(1)
+  await expect(page.getByRole('radio', { name: 'Tekat' })).toBeVisible()
+  await search.fill('#075449')
+  await expect(page.getByRole('radio', { name: 'Zamrud' })).toBeChecked()
+  await search.fill('nowhere')
+  await expect(page.getByText(/No themes match/)).toBeVisible()
+  await page.getByRole('button', { name: 'Clear search' }).click()
+  await expect(search).toBeFocused()
+  await expect(page.getByRole('radio')).toHaveCount(themeNames.length)
+  await expect(page.getByRole('radio', { name: 'Zamrud' })).toBeChecked()
 })

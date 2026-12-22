@@ -20,7 +20,7 @@ const meta = {
   args: {
     raised: false,
     header: 'Songket weaving workshop',
-    default: 'Learn how a weaver in Kuala Terengganu adds gold thread to a repeating motif.',
+    default: 'Learn how a weaver adds gold thread to a repeating motif.',
   },
   argTypes: {
     header: { name: 'Heading', control: 'text', table: { category: 'slots' } },

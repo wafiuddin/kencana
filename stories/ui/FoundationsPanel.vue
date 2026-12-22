@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { KcIcon, palettes, foundations, type Mode, type ThemeName } from '../../index'
-import { themeGuide } from './themeGuide'
+import {
+  KcIcon,
+  palettes,
+  foundations,
+  themeCollections,
+  type Mode,
+  type ThemeName,
+} from '../../index'
+import { collectionGuide, themeGuide } from './themeGuide'
 const props = defineProps<{ theme: ThemeName; mode: Mode }>()
 const colors = computed(() =>
   Object.entries(palettes[props.theme][props.mode]).filter(([, value]) => value.startsWith('#')),
@@ -28,7 +35,10 @@ const scale = Object.entries(foundations).filter(([key]) => key.startsWith('spac
     <h2 id="colors">
       Color · {{ themeGuide[theme].name }} · {{ mode === 'suria' ? 'Suria' : 'Purnama' }}
     </h2>
-    <p>{{ themeGuide[theme].inspiration }}</p>
+    <p>
+      <strong>{{ collectionGuide[themeCollections[theme]].name }} collection.</strong>
+      {{ themeGuide[theme].inspiration }}
+    </p>
     <p role="status">{{ message }}</p>
     <div class="palette">
       <button

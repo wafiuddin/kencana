@@ -2,7 +2,7 @@
 
 ## Choose a theme
 
-Start with Zamrud in Suria (light) or choose another palette and mode with `<KcTheme theme="nila" mode="purnama">`. All components inside the wrapper follow its colors. The [theme guide](themes.md) covers all sixteen inspirations, the mode switch, nested sections and token access.
+Start with Zamrud in Suria (light) or choose another palette and mode with `<KcTheme theme="nila" mode="purnama">`. All components inside the wrapper follow its colors. For a grouped picker, use `collections` and `collectionNames` from `kencana-vue/tokens`. The [theme guide](themes.md) covers all six collections, the inspiration behind each palette, the mode switch and nested sections.
 
 ## Choose a control
 

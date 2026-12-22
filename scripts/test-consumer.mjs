@@ -48,7 +48,7 @@ function checkModules() {
     import { h } from 'vue'
     import { renderToString } from 'vue/server-renderer'
     import * as esm from 'kencana-vue'
-    import { palettes, themeNames, themes } from 'kencana-vue/tokens'
+    import { collectionNames, collections, themeCollections, palettes, themeNames, themes } from 'kencana-vue/tokens'
     const require = createRequire(import.meta.url)
     const cjs = require('kencana-vue')
     assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort())
@@ -56,6 +56,11 @@ function checkModules() {
     assert.deepEqual(require('kencana-vue/tokens').palettes, palettes)
     assert.deepEqual(esm.themeNames, themeNames)
     assert.deepEqual(esm.palettes, palettes)
+    for (const kit of [esm, cjs, require('kencana-vue/tokens')]) {
+      assert.deepEqual(kit.collectionNames, collectionNames)
+      assert.deepEqual(kit.collections, collections)
+      assert.deepEqual(kit.themeCollections, themeCollections)
+    }
     const props = ${JSON.stringify(selectProps)}
     const renderForm = (kit) => renderToString(h('form', [h(kit.KcSelect, props)]))
     const form = await renderForm(esm)
@@ -118,9 +123,10 @@ function buildApp() {
     <script setup lang="ts">
     import { ref } from 'vue'
     import { KcButton, KcDialog, KcTheme, useTheme, type IconName } from 'kencana-vue'
-    import { themes, themeNames, type Theme, type Mode, type ThemeName } from 'kencana-vue/tokens'
+    import { themes, collections, collectionNames, themeCollections, type CollectionName, type Theme, type Mode, type ThemeName } from 'kencana-vue/tokens'
     const legacy: Theme = 'malam'
-    const start: ThemeName = 'samudera'
+    const group: CollectionName = 'pesisir'
+    const start: ThemeName = collections[group][0]
     const initialMode: Mode = 'suria'
     const { theme, mode, tokens, toggle } = useTheme(start, initialMode)
     const icon: IconName = 'wau'
@@ -132,8 +138,10 @@ function buildApp() {
         <KcDialog v-model="open" title="Route">Teluk Bahang</KcDialog>
         <KcTheme :theme="theme" :mode="mode">
           <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
-          <select v-model="theme" aria-label="Theme">
-            <option v-for="name in themeNames" :key="name">{{ name }}</option>
+          <select v-model="theme" aria-label="Theme" :title="themeCollections[theme]">
+            <optgroup v-for="key in collectionNames" :key="key" :label="key">
+              <option v-for="name in collections[key]" :key="name">{{ name }}</option>
+            </optgroup>
           </select>
           <KcButton @click="toggle">Toggle mode</KcButton>
           <output>{{ tokens.brand }}</output>
@@ -195,10 +203,13 @@ async function checkBrowser() {
       return fonts.map((font) => font.status)
     })
     assert.deepEqual(titleFonts, ['loaded', 'loaded'])
+    await expect(picker.locator('optgroup')).toHaveCount(6)
     const names = await picker.locator('option').allTextContents()
-    assert.equal(names.length, 16)
+    assert.equal(names.length, 26)
     for (const name of names) {
       await picker.selectOption(name)
+      const group = await picker.evaluate((el) => el.selectedOptions[0].parentElement.label)
+      await expect(picker).toHaveAttribute('title', group)
       for (const mode of ['suria', 'purnama']) {
         const scope = page.locator('[data-kc-theme="' + name + '"][data-kc-mode="' + mode + '"]')
         await expect(scope).toHaveCSS('color-scheme', mode === 'suria' ? 'light' : 'dark')

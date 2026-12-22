@@ -19,11 +19,22 @@ npm run dev
 
 Visit [the local playground](http://localhost:3000). Open **Themes** to choose a palette, **Foundations** to copy a CSS variable or **Icons** to copy Vue markup.
 
-## Sixteen themes, two modes
+## Six collections, 26 themes, two modes
 
-Kencana starts with **Zamrud** in **Suria** (light). Switch to **Purnama** (dark) to see the same palette by moonlight. The [illustrated gallery](https://wafiuddin.github.io/kencana/#themes) lets you compare all sixteen palettes and copy the Vue code for your selection.
+Kencana starts with **Zamrud** in **Suria** (light). Choose a collection in the [illustrated gallery](https://wafiuddin.github.io/kencana/#themes), pick a theme and switch to **Purnama** (dark) to see it by moonlight. Try searching for `batik`, `straw gold` or a brand color like `#075449`.
 
-The six newest themes draw on Malaysian craft. **Tekat** pairs gold thread with velvet, **Nyonya** takes its colors from porcelain and **Cengal** follows the grain of carved timber. **Pua** draws on Iban weaving in Sarawak, **Lepa** on the boats of Semporna and **Sayong** on Perak’s black water jars. The [theme guide](docs/themes.md) explains the inspiration and colors behind every palette.
+| Collection                                                                    | Inspiration                            | Themes                                 |
+| ----------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------- |
+| [Warisan](https://wafiuddin.github.io/kencana/?collection=warisan#themes)     | Textile traditions                     | Zamrud, Tekat, Pua, Nila               |
+| [Nusantara](https://wafiuddin.github.io/kencana/?collection=nusantara#themes) | Port towns and trade                   | Selat, Cengkih, Gambir, Nyonya         |
+| [Alam](https://wafiuddin.github.io/kencana/?collection=alam#themes)           | Fields and gardens                     | Bendang, Padi, Delima, Orkid, Kenanga  |
+| [Pesisir](https://wafiuddin.github.io/kencana/?collection=pesisir#themes)     | Life by the sea                        | Samudera, Lepa, Mahsuri, Bayu          |
+| [Rimba](https://wafiuddin.github.io/kencana/?collection=rimba#themes)         | Mountain forests, timber and mangroves | Gunung, Belian, Cengal, Bakau          |
+| [Pusaka](https://wafiuddin.github.io/kencana/?collection=pusaka#themes)       | The family home and its heirlooms      | Serambi, Mutiara, Timah, Tanah, Sayong |
+
+The [theme guide](docs/themes.md) explains the inspiration and brand colors for each palette. Collections help you browse. In Vue, the same two props select any combination, for example `<KcTheme theme="selat" mode="purnama">`.
+
+[![Nusantara in Purnama, with Selat, Cengkih, Gambir and Nyonya](docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
 
 ## Storybook
 
@@ -73,6 +84,7 @@ In Nuxt, set `css: ['kencana-vue/css']` in `nuxt.config.ts` and import the compo
 | Feedback       | `KcAlert`, `KcDialog`, `KcProgress`, `KcSpinner`                                  |
 | Widgets        | `KcDataTable`, `KcPagination`                                                     |
 | Theme and data | `KcTheme`, `useTheme`, `themeNames`, `palettes`, `themes`, `foundations`, `icons` |
+| Collections    | `collections`, `collectionNames`, `themeCollections`, `CollectionName` (type)     |
 
 The root entry ships ES modules, CommonJS and TypeScript declarations. Use `kencana-vue/tokens` for values without Vue. `kencana-vue/css` includes the complete styles and fonts. `kencana-vue/css/index.css` includes styles with system font fallbacks. `kencana-vue/css/tokens.css` exposes the custom properties alone. Brand artwork is available at `kencana-vue/brand/mark.svg`.
 

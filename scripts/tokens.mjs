@@ -25,6 +25,26 @@ for (const [name, overrides] of Object.entries(read('palettes'))) {
   }
 }
 
+// Collections group existing themes without changing the default or the palette order.
+const collections = read('collections')
+const themeCollections = {}
+for (const [collection, names] of Object.entries(collections)) {
+  match(collection, /^[a-z][a-z0-9-]*$/)
+  ok(collection !== 'all', 'The gallery reserves "all" for every collection')
+  ok(Array.isArray(names) && names.length > 0, collection + ' needs a nonempty theme list')
+  for (const name of names) {
+    ok(
+      typeof name === 'string' && Object.hasOwn(palettes, name),
+      collection + ' has an unknown theme: ' + name,
+    )
+    ok(!Object.hasOwn(themeCollections, name), name + ' appears more than once in collections')
+    themeCollections[name] = collection
+  }
+}
+for (const name of Object.keys(palettes)) {
+  ok(Object.hasOwn(themeCollections, name), name + ' is missing from collections')
+}
+
 function rules(selector, tokens) {
   const declarations = Object.entries(tokens).map(([name, value]) => {
     match(name, /^[a-z][a-z0-9-]*$/)
@@ -58,6 +78,11 @@ export type ThemeName = keyof typeof colors
 export type Mode = keyof typeof colors.zamrud
 /** Original mode-only API. Use ThemeName for palettes and Mode for new controls. */
 export type Theme = 'siang' | 'malam'
+
+export const collections = ${serialize(collections)} as const
+export type CollectionName = keyof typeof collections
+export const collectionNames = ${serialize(Object.keys(collections))} as const
+export const themeCollections = ${serialize(themeCollections)} as const satisfies Record<ThemeName, CollectionName>
 
 // Preserve old lookups without listing duplicate modes in dropdowns and token tools.
 export const palettes = colors as {

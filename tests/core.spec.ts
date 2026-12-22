@@ -13,7 +13,10 @@ import {
   KcProgress,
   KcSpinner,
   KcTheme,
+  collectionNames,
+  collections,
   palettes,
+  themeCollections,
   themeNames,
   themes,
   useTheme,
@@ -348,8 +351,32 @@ const controlPairs = [
 ] as const
 
 describe('Color tokens', () => {
+  it('groups each theme once and provides a matching reverse lookup', () => {
+    expect(collectionNames).toEqual([
+      'warisan',
+      'nusantara',
+      'alam',
+      'pesisir',
+      'rimba',
+      'pusaka',
+    ])
+    expect(Object.keys(collections)).toEqual(collectionNames)
+    expect(Object.values(collections).flat().sort()).toEqual([...themeNames].sort())
+    for (const collection of collectionNames) {
+      expect(collections[collection].length).toBeGreaterThan(0)
+      for (const name of collections[collection]) {
+        expect(themeCollections[name]).toBe(collection)
+      }
+    }
+    expect(themeNames[0]).toBe('zamrud')
+    expect(themeCollections.zamrud).toBe('warisan')
+    expect(themeCollections.nila).toBe(themeCollections.pua)
+    expect(themeCollections.delima).toBe('alam')
+    expect(themeCollections.tanah).toBe(themeCollections.sayong)
+  })
+
   it('provides both modes and a distinct brand color for every theme and mode', () => {
-    expect(themeNames).toHaveLength(16)
+    expect(themeNames).toHaveLength(26)
     expect(themeNames).toEqual(Object.keys(palettes))
     expect(palettes.zamrud).toEqual(themes)
     const brands = new Set<string>()
