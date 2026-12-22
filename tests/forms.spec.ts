@@ -70,6 +70,51 @@ describe('KcTextarea', () => {
 })
 
 describe('KcSelect', () => {
+  it.each([undefined, 'Pick one'])(
+    'submits the server-rendered selection with placeholder %s',
+    async (placeholder) => {
+      const field = h(KcSelect, {
+        label: 'Direction',
+        name: 'direction',
+        options,
+        required: true,
+        modelValue: 'west',
+        placeholder,
+      })
+      const html = await renderToString(h('form', [field]))
+      const form = new DOMParser().parseFromString(html, 'text/html').forms[0]
+      expect(form.querySelector('select')?.value).toBe('west')
+      expect(new FormData(form).get('direction')).toBe('west')
+    },
+  )
+
+  it.each([undefined, 'Pick one'])(
+    'keeps an empty required field invalid before hydration with placeholder %s',
+    async (placeholder) => {
+      const html = await renderToString(
+        h(KcSelect, { label: 'Direction', options, required: true, placeholder }),
+      )
+      const select = new DOMParser().parseFromString(html, 'text/html').querySelector('select')!
+      expect(select.value).toBe('')
+      expect(select.validity.valueMissing).toBe(true)
+      expect(select.selectedOptions[0].disabled).toBe(true)
+      expect(select.selectedOptions[0].hidden).toBe(!placeholder)
+    },
+  )
+
+  it('follows model and option updates without emitting a change', async () => {
+    const field = mount(KcSelect, { props: { label: 'Direction', options, modelValue: 'west' } })
+    const select = field.get('select').element
+    expect(select.value).toBe('west')
+    await field.setProps({ modelValue: 'east' })
+    expect(select.value).toBe('east')
+    await field.setProps({ options: options.slice(1) })
+    expect(select.value).toBe('')
+    await field.setProps({ options })
+    expect(select.value).toBe('east')
+    expect(field.emitted('update:modelValue')).toBeUndefined()
+  })
+
   it('supports an empty option, disables unavailable items and respects the required state', async () => {
     const field = mount(KcSelect, {
       props: { label: 'Direction', placeholder: 'Pick one', options, required: true },

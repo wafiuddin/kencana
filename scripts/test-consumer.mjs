@@ -13,6 +13,15 @@ const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'))
 const consumer = mkdtempSync(join(tmpdir(), 'kencana-consumer-'))
 const write = (name, content) => writeFileSync(join(consumer, name), content)
 const run = (command, ...args) => execFileSync(command, args, { cwd: consumer, stdio: 'inherit' })
+const selectProps = {
+  name: 'site',
+  label: 'Launch site',
+  modelValue: 'ridge',
+  options: [
+    { value: 'fern', label: 'Teluk Bahang' },
+    { value: 'ridge', label: 'East Ridge' },
+  ],
+}
 
 function install() {
   const [packed] = JSON.parse(
@@ -34,6 +43,7 @@ function checkModules() {
     'ssr.mjs',
     `
     import assert from 'node:assert/strict'
+    import { writeFileSync } from 'node:fs'
     import { createRequire } from 'node:module'
     import { h } from 'vue'
     import { renderToString } from 'vue/server-renderer'
@@ -43,6 +53,11 @@ function checkModules() {
     const cjs = require('kencana-vue')
     assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort())
     assert.deepEqual(require('kencana-vue/tokens').themes, themes)
+    const props = ${JSON.stringify(selectProps)}
+    const renderForm = (kit) => renderToString(h('form', [h(kit.KcSelect, props)]))
+    const form = await renderForm(esm)
+    assert.equal(await renderForm(cjs), form)
+    writeFileSync('form.html', form)
     for (const kit of [esm, cjs]) {
       const html = await renderToString(h(kit.KcButton, { icon: 'wau' }, () => 'Fly'))
       assert.match(html, /<button/)
@@ -73,13 +88,24 @@ function buildApp() {
     'vite.config.mjs',
     "import vue from '@vitejs/plugin-vue'; export default { plugins: [vue()] }",
   )
-  write('index.html', '<div id="app"></div><script type="module" src="/main.ts"></script>')
+  const form = readFileSync(join(consumer, 'form.html'), 'utf8')
+  write(
+    'index.html',
+    `<div id="app"></div><div id="booking">${form}</div><script type="module" src="/main.ts"></script>`,
+  )
   write(
     'main.ts',
     `
-    import { createApp } from 'vue'
+    import { createApp, createSSRApp, h } from 'vue'
+    import { KcSelect } from 'kencana-vue'
     import 'kencana-vue/css'
     import App from './App.vue'
+    const booking = document.querySelector<HTMLElement>('#booking')!
+    const props = {
+      ...${JSON.stringify(selectProps)},
+      'onUpdate:modelValue': (value: string) => { booking.dataset.site = value },
+    }
+    createSSRApp({ render: () => h('form', [h(KcSelect, props)]) }).mount(booking)
     createApp(App).mount('#app')
   `,
   )
@@ -118,10 +144,22 @@ async function checkBrowser() {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
+    page.on('console', (message) => {
+      if (/hydration/i.test(message.text())) errors.push(message.text())
+    })
     page.on('response', (response) => {
       if (response.status() >= 400) errors.push(response.url())
     })
+    const select = page.getByRole('combobox', { name: 'Launch site' })
+    const submittedSite = () => select.evaluate((el) => new FormData(el.form).get('site'))
+    await page.setContent(readFileSync(join(consumer, 'form.html'), 'utf8'))
+    assert.equal(await submittedSite(), 'ridge')
     await page.goto(server.resolvedUrls.local[0])
+    await expect(select).toHaveValue('ridge')
+    assert.equal(await submittedSite(), 'ridge')
+    await select.selectOption('fern')
+    await expect(page.locator('#booking')).toHaveAttribute('data-site', 'fern')
+    assert.equal(await submittedSite(), 'fern')
     const trigger = page.getByRole('button', { name: 'View route' })
     await expect(trigger).toHaveCSS('display', 'inline-flex')
     const brand = await page.locator('output').textContent()

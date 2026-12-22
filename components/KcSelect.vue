@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { KcFieldProps, KcOption } from '../types/forms'
 import KcFieldFrame from './KcFieldFrame.vue'
 import KcIcon from './KcIcon.vue'
@@ -11,22 +12,40 @@ const props = defineProps<
   }
 >()
 const model = defineModel<string>({ default: '' })
+const selectedValue = computed(
+  () => props.options.find((option) => option.value === model.value)?.value ?? '',
+)
+
+function onChange(event: Event) {
+  model.value = (event.currentTarget as HTMLSelectElement).value
+}
 </script>
 
 <template>
   <KcFieldFrame v-bind="$attrs" :field="props" v-slot="{ control }">
     <div class="kc-field__box">
       <select
+        @change="onChange"
         v-bind="control"
-        v-model="model"
+        :value.prop="selectedValue"
         class="kc-control kc-control--select"
-        :class="{ 'kc-control--empty': placeholder && !model }"
+        :class="{ 'kc-control--empty': placeholder && !selectedValue }"
       >
-        <option v-if="placeholder" value="" :disabled="required">{{ placeholder }}</option>
+        <!-- Without a selected option, browsers submit the first enabled choice before hydration. -->
+        <option
+          v-if="placeholder || !selectedValue"
+          value=""
+          :hidden="!placeholder"
+          :disabled="required || !placeholder"
+          :selected="!selectedValue"
+        >
+          {{ placeholder }}
+        </option>
         <option
           v-for="option in options"
           :key="option.value"
           :value="option.value"
+          :selected="selectedValue === option.value"
           :disabled="option.disabled"
         >
           {{ option.label }}
