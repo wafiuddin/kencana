@@ -1,0 +1,601 @@
+<script setup lang="ts">
+import { ref, watch, onMounted, onUnmounted, nextTick, useTemplateRef } from 'vue'
+import { KcButton, KcIcon, KcTheme, type Theme } from '../../index'
+import { version } from '../../package.json'
+import mark from '../../assets/brand/mark.svg'
+import flight from '../../assets/brand/flight.svg'
+import ComponentLab from './ComponentLab.vue'
+import StartGuide from './StartGuide.vue'
+import IconGallery from './IconGallery.vue'
+import FoundationsPanel from './FoundationsPanel.vue'
+
+const props = defineProps<{ standalone?: boolean; mode?: Theme }>()
+const emit = defineEmits<{ change: [mode: Theme] }>()
+const items = {
+  overview: 'Overview',
+  foundations: 'Foundations',
+  components: 'Components',
+  icons: 'Icons',
+  start: 'Get started',
+}
+type Page = keyof typeof items
+const page = ref<Page>('overview')
+const theme = ref<Theme>(props.mode ?? 'siang')
+const main = useTemplateRef<HTMLElement>('main')
+watch(
+  () => props.mode,
+  (mode) => {
+    if (mode) theme.value = mode
+  },
+)
+function flip() {
+  theme.value = theme.value === 'malam' ? 'siang' : 'malam'
+  emit('change', theme.value)
+}
+function fromHash() {
+  const slug = window.location.hash.slice(1)
+  page.value = Object.hasOwn(items, slug) ? (slug as Page) : 'overview'
+}
+onMounted(() => {
+  if (props.standalone) {
+    fromHash()
+    window.addEventListener('hashchange', fromHash)
+  }
+})
+onUnmounted(() => {
+  if (props.standalone) window.removeEventListener('hashchange', fromHash)
+})
+async function go(dest: Page, section?: string) {
+  page.value = dest
+  if (props.standalone && window.location.hash !== '#' + dest)
+    window.history.pushState(null, '', '#' + dest)
+  await nextTick()
+  main.value?.focus({ preventScroll: true })
+  if (section) document.getElementById(section)?.scrollIntoView()
+  else window.scrollTo(0, 0)
+}
+</script>
+<template>
+  <KcTheme :theme="theme" class="showcase">
+    <header>
+      <div class="container top">
+        <button class="brand" @click="go('overview')">
+          <img :src="mark" width="38" height="38" alt="" />Kencana
+        </button>
+        <nav aria-label="Design system">
+          <button
+            v-for="(title, key) in items"
+            :key="key"
+            :aria-current="page === key ? 'page' : undefined"
+            @click="go(key)"
+          >
+            {{ title }}
+          </button>
+        </nav>
+        <button
+          class="mode"
+          :aria-label="'Switch to ' + (theme === 'siang' ? 'Malam' : 'Siang')"
+          @click="flip"
+        >
+          <KcIcon :name="theme === 'siang' ? 'sun' : 'moon'" :size="19" />{{
+            theme === 'siang' ? 'Siang' : 'Malam'
+          }}<span class="mode-track"><span /></span>
+        </button>
+      </div>
+    </header>
+    <main ref="main" class="container" tabindex="-1">
+      <template v-if="page === 'overview'">
+        <section class="hero">
+          <div class="intro">
+            <div class="overline">
+              <span />Vue 3 design system <span class="version">v{{ version }}</span>
+            </div>
+            <h1>Kencana</h1>
+            <p>
+              Vue components, colors and icons inspired by the patterns of Malaysian textiles and
+              the curves of the wau bulan.
+            </p>
+            <div class="hero-actions">
+              <KcButton trailing-icon="arrow-right" @click="go('start')">Get started</KcButton>
+              <KcButton variant="secondary" icon="grid" @click="go('components')"
+                >Components</KcButton
+              >
+            </div>
+          </div>
+          <img
+            class="wau"
+            :src="flight"
+            alt="A green, gold and terracotta wau bulan with floral ornament and a crescent tail"
+          />
+        </section>
+        <div class="section-head">
+          <h2>Foundations</h2>
+          <button @click="go('foundations')">
+            All foundations <KcIcon name="arrow-right" :size="17" />
+          </button>
+        </div>
+        <div class="tiles">
+          <button @click="go('foundations', 'colors')">
+            <span class="sample colors"
+              ><span
+                v-for="role in ['brand', 'good-soft', 'gold', 'clay', 'ink']"
+                :key="role"
+                :style="{ background: 'var(--kc-' + role + ')' }"
+            /></span>
+            <span class="caption">Color palette<KcIcon name="arrow-up-right" :size="20" /></span>
+          </button>
+          <button @click="go('foundations', 'type')">
+            <span class="sample type" aria-hidden="true"><span>Aa</span><i />Aa</span>
+            <span class="caption">Typography<KcIcon name="arrow-up-right" :size="20" /></span>
+          </button>
+          <button @click="go('icons')">
+            <span class="sample motifs"
+              ><KcIcon
+                v-for="icon in ['wau', 'bunga', 'ketupat', 'perahu', 'pelita'] as const"
+                :key="icon"
+                :name="icon"
+                :size="34"
+            /></span>
+            <span class="caption">Icon library<KcIcon name="arrow-up-right" :size="20" /></span>
+          </button>
+        </div>
+        <div class="section-head">
+          <h2>Components</h2>
+          <button @click="go('components')">
+            All components <KcIcon name="arrow-right" :size="17" />
+          </button>
+        </div>
+        <ComponentLab compact />
+      </template>
+      <FoundationsPanel v-else-if="page === 'foundations'" :theme="theme" />
+      <IconGallery v-else-if="page === 'icons'" />
+      <StartGuide v-else-if="page === 'start'" />
+      <template v-else
+        ><h1 class="page-title">Components</h1>
+        <p class="hint">Try the controls and open the code for a Vue example.</p>
+        <ComponentLab
+      /></template>
+    </main>
+    <footer class="container">
+      <span><img :src="mark" alt="" height="23" width="23" /> Kencana</span
+      ><code>kencana-vue · {{ version }}</code>
+    </footer>
+  </KcTheme>
+</template>
+<style scoped>
+.showcase {
+  min-height: 100vh;
+  overflow-wrap: anywhere;
+}
+.container {
+  width: min(91%, 75rem);
+  margin-inline: auto;
+}
+header {
+  border-bottom: 1px solid var(--kc-line);
+  background: var(--kc-paper);
+}
+.top,
+.brand,
+nav,
+button,
+.section-head,
+.overline,
+.hero-actions,
+.caption,
+.sample,
+footer,
+footer span {
+  display: flex;
+  align-items: center;
+}
+.top,
+.section-head,
+.caption,
+footer {
+  justify-content: space-between;
+}
+.top {
+  min-height: 5.25rem;
+  gap: 1rem;
+}
+button:not(.kc-button) {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+button:not(.kc-button):focus-visible {
+  outline: 3px solid var(--kc-focus);
+  outline-offset: 4px;
+}
+.top .brand {
+  font: 600 1.875rem/1 var(--kc-display);
+  letter-spacing: -0.054em;
+  gap: 0.575rem;
+  color: var(--kc-brand);
+}
+nav {
+  gap: clamp(1rem, 2.3vw, 2.425rem);
+}
+nav button:not(.kc-button) {
+  position: relative;
+  color: var(--kc-muted);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  min-height: 2.75rem;
+}
+nav button[aria-current],
+nav button:not(.kc-button):hover {
+  color: var(--kc-brand);
+}
+nav button[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--kc-gold);
+}
+.top .mode {
+  gap: 0.5rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  min-height: 2.75rem;
+}
+.mode svg {
+  color: var(--kc-gold-ink);
+}
+.mode-track {
+  width: 2rem;
+  padding: 3px;
+  border-radius: 2rem;
+  background: var(--kc-tint);
+  border: 1px solid var(--kc-line);
+}
+.mode-track span {
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--kc-brand);
+  transition: transform var(--kc-duration);
+}
+[data-kc-theme='malam'] .mode-track span {
+  transform: translateX(1.125rem);
+}
+main {
+  padding-block: 2rem 4.5rem;
+  outline: 0;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 60%, #10584d 0%, transparent 60%),
+    linear-gradient(110deg, #062f2b, #064138);
+  border: 1px solid #204f40;
+  border-radius: 1.125rem;
+  overflow: hidden;
+  color: #fffae8;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  background: url('../../assets/brand/songket.svg') repeat-x center/54px 24px;
+  opacity: 0.75;
+}
+.intro {
+  padding: clamp(2.875rem, 4.5vw, 4.25rem) 0 clamp(3.5rem, 5.4vw, 5rem) clamp(2.5rem, 5vw, 5rem);
+  z-index: 1;
+}
+.overline {
+  font: 650 0.75rem/1.3 var(--kc-font);
+  letter-spacing: 0.155em;
+  text-transform: uppercase;
+  color: #f2d391;
+  gap: 0.825rem;
+}
+.overline span:first-child {
+  background: #dab467;
+  width: 2rem;
+  height: 1px;
+}
+.version {
+  font: 500 0.725rem/1.4 var(--kc-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  border: 1px solid #d9b36982;
+  padding: 0.125rem 0.45rem;
+  border-radius: 0.25rem;
+}
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--kc-display);
+  font-weight: 520;
+  letter-spacing: -0.05em;
+  line-height: 1.07;
+}
+h1 {
+  font-size: clamp(4rem, 7.2vw, 6.85rem);
+  margin-top: 1rem;
+}
+.hero p,
+.hint {
+  font-size: clamp(1rem, 1.35vw, 1.17rem);
+  max-width: 27rem;
+  line-height: 1.62;
+  color: #e2e9d9;
+  margin: 1.05rem 0 1.85rem;
+  letter-spacing: -0.005em;
+}
+.hero-actions {
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+.hero .kc-button {
+  min-height: 2.875rem;
+  background: #f2cc83;
+  color: #102f27;
+  border-color: #f2cc83;
+}
+.hero .kc-button:hover {
+  background: #ffdea2;
+}
+.hero .kc-button--secondary {
+  color: #fff9e9;
+  background: transparent;
+  border-color: #f1ead999;
+}
+.hero .kc-button--secondary:hover {
+  background: #ffffff18;
+}
+.hero .kc-button:focus-visible {
+  outline-color: #f9db9e;
+}
+.wau {
+  display: block;
+  width: 100%;
+  padding: 0 4% 3% 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  align-self: center;
+}
+.section-head {
+  gap: 0.75rem;
+  margin: 2.6rem 0 1.25rem;
+  flex-wrap: wrap;
+}
+h2 {
+  font-size: clamp(1.8rem, 2.75vw, 2.25rem);
+  letter-spacing: -0.04em;
+}
+.section-head button {
+  gap: 0.5rem;
+  color: var(--kc-brand);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  min-height: 2.25rem;
+}
+.section-head button:hover {
+  text-decoration: underline;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.125rem;
+}
+.tiles button {
+  display: block;
+  background: var(--kc-paper);
+  color: var(--kc-ink);
+  border: 1px solid var(--kc-line);
+  border-radius: var(--kc-radius-lg);
+  padding: 0 1.375rem;
+  text-align: left;
+  transition:
+    border-color var(--kc-duration),
+    box-shadow var(--kc-duration);
+}
+.tiles button:hover {
+  border-color: var(--kc-gold);
+  box-shadow: var(--kc-shadow);
+}
+.caption {
+  border-top: 1px solid var(--kc-line);
+  font: 550 1.25rem/1.25 var(--kc-display);
+  letter-spacing: -0.028em;
+  padding: 1rem 0;
+}
+.caption svg {
+  color: var(--kc-gold-ink);
+}
+.sample {
+  height: 8.125rem;
+  justify-content: center;
+  color: var(--kc-brand);
+}
+.colors span {
+  display: block;
+  width: min(20%, 3.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-inline: -0.16rem;
+  box-shadow: 0 0 0 3px var(--kc-paper);
+}
+.type {
+  font: 540 clamp(2.75rem, 4.6vw, 3.8rem) / 1 var(--kc-font);
+  letter-spacing: -0.07em;
+}
+.type span {
+  font: 500 1.13em/1 var(--kc-display);
+  letter-spacing: -0.08em;
+  color: var(--kc-clay);
+}
+.type i {
+  width: 1px;
+  background: var(--kc-line);
+  height: 38%;
+  margin-inline: 11%;
+}
+.motifs {
+  gap: min(8%, 1.6rem);
+}
+.motifs svg {
+  width: 14%;
+  max-width: 2.4rem;
+  height: auto;
+}
+.motifs svg:nth-child(even) {
+  color: var(--kc-gold-ink);
+}
+.page-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+.hint {
+  margin: 0.65rem 0;
+  color: var(--kc-muted);
+  max-width: 100%;
+}
+footer {
+  border-top: 1px solid var(--kc-line);
+  padding: 1.5rem 0 2.5rem;
+  color: var(--kc-muted);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+footer span {
+  font: 550 1.25rem var(--kc-display);
+  gap: 0.55rem;
+}
+footer code {
+  font: 0.8rem var(--kc-mono);
+}
+@media (max-width: 960px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 0.1rem;
+    padding-top: 1rem;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 4vw;
+    padding-top: 0.4rem;
+  }
+  .intro {
+    padding: 2.5rem 0 3.5rem 2rem;
+  }
+  .hero {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .hero .kc-button {
+    padding-inline: 0.8rem;
+    font-size: 0.875rem;
+  }
+  .hero-actions {
+    gap: 0.625rem;
+  }
+  .tiles {
+    gap: 0.8rem;
+  }
+  .tiles button {
+    padding-inline: 1rem;
+  }
+  .sample {
+    height: 6.5rem;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+  .intro {
+    text-align: center;
+    padding: 2.25rem 1.25rem 0;
+  }
+  .hero p {
+    font-size: 1rem;
+    margin: 1rem auto 1.375rem;
+  }
+  h1 {
+    font-size: clamp(3.25rem, 15vw, 5rem);
+  }
+  .wau {
+    width: min(94%, 27rem);
+    padding: 0 3% 1.55rem 0;
+  }
+  .overline,
+  .hero-actions {
+    justify-content: center;
+  }
+  .overline {
+    font-size: 0.675rem;
+    gap: 0.6rem;
+  }
+  .overline span:first-child {
+    display: none;
+  }
+  .hero .kc-button {
+    padding: 0.625rem 0.825rem;
+    min-height: 2.625rem;
+  }
+  .top .brand {
+    font-size: 1.55rem;
+  }
+  .top .brand img {
+    width: 2rem;
+    height: 2rem;
+  }
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .sample {
+    height: 6.75rem;
+  }
+  .section-head {
+    margin-top: 2.1rem;
+    margin-bottom: 0.9rem;
+    gap: 0.25rem;
+  }
+  .section-head button {
+    font-size: 0.825rem;
+    gap: 0.25rem;
+  }
+  main {
+    padding-block: 1rem 3rem;
+  }
+  nav {
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    justify-content: space-between;
+  }
+  nav button:not(.kc-button) {
+    font-size: 0.82rem;
+  }
+  nav button:last-child {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  nav {
+    gap: 0.1rem 0.5rem;
+  }
+  .hero .kc-button {
+    width: 100%;
+  }
+}
+</style>

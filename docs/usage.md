@@ -1,0 +1,56 @@
+# Using Kencana
+
+## Choose a control
+
+Use a button to run an action and an icon button for a compact action with a clear accessible label. A checkbox records an independent choice. A switch changes a setting immediately. For one choice from a short list, use a radio group. A select accommodates a longer list in a small space.
+
+Use a single source of truth for each value. Checkbox and switch models are booleans. Select, radio group, text field and textarea models are strings.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { KcButton, KcDialog, KcSelect, KcSwitch, KcTextField } from 'kencana-vue'
+
+const name = ref('')
+const workshop = ref('wau')
+const reminders = ref(true)
+const open = ref(false)
+const workshops = [
+  { value: 'wau', label: 'Wau making' },
+  { value: 'batik', label: 'Batik painting' },
+]
+</script>
+
+<template>
+  <form @submit.prevent="open = true">
+    <KcTextField v-model="name" label="Name" required />
+    <KcSelect v-model="workshop" label="Workshop" :options="workshops" />
+    <KcSwitch v-model="reminders" label="Reminders" />
+    <KcButton type="submit" :disabled="!name.trim()">Review</KcButton>
+  </form>
+  <KcDialog v-model="open" title="Workshop details">
+    {{ name }} · {{ workshops.find((item) => item.value === workshop)?.label }}
+    <template #footer>
+      <KcButton @click="open = false">Close</KcButton>
+    </template>
+  </KcDialog>
+</template>
+```
+
+Keep native labels visible. Pass help text in `hint` and validation feedback in `error`. The controls generate SSR-safe IDs. If you supply your own IDs, make each unique. The dialog uses the browser’s modal dialog API for keyboard focus and Escape.
+
+## Show feedback
+
+Use a badge for a state and include its text. Use a progress bar for a known percentage. During indeterminate work, provide a spinner with a label or a nearby status message. Place an alert beside the affected task. Reserve `urgent` for interruptions that require immediate attention. A dismissible alert emits `dismiss` and the parent controls its visibility.
+
+## Present data
+
+`KcDataTable` takes a caption, columns and rows. Give each row a unique `id` or set `rowKey`. Set `sortable: true` per column. Selecting the same heading cycles through ascending, descending and original order. Missing values remain last. Use `#cell-name` to render the field named `name`. A cell slot receives the row, column and value.
+
+Sorting applies to the rows supplied. For paginated data, sort the full collection before slicing it, or request sorted pages from the server. Disable local column sorting when the server owns the order. `KcPagination` uses a one-based page number.
+
+## Navigate and decorate
+
+Use tabs to switch between views of a subject. Use an accordion to expand a short answer. Each item’s unique `value` names its panel slot. Tabs support the arrow keys, Home and End. The accordion allows one expanded item and uses an empty string to collapse all.
+
+Icons inherit the text color. Unlabelled icons are decorative. Use the `label` prop for meaningful standalone symbols. The library includes eight Malaysian motifs called `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi` and `pelita`.

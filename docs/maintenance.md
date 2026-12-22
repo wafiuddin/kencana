@@ -1,0 +1,48 @@
+# Maintaining Kencana
+
+Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository root. The package has no consumer install hooks.
+
+## Source map
+
+| Path                                | Purpose                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| `design-tokens/`                    | Shared scales in `foundations.json` and semantic colors in `themes.json` |
+| `components/`, `components/widget/` | Vue components, widgets and public barrels                               |
+| `types/`, `composables/`, `utils/`  | Shared contracts, theme state and the SVG path registry                  |
+| `assets/brand/`, `assets/css/`      | Original artwork and component styles                                    |
+| `stories/`, `.storybook/`           | Developer examples, interactive controls, matrices and foundations       |
+| `playground/`                       | Nuxt app that shares the overview with Storybook                         |
+| `design-system-coverage.json`       | Source, story, test and stylesheet paths for each public component       |
+| `scripts/`, `tests/`                | Token generation, package checks, unit tests and browser tests           |
+
+## Change a token
+
+1. Edit the JSON files. Keep the same semantic names in Siang and Malam.
+2. Run `npm run tokens:generate` to update `assets/css/tokens.css` and `composables/generated/tokens.ts`. Keep both generated files with their source changes.
+3. Run `npm run tokens:check` and `npm test`. Review both themes in the playground. Contrast assertions cover selected opaque combinations.
+
+## Add a component
+
+Use a `Kc` prefix, `kc-` selectors and `--kc-` custom properties. Add a Vue file and export it from the appropriate component index. Export shared types from `index.ts`. Include styles in `assets/css/index.css` and use native controls where possible. Keep keyboard handling and unique IDs compatible with multiple server-rendered instances.
+
+Add a Storybook story, a test and an entry in the coverage file. The checker compares the inventory with runtime exports and verifies local references. It cannot assess visual fidelity. Check long labels, focus outlines, disabled states, both themes and a narrow viewport. Update the public list in the README.
+
+## Validate changes
+
+```sh
+npm run check
+npm run build
+npm run build-storybook
+npx playwright install chromium
+npm run test:storybook:smoke
+npm run test:consumer
+npm pack
+```
+
+- `check` runs formatting, lint, TypeScript, unit tests, token checks, the package build and inventory checks.
+- `build` produces the Nuxt server in `playground/.output/`. For a production preview, run `node playground/.output/server/index.mjs`.
+- The browser suite uses the most recent `storybook-static/` build on loopback port 4182. Rebuild it after changing stories. Chromium installation is a one-time step per browser revision.
+- `test:consumer` installs a tarball of the current `dist/` build in a temporary Vue application. It checks module formats, SSR, strict declaration types, production compilation, styles and dialog behavior in Chromium. It needs npm access or a populated cache.
+- `npm pack` rebuilds the library and validates its public entries. Review the file list before sharing. It does not publish anything.
+
+To change the fonts, update the imports in `assets/styles.css`, the family names in the foundation tokens, and the bundled licenses in `THIRD-PARTY-NOTICES.md`.

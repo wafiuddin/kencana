@@ -1,0 +1,14 @@
+node_modules
+dist
+.nuxt
+.output
+playground/.nuxt
+playground/.output
+storybook-static
+playwright-report
+test-results
+coverage
+package-lock.json
+composables/generated
+assets/css/tokens.css
+THIRD-PARTY-NOTICES.md

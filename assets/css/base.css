@@ -1,0 +1,38 @@
+[data-kc-theme='malam'] {
+  color-scheme: dark;
+}
+[data-kc-theme='siang'] {
+  color-scheme: light;
+}
+.kc-theme {
+  background: var(--kc-canvas);
+  color: var(--kc-ink);
+  font: 400 1rem/1.5 var(--kc-font);
+  -webkit-font-smoothing: antialiased;
+}
+.kc-tone--brand {
+  --kc-tone: var(--kc-brand);
+  --kc-tone-soft: var(--kc-tint);
+}
+.kc-tone--neutral {
+  --kc-tone: var(--kc-muted);
+  --kc-tone-soft: var(--kc-soft);
+}
+.kc-tone--good {
+  --kc-tone: var(--kc-good);
+  --kc-tone-soft: var(--kc-good-soft);
+}
+.kc-tone--caution {
+  --kc-tone: var(--kc-caution);
+  --kc-tone-soft: var(--kc-caution-soft);
+}
+.kc-tone--danger {
+  --kc-tone: var(--kc-danger);
+  --kc-tone-soft: var(--kc-danger-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-kc-theme] {
+    --kc-duration: 0s;
+  }
+}

@@ -1,0 +1,221 @@
+.kc-tabs,
+.kc-accordion,
+.kc-dialog,
+.kc-pagination {
+  box-sizing: border-box;
+  color: var(--kc-ink);
+  font: 400 1rem/1.55 var(--kc-font);
+}
+
+.kc-tabs,
+.kc-accordion {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.kc-tabs__tab,
+.kc-accordion__trigger,
+.kc-dialog__close,
+.kc-pagination__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kc-radius-sm);
+  background: transparent;
+  color: var(--kc-ink);
+  cursor: pointer;
+  font: 650 0.9375rem/1.35 var(--kc-font);
+  transition:
+    color var(--kc-duration),
+    background-color var(--kc-duration);
+}
+
+.kc-tabs__tab:focus-visible,
+.kc-tabs__panel:focus-visible,
+.kc-accordion__trigger:focus-visible,
+.kc-dialog__close:focus-visible,
+.kc-pagination__button:focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 2px;
+}
+
+.kc-tabs__tab:disabled,
+.kc-accordion__trigger:disabled,
+.kc-pagination__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.kc-tabs__list {
+  display: flex;
+  gap: var(--kc-space-1);
+  padding: var(--kc-space-1);
+  border-radius: var(--kc-radius);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  background: var(--kc-soft);
+}
+
+.kc-tabs__tab {
+  flex: 1 0 auto;
+  padding: var(--kc-space-2) var(--kc-space-4);
+  min-height: 2.375rem;
+  color: var(--kc-muted);
+}
+
+.kc-tabs__tab[aria-selected='true'] {
+  color: var(--kc-brand);
+  background: var(--kc-paper);
+  box-shadow: 0 1px 4px rgb(10 20 45 / 12%);
+}
+
+.kc-tabs__tab:enabled:hover {
+  color: var(--kc-brand);
+}
+
+.kc-tabs__panel {
+  margin-top: var(--kc-space-4);
+  border-radius: var(--kc-radius-sm);
+}
+
+.kc-accordion {
+  background: var(--kc-paper);
+  border: 1px solid var(--kc-line);
+  border-radius: var(--kc-radius);
+}
+
+.kc-accordion__item + .kc-accordion__item {
+  border-top: 1px solid var(--kc-line);
+}
+
+.kc-accordion__heading {
+  display: flex;
+  margin: 0;
+}
+
+.kc-accordion__trigger {
+  width: 100%;
+  justify-content: space-between;
+  gap: var(--kc-space-4);
+  padding: var(--kc-space-4) var(--kc-space-5);
+  text-align: start;
+  font-size: 1rem;
+}
+
+.kc-accordion__trigger svg {
+  flex-shrink: 0;
+}
+
+.kc-accordion__trigger[aria-expanded='true'],
+.kc-accordion__trigger:enabled:hover {
+  color: var(--kc-brand);
+}
+
+.kc-accordion__panel {
+  padding: 0 var(--kc-space-5) var(--kc-space-5);
+  color: var(--kc-muted);
+}
+
+.kc-dialog {
+  width: min(28rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--kc-line);
+  border-radius: var(--kc-radius-lg);
+  box-shadow: var(--kc-shadow);
+  background: var(--kc-paper);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.kc-dialog::backdrop {
+  background: rgb(6 17 42 / 52%);
+}
+
+.kc-dialog__header,
+.kc-dialog__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-space-2);
+}
+
+.kc-dialog__header {
+  justify-content: space-between;
+  padding: var(--kc-space-5) var(--kc-space-4) 0 var(--kc-space-6);
+}
+
+.kc-dialog__title {
+  font: 700 1.375rem/1.25 var(--kc-display);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.kc-dialog__close {
+  flex: 0 0 2.5rem;
+  height: 2.5rem;
+}
+
+.kc-dialog__close:hover {
+  background: var(--kc-soft);
+}
+
+.kc-dialog__body {
+  padding: var(--kc-space-3) var(--kc-space-6) var(--kc-space-6);
+}
+
+.kc-dialog__footer {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: 0 var(--kc-space-6) var(--kc-space-6);
+}
+
+.kc-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kc-space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-pagination__button {
+  min-width: 2.25rem;
+  min-height: 2.5rem;
+  padding: var(--kc-space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-pagination__button:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+
+.kc-pagination__button:enabled:hover {
+  background: var(--kc-tint);
+  color: var(--kc-brand);
+}
+
+.kc-pagination__button[aria-current],
+.kc-pagination__button[aria-current]:enabled:hover {
+  background: var(--kc-brand);
+  color: var(--kc-on-brand);
+}
+
+.kc-pagination__gap {
+  min-width: 1.5rem;
+  text-align: center;
+  color: var(--kc-muted);
+}
+
+@media (forced-colors: active) {
+  .kc-tabs__tab[aria-selected='true'],
+  .kc-pagination__button[aria-current] {
+    text-decoration: underline 0.125rem;
+    text-underline-offset: 0.25rem;
+  }
+}

@@ -1,0 +1,95 @@
+.kc-button {
+  --kc-control-size: 2.75rem;
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kc-space-2);
+  box-sizing: border-box;
+  padding: 0.5rem 1.125rem;
+  min-block-size: var(--kc-control-size);
+  font: 650 0.9375rem/1.25 var(--kc-font);
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--kc-on-brand);
+  background: var(--kc-brand);
+  border: 1px solid transparent;
+  border-radius: var(--kc-radius);
+  cursor: pointer;
+  transition:
+    background-color var(--kc-duration),
+    transform var(--kc-duration) var(--kc-ease);
+}
+.kc-button:enabled:hover {
+  background: var(--kc-brand-hover);
+}
+.kc-button:enabled:active {
+  transform: translateY(1px);
+}
+.kc-button--secondary {
+  color: var(--kc-ink);
+  background: var(--kc-paper);
+  border-color: color-mix(in srgb, var(--kc-edge) 50%, var(--kc-line));
+}
+.kc-button--secondary:enabled:hover {
+  background: var(--kc-soft);
+  border-color: var(--kc-edge);
+}
+.kc-button--ghost {
+  color: var(--kc-brand);
+  background: transparent;
+}
+.kc-button--ghost:enabled:hover {
+  background: var(--kc-tint);
+}
+.kc-button--danger {
+  color: var(--kc-on-danger);
+  background: var(--kc-danger);
+}
+.kc-button--danger:enabled:hover {
+  background: var(--kc-danger-hover);
+}
+.kc-button--sm {
+  --kc-control-size: 2.125rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: var(--kc-radius-sm);
+  gap: 0.375rem;
+}
+.kc-button--lg {
+  --kc-control-size: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+.kc-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.kc-button[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.82;
+}
+.kc-button:focus-visible {
+  outline: 3px solid var(--kc-focus);
+  outline-offset: 3px;
+}
+.kc-button.kc-icon-button {
+  padding: 0;
+  inline-size: var(--kc-control-size);
+  flex-shrink: 0;
+}
+.kc-spinner {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kc-spinner {
+    animation: kc-spin 0.85s linear infinite;
+  }
+}
+@keyframes kc-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

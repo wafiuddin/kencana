@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.nuxt/
+.output/
+storybook-static/
+playwright-report/
+test-results/
+coverage/
+.env*
+*.log
+*.tgz
+.DS_Store

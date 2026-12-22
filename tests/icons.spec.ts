@@ -1,0 +1,94 @@
+import { mount, flushPromises } from '@vue/test-utils'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import KcIcon from '../components/KcIcon.vue'
+import IconGallery from '../stories/ui/IconGallery.vue'
+import { icons, type IconName } from '../utils/icons'
+
+describe('KcIcon', () => {
+  it('inherits text color and hides decorative icons from assistive technology', () => {
+    const icon = mount(KcIcon, { props: { name: 'kite' } })
+    expect(icon.attributes()).toMatchObject({
+      width: '24',
+      height: '24',
+      viewBox: '0 0 24 24',
+      'aria-hidden': 'true',
+      focusable: 'false',
+      stroke: 'currentColor',
+    })
+    expect(icon.attributes('aria-label')).toBeUndefined()
+    expect(icon.attributes('role')).toBeUndefined()
+  })
+
+  it('exposes standalone icons as named images and handles label changes', async () => {
+    const icon = mount(KcIcon, { props: { name: 'lock', size: 16, label: ' Private ' } })
+    expect(icon.attributes()).toMatchObject({
+      role: 'img',
+      'aria-label': 'Private',
+      width: '16',
+      height: '16',
+    })
+    expect(icon.attributes('aria-hidden')).toBeUndefined()
+    await icon.setProps({ label: '   ' })
+    expect(icon.attributes('aria-hidden')).toBe('true')
+    expect(icon.attributes('role')).toBeUndefined()
+    expect(icon.attributes('aria-label')).toBeUndefined()
+  })
+
+  it('renders each distinct glyph via its bound path', async () => {
+    const icon = mount(KcIcon, { props: { name: 'wind' } })
+    const names = Object.keys(icons) as IconName[]
+    expect(new Set(Object.values(icons)).size).toBe(names.length)
+    for (const name of names) {
+      await icon.setProps({ name })
+      expect(icon.get('path').attributes('d')).toBe(icons[name])
+    }
+  })
+})
+
+describe('Icon gallery', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('opens with the Malaysian motifs and includes the full catalog once', () => {
+    const gallery = mount(IconGallery)
+    const names = gallery.findAll('button').map((button) => button.text())
+    expect(names.slice(0, 8)).toEqual([
+      'wau',
+      'bunga',
+      'songket',
+      'ketupat',
+      'gasing',
+      'perahu',
+      'padi',
+      'pelita',
+    ])
+    expect(names.sort()).toEqual(Object.keys(icons).sort())
+    expect(gallery.get<HTMLInputElement>('input[readonly]').element.value).toBe(
+      '<KcIcon name="wau" />',
+    )
+  })
+
+  it('filters icon names and copies the selected Vue snippet', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    const gallery = mount(IconGallery)
+    await gallery.get('input[type="search"]').setValue('Arrow Up')
+    expect(gallery.findAll('button')).toHaveLength(1)
+    await gallery.get('button').trigger('click')
+    await flushPromises()
+    expect(writeText).toHaveBeenCalledWith('<KcIcon name="arrow-up-right" />')
+    expect(gallery.text()).toContain('Copied arrow-up-right')
+  })
+
+  it('leaves selectable markup when clipboard access is unavailable', async () => {
+    vi.stubGlobal('navigator', {})
+    const gallery = mount(IconGallery)
+    await gallery.get('button[aria-label="Copy wind icon markup"]').trigger('click')
+    await flushPromises()
+    const input = gallery.get<HTMLInputElement>('input[readonly]').element
+    expect(input.value).toBe('<KcIcon name="wind" />')
+    expect(input.selectionEnd).toBe(input.value.length)
+    expect(gallery.text()).toContain('Select and copy')
+  })
+})

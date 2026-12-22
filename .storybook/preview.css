@@ -1,0 +1,33 @@
+body.sb-show-main {
+  background-color: var(--kc-canvas);
+}
+body.sb-show-main:has(.kc-story[data-kc-theme='malam']) {
+  background-color: #091e1c;
+}
+.kc-story:not(.full) {
+  padding: clamp(0.125rem, 2.5vw, 2.5rem);
+  box-sizing: border-box;
+}
+.sbdocs .kc-story {
+  max-width: 100%;
+}
+.kc-story-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+.kc-story-stack {
+  display: grid;
+  gap: 1rem;
+  margin: auto;
+  max-width: 36rem;
+}
+.kc-story-stack p {
+  margin: 0;
+}
+.sbdocs-content .docblock-argstable {
+  display: block;
+  overflow: auto;
+  max-width: 100%;
+}

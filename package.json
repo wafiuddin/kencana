@@ -1,0 +1,93 @@
+{
+  "name": "kencana-vue",
+  "version": "0.1.0",
+  "description": "Kencana • Vue components, original line icons and themes for web applications.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "keywords": [
+    "design-system",
+    "vue",
+    "components",
+    "icons",
+    "nuxt"
+  ],
+  "main": "./dist/kencana.cjs",
+  "module": "./dist/kencana.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/kencana.css",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/kencana.js",
+      "require": "./dist/kencana.cjs"
+    },
+    "./css": "./dist/kencana.css",
+    "./css/*.css": "./assets/css/*.css",
+    "./tokens": {
+      "types": "./dist/composables/generated/tokens.d.ts",
+      "import": "./dist/tokens.js",
+      "require": "./dist/tokens.cjs"
+    },
+    "./tokens/*.json": "./design-tokens/*.json",
+    "./brand/mark.svg": "./assets/brand/mark.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets/brand/mark.svg",
+    "assets/css",
+    "design-tokens",
+    "docs",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "scripts": {
+    "dev": "nuxt dev playground",
+    "build": "nuxt build playground",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build",
+    "tokens:generate": "node scripts/tokens.mjs",
+    "tokens:check": "node scripts/tokens.mjs --check",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:storybook:smoke": "playwright test",
+    "build:package": "npm run tokens:check && vite build --config vite.config.package.ts && vue-tsc -p tsconfig.build.json",
+    "package:check": "node scripts/check-package.mjs",
+    "test:consumer": "node scripts/test-consumer.mjs",
+    "prepack": "npm run build:package && npm run package:check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build:package && npm run package:check"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@playwright/test": "1.63.0",
+    "@storybook/addon-docs": "10.6.4",
+    "@storybook/vue3": "10.6.4",
+    "@storybook/vue3-vite": "10.6.4",
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "6.0.10",
+    "@vue/eslint-config-typescript": "^14.6.0",
+    "@vue/test-utils": "2.5.1",
+    "eslint": "^9.39.0",
+    "eslint-plugin-vue": "^10.0.0",
+    "jsdom": "26.1.0",
+    "nuxt": "4.6.4",
+    "playwright-core": "1.63.0",
+    "prettier": "3.5.3",
+    "storybook": "10.6.4",
+    "typescript": "~5.9.0",
+    "vite": "8.3.5",
+    "vitest": "4.1.12",
+    "vue": "3.5.44",
+    "vue-tsc": "3.3.11"
+  }
+}

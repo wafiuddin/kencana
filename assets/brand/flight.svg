@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 448" fill="none">
+ <title>Wau bulan</title>
+ <defs>
+  <linearGradient id="silk" x1="0" y1="0" x2=".85" y2="1">
+   <stop stop-color="#fff3be"/><stop offset=".44" stop-color="#f3c368"/><stop offset="1" stop-color="#c18638"/>
+  </linearGradient>
+  <pattern id="weave" width="10" height="10" patternUnits="userSpaceOnUse">
+   <path d="M0 5 5 0l5 5-5 5Z" fill="none" stroke="#f9d894" stroke-width=".5"/>
+  </pattern>
+  <g id="floret">
+   <g id="pair">
+    <path d="M0-22Q12-12 0-4Q-12-12 0-22M0 22Q12 12 0 4Q-12 12 0 22Z" fill="currentColor"/>
+   </g>
+   <use href="#pair" transform="rotate(45)"/><use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(135)"/>
+   <circle r="4" fill="#f7cd7c"/>
+  </g>
+  <g id="cloud" stroke="#dfb466" stroke-linecap="round" stroke-width="1.65">
+   <path d="M-98 14H95M-76 6h23c5-15 27-20 36-11 14-38 58-31 62 1 19-11 33 3 38 10H47M-35 5h22q23-38 47-2M-15 22h91M-48 22h16"/>
+  </g>
+  <g id="tassel">
+   <path d="M0 0Q4 10 0 21" stroke="#ffdb8a" stroke-width="2"/>
+   <path d="M0 17q-9 9-10 38 10 7 20 0Q9 27 0 17" fill="#cb5b33" stroke="#ffd484" stroke-width="1.5"/>
+   <path d="M-2 22-5 53M2 22 4 54M0 26v28" stroke="#f49357" stroke-width="1.5"/>
+   <circle cy="15" r="5" fill="#ffdf8e"/>
+  </g>
+  <g id="wing" stroke-linejoin="round">
+   <path d="M0-164Q134-149 240 2C144-39 133 49 0 74" fill="#c05832" stroke="#f4cd7e" stroke-width="3"/>
+   <path d="M0-150Q126-135 218-10C131-32 118 49 0 62" fill="#103e39" stroke="url(#silk)" stroke-width="6"/>
+   <path d="M0-141Q121-125 201-19C123-16 97 44 0 55" fill="#12685a" stroke="#f8d685" stroke-width="1.8"/>
+   <path d="M0-141Q121-125 201-19C123-16 97 44 0 55" fill="url(#weave)" opacity=".35"/>
+   <path d="M0-159Q134-144 231-4C142-39 133 44 0 69" stroke="#ffe5a5" stroke-width="3" stroke-dasharray=".1 7" stroke-linecap="round"/>
+   <path d="M13 29C85 26 166-68 88-88 39-99 26-46 61-34c26 8 35-24 18-28-14-3-15 17-6 14M119-33Q146-56 178-30M47-83Q55-116 26-119" stroke="#f6d485" stroke-width="3.7" stroke-linecap="round"/>
+   <path d="M40-89Q18-87 21-112Q40-111 40-89M46-94Q26-106 47-127Q57-111 46-94M54-96Q57-123 94-105Q77-92 54-96M37-49Q42-20 74-20Q37-3 37-49M36 21Q59-17 85-7Q69 12 36 21M93-14Q106-66 124-70Q122-40 93-14M125-53Q138-72 166-42Q149-51 125-53M128-33Q144-49 158-27Q134-25 128-33" fill="url(#silk)"/>
+   <path d="M8 0Q66-36 8-118M13 40Q67 39 97 6" stroke="#ffdc8e" stroke-width="2.2"/>
+   <use href="#floret" color="#f4ad67" transform="translate(62 3) scale(.63)"/>
+   <use href="#floret" color="#ffe6ad" transform="translate(130 -71) scale(.55)"/>
+   <use href="#floret" color="#f9d586" transform="translate(98 -63) scale(.49)"/>
+   <use href="#tassel" transform="translate(238 1) rotate(12)"/>
+  </g>
+  <g id="tail">
+   <path d="M0 36Q51 129 147 58Q127 171 0 188" fill="#b94e2c" stroke="#f6ce7a" stroke-width="3"/>
+   <path d="M0 50Q61 126 136 75Q95 169 0 176" fill="#0e433e" stroke="#f9d484" stroke-width="4"/>
+   <path d="M9 73Q57 130 120 91Q93 146 9 166Z" fill="#107463" stroke="#e4b565" stroke-width="1.6"/>
+   <path d="M4 156Q49 151 66 124Q80 159 110 100M67 121Q30 96 29 124C26 149 58 136 49 123" stroke="#f8d280" stroke-width="3" stroke-linecap="round"/>
+   <path d="M64 116Q87 95 106 107Q85 113 64 116M67 123Q89 116 92 119Q73 139 67 123M26 144Q3 121 18 107Q27 127 26 144" fill="#ffda85"/>
+   <use href="#floret" color="#ffdca0" transform="translate(42 123) scale(.48)"/>
+   <path d="M5 182Q104 168 135 91" stroke="#fff1b7" stroke-width="2.5" stroke-dasharray=".1 6" stroke-linecap="round"/>
+  </g>
+  <path id="star" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10" fill="#edc275"/>
+ </defs>
+ <g transform="translate(324 213)">
+  <circle r="186" fill="#dfbd70" opacity=".06"/>
+  <g stroke="#c6a565" opacity=".52">
+   <circle r="186" stroke-width="1.3"/><circle r="194" stroke-dasharray=".01 6" stroke-linecap="round" stroke-width="2.5"/>
+   <circle r="165" stroke-width=".8"/>
+  </g>
+  <g opacity=".63"><use href="#cloud" transform="translate(-203 -100) scale(.75)"/><use href="#cloud" transform="translate(173 90) scale(1.1)"/><use href="#cloud" transform="translate(-194 133) scale(.8)"/></g>
+  <use href="#star" x="-214" y="-23"/><use href="#star" x="-90" y="-187"/><use href="#star" x="176" y="-133"/><use href="#star" x="213" y="-79"/><use href="#star" x="-107" y="178"/><use href="#star" x="174" y="141"/>
+  <use href="#floret" color="#cda964" transform="translate(-159 -155) scale(.44)"/>
+  <use href="#floret" color="#cda964" transform="translate(221 -111) scale(.44)"/>
+  <path d="M0 7C-184 115-32 239-302 243" stroke="#f3d696" stroke-width="1.4"/>
+  <g transform="rotate(-13) scale(.98)">
+    <use href="#tail"/><use href="#tail" transform="scale(-1 1)"/>
+    <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+    <path d="M0-180V191M-200-11Q0-49 200-11" stroke="#f9da8b" stroke-width="2.4"/>
+    <path d="M0-177C-31-125-34-105 0-59C34-105 31-125 0-177Z" fill="#9a3924" stroke="#ffe3a4" stroke-width="2.5"/>
+    <path d="M0-159Q-24-119 0-80Q24-119 0-159" fill="#f2be67"/>
+    <use href="#floret" transform="translate(0 -115) scale(.62)" color="#9e3925"/>
+    <path d="M0-92Q18-33 52-19Q14 8 0 82Q-14 8-52-19Q-18-33 0-92Z" fill="#ba4c2f" stroke="#ffdb8f" stroke-width="3"/>
+    <path d="M0-70Q15-31 43-19Q16 6 0 57Q-16 6-43-19Q-15-31 0-70" fill="#ffca76"/>
+    <circle cy="-17" r="31" fill="#0e433e" stroke="#ffebaf" stroke-width="3"/>
+    <use href="#floret" color="#f5ca7d" transform="translate(0 -17) scale(1.29)"/>
+    <circle cy="-17" r="5" fill="#ce5a2b"/>
+    <use href="#tassel" transform="translate(0 186) rotate(12) scale(.69)"/>
+    <use href="#floret" color="#ffd986" transform="translate(0 -175) scale(.62)"/>
+  </g>
+ </g>
+</svg>

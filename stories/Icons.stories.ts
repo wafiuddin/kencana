@@ -1,0 +1,40 @@
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import KcIcon from '../components/KcIcon.vue'
+import { icons } from '../utils/icons'
+import IconGallery from './ui/IconGallery.vue'
+
+const meta = {
+  title: 'Design System/Icons',
+  component: KcIcon,
+  args: { name: 'wau', size: 32 },
+  argTypes: {
+    name: { control: 'select', options: Object.keys(icons).sort() },
+    size: { control: { type: 'range', min: 12, max: 96, step: 2 } },
+    label: { control: 'text' },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Import `KcIcon` from `kencana-vue`. Icons are decorative by default. Use a label for a standalone icon, such as `<KcIcon name="lock" label="Private" />`. For an icon button, give the button its accessible name and leave the icon decorative.',
+      },
+    },
+  },
+} satisfies Meta<typeof KcIcon>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Gallery: Story = {
+  render: () => ({ components: { IconGallery }, template: '<IconGallery />' }),
+  parameters: {
+    controls: { disable: true },
+    docs: { source: { code: '<KcIcon name="wau" />' } },
+  },
+  tags: ['!autodocs'],
+}
+
+export const Playground: Story = {
+  tags: ['autodocs'],
+  parameters: { layout: 'centered' },
+}

@@ -1,0 +1,154 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { chromium, expect } from '@playwright/test'
+import { preview } from 'vite'
+
+// Test the existing build. All application imports must resolve from the fresh installation.
+const root = fileURLToPath(new URL('..', import.meta.url))
+const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'))
+const consumer = mkdtempSync(join(tmpdir(), 'kencana-consumer-'))
+const write = (name, content) => writeFileSync(join(consumer, name), content)
+const run = (command, ...args) => execFileSync(command, args, { cwd: consumer, stdio: 'inherit' })
+
+function install() {
+  const [packed] = JSON.parse(
+    execFileSync('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', consumer], {
+      cwd: root,
+      encoding: 'utf8',
+    }),
+  )
+  const dependencies = { 'kencana-vue': 'file:' + packed.filename }
+  for (const name of ['vue', 'vite', '@vitejs/plugin-vue', 'typescript', 'vue-tsc']) {
+    dependencies[name] = lock.packages['node_modules/' + name].version
+  }
+  write('package.json', JSON.stringify({ private: true, type: 'module', dependencies }))
+  run('npm', 'install', '--prefer-offline', '--no-fund', '--no-audit')
+}
+
+function checkModules() {
+  write(
+    'ssr.mjs',
+    `
+    import assert from 'node:assert/strict'
+    import { createRequire } from 'node:module'
+    import { h } from 'vue'
+    import { renderToString } from 'vue/server-renderer'
+    import * as esm from 'kencana-vue'
+    import { themes } from 'kencana-vue/tokens'
+    const require = createRequire(import.meta.url)
+    const cjs = require('kencana-vue')
+    assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort())
+    assert.deepEqual(require('kencana-vue/tokens').themes, themes)
+    for (const kit of [esm, cjs]) {
+      const html = await renderToString(h(kit.KcButton, { icon: 'wau' }, () => 'Fly'))
+      assert.match(html, /<button/)
+      assert.match(html, /<svg/)
+      assert.match(html, /Fly/)
+    }
+  `,
+  )
+  run(process.execPath, 'ssr.mjs')
+}
+
+function buildApp() {
+  write(
+    'tsconfig.json',
+    JSON.stringify({
+      compilerOptions: {
+        target: 'ES2022',
+        module: 'ESNext',
+        moduleResolution: 'Bundler',
+        strict: true,
+        skipLibCheck: false,
+        types: ['vite/client'],
+      },
+      vueCompilerOptions: { strictTemplates: true },
+    }),
+  )
+  write(
+    'vite.config.mjs',
+    "import vue from '@vitejs/plugin-vue'; export default { plugins: [vue()] }",
+  )
+  write('index.html', '<div id="app"></div><script type="module" src="/main.ts"></script>')
+  write(
+    'main.ts',
+    `
+    import { createApp } from 'vue'
+    import 'kencana-vue/css'
+    import App from './App.vue'
+    createApp(App).mount('#app')
+  `,
+  )
+  write(
+    'App.vue',
+    `
+    <script setup lang="ts">
+    import { ref } from 'vue'
+    import { KcButton, KcDialog, KcTheme, type IconName } from 'kencana-vue'
+    import { themes, type Theme } from 'kencana-vue/tokens'
+    const theme: Theme = 'malam'
+    const icon: IconName = 'wau'
+    const open = ref(false)
+    </script>
+    <template>
+      <KcTheme :theme="theme"><output>{{ themes[theme].brand }}</output>
+        <KcButton :icon="icon" @click="open = true">View route</KcButton>
+        <KcDialog v-model="open" title="Route">Teluk Bahang</KcDialog>
+      </KcTheme>
+    </template>
+  `,
+  )
+  run('npm', 'exec', '--offline', '--', 'vue-tsc', '--noEmit')
+  run('npm', 'exec', '--offline', '--', 'vite', 'build')
+}
+
+async function checkBrowser() {
+  const server = await preview({
+    root: consumer,
+    configFile: false,
+    preview: { host: '127.0.0.1', port: 0 },
+  })
+  let browser
+  try {
+    browser = await chromium.launch()
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    const errors = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    page.on('response', (response) => {
+      if (response.status() >= 400) errors.push(response.url())
+    })
+    await page.goto(server.resolvedUrls.local[0])
+    const trigger = page.getByRole('button', { name: 'View route' })
+    await expect(trigger).toHaveCSS('display', 'inline-flex')
+    const brand = await page.locator('output').textContent()
+    const token = await trigger.evaluate((el) =>
+      getComputedStyle(el).getPropertyValue('--kc-brand').trim(),
+    )
+    assert.equal(token, brand)
+    await trigger.click()
+    const dialog = page.getByRole('dialog', { name: 'Route' })
+    await expect(dialog).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+    await expect(trigger).toBeFocused()
+    assert.deepEqual(errors, [])
+  } finally {
+    await Promise.all([browser?.close(), server.close()])
+  }
+}
+
+try {
+  install()
+  checkModules()
+  buildApp()
+  await checkBrowser()
+  console.log(
+    'Packed consumer passed ESM, CommonJS, SSR, strict Vue types, Vite and Chromium checks.',
+  )
+} finally {
+  rmSync(consumer, { recursive: true, force: true })
+}
