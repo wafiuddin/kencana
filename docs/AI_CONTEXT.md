@@ -1,6 +1,6 @@
 # Kencana · AI project guide
 
-Kencana is an independent design system for the web. Its users include people working with forms and tables, designers comparing states, and developers installing `@kencana/web`. A change is ready when it solves the reported problem in the place where the person encountered it.
+Kencana is an independent design system for the web. Its users include people working with forms and tables, designers comparing states, and developers installing `@kaikid/kencana`. A change is ready when it solves the reported problem in the place where the person encountered it.
 
 Start with the [README](../README.md) for setup, [roadmap](../ROADMAP.md) for planned work, [usage guide](usage.md) for custom elements and consumer examples and [maintenance guide](maintenance.md) for routine tasks. This guide connects design decisions to source files and regression checks. It stays in the repository through [the documentation package exclusion](.npmignore).
 
@@ -30,7 +30,7 @@ The wau bulan illustration, its crescent tail, the Bunga Emas logo and the songk
 
 ## 2. Find the owner of a change
 
-Paths start at the repository root. `web/index.ts` defines the API of `@kencana/web`. The Vue components in `components/` serve the playground and Storybook. Check the installed custom elements when verifying package behavior.
+Paths start at the repository root. `web/index.ts` defines the API of `@kaikid/kencana`. The Vue components in `components/` serve the playground and Storybook. Check the installed custom elements when verifying package behavior.
 
 | Concern                      | Start here                                                                                                                                                                                                               | Check alongside it                                                                                                                          |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -83,7 +83,7 @@ Review the generated [CSS](../assets/css/tokens.css) and [TypeScript](../composa
 
 Add an original path to `utils/icons.ts` and use the resulting `IconName` type. Draw on the 24-unit grid with the renderer’s rounded stroke and `currentColor`. Keep paths unique and check familiar sizes alongside existing icons. Test search, snippet copying and the manual selection fallback when clipboard access is denied.
 
-The first eight gallery entries are `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi` and `pelita`. The remaining names sort alphabetically. The npm brand entry exposes `@kencana/web/brand/mark.svg`. The wordmark, large illustration and woven border support the showcase. For a new downloadable asset, review ownership, the package file list, export path and installed URL. Keep font licenses current when changing fonts.
+The first eight gallery entries are `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi` and `pelita`. The remaining names sort alphabetically. Keep the reserved Bunga Emas logo, the wordmark containing it and demo screenshots out of the npm package. The large illustration and woven border support the showcase. For a new downloadable asset, review ownership, the package file list, export path and installed URL. Keep font licenses current when changing fonts.
 
 <a id="components"></a>
 
@@ -227,19 +227,18 @@ The first command illustrates a focused run. Install Chromium once per browser r
 
 ## 8. Verify the npm package in a consumer
 
-The root package `@kencana/web` has no runtime dependencies or framework peers. Call `defineKencana()` in the browser. React 19 users can opt into JSX declarations via `@kencana/web/react`. Both entry points have the same runtime. The browser attaches the shadow DOM. A successful server import only verifies that module initialization works without a browser. See the [usage guide](usage.md) for integration examples and the [roadmap](../ROADMAP.md) for remaining work.
+The root package `@kaikid/kencana` has no runtime dependencies or framework peers. Call `defineKencana()` in the browser. React 19 users can opt into JSX declarations via `@kaikid/kencana/react`. Both entry points have the same runtime. The browser attaches the shadow DOM. A successful server import only verifies that module initialization works without a browser. See the [usage guide](usage.md) for integration examples and the [roadmap](../ROADMAP.md) for remaining work.
 
-| Public import                 | Intended use                                            |
-| ----------------------------- | ------------------------------------------------------- |
-| `@kencana/web`                | Registration, tag names, types, icons and design tokens |
-| `@kencana/web/react`          | Same runtime with React JSX declarations                |
-| `@kencana/web/css`            | Complete stylesheet with embedded fonts                 |
-| `@kencana/web/css/index.css`  | Family styles and tokens with app-managed fonts         |
-| `@kencana/web/css/tokens.css` | CSS variables for a custom surface                      |
-| `@kencana/web/tokens`         | Foundation, palette and collection data                 |
-| `@kencana/web/tokens/*.json`  | Source JSON for tooling                                 |
-| `@kencana/web/icons`          | SVG paths and icon names                                |
-| `@kencana/web/brand/mark.svg` | Bunga Emas logo                                         |
+| Public import                    | Intended use                                            |
+| -------------------------------- | ------------------------------------------------------- |
+| `@kaikid/kencana`                | Registration, tag names, types, icons and design tokens |
+| `@kaikid/kencana/react`          | Same runtime with React JSX declarations                |
+| `@kaikid/kencana/css`            | Complete stylesheet with embedded fonts                 |
+| `@kaikid/kencana/css/index.css`  | Family styles and tokens with app-managed fonts         |
+| `@kaikid/kencana/css/tokens.css` | CSS variables for a custom surface                      |
+| `@kaikid/kencana/tokens`         | Foundation, palette and collection data                 |
+| `@kaikid/kencana/tokens/*.json`  | Source JSON for tooling                                 |
+| `@kaikid/kencana/icons`          | SVG paths and icon names                                |
 
 ### Inspect the archive
 
@@ -251,7 +250,7 @@ npm run test:consumer
 npm pack
 ```
 
-The dry run uses the outputs just built. Normal `npm pack` invokes `prepack` to rebuild and validate. Inspect the public declarations in `dist/web/index.d.ts`, the JSX entry, styles, font notices, token JSON, mark and usage guide. Confirm that the archive excludes Vue implementation files, internal guidance, local configuration, build caches, credentials and test fixtures.
+The dry run uses the outputs just built. Normal `npm pack` invokes `prepack` to rebuild and validate. Inspect the public declarations in `dist/web/index.d.ts`, the JSX entry, styles, license, font notices, token JSON and usage guide. Confirm that the archive excludes the reserved logo, screenshots, Vue implementation files, internal guidance, local configuration, build caches, credentials and test fixtures.
 
 [The consumer harness](../scripts/test-consumer.mjs) installs the current build in a clean Vite application. It exercises ES module and CommonJS imports, strict TypeScript and JSX, and the production build. Chromium checks the embedded fonts, system font fallbacks, HTML controls, form submission, dialog dismissal, navigation, sorting, changes to the theme and mode, and React updates.
 
@@ -313,7 +312,7 @@ Prefer a compatible direct update or a targeted upstream fix. Review lockfile ch
 
 ### Version, verify and recover
 
-The package currently uses `UNLICENSED`. Confirm ownership, license, intended audience, access level, registry and permission before a first publication. Local packaging reserves no npm name.
+The [MIT License](../LICENSE) covers original code, documentation and artwork except for the Bunga Emas logo. The bundled fonts retain their own licenses. Confirm scope ownership, access level, registry and permission before a first publication. Local packaging reserves no npm name.
 
 1. Define how fixes, features, deprecations and breaking changes affect versions, including the policy while the library is below 1.0. Review changes to CSS roles, slots, event timing, imports and peer requirements alongside TypeScript signatures.
 2. If versions are derived from commits, exercise the analyzer and release-note generator against the final merged or squashed message. Cover scopes, breaking markers and entries that should produce no release. Check the commits since the last accepted tag.

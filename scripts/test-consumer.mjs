@@ -2,28 +2,33 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { chromium, expect } from '@playwright/test'
 import { preview } from 'vite'
 
 const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
-const dir = mkdtempSync(join(tmpdir(), 'kencana-web-'))
+const dir = mkdtempSync(join(tmpdir(), 'kencana-consumer-'))
 const write = (name, text) => writeFileSync(join(dir, name), text)
 const run = (command, ...args) => execFileSync(command, args, { cwd: dir, stdio: 'inherit' })
 
 function install() {
+  // Inspect an existing release archive without rebuilding it, or pack the working build.
+  const archive = process.argv[2] && resolve(process.argv[2])
+  if (archive) assert.ok(archive.endsWith('.tgz') && existsSync(archive), 'Expected a .tgz file')
+  const source = archive ? [archive, '--dry-run'] : ['--pack-destination', dir]
   const [packed] = JSON.parse(
-    execFileSync('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', dir], {
+    execFileSync('npm', ['pack', '--ignore-scripts', '--json', ...source], {
       encoding: 'utf8',
     }),
   )
-  assert.equal(packed.name, '@kencana/web')
+  assert.equal(packed.name, '@kaikid/kencana')
+  assert.equal(packed.version, lock.version)
   const files = packed.files.map(({ path }) => path)
   for (const path of [
     'dist/index.js',
     'dist/web/index.d.ts',
     'integrations/react.d.ts',
-    'assets/brand/mark.svg',
+    'LICENSE',
     'assets/css/index.css',
     'design-tokens/collections.json',
     'THIRD-PARTY-NOTICES.md',
@@ -32,13 +37,21 @@ function install() {
   for (const path of files)
     assert.doesNotMatch(
       path,
-      /\.vue(\.d\.ts)?$|^(components|stories|playground|tests|scripts)\/|AI_CONTEXT/,
+      /\.vue(\.d\.ts)?$|^(assets\/brand|docs\/images|components|stories|playground|tests|scripts)\/|AI_CONTEXT/,
     )
-  const dependencies = { '@kencana/web': 'file:' + packed.filename }
+  const dependencies = { [packed.name]: 'file:' + (archive || packed.filename) }
   for (const name of ['vite', 'typescript', 'react', 'react-dom', '@types/react'])
     dependencies[name] = lock.packages['node_modules/' + name].version
   write('package.json', JSON.stringify({ private: true, type: 'module', dependencies }))
   run('npm', 'install', '--ignore-scripts', '--prefer-offline', '--no-audit', '--no-fund')
+  const installed = join(dir, 'node_modules', packed.name)
+  const manifest = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'))
+  assert.equal(manifest.name, packed.name)
+  assert.equal(manifest.version, packed.version)
+  assert.equal(manifest.license, 'MIT')
+  assert.ok(!Object.keys(manifest.exports).some((key) => key.startsWith('./brand/')))
+  for (const file of ['LICENSE', 'THIRD-PARTY-NOTICES.md'])
+    assert.equal(readFileSync(join(installed, file), 'utf8'), readFileSync(file, 'utf8'))
   assert.ok(!existsSync(join(dir, 'node_modules/vue')))
 }
 
@@ -50,14 +63,14 @@ function checkModules() {
     import assert from 'node:assert/strict'
     import { createElement } from 'react'
     import { renderToString } from 'react-dom/server'
-    import { defineKencana, tagNames } from '@kencana/web'
-    import { icons } from '@kencana/web/icons'
-    import { palettes } from '@kencana/web/tokens'
+    import { defineKencana, tagNames } from '@kaikid/kencana'
+    import { icons } from '@kaikid/kencana/icons'
+    import { palettes } from '@kaikid/kencana/tokens'
     const require = createRequire(import.meta.url)
     defineKencana()
-    assert.deepEqual(require('@kencana/web').tagNames, tagNames)
-    assert.deepEqual(require('@kencana/web/icons').icons, icons)
-    assert.deepEqual(require('@kencana/web/tokens').palettes, palettes)
+    assert.deepEqual(require('@kaikid/kencana').tagNames, tagNames)
+    assert.deepEqual(require('@kaikid/kencana/icons').icons, icons)
+    assert.deepEqual(require('@kaikid/kencana/tokens').palettes, palettes)
     assert.match(renderToString(createElement('kc-button', {icon:'wau'}, 'Fly')), /<kc-button icon="wau">Fly<\\/kc-button>/)
   `,
   )
@@ -66,9 +79,9 @@ function checkModules() {
     'app.tsx',
     `
     import { useState } from 'react'
-    import { defineKencana, type KencanaElements } from '@kencana/web/react'
-    import type { Mode } from '@kencana/web/tokens'
-    import type { IconName } from '@kencana/web/icons'
+    import { defineKencana, type KencanaElements } from '@kaikid/kencana/react'
+    import type { Mode } from '@kaikid/kencana/tokens'
+    import type { IconName } from '@kaikid/kencana/icons'
     const field: KencanaElements['kc-select'] = document.createElement('kc-select')
     const icon: IconName = 'wau'
     const options = [{label:'Kite',value:'wau'}, {label:'Boat',value:'perahu'}]
@@ -148,7 +161,7 @@ function buildApp() {
   write(
     'partial.html',
     `<!doctype html><html lang="en"><meta charset="utf-8"><title>System fonts</title>
-    <script type="module">import '@kencana/web/css/index.css'</script>
+    <script type="module">import '@kaikid/kencana/css/index.css'</script>
     <main>${specimen}</main></html>`,
   )
   write(
@@ -183,8 +196,8 @@ function buildApp() {
   write(
     'main.js',
     `
-    import '@kencana/web/css'
-    import {defineKencana, tagNames, palettes, themeNames} from '@kencana/web'
+    import '@kaikid/kencana/css'
+    import {defineKencana, tagNames, palettes, themeNames} from '@kaikid/kencana'
     const get = name => document.querySelector('kc-' + name)
     const options = [{value:'wau',label:'Kite'},{value:'boat',label:'Boat'}]
     get('select').options = options

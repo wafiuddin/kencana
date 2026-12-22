@@ -1,6 +1,6 @@
 # Maintaining Kencana
 
-Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository root. The root package is `@kencana/web`. Vue powers the development previews and stays out of the consumer build. See the [roadmap](../ROADMAP.md) for framework coverage and planned checks.
+Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository root. The root package is `@kaikid/kencana`. Vue powers the development previews and stays out of the consumer build. See the [roadmap](../ROADMAP.md) for framework coverage and planned checks.
 
 ## Source map
 
@@ -61,10 +61,24 @@ npm pack
 - `test:consumer` packs the current build and installs it in a temporary Vite application. It checks module formats, server imports, strict TypeScript and JSX, and browser behavior in HTML and React. Coverage includes fonts, theme and mode pairs, form submission, a dialog, navigation and sorting. The installation needs npm access or a populated cache.
 - `npm pack` runs the build and package checks through `prepack`, then writes a local archive. Review the file list and verify the archive in a clean app before sharing.
 
+## Check a release candidate
+
+Run these commands from the repository root. Use the filename printed by `npm pack` if the version has changed.
+
+```sh
+npm pack
+npm run test:consumer -- ./kaikid-kencana-0.1.0.tgz
+npm publish ./kaikid-kencana-0.1.0.tgz --access public --dry-run
+```
+
+The consumer test installs the specified archive in a temporary app. It verifies the [MIT License](../LICENSE) and font notices and fails if the archive contains brand files or demo screenshots. Keep the Bunga Emas logo and the wordmark that includes it in the demos.
+
+The dry run previews the registry submission. Neither command publishes the package or establishes permission to publish under the npm scope.
+
 ## Change the typography
 
 The interactive samples in `stories/ui/TypeSpecimen.vue` show the [font roles and weights](themes.md#titles-in-rumi-and-jawi). The full entry in `assets/styles.css` loads variable DM Sans and the WOFF2 files for Cormorant Upright, Cormorant Garamond and Noto Naskh Arabic. Keep the partial entry in `assets/css/index.css` free of font files.
 
 When changing a face, update the dependencies, CSS sources, `design-tokens/foundations.json` and `THIRD-PARTY-NOTICES.md`. Regenerate the tokens. The Latin extended ranges come from the Fontsource packages’ `unicode.json` files. The Storybook wordmark in `assets/brand/wordmark.svg` uses the outlines of Cormorant Upright SemiBold so it can render outside the preview frame.
 
-After rebuilding, run `npm run test:consumer` to check the fonts Chromium renders for Rumi and Jawi titles, additional Jawi letters, headings and body text. Use `@kencana/web/css` for the embedded fonts, then verify that `@kencana/web/css/index.css` also works when your app provides its own fonts. Inspect both scripts together at desktop and phone widths.
+After rebuilding, run `npm run test:consumer` to check the fonts Chromium renders for Rumi and Jawi titles, additional Jawi letters, headings and body text. Use `@kaikid/kencana/css` for the embedded fonts, then verify that `@kaikid/kencana/css/index.css` also works when your app provides its own fonts. Inspect both scripts together at desktop and phone widths.

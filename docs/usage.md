@@ -1,16 +1,20 @@
 # Using Kencana
 
-`@kencana/web` provides 21 custom elements, 26 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+`@kaikid/kencana` provides 21 custom elements, 26 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 ## Start with HTML
 
-From the Kencana repository root, use Node 24 and run `npm ci` followed by `npm pack`. Copy the resulting archive into your app and run `npm install ./kencana-web-0.1.0.tgz`. This is a local package.
+Install Kencana in your application.
+
+```sh
+npm install @kaikid/kencana
+```
 
 In a browser entry file processed by a bundler such as Vite, load the CSS once and register the elements before mounting your application.
 
 ```js
-import '@kencana/web/css'
-import { defineKencana } from '@kencana/web'
+import '@kaikid/kencana/css'
+import { defineKencana } from '@kaikid/kencana'
 
 defineKencana()
 ```
@@ -49,7 +53,7 @@ form.addEventListener('submit', (event) => {
 })
 ```
 
-Without a bundler, serve the contents of `node_modules/@kencana/web/dist/` under a public path such as `/kencana/`. Link `/kencana/kencana.css` and use `import { defineKencana } from '/kencana/index.js'` in a module script. Keep the sibling JavaScript files together. Always use closing tags for custom elements in HTML.
+Without a bundler, serve the contents of `node_modules/@kaikid/kencana/dist/` under a public path such as `/kencana/`. Link `/kencana/kencana.css` and use `import { defineKencana } from '/kencana/index.js'` in a module script. Keep the sibling JavaScript files together. Always use closing tags for custom elements in HTML.
 
 ## Choose a control
 
@@ -70,12 +74,12 @@ These examples use the browser entry above. Import the CSS once. Register before
 
 ### React 19
 
-For TypeScript, import the same registration function from `@kencana/web/react` to enable React JSX declarations. The runtime is the same. The app provides React and its types.
+For TypeScript, import the same registration function from `@kaikid/kencana/react` to enable React JSX declarations. The runtime is the same. The app provides React and its types.
 
 ```tsx
 import { useState } from 'react'
-import { defineKencana } from '@kencana/web/react'
-import '@kencana/web/css'
+import { defineKencana } from '@kaikid/kencana/react'
+import '@kaikid/kencana/css'
 
 defineKencana()
 
@@ -182,8 +186,8 @@ Set `sortable: true` on each sortable column. Selecting the same heading cycles 
 
 ## Styles, tokens and server rendering
 
-- `@kencana/web/css` supplies the themes, component styles and embedded fonts. Choose `@kencana/web/css/index.css` if the app provides fonts, or `@kencana/web/css/tokens.css` for CSS variables alone. Use `data-kc-theme="nila" data-kc-mode="purnama"` on one element to theme your own markup without registering anything.
-- Import `palettes`, `themeNames`, `collections` and `foundations` from `@kencana/web/tokens`. Read SVG paths from `@kencana/web/icons` or the mark from `@kencana/web/brand/mark.svg`. Source JSON is available under `@kencana/web/tokens/*.json`.
+- `@kaikid/kencana/css` supplies the themes, component styles and embedded fonts. Choose `@kaikid/kencana/css/index.css` if the app provides fonts, or `@kaikid/kencana/css/tokens.css` for CSS variables alone. Use `data-kc-theme="nila" data-kc-mode="purnama"` on one element to theme your own markup without registering anything.
+- Import `palettes`, `themeNames`, `collections` and `foundations` from `@kaikid/kencana/tokens`. Read SVG paths from `@kaikid/kencana/icons`. Source JSON is available under `@kaikid/kencana/tokens/*.json`.
 - The JavaScript entries support ES modules and CommonJS. In TypeScript, use `KencanaElements['kc-select']` for a reference or `document.createElement('kc-select')` for automatic typing.
 - Importing the modules on a Node server is safe. Calling `defineKencana()` there does nothing. A server can emit the host tags and their children. The shadow DOM, native controls and interactions appear when the browser registers the elements. Initialize object properties in the client. Test hydration in your framework before relying on it.
 - Use a browser with custom elements, shadow DOM, `ElementInternals` for forms and native modal dialogs. These components target browser applications. See the [third-party notices](../THIRD-PARTY-NOTICES.md) for font licenses.

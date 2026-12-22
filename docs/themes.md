@@ -14,7 +14,7 @@ Select **Bendang** and choose **View Bendang scene** to see its inspiration in m
 
 Pause or play the illustration with the round button beside it. A pause carries over when you change themes. With reduced motion enabled, each scene opens as a still illustration.
 
-[![Selat in Purnama with the four illustrated Nusantara palettes](images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
+[![Selat in Purnama with the four illustrated Nusantara palettes](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
 
 In Storybook, use **Collection**, **Theme** and **Mode** on any story. The **Theme** menu lists every palette with its collection so you can jump between groups. Open [Foundations → Themes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--theme) to browse, or [Compare modes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--modes&globals=theme:bendang) to see one theme in both modes.
 
@@ -98,7 +98,7 @@ Every theme keeps the same type, scale, spacing and component shapes. Success, w
 
 The title pairs **Kencana** with **کنچان**, the [Jawi spelling recorded by Dewan Bahasa dan Pustaka](https://prpm.dbp.gov.my/Cari1?d=243192&keyword=kencana). In Rumi, the fine strokes and curved ends of the lowercase letters echo the wings of the wau bulan. In Jawi, the dots beneath چ repeat the diamond shape in the woven border.
 
-[![Editable Rumi and Jawi title samples with the heading, body and code styles](images/typography-purnama.webp)](https://wafiuddin.github.io/kencana/?mode=purnama#typography)
+[![Editable Rumi and Jawi title samples with the heading, body and code styles](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/typography-purnama.webp)](https://wafiuddin.github.io/kencana/?mode=purnama#typography)
 
 The [interactive samples](https://wafiuddin.github.io/kencana/#typography) let you type in each script independently. Switch themes or modes to check the contrast. Choose **Reset samples** to return both fields to Kencana.
 
@@ -116,11 +116,11 @@ Use `.kc-title` for a short title. In mixed text, isolate Jawi with `<bdi>` and 
 <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
 ```
 
-The full CSS entry `@kencana/web/css` embeds all four typefaces. Import `@kencana/web/css/index.css` if your app supplies its own fonts or `@kencana/web/css/tokens.css` for custom properties alone.
+The full CSS entry `@kaikid/kencana/css` embeds all four typefaces. Import `@kaikid/kencana/css/index.css` if your app supplies its own fonts or `@kaikid/kencana/css/tokens.css` for custom properties alone.
 
 ## Use a theme in HTML
 
-Load `@kencana/web/css` and call `defineKencana()` in your [browser entry file](usage.md#start-with-html). Set `theme` to a palette such as `nila` and `mode` to `suria` or `purnama`.
+Load `@kaikid/kencana/css` and call `defineKencana()` in your [browser entry file](usage.md#start-with-html). Set `theme` to a palette such as `nila` and `mode` to `suria` or `purnama`.
 
 ```html
 <kc-theme id="workshop" theme="nila" mode="purnama">
@@ -151,7 +151,7 @@ import {
   collectionNames,
   themeCollections,
   type CollectionName,
-} from '@kencana/web/tokens'
+} from '@kaikid/kencana/tokens'
 
 const groups = collectionNames.map((name) => ({ name, themes: collections[name] }))
 const current: CollectionName = themeCollections.mahsuri // 'pesisir'
@@ -175,7 +175,7 @@ A nested `kc-theme` inherits whichever choice you omit. Here the navigation uses
 ## Read tokens in any framework
 
 ```ts
-import { palettes, type ThemeName, type Mode } from '@kencana/web/tokens'
+import { palettes, type ThemeName, type Mode } from '@kaikid/kencana/tokens'
 
 function brandColor(theme: ThemeName, mode: Mode) {
   return palettes[theme][mode].brand

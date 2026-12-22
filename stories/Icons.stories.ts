@@ -18,7 +18,7 @@ const meta = {
       source: { code: webExamples.icon, language: 'html' },
       description: {
         component:
-          'After registering `@kencana/web`, use `<kc-icon name="lock" label="Private"></kc-icon>`. Icons are decorative by default. Use a label for a standalone icon. For an icon button, give the button its accessible name and leave the icon decorative.',
+          'After registering `@kaikid/kencana`, use `<kc-icon name="lock" label="Private"></kc-icon>`. Icons are decorative by default. Use a label for a standalone icon. For an icon button, give the button its accessible name and leave the icon decorative.',
       },
     },
   },

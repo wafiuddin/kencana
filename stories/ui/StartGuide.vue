@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Mode, ThemeName } from '../../composables/generated/tokens'
-import { version } from '../../package.json'
+import { name as packageName } from '../../package.json'
 import CodeBlock from './CodeBlock.vue'
 
 const props = defineProps<{ theme: ThemeName; mode: Mode }>()
-const archive = `kencana-web-${version}.tgz`
-const register = `import '@kencana/web/css'
-import { defineKencana } from '@kencana/web'
+const register = `import '${packageName}/css'
+import { defineKencana } from '${packageName}'
 
 defineKencana()`
 const sample = computed(
@@ -20,25 +19,19 @@ const sample = computed(
   <section class="start">
     <h1 class="kc-title">Get started</h1>
     <p>
-      Use <code>@kencana/web</code> in plain HTML or a framework that supports custom elements.
-      The components run in the browser without a framework dependency.
+      Use <code>{{ packageName }}</code> in plain HTML or a framework that supports custom
+      elements. The components run in the browser without a framework dependency.
     </p>
-    <h2>1. Build the package</h2>
-    <p>Run these commands in the Kencana project folder using Node 24.</p>
-    <CodeBlock :code="'npm ci\nnpm pack'" />
-    <h2>2. Install in your app</h2>
-    <p>
-      Copy <code>{{ archive }}</code> into your app folder and install it there.
-    </p>
-    <CodeBlock :code="'npm install ./' + archive" />
-    <h2>3. Register the elements</h2>
+    <h2>1. Install in your app</h2>
+    <CodeBlock :code="'npm install ' + packageName" />
+    <h2>2. Register the elements</h2>
     <p>
       Import the stylesheet and call <code>defineKencana()</code> once in your browser entry file
       before mounting your app. If the server sends HTML, the elements become interactive when
       this script runs in the browser.
     </p>
     <CodeBlock :code="register" />
-    <h2>4. Add your first component</h2>
+    <h2>3. Add your first component</h2>
     <p>
       Choose a theme for the whole page or a single section. Try another palette or switch between
       Suria (light) and Purnama (dark) to update this example.

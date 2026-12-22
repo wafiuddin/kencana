@@ -1,8 +1,20 @@
 {
-  "name": "@kencana/web",
+  "name": "@kaikid/kencana",
   "version": "0.1.0",
   "description": "Kencana design system for the web. Custom elements, Malaysian motifs, themes and design tokens.",
-  "license": "UNLICENSED",
+  "homepage": "https://wafiuddin.github.io/kencana/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wafiuddin/kencana.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wafiuddin/kencana/issues"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "keywords": [
     "design-system",
@@ -43,13 +55,11 @@
     "./css": "./dist/kencana.css",
     "./css/*.css": "./assets/css/*.css",
     "./tokens/*.json": "./design-tokens/*.json",
-    "./brand/mark.svg": "./assets/brand/mark.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "integrations/react.d.ts",
-    "assets/brand/mark.svg",
     "assets/css",
     "design-tokens",
     "docs",

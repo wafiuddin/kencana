@@ -1,4 +1,4 @@
-// The runtime entry is identical to @kencana/web. Only this subpath opts in to JSX.
+// The runtime entry is identical to @kaikid/kencana. Only this subpath opts in to JSX.
 import type { HTMLAttributes, RefAttributes } from 'react'
 import type {
   ButtonVariant,

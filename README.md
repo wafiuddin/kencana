@@ -4,9 +4,34 @@ Kencana is a design system for the web inspired by Malaysian textiles and the wa
 
 [Get started](#install-in-a-web-application) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Roadmap](ROADMAP.md)
 
-In the [Bunga Emas logo](assets/brand/mark.svg), four open petals alternate with four gold leaves around a diamond. The openings echo the cutouts of a carved screen. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
+In the [Bunga Emas logo](https://github.com/wafiuddin/kencana/blob/main/assets/brand/mark.svg), four open petals alternate with four gold leaves around a diamond. The openings echo the cutouts of a carved screen. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
 
-[![Kencana playground in Suria with a wau bulan flying above a riverside village](docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
+[![Kencana playground in Suria with a wau bulan flying above a riverside village](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
+
+## Install in a web application
+
+Install [`@kaikid/kencana`](https://www.npmjs.com/package/@kaikid/kencana) in your app. It has no runtime dependencies or framework peers.
+
+```sh
+npm install @kaikid/kencana
+```
+
+In your browser entry file, load the CSS and register the elements before mounting the app.
+
+```js
+import '@kaikid/kencana/css'
+import { defineKencana } from '@kaikid/kencana'
+
+defineKencana()
+```
+
+```html
+<kc-theme theme="zamrud" mode="suria">
+  <kc-button icon="wau">Launch</kc-button>
+</kc-theme>
+```
+
+A Node server can import the modules and send the tags as HTML. The browser creates the controls when you register them. For React JSX types, Angular templates, Svelte events, forms and slots, see the [usage guide](docs/usage.md).
 
 ## Explore the project
 
@@ -46,45 +71,13 @@ Kencana starts with **Zamrud** in **Suria** (light). Choose a collection in the 
 
 The [theme guide](docs/themes.md) explains the inspiration and brand colors for each palette. Collections help you browse. Set the two choices independently, for example `<kc-theme theme="selat" mode="purnama">`.
 
-[![Nusantara in Purnama, with Selat, Cengkih, Gambir and Nyonya](docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
+[![Nusantara in Purnama, with Selat, Cengkih, Gambir and Nyonya](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
 
 ## Storybook
 
 Run `npm run storybook` for [Storybook](http://localhost:6006). Use the toolbar to change a collection, theme or mode. The Docs pages include Web Component examples. The [button matrix](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=mode:purnama) compares sizes, disabled states and loading states across four variants.
 
-[![Storybook in Purnama showing primary, secondary, ghost and danger buttons](docs/images/storybook-buttons-purnama.webp)](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=mode:purnama)
-
-## Install in a web application
-
-Kencana ships one package, `@kencana/web`. It has no runtime dependencies or framework peers. In the repository root, build a local archive with Node 24.
-
-```sh
-npm ci
-npm pack
-```
-
-Copy `kencana-web-0.1.0.tgz` to your app and install it there.
-
-```sh
-npm install ./kencana-web-0.1.0.tgz
-```
-
-In your browser entry file, load the CSS and register the elements before mounting the app.
-
-```js
-import '@kencana/web/css'
-import { defineKencana } from '@kencana/web'
-
-defineKencana()
-```
-
-```html
-<kc-theme theme="zamrud" mode="suria">
-  <kc-button icon="wau">Launch</kc-button>
-</kc-theme>
-```
-
-A Node server can import the modules and send the tags as HTML. The browser creates the controls when you register them. For React JSX types, Angular templates, Svelte events, forms and slots, see the [usage guide](docs/usage.md).
+[![Storybook in Purnama showing primary, secondary, ghost and danger buttons](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/storybook-buttons-purnama.webp)](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=mode:purnama)
 
 ## Components
 
@@ -98,12 +91,14 @@ A Node server can import the modules and send the tags as HTML. The browser crea
 | Widgets    | `kc-data-table`, `kc-pagination`                                                          |
 | Theme      | `kc-theme`                                                                                |
 
-Import `@kencana/web/tokens` for palette and foundation data and `@kencana/web/icons` for SVG paths. Use `@kencana/web/css` for all styles and fonts, `@kencana/web/css/index.css` when providing your own fonts, or `@kencana/web/css/tokens.css` for variables alone. The Bunga Emas mark is available at `@kencana/web/brand/mark.svg`.
+Import `@kaikid/kencana/tokens` for palette and foundation data and `@kaikid/kencana/icons` for SVG paths. Use `@kaikid/kencana/css` for all styles and fonts, `@kaikid/kencana/css/index.css` when providing your own fonts, or `@kaikid/kencana/css/tokens.css` for variables alone.
 
 ## Development
 
 Vue powers the playground and Storybook previews internally. The [maintenance guide](docs/maintenance.md) explains how to update a component, regenerate tokens and verify the installed package.
 
-## Ownership
+## License
 
-The project is set to `UNLICENSED`. GitHub Pages deploys the demos. The npm archive is built locally. Font licenses appear in [third-party notices](THIRD-PARTY-NOTICES.md).
+Kencana’s original code, documentation and artwork use the [MIT License](LICENSE). You can use them in commercial projects. Keep the copyright and license notice with copies or substantial portions.
+
+The **Bunga Emas logo** is reserved, including where it appears in the wordmark and screenshots. Reusing the logo requires separate permission from wafiuddin. The npm package excludes the logo files. The bundled fonts retain their [own licenses](THIRD-PARTY-NOTICES.md).
