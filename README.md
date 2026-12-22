@@ -4,6 +4,10 @@ Kencana is a Vue 3 design system inspired by Malaysian textiles and the wau bula
 
 ## Explore the project
 
+Try the [live playground](https://wafiuddin.github.io/kencana/) or browse
+[Storybook](https://wafiuddin.github.io/kencana/storybook/). Both sites update after each successful
+[GitHub Pages deployment](https://github.com/wafiuddin/kencana/actions/workflows/pages.yml) from `main`.
+
 Use Node 24 and npm. From the project folder, run the following commands to open the Nuxt playground.
 
 ```sh
@@ -63,4 +67,4 @@ For a form, widget and accessibility examples, see the [usage guide](docs/usage.
 
 ## Ownership
 
-The project is set to `UNLICENSED`. No release registry, repository host or automated publication is configured in the project. Font licenses appear in [third-party notices](THIRD-PARTY-NOTICES.md).
+The project is set to `UNLICENSED`. GitHub Pages publishes the playground and Storybook only. The npm package has no automated release workflow. Font licenses appear in [third-party notices](THIRD-PARTY-NOTICES.md).
