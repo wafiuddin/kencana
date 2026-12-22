@@ -1,6 +1,6 @@
 # Kencana
 
-Kencana is a Vue 3 design system inspired by Malaysian textiles and the wau bulan. A floral mark, woven borders and hand-drawn line icons give the interface its character. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
+Kencana is a Vue 3 design system inspired by Malaysian textiles and the wau bulan. In the [Bunga Emas logo](assets/brand/mark.svg), four open petals alternate with four gold leaves around a diamond. The openings echo the cutouts of a carved screen. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
 
 [![Kencana playground in Suria with a wau bulan illustration, color palette, typography and icons](docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
 

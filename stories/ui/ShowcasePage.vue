@@ -12,7 +12,7 @@ import {
   type ThemeName,
 } from '../../index'
 import { version } from '../../package.json'
-import mark from '../../assets/brand/mark.svg'
+import bungaEmas from '../../assets/brand/mark.svg?raw'
 import flight from '../../assets/brand/flight.svg'
 import ComponentLab from './ComponentLab.vue'
 import StartGuide from './StartGuide.vue'
@@ -45,6 +45,14 @@ const items = {
 type Page = keyof typeof items
 const page = ref<Page>('overview')
 const { theme, mode, toggle } = useTheme(props.theme ?? 'zamrud', props.mode)
+const mark = computed(() => {
+  const palette = palettes[theme.value][mode.value]
+  // Keep the original gold in Zamrud Suria. Other light palettes use their deeper accent.
+  const lightGold = theme.value === 'zamrud' ? '#bd862e' : palette['gold-ink']
+  const gold = mode.value === 'purnama' ? palette.gold : lightGold
+  const svg = bungaEmas.replace('#075449', palette.brand).replace('#bd862e', gold)
+  return 'data:image/svg+xml,' + encodeURIComponent(svg)
+})
 const collection = ref<CollectionFilter>(props.collection ?? 'all')
 const groups = computed(() => (collection.value === 'all' ? collectionNames : [collection.value]))
 const selectedCollection = computed({ get: () => collection.value, set: selectCollection })

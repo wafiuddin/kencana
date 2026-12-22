@@ -12,7 +12,7 @@ Start with the [README](../README.md) for setup, [usage guide](usage.md) for con
 
 ## 1. Preserve the Malaysian identity
 
-The wau bulan illustration, its crescent tail, the floral mark and the songket-inspired border give Kencana a recognizable silhouette. The default Zamrud theme pairs a deep green ground with ivory, warm gold and terracotta. Cormorant Upright sets the Rumi title through `--kc-title`. Noto Naskh Arabic sets Jawi through `--kc-jawi`. Keep Jawi spacing natural and isolate right-to-left runs. Cormorant Garamond sets smaller headings. DM Sans carries labels, instructions and longer passages.
+The wau bulan illustration, its crescent tail, the Bunga Emas logo and the songket-inspired border give Kencana a recognizable silhouette. The default Zamrud theme pairs a deep green ground with ivory, warm gold and terracotta. Cormorant Upright sets the Rumi title through `--kc-title`. Noto Naskh Arabic sets Jawi through `--kc-jawi`. Keep Jawi spacing natural and isolate right-to-left runs. Cormorant Garamond sets smaller headings. DM Sans carries labels, instructions and longer passages.
 
 - Keep decorative detail in brand artwork and generous spaces. Leave room for short labels, focus rings, validation text and touch targets in dense controls.
 - Select colors by purpose. Use `--kc-gold-ink` for small accent text on a suitable surface. The decorative gold token has a different job. Check text against the actual background in both modes.
@@ -236,7 +236,7 @@ The runtime peer is Vue `^3.5.0`. The root export contains components, public ty
 | `kencana-vue/css/tokens.css`                            | CSS variables for a custom surface                                    |
 | `kencana-vue/tokens`                                    | Resolved foundation and palette values without a Vue import           |
 | `kencana-vue/tokens/{themes,palettes,foundations}.json` | Source JSON for tooling                                               |
-| `kencana-vue/brand/mark.svg`                            | Public floral mark                                                    |
+| `kencana-vue/brand/mark.svg`                            | Bunga Emas logo                                                       |
 
 Import styles once in the app entry or put `'kencana-vue/css'` in the Nuxt `css` array. Use explicit component imports. A minimal Vue consumer can keep the selected palette and dialog state together.
 

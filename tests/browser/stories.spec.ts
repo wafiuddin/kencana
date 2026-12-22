@@ -46,6 +46,15 @@ for (const mode of ['suria', 'purnama']) {
       return rumi.right <= jawi.left && rumi.bottom > jawi.top && jawi.bottom > rumi.top
     })
     expect(aligned).toBe(true)
+    const logo = app.getByRole('button', { name: 'Kencana', exact: true }).locator('img')
+    const readLogo = () =>
+      logo.evaluate(async (img: HTMLImageElement) => {
+        await img.decode()
+        return img.currentSrc
+      })
+    const initialLogo = await readLogo()
+    const footerLogo = app.locator('footer img')
+    await expect(footerLogo).toHaveJSProperty('src', initialLogo)
     await expect(page.locator('.wau')).toHaveJSProperty('complete', true)
     expect(
       (await new AxeBuilder({ page }).include('.showcase').analyze()).violations.map((v) => v.id),
@@ -60,6 +69,9 @@ for (const mode of ['suria', 'purnama']) {
     await expect(page.getByRole('button', { name: /Copy .* icon markup/ })).toHaveCount(1)
     await page.getByRole('button', { name: /Switch to/ }).click()
     await expect(app).toHaveAttribute('data-kc-mode', mode === 'suria' ? 'purnama' : 'suria')
+    const switchedLogo = await readLogo()
+    expect(switchedLogo).not.toBe(initialLogo)
+    await expect(footerLogo).toHaveJSProperty('src', switchedLogo)
   })
   test('illustrated theme gallery · ' + mode, async ({ page }) => {
     await visit(page, 'design-system-foundations--theme', mode)
@@ -133,7 +145,9 @@ test('table sorts numeric values and labels the order', async ({ page }) => {
 })
 test('manager and playground share independent theme and mode controls', async ({ page }) => {
   await page.goto('/?path=/story/overview-welcome--explore')
-  await expect(page.locator('img[src*="wordmark.svg"]').first()).toBeVisible()
+  const wordmark = page.locator('img[src*="wordmark.svg"]').first()
+  await expect(wordmark).toBeVisible()
+  await wordmark.evaluate((img: HTMLImageElement) => img.decode())
   const preview = page.frameLocator('#storybook-preview-iframe')
   await expect(preview.getByRole('heading', { name: 'Kencana' })).toBeVisible()
   await page.getByRole('button', { name: 'Theme Zamrud' }).click()

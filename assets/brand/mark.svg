@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<g fill="#bd862e">
- <path id="petal" d="M32 0Q45 14 32 26Q19 14 32 0Z"/>
- <use href="#petal" transform="rotate(45 32 32)"/>
- <use href="#petal" transform="rotate(90 32 32)"/>
- <use href="#petal" transform="rotate(135 32 32)"/>
- <use href="#petal" transform="rotate(180 32 32)"/>
- <use href="#petal" transform="rotate(225 32 32)"/>
- <use href="#petal" transform="rotate(270 32 32)"/>
- <use href="#petal" transform="rotate(315 32 32)"/>
- <path d="M32 26 38 32 32 38 26 32Z"/>
-</g></svg>
+<title>Kencana · Bunga Emas</title>
+<g transform="scale(.64)" fill="#075449">
+  <g id="petals">
+    <path fill-rule="evenodd" d="M50 1C35 13 35 24 50 36C65 24 65 13 50 1ZM50 12Q44 20 50 27Q56 20 50 12Z"/>
+    <path fill="#bd862e" d="M14 14Q38 14 40 40Q14 38 14 14Z"/>
+  </g>
+  <use href="#petals" transform="rotate(90 50 50)"/>
+  <use href="#petals" transform="rotate(180 50 50)"/>
+  <use href="#petals" transform="rotate(270 50 50)"/>
+  <path d="M50 40L60 50L50 60L40 50Z"/>
+</g>
+</svg>
