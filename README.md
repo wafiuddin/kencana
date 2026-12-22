@@ -17,7 +17,15 @@ npm ci
 npm run dev
 ```
 
-Visit [the playground](http://localhost:3000). Use the Siang and Malam switch to compare daytime and nighttime palettes. Select a color to copy its CSS variable, or an icon to copy its Vue markup.
+Visit [the local playground](http://localhost:3000). Open **Themes** to choose a palette, **Foundations** to copy a CSS variable or **Icons** to copy Vue markup.
+
+## Ten themes, two modes
+
+Kencana starts with **Zamrud** in **Siang** (light). Every theme also has a **Malam** (dark) mode. The theme selector changes the colors across the playground. The mode switch keeps your chosen palette.
+
+Explore **Zamrud**, **Samudera**, **Delima**, **Nila**, **Padi**, **Tanah**, **Orkid**, **Kenanga**, **Timah** and **Bakau** in the [illustrated gallery](https://wafiuddin.github.io/kencana/#themes). The [theme guide](docs/themes.md) explains how songket, coastal waters, batik, pottery and other inspirations shaped each palette. It also shows how to switch themes in Vue.
+
+## Storybook
 
 Run `npm run storybook` for [Storybook](http://localhost:6006). It includes live controls, examples and component documentation. The [button matrix](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=theme:malam) compares sizes, disabled states and loading states across four variants.
 
@@ -38,20 +46,20 @@ Vue 3.5 is the only runtime peer. Import the CSS once in your app entry point. T
 import { KcButton, KcIcon, KcTheme, useTheme } from 'kencana-vue'
 import 'kencana-vue/css'
 
-const { theme, toggle } = useTheme('siang')
+const { theme, mode, toggle } = useTheme('zamrud', 'siang')
 </script>
 
 <template>
-  <KcTheme :theme="theme">
+  <KcTheme :theme="theme" :mode="mode">
     <KcIcon name="wau" label="Wau bulan" :size="48" />
-    <KcButton :icon="theme === 'siang' ? 'moon' : 'sun'" @click="toggle">
-      {{ theme === 'siang' ? 'Switch to Malam' : 'Switch to Siang' }}
+    <KcButton :icon="mode === 'siang' ? 'moon' : 'sun'" @click="toggle">
+      {{ mode === 'siang' ? 'Switch to Malam' : 'Switch to Siang' }}
     </KcButton>
   </KcTheme>
 </template>
 ```
 
-In Nuxt, set `css: ['kencana-vue/css']` in `nuxt.config.ts` and import the components explicitly. The composable keeps state local to its caller, so each server render and each nested section can have its own theme. For a page-wide palette, set `data-kc-theme="malam"` or `data-kc-theme="siang"` on the root element. Siang is the default.
+In Nuxt, set `css: ['kencana-vue/css']` in `nuxt.config.ts` and import the components explicitly. The composable keeps state local to its caller, so each server render and each nested section can have its own theme. For a page-wide palette, set both attributes on the root element, such as `data-kc-theme="samudera" data-kc-mode="malam"`. [Existing Siang and Malam projects](docs/themes.md#existing-siang-and-malam-projects) keep their original colors.
 
 ## Public surface
 
@@ -63,7 +71,7 @@ In Nuxt, set `css: ['kencana-vue/css']` in `nuxt.config.ts` and import the compo
 | Navigation     | `KcAccordion`, `KcTabs`                                                           |
 | Feedback       | `KcAlert`, `KcDialog`, `KcProgress`, `KcSpinner`                                  |
 | Widgets        | `KcDataTable`, `KcPagination`                                                     |
-| Theme and data | `KcTheme`, `useTheme`, `themes`, `foundations`, `icons`                           |
+| Theme and data | `KcTheme`, `useTheme`, `themeNames`, `palettes`, `themes`, `foundations`, `icons` |
 
 The root entry ships ES modules, CommonJS and TypeScript declarations. Use `kencana-vue/tokens` for values without Vue. `kencana-vue/css` includes the complete styles and fonts. `kencana-vue/css/index.css` includes styles with system font fallbacks. `kencana-vue/css/tokens.css` exposes the custom properties alone. Brand artwork is available at `kencana-vue/brand/mark.svg`.
 

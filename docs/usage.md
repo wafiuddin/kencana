@@ -1,5 +1,9 @@
 # Using Kencana
 
+## Choose a theme
+
+Start with Zamrud in Siang (light) or choose another palette and mode with `<KcTheme theme="nila" mode="malam">`. All components inside the wrapper follow its colors. The [theme guide](themes.md) covers all ten inspirations, the mode switch, nested sections and token access.
+
 ## Choose a control
 
 Use a button to run an action and an icon button for a compact action with a clear accessible label. A checkbox records an independent choice. A switch changes a setting immediately. For one choice from a short list, use a radio group. A select accommodates a longer list in a small space.

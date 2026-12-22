@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs'
 const entries: Record<string, { id: string; type: string }> = JSON.parse(
   readFileSync('storybook-static/index.json', 'utf8'),
 ).entries
-async function visit(page: Page, id: string, theme = 'siang') {
-  await page.goto('/iframe.html?id=' + id + '&viewMode=story&globals=theme:' + theme)
+async function visit(page: Page, id: string, mode = 'siang') {
+  await page.goto('/iframe.html?id=' + id + '&viewMode=story&globals=theme:' + mode)
   await expect(page.locator('#storybook-root .kc-story').first()).toBeVisible()
   await expect(page.locator('.sb-errordisplay')).not.toBeVisible()
 }
@@ -24,11 +24,12 @@ for (const entry of Object.values(entries).filter((e) => e.type === 'story')) {
   })
 }
 
-for (const theme of ['siang', 'malam']) {
-  test('overview, gallery and controls · ' + theme, async ({ page }) => {
-    await visit(page, 'overview-welcome--explore', theme)
+for (const mode of ['siang', 'malam']) {
+  test('overview, gallery and controls · ' + mode, async ({ page }) => {
+    await visit(page, 'overview-welcome--explore', mode)
     const app = page.locator('.showcase')
-    await expect(app).toHaveAttribute('data-kc-theme', theme)
+    await expect(app).toHaveAttribute('data-kc-theme', 'zamrud')
+    await expect(app).toHaveAttribute('data-kc-mode', mode)
     await expect(page.locator('.wau')).toHaveJSProperty('complete', true)
     expect(
       (await new AxeBuilder({ page }).include('.showcase').analyze()).violations.map((v) => v.id),
@@ -42,7 +43,21 @@ for (const theme of ['siang', 'malam']) {
     await page.getByLabel('Find an icon').fill('wau')
     await expect(page.getByRole('button', { name: /Copy .* icon markup/ })).toHaveCount(1)
     await page.getByRole('button', { name: /Switch to/ }).click()
-    await expect(app).toHaveAttribute('data-kc-theme', theme === 'siang' ? 'malam' : 'siang')
+    await expect(app).toHaveAttribute('data-kc-mode', mode === 'siang' ? 'malam' : 'siang')
+  })
+  test('illustrated theme gallery · ' + mode, async ({ page }) => {
+    await visit(page, 'design-system-foundations--theme', mode)
+    const gallery = page.getByRole('radiogroup', { name: 'Choose a theme' })
+    await expect(gallery.getByRole('radio')).toHaveCount(10)
+    await expect(gallery.getByRole('radio', { name: 'Nila' })).toHaveAccessibleDescription(
+      /batik/,
+    )
+    await expect(gallery.locator('[data-kc-mode="' + mode + '"] .art svg')).toHaveCount(10)
+    expect(
+      (await new AxeBuilder({ page }).include('.theme-gallery').analyze()).violations.map(
+        (v) => v.id,
+      ),
+    ).toEqual([])
   })
 }
 test('keyboard navigation and native dialog', async ({ page }) => {
@@ -68,9 +83,27 @@ test('table sorts numeric values and labels the order', async ({ page }) => {
     page.getByRole('table', { name: 'Launch sites' }).locator('tbody tr').first(),
   ).toContainText('North Pier')
 })
-test('branded manager opens a live overview', async ({ page }) => {
+test('manager and playground share independent theme and mode controls', async ({ page }) => {
   await page.goto('/?path=/story/overview-welcome--explore')
   await expect(page.locator('img[src*="wordmark.svg"]').first()).toBeVisible()
   const preview = page.frameLocator('#storybook-preview-iframe')
   await expect(preview.getByRole('heading', { name: 'Kencana' })).toBeVisible()
+  await page.getByRole('button', { name: 'Theme Zamrud' }).click()
+  await page.getByText('Nila', { exact: true }).click()
+  await page.getByRole('button', { name: 'Mode Siang' }).click()
+  await page.getByText('Malam', { exact: true }).click()
+  const picker = preview.getByRole('combobox', { name: 'Theme' })
+  await expect(picker).toHaveValue('nila')
+  await expect(preview.locator('.showcase')).toHaveAttribute('data-kc-mode', 'malam')
+  await picker.selectOption('samudera')
+  await expect(page.getByRole('button', { name: 'Theme Samudera' })).toBeVisible()
+  await preview.getByRole('button', { name: 'Themes', exact: true }).click()
+  await expect(preview.getByRole('radio', { name: 'Samudera' })).toBeChecked()
+  await preview.getByRole('radio', { name: 'Padi' }).check()
+  await expect(preview.locator('.theme-gallery pre')).toContainText('theme="padi" mode="malam"')
+  await preview.getByRole('button', { name: 'Switch to Siang' }).click()
+  await expect(page.getByRole('button', { name: 'Mode Siang' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Theme Padi' })).toBeVisible()
+  await expect(preview.locator('body')).toHaveAttribute('data-kc-theme', 'padi')
+  await expect(preview.locator('.theme-gallery pre')).toContainText('theme="padi" mode="siang"')
 })

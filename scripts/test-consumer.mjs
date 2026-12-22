@@ -48,11 +48,14 @@ function checkModules() {
     import { h } from 'vue'
     import { renderToString } from 'vue/server-renderer'
     import * as esm from 'kencana-vue'
-    import { themes } from 'kencana-vue/tokens'
+    import { palettes, themeNames, themes } from 'kencana-vue/tokens'
     const require = createRequire(import.meta.url)
     const cjs = require('kencana-vue')
     assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort())
     assert.deepEqual(require('kencana-vue/tokens').themes, themes)
+    assert.deepEqual(require('kencana-vue/tokens').palettes, palettes)
+    assert.deepEqual(esm.themeNames, themeNames)
+    assert.deepEqual(esm.palettes, palettes)
     const props = ${JSON.stringify(selectProps)}
     const renderForm = (kit) => renderToString(h('form', [h(kit.KcSelect, props)]))
     const form = await renderForm(esm)
@@ -114,16 +117,26 @@ function buildApp() {
     `
     <script setup lang="ts">
     import { ref } from 'vue'
-    import { KcButton, KcDialog, KcTheme, type IconName } from 'kencana-vue'
-    import { themes, type Theme } from 'kencana-vue/tokens'
-    const theme: Theme = 'malam'
+    import { KcButton, KcDialog, KcTheme, useTheme, type IconName } from 'kencana-vue'
+    import { themes, themeNames, type Theme, type Mode, type ThemeName } from 'kencana-vue/tokens'
+    const legacy: Theme = 'malam'
+    const start: ThemeName = 'samudera'
+    const initialMode: Mode = 'siang'
+    const { theme, mode, tokens, toggle } = useTheme(start, initialMode)
     const icon: IconName = 'wau'
     const open = ref(false)
     </script>
     <template>
-      <KcTheme :theme="theme"><output>{{ themes[theme].brand }}</output>
+      <KcTheme :theme="legacy"><output>{{ themes[legacy].brand }}</output>
         <KcButton :icon="icon" @click="open = true">View route</KcButton>
         <KcDialog v-model="open" title="Route">Teluk Bahang</KcDialog>
+        <KcTheme :theme="theme" :mode="mode">
+          <select v-model="theme" aria-label="Theme">
+            <option v-for="name in themeNames" :key="name">{{ name }}</option>
+          </select>
+          <KcButton @click="toggle">Toggle mode</KcButton>
+          <output>{{ tokens.brand }}</output>
+        </KcTheme>
       </KcTheme>
     </template>
   `,
@@ -162,7 +175,7 @@ async function checkBrowser() {
     assert.equal(await submittedSite(), 'fern')
     const trigger = page.getByRole('button', { name: 'View route' })
     await expect(trigger).toHaveCSS('display', 'inline-flex')
-    const brand = await page.locator('output').textContent()
+    const brand = await page.locator('[data-kc-theme="malam"] > output').textContent()
     const token = await trigger.evaluate((el) =>
       getComputedStyle(el).getPropertyValue('--kc-brand').trim(),
     )
@@ -173,6 +186,35 @@ async function checkBrowser() {
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
     await expect(trigger).toBeFocused()
+    const picker = page.getByRole('combobox', { name: 'Theme' })
+    const toggle = page.getByRole('button', { name: 'Toggle mode' })
+    const names = await picker.locator('option').allTextContents()
+    assert.equal(names.length, 10)
+    for (const name of names) {
+      await picker.selectOption(name)
+      for (const mode of ['siang', 'malam']) {
+        const scope = page.locator('[data-kc-theme="' + name + '"][data-kc-mode="' + mode + '"]')
+        await expect(scope).toHaveCSS('color-scheme', mode === 'siang' ? 'light' : 'dark')
+        const brand = await scope.locator('output').textContent()
+        const cssBrand = await toggle.evaluate((el) =>
+          getComputedStyle(el).getPropertyValue('--kc-brand').trim(),
+        )
+        assert.equal(cssBrand, brand, name + ' in ' + mode)
+        // A fading background can leave the new text color on the previous mode's surface.
+        const firstFrame = await toggle.evaluate(async (el) => {
+          el.click()
+          await new Promise(requestAnimationFrame)
+          const style = getComputedStyle(el)
+          const expected = style.getPropertyValue('--kc-brand').trim()
+          const channels = expected
+            .slice(1)
+            .match(/../g)
+            .map((hex) => parseInt(hex, 16))
+          return { actual: style.backgroundColor, expected: 'rgb(' + channels.join(', ') + ')' }
+        })
+        assert.equal(firstFrame.actual, firstFrame.expected, name + ' switching from ' + mode)
+      }
+    }
     assert.deepEqual(errors, [])
   } finally {
     await Promise.all([browser?.close(), server.close()])
@@ -185,7 +227,7 @@ try {
   buildApp()
   await checkBrowser()
   console.log(
-    'Packed consumer passed ESM, CommonJS, SSR, strict Vue types, Vite and Chromium checks.',
+    'Packed consumer passed ESM, CommonJS, SSR, strict Vue types, Vite and Chromium checks in every theme and mode.',
   )
 } finally {
   rmSync(consumer, { recursive: true, force: true })

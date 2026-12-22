@@ -12,16 +12,16 @@ Start with the [README](../README.md) for setup, [usage guide](usage.md) for con
 
 ## 1. Preserve the Malaysian identity
 
-The wau bulan illustration, its crescent tail, the floral mark and the songket-inspired border give Kencana a recognizable silhouette. The interface pairs a deep green ground with ivory, warm gold and terracotta. Fraunces gives headings their shape. DM Sans carries labels, instructions and longer passages.
+The wau bulan illustration, its crescent tail, the floral mark and the songket-inspired border give Kencana a recognizable silhouette. The default Zamrud theme pairs a deep green ground with ivory, warm gold and terracotta. Fraunces gives headings their shape. DM Sans carries labels, instructions and longer passages.
 
 - Keep decorative detail in brand artwork and generous spaces. Leave room for short labels, focus rings, validation text and touch targets in dense controls.
-- Select colors by purpose. Use `--kc-gold-ink` for small accent text on a suitable surface. The decorative gold token has a different job. Check text against the actual background in both themes.
+- Select colors by purpose. Use `--kc-gold-ink` for small accent text on a suitable surface. The decorative gold token has a different job. Check text against the actual background in both modes.
 - Preserve the names of Malaysian motifs in search results and code. Give functional controls action names. A user should hear “Save workshop” even if the button shows a flower.
 - Keep the public identity consistent across the Nuxt app, Storybook, package and examples. Use `Kc` for components, `kc-` for CSS classes and `--kc-` for properties. Keep personal work independent of employer assets, package scopes, issue trackers, internal links and registry settings.
 
 ### Start from a symptom
 
-1. Record the affected page or story, model value, theme, viewport, input method and expected result. For a consuming app, capture its installed package version and CSS import.
+1. Record the affected page or story, model value, theme, mode, viewport, input method and expected result. For a consuming app, capture its installed package version and CSS import.
 2. Reproduce the smallest failing case. Compare the Vue component, story, Nuxt example and installed package as needed. Identify the first point where behavior changes.
 3. Read shared code and its other callers before editing. Preserve public values, event names, slot data, import paths and defaults unless a change to that contract is intentional.
 4. Add a regression case and a nearby case that must continue working. Record which surfaces you exercised and any open questions.
@@ -32,15 +32,15 @@ The wau bulan illustration, its crescent tail, the floral mark and the songket-i
 
 Paths start at the repository root. Follow the source links when an example and the current checkout disagree.
 
-| Concern                      | Start here                                                                                                                            | Check alongside it                                                                                                                             |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Public component or widget   | [Components](../components/index.ts), [widgets](../components/widget/index.ts)                                                        | [Root exports](../index.ts), [public types](../types/), [coverage inventory](../design-system-coverage.json)                                   |
-| Form labels, IDs and errors  | [Shared field frame](../components/KcFieldFrame.vue), [form contracts](../types/forms.ts)                                             | [Form styles](../assets/css/forms.css), [form tests](../tests/forms.spec.ts), native form submission                                           |
-| Theme and typography         | [Foundations](../design-tokens/foundations.json), [palettes](../design-tokens/themes.json), [theme state](../composables/useTheme.ts) | [Token generator](../scripts/tokens.mjs), [base styles](../assets/css/base.css), [contrast tests](../tests/core.spec.ts)                       |
-| Icons and identity           | [Icon paths](../utils/icons.ts), [icon renderer](../components/KcIcon.vue), [artwork](../assets/brand/)                               | [Gallery](../stories/ui/IconGallery.vue), [icon tests](../tests/icons.spec.ts), [font notices](../THIRD-PARTY-NOTICES.md)                      |
-| Interactive examples         | [Showcase](../stories/ui/ShowcasePage.vue), [component examples](../stories/ui/ComponentLab.vue)                                      | [Nuxt app](../playground/app/app.vue), [Welcome story](../stories/Welcome.stories.ts), [installation example](../stories/ui/StartGuide.vue)    |
-| Documentation and navigation | [Stories](../stories/), [preview](../.storybook/preview.ts), [manager](../.storybook/manager.ts)                                      | [Framework configuration](../.storybook/main.ts), [browser checks](../tests/browser/stories.spec.ts)                                           |
-| Distribution                 | [Package manifest](../package.json), [Vite entry](../scripts/bundle.ts), [build config](../vite.config.package.ts)                    | [Declaration config](../tsconfig.build.json), [package checks](../scripts/check-package.mjs), [consumer harness](../scripts/test-consumer.mjs) |
+| Concern                      | Start here                                                                                                                                                                      | Check alongside it                                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public component or widget   | [Components](../components/index.ts), [widgets](../components/widget/index.ts)                                                                                                  | [Root exports](../index.ts), [public types](../types/), [coverage inventory](../design-system-coverage.json)                                   |
+| Form labels, IDs and errors  | [Shared field frame](../components/KcFieldFrame.vue), [form contracts](../types/forms.ts)                                                                                       | [Form styles](../assets/css/forms.css), [form tests](../tests/forms.spec.ts), native form submission                                           |
+| Theme and typography         | [Foundations](../design-tokens/foundations.json), [Zamrud](../design-tokens/themes.json), [palettes](../design-tokens/palettes.json), [theme state](../composables/useTheme.ts) | [Token generator](../scripts/tokens.mjs), [base styles](../assets/css/base.css), [contrast tests](../tests/core.spec.ts)                       |
+| Icons and identity           | [Icon paths](../utils/icons.ts), [icon renderer](../components/KcIcon.vue), [artwork](../assets/brand/)                                                                         | [Gallery](../stories/ui/IconGallery.vue), [icon tests](../tests/icons.spec.ts), [font notices](../THIRD-PARTY-NOTICES.md)                      |
+| Interactive examples         | [Showcase](../stories/ui/ShowcasePage.vue), [component examples](../stories/ui/ComponentLab.vue)                                                                                | [Nuxt app](../playground/app/app.vue), [Welcome story](../stories/Welcome.stories.ts), [installation example](../stories/ui/StartGuide.vue)    |
+| Documentation and navigation | [Stories](../stories/), [preview](../.storybook/preview.ts), [manager](../.storybook/manager.ts)                                                                                | [Framework configuration](../.storybook/main.ts), [browser checks](../tests/browser/stories.spec.ts)                                           |
+| Distribution                 | [Package manifest](../package.json), [Vite entry](../scripts/bundle.ts), [build config](../vite.config.package.ts)                                                              | [Declaration config](../tsconfig.build.json), [package checks](../scripts/check-package.mjs), [consumer harness](../scripts/test-consumer.mjs) |
 
 ### Follow one field into a consuming application
 
@@ -54,13 +54,13 @@ Exercise a switch and a radio group as well as the text field. The switch uses a
 
 ### Theme boundaries
 
-`siang` is the root default. `malam` is the dark palette. A `KcTheme` with an explicit theme starts a local boundary. Omitting the prop inherits the surrounding values. `data-kc-theme` can also sit on the document root. The wrapper adds canvas, ink and body typography. A bare theme attribute supplies variables and color scheme.
+Zamrud in Siang is the root default. See [the theme guide](themes.md) for all ten palettes, their inspirations and their Siang and Malam modes. A nested `KcTheme` inherits any omitted choice from its nearest Vue parent. A bare wrapper inherits the surrounding CSS. Set both `data-kc-theme` and `data-kc-mode` together on a document root. Keep legacy `theme="siang"` and `theme="malam"` working as Zamrud modes.
 
-Each `useTheme(initial)` call owns a Vue ref, computed palette and toggle. It performs no automatic storage or document writes. Share one instance deliberately when two controls should stay synchronized. If an app persists a choice, keep the first client render consistent with the server and isolate state per request.
+Each `useTheme('zamrud', 'siang')` call owns separate theme and mode refs, a computed token set and a mode toggle. It performs no automatic storage or document writes. Share one instance deliberately when two controls should stay synchronized. If an app persists a choice, keep the first client render consistent with the server and isolate state per request.
 
 ### Change a token once
 
-Edit `design-tokens/themes.json` for semantic roles and `design-tokens/foundations.json` for shared scales. Give every palette the same keys. Choose a role based on the surface and foreground that will use it.
+Edit `design-tokens/themes.json` for Zamrud and shared roles, `design-tokens/palettes.json` for per-mode overrides and `design-tokens/foundations.json` for shared scales. Keep [gallery descriptions](../stories/ui/themeGuide.ts) and [artwork](../stories/ui/ThemeGallery.vue) aligned with the guide. Give every palette the same keys. Choose a role based on the surface and foreground that will use it.
 
 ```sh
 npm run tokens:generate
@@ -120,7 +120,7 @@ Use `rowKey` when IDs come from another field. A `cell-<key>` slot receives the 
 1. Search the component, shared type, CSS selectors, model events and callers. Review the nearest stories and tests before choosing a new prop or variant.
 2. Define defaults, native semantics, value types, slot data and events. Decide how controlled and omitted values behave. Test an external update after a user interaction.
 3. Put the Vue implementation in `components/` or `components/widget/`. Export through the matching index. Expose consumer-facing types through `index.ts`. Keep implementation helpers private.
-4. Add family CSS to the index when needed. Check all callers of a shared class in both palettes, including loading, disabled, focused, empty and error states where applicable.
+4. Add family CSS to the index when needed. Check all callers of a shared class in both modes, including loading, disabled, focused, empty and error states where applicable.
 5. Add an interactive story and observable tests. Update the inventory, public README list and relevant examples. Confirm any public entry and asset in an installed tarball.
 6. For a breaking change, record the previous behavior, migration and replacement example before release.
 
@@ -158,13 +158,13 @@ Run `npm run storybook` for [Storybook](http://localhost:6006) and `npm run dev`
 
 ### Choose a documentation surface
 
-| Purpose                         | Pattern                                                                                                                                                                                               |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Learn the package               | Keep installation instructions consistent across the README, [start guide](../stories/ui/StartGuide.vue) and package exports. Include real imports, state and handlers.                               |
-| Choose between related controls | Explain the decision once in a family guide. Compare hierarchy, user intent, accessibility, shared state and combinations. Link individual API examples.                                              |
-| Learn a component API           | Describe props, defaults, events, slots, value types and limitations in Docs. Give the Playground useful starting values and live controls.                                                           |
-| Review visual states            | Use [the button matrix](../stories/Button.stories.ts) as a model. Group variants, sizes and disabled or busy states. Keep comparable examples aligned in both themes and let columns stack on mobile. |
-| Try a complete flow             | Use a small working example with a parent model, validation and completion. Keep preview-only layout and example data out of the library bundle.                                                      |
+| Purpose                         | Pattern                                                                                                                                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Learn the package               | Keep installation instructions consistent across the README, [start guide](../stories/ui/StartGuide.vue) and package exports. Include real imports, state and handlers.                              |
+| Choose between related controls | Explain the decision once in a family guide. Compare hierarchy, user intent, accessibility, shared state and combinations. Link individual API examples.                                             |
+| Learn a component API           | Describe props, defaults, events, slots, value types and limitations in Docs. Give the Playground useful starting values and live controls.                                                          |
+| Review visual states            | Use [the button matrix](../stories/Button.stories.ts) as a model. Group variants, sizes and disabled or busy states. Keep comparable examples aligned in both modes and let columns stack on mobile. |
+| Try a complete flow             | Use a small working example with a parent model, validation and completion. Keep preview-only layout and example data out of the library bundle.                                                     |
 
 ### Preserve discoverability and synchronization
 
@@ -188,7 +188,7 @@ Use the Node version in [the version file](../.nvmrc) and install from the lockf
 | Tabs, accordion, dialog, pagination      | [Navigation tests](../tests/navigation.spec.ts)          | Real browser focus, Escape, disabled items and shrinking result sets                 |
 | Data tables                              | [Table tests](../tests/table.spec.ts)                    | Stable ordering, sort reset, correct row after sorting and narrow scroll region      |
 | Icons and gallery                        | [Icon tests](../tests/icons.spec.ts)                     | Search, accessible names, copy denial, smallest rendered glyphs                      |
-| Stories or examples                      | [Browser tests](../tests/browser/stories.spec.ts)        | Rebuild Storybook, review both themes and check copyable snippets in an application  |
+| Stories or examples                      | [Browser tests](../tests/browser/stories.spec.ts)        | Rebuild Storybook, review both modes and check copyable snippets in an application   |
 | Markdown or package contents             | Formatting, local links, file paths and npm script names | Check the packed file list, then compile changed public examples against the archive |
 
 ### Run checks in dependency order
@@ -206,7 +206,7 @@ npm run test:consumer
 The first command illustrates a focused run. Install Chromium once per browser revision. [Playwright configuration](../playwright.config.ts) uses port 4182 for the local static preview. Check for a port conflict before starting another run.
 
 - `npm run check` covers formatting, lint, TypeScript, Vitest, the library build and package checks. The library build checks for stale generated tokens. `npm run build` separately builds the Nuxt playground.
-- The Storybook smoke suite reads the existing static build. Rebuild before testing. It visits story entries at 390px, runs accessibility checks on the overview in both palettes and exercises selected interactions. It does not compare screenshot baselines or audit every Docs page.
+- The Storybook smoke suite reads the existing static build. Rebuild before testing. It visits story entries at 390px, runs accessibility checks on the overview and theme gallery in both modes and exercises selected interactions. It does not compare screenshot baselines or audit every Docs page.
 - The local coverage checker compares public `Kc` export names with the inventory, verifies file references and checks that stories and tests mention the component. Review the actual assertions and variants before claiming coverage.
 - Test production behavior when development and production differ. A browser running against the source checkout cannot establish what a clean installation receives.
 
@@ -228,15 +228,15 @@ The first command illustrates a focused run. Install Chromium once per browser r
 
 The runtime peer is Vue `^3.5.0`. The root export contains components, public types, icons, foundation values, themes and `useTheme`. Vue stays external to the library build. Vite emits ES modules and CommonJS. `vue-tsc` emits declarations separately.
 
-| Public import                                                              | Intended use                                                          |
-| -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `kencana-vue`                                                              | Compiled Vue API, named exports and type imports                      |
-| `kencana-vue/css`                                                          | Complete stylesheet with embedded fonts                               |
-| `kencana-vue/css/index.css`                                                | Family styles with fallback fonts when the app supplies no font faces |
-| `kencana-vue/css/tokens.css`                                               | CSS variables for a custom surface                                    |
-| `kencana-vue/tokens`                                                       | Resolved foundation and palette values without a Vue import           |
-| `kencana-vue/tokens/themes.json` and `kencana-vue/tokens/foundations.json` | Source JSON for tooling                                               |
-| `kencana-vue/brand/mark.svg`                                               | Public floral mark                                                    |
+| Public import                                           | Intended use                                                          |
+| ------------------------------------------------------- | --------------------------------------------------------------------- |
+| `kencana-vue`                                           | Compiled Vue API, named exports and type imports                      |
+| `kencana-vue/css`                                       | Complete stylesheet with embedded fonts                               |
+| `kencana-vue/css/index.css`                             | Family styles with fallback fonts when the app supplies no font faces |
+| `kencana-vue/css/tokens.css`                            | CSS variables for a custom surface                                    |
+| `kencana-vue/tokens`                                    | Resolved foundation and palette values without a Vue import           |
+| `kencana-vue/tokens/{themes,palettes,foundations}.json` | Source JSON for tooling                                               |
+| `kencana-vue/brand/mark.svg`                            | Public floral mark                                                    |
 
 Import styles once in the app entry or put `'kencana-vue/css'` in the Nuxt `css` array. Use explicit component imports. A minimal Vue consumer can keep the selected palette and dialog state together.
 
@@ -246,14 +246,14 @@ import { ref } from 'vue'
 import { KcButton, KcDialog, KcTheme, useTheme } from 'kencana-vue'
 import 'kencana-vue/css'
 
-const { theme, toggle } = useTheme('siang')
+const { theme, mode, toggle } = useTheme('zamrud', 'siang')
 const open = ref(false)
 </script>
 
 <template>
-  <KcTheme :theme="theme">
+  <KcTheme :theme="theme" :mode="mode">
     <KcButton variant="secondary" @click="toggle">
-      {{ theme === 'siang' ? 'Switch to Malam' : 'Switch to Siang' }}
+      {{ mode === 'siang' ? 'Switch to Malam' : 'Switch to Siang' }}
     </KcButton>
     <KcButton icon="wau" @click="open = true">View workshop</KcButton>
     <KcDialog v-model="open" title="Wau making">
@@ -278,7 +278,7 @@ npm pack
 
 The dry run uses the outputs just built. Normal `npm pack` invokes `prepack` to rebuild and validate. Inspect the file list for declarations, styles, font notices, token JSON, the mark, README and both public guides. Confirm `docs/AI_CONTEXT.md` stays excluded. Do not include local configuration, build caches, credentials, private screenshots or test fixtures in the archive.
 
-[The consumer harness](../scripts/test-consumer.mjs) packages the existing build, installs it in a temporary Vue/Vite app and checks ES module and CommonJS exports, server rendering, strict Vue templates with `skipLibCheck: false`, the production build and a 390px Chromium session. It checks the Malam brand token, button styling, dialog dismissal, focus return and errors.
+[The consumer harness](../scripts/test-consumer.mjs) packages the existing build, installs it in a temporary Vue/Vite app and checks ES module and CommonJS exports, server rendering, strict Vue templates with `skipLibCheck: false`, the production build and a 390px Chromium session. It checks the brand token and color scheme across every theme and mode, button styling, dialog dismissal, focus return and errors.
 
 When validating a specific release, install that exact archive in a clean application outside the checkout. Use no repository aliases or linked dependencies. Exercise the changed API and fonts, icons, CSS, theme nesting and console or network failures. Test Nuxt separately when relevant. The local Nuxt playground imports source, and the automated tarball harness covers Vue/Vite. Neither establishes installed Nuxt hydration across versions.
 

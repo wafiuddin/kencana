@@ -1,6 +1,15 @@
 <script setup lang="ts">
-import { ref, watch, onMounted, onUnmounted, nextTick, useTemplateRef } from 'vue'
-import { KcButton, KcIcon, KcTheme, type Theme } from '../../index'
+import { computed, ref, watch, onMounted, onUnmounted, nextTick, useTemplateRef } from 'vue'
+import {
+  KcButton,
+  KcIcon,
+  KcTheme,
+  palettes,
+  themeNames,
+  useTheme,
+  type Mode,
+  type ThemeName,
+} from '../../index'
 import { version } from '../../package.json'
 import mark from '../../assets/brand/mark.svg'
 import flight from '../../assets/brand/flight.svg'
@@ -8,11 +17,14 @@ import ComponentLab from './ComponentLab.vue'
 import StartGuide from './StartGuide.vue'
 import IconGallery from './IconGallery.vue'
 import FoundationsPanel from './FoundationsPanel.vue'
+import ThemeGallery from './ThemeGallery.vue'
+import { themeGuide } from './themeGuide'
 
-const props = defineProps<{ standalone?: boolean; mode?: Theme }>()
-const emit = defineEmits<{ change: [mode: Theme] }>()
+const props = defineProps<{ standalone?: boolean; theme?: ThemeName; mode?: Mode }>()
+const emit = defineEmits<{ change: [mode: Mode]; themeChange: [theme: ThemeName] }>()
 const items = {
   overview: 'Overview',
+  themes: 'Themes',
   foundations: 'Foundations',
   components: 'Components',
   icons: 'Icons',
@@ -20,30 +32,59 @@ const items = {
 }
 type Page = keyof typeof items
 const page = ref<Page>('overview')
-const theme = ref<Theme>(props.mode ?? 'siang')
+const { theme, mode, toggle } = useTheme(props.theme ?? 'zamrud', props.mode)
+const selectedTheme = computed({ get: () => theme.value, set: selectTheme })
 const main = useTemplateRef<HTMLElement>('main')
 watch(
   () => props.mode,
-  (mode) => {
-    if (mode) theme.value = mode
+  (value) => {
+    if (value) mode.value = value
   },
 )
-function flip() {
-  theme.value = theme.value === 'malam' ? 'siang' : 'malam'
-  emit('change', theme.value)
+watch(
+  () => props.theme,
+  (value) => {
+    if (value) theme.value = value
+  },
+)
+
+function selectTheme(name: ThemeName) {
+  theme.value = name
+  emit('themeChange', name)
+  updateLink()
 }
-function fromHash() {
-  const slug = window.location.hash.slice(1)
+function flip() {
+  toggle()
+  emit('change', mode.value)
+  updateLink()
+}
+// Storybook owns its globals. In the standalone playground each combination has a shareable URL.
+function updateLink() {
+  if (!props.standalone) return
+  const url = new URL(window.location.href)
+  url.searchParams.set('theme', theme.value)
+  url.searchParams.set('mode', mode.value)
+  window.history.replaceState(window.history.state, '', url)
+}
+function fromLocation() {
+  const { hash, searchParams } = new URL(window.location.href)
+  theme.value = themeNames.find((name) => name === searchParams.get('theme')) ?? 'zamrud'
+  mode.value = searchParams.get('mode') === 'malam' ? 'malam' : 'siang'
+  const slug = hash.slice(1)
   page.value = Object.hasOwn(items, slug) ? (slug as Page) : 'overview'
 }
 onMounted(() => {
   if (props.standalone) {
-    fromHash()
-    window.addEventListener('hashchange', fromHash)
+    fromLocation()
+    window.addEventListener('hashchange', fromLocation)
+    window.addEventListener('popstate', fromLocation)
   }
 })
 onUnmounted(() => {
-  if (props.standalone) window.removeEventListener('hashchange', fromHash)
+  if (props.standalone) {
+    window.removeEventListener('hashchange', fromLocation)
+    window.removeEventListener('popstate', fromLocation)
+  }
 })
 async function go(dest: Page, section?: string) {
   page.value = dest
@@ -56,7 +97,7 @@ async function go(dest: Page, section?: string) {
 }
 </script>
 <template>
-  <KcTheme :theme="theme" class="showcase">
+  <KcTheme :theme="theme" :mode="mode" class="showcase">
     <header>
       <div class="container top">
         <button class="brand" @click="go('overview')">
@@ -72,20 +113,38 @@ async function go(dest: Page, section?: string) {
             {{ title }}
           </button>
         </nav>
-        <button
-          class="mode"
-          :aria-label="'Switch to ' + (theme === 'siang' ? 'Malam' : 'Siang')"
-          @click="flip"
-        >
-          <KcIcon :name="theme === 'siang' ? 'sun' : 'moon'" :size="19" />{{
-            theme === 'siang' ? 'Siang' : 'Malam'
-          }}<span class="mode-track"><span /></span>
-        </button>
+        <div class="appearance">
+          <label class="picker">
+            <span aria-hidden="true" />
+            <select v-model="selectedTheme" aria-label="Theme">
+              <option v-for="name in themeNames" :key="name" :value="name">
+                {{ themeGuide[name].name }}
+              </option>
+            </select>
+            <KcIcon name="chevron-down" :size="16" />
+          </label>
+          <button
+            class="mode"
+            :aria-label="'Switch to ' + (mode === 'siang' ? 'Malam' : 'Siang')"
+            @click="flip"
+          >
+            <KcIcon :name="mode === 'siang' ? 'sun' : 'moon'" :size="19" />{{
+              mode === 'siang' ? 'Siang' : 'Malam'
+            }}<span class="mode-track"><span /></span>
+          </button>
+        </div>
       </div>
     </header>
     <main ref="main" class="container" tabindex="-1">
       <template v-if="page === 'overview'">
-        <section class="hero">
+        <section
+          class="hero"
+          :style="{
+            '--hero-ink': palettes[theme].malam.canvas,
+            '--hero-brand': palettes[theme].siang.brand,
+            '--hero-accent': palettes[theme].malam.gold,
+          }"
+        >
           <div class="intro">
             <div class="overline">
               <span />Vue 3 design system <span class="version">v{{ version }}</span>
@@ -118,7 +177,7 @@ async function go(dest: Page, section?: string) {
           <button @click="go('foundations', 'colors')">
             <span class="sample colors"
               ><span
-                v-for="role in ['brand', 'good-soft', 'gold', 'clay', 'ink']"
+                v-for="role in ['brand', 'tint', 'gold', 'clay', 'ink']"
                 :key="role"
                 :style="{ background: 'var(--kc-' + role + ')' }"
             /></span>
@@ -147,9 +206,15 @@ async function go(dest: Page, section?: string) {
         </div>
         <ComponentLab compact />
       </template>
-      <FoundationsPanel v-else-if="page === 'foundations'" :theme="theme" />
+      <ThemeGallery
+        v-else-if="page === 'themes'"
+        :theme="theme"
+        :mode="mode"
+        @select="selectTheme"
+      />
+      <FoundationsPanel v-else-if="page === 'foundations'" :theme="theme" :mode="mode" />
       <IconGallery v-else-if="page === 'icons'" />
-      <StartGuide v-else-if="page === 'start'" />
+      <StartGuide v-else-if="page === 'start'" :theme="theme" :mode="mode" />
       <template v-else
         ><h1 class="page-title">Components</h1>
         <p class="hint">Try the controls and open the code for a Vue example.</p>
@@ -178,6 +243,8 @@ header {
 .top,
 .brand,
 nav,
+.appearance,
+.picker,
 button,
 .section-head,
 .overline,
@@ -207,7 +274,8 @@ button:not(.kc-button) {
   font: inherit;
   padding: 0;
 }
-button:not(.kc-button):focus-visible {
+button:not(.kc-button):focus-visible,
+.picker select:focus-visible {
   outline: 3px solid var(--kc-focus);
   outline-offset: 4px;
 }
@@ -240,6 +308,41 @@ nav button[aria-current]::after {
   height: 2px;
   background: var(--kc-gold);
 }
+.appearance {
+  gap: 1rem;
+}
+.picker {
+  position: relative;
+}
+.picker span,
+.picker svg {
+  position: absolute;
+  pointer-events: none;
+}
+.picker span {
+  left: 0.75rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--kc-brand) 55%, var(--kc-gold) 55%);
+}
+.picker svg {
+  right: 0.65rem;
+}
+.picker select {
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid var(--kc-line);
+  border-radius: var(--kc-round);
+  background: var(--kc-canvas);
+  padding: 0.5rem 1.95rem 0.5rem 2.15rem;
+  color: var(--kc-ink);
+  font: 600 0.925rem/1.5 var(--kc-font);
+  min-height: 2.5rem;
+}
+.picker select:hover {
+  border-color: var(--kc-brand);
+}
 .top .mode {
   gap: 0.5rem;
   font-size: 0.925rem;
@@ -251,6 +354,7 @@ nav button[aria-current]::after {
 }
 .mode-track {
   width: 2rem;
+  box-sizing: content-box;
   padding: 3px;
   border-radius: 2rem;
   background: var(--kc-tint);
@@ -264,7 +368,7 @@ nav button[aria-current]::after {
   background: var(--kc-brand);
   transition: transform var(--kc-duration);
 }
-[data-kc-theme='malam'] .mode-track span {
+[data-kc-mode='malam'] .mode-track span {
   transform: translateX(1.125rem);
 }
 main {
@@ -278,9 +382,13 @@ main {
   grid-template-columns: 1.02fr 1fr;
   align-items: center;
   background:
-    radial-gradient(ellipse at 80% 60%, #10584d 0%, transparent 60%),
-    linear-gradient(110deg, #062f2b, #064138);
-  border: 1px solid #204f40;
+    radial-gradient(ellipse at 80% 60%, var(--hero-brand) 0%, transparent 60%),
+    linear-gradient(
+      110deg,
+      color-mix(in srgb, var(--hero-ink) 70%, var(--hero-brand)),
+      var(--hero-ink)
+    );
+  border: 1px solid var(--hero-brand);
   border-radius: 1.125rem;
   overflow: hidden;
   color: #fffae8;
@@ -303,11 +411,11 @@ main {
   font: 650 0.75rem/1.3 var(--kc-font);
   letter-spacing: 0.155em;
   text-transform: uppercase;
-  color: #f2d391;
+  color: color-mix(in srgb, var(--hero-accent), white 35%);
   gap: 0.825rem;
 }
 .overline span:first-child {
-  background: #dab467;
+  background: var(--hero-accent);
   width: 2rem;
   height: 1px;
 }
@@ -315,7 +423,7 @@ main {
   font: 500 0.725rem/1.4 var(--kc-mono);
   letter-spacing: 0;
   text-transform: none;
-  border: 1px solid #d9b36982;
+  border: 1px solid color-mix(in srgb, var(--hero-accent) 50%, transparent);
   padding: 0.125rem 0.45rem;
   border-radius: 0.25rem;
 }
@@ -346,12 +454,12 @@ h1 {
 }
 .hero .kc-button {
   min-height: 2.875rem;
-  background: #f2cc83;
-  color: #102f27;
-  border-color: #f2cc83;
+  background: color-mix(in srgb, var(--hero-accent), white 14%);
+  color: var(--hero-ink);
+  border-color: transparent;
 }
 .hero .kc-button:hover {
-  background: #ffdea2;
+  background: color-mix(in srgb, var(--hero-accent), white 35%);
 }
 .hero .kc-button--secondary {
   color: #fff9e9;
@@ -482,7 +590,7 @@ footer span {
 footer code {
   font: 0.8rem var(--kc-mono);
 }
-@media (max-width: 960px) {
+@media (max-width: 72rem) {
   .top {
     flex-wrap: wrap;
     gap: 0.1rem;
@@ -495,6 +603,8 @@ footer code {
     gap: 4vw;
     padding-top: 0.4rem;
   }
+}
+@media (max-width: 960px) {
   .intro {
     padding: 2.5rem 0 3.5rem 2rem;
   }
@@ -580,19 +690,60 @@ footer code {
   }
   nav {
     flex-wrap: wrap;
-    gap: 0.1rem 1rem;
+    gap: 0.1rem 0.75rem;
     justify-content: space-between;
   }
   nav button:not(.kc-button) {
     font-size: 0.82rem;
   }
-  nav button:last-child {
+}
+@media (max-width: 36rem) {
+  .appearance {
+    gap: 0.6rem;
+  }
+  .picker select {
+    font-size: 0.84rem;
+    padding-inline: 1.8rem 1.5rem;
+  }
+  .picker span {
+    left: 0.55rem;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .picker svg {
+    right: 0.4rem;
+  }
+  .top .mode {
+    font-size: 0.84rem;
+    gap: 0.25rem;
+  }
+  .mode-track {
     display: none;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  nav button:not(.kc-button) {
+    justify-content: center;
+    min-height: 2.35rem;
   }
 }
 @media (max-width: 360px) {
-  nav {
-    gap: 0.1rem 0.5rem;
+  .top .brand {
+    font-size: 1.3rem;
+    gap: 0.25rem;
+  }
+  .top .brand img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .picker span {
+    display: none;
+  }
+  .picker select {
+    padding-left: 0.5rem;
   }
   .hero .kc-button {
     width: 100%;

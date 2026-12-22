@@ -1,9 +1,6 @@
 body.sb-show-main {
   background-color: var(--kc-canvas);
 }
-body.sb-show-main:has(.kc-story[data-kc-theme='malam']) {
-  background-color: #091e1c;
-}
 .kc-story:not(.full) {
   padding: clamp(0.125rem, 2.5vw, 2.5rem);
   box-sizing: border-box;

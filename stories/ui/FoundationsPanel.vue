@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { KcIcon, themes, foundations, type Theme } from '../../index'
-const props = defineProps<{ theme: Theme }>()
+import { KcIcon, palettes, foundations, type Mode, type ThemeName } from '../../index'
+import { themeGuide } from './themeGuide'
+const props = defineProps<{ theme: ThemeName; mode: Mode }>()
 const colors = computed(() =>
-  Object.entries(themes[props.theme]).filter(([, value]) => value.startsWith('#')),
+  Object.entries(palettes[props.theme][props.mode]).filter(([, value]) => value.startsWith('#')),
 )
 const message = ref('Select a swatch to copy its CSS property.')
 async function copy(role: string) {
@@ -21,10 +22,13 @@ const scale = Object.entries(foundations).filter(([key]) => key.startsWith('spac
   <section class="guide">
     <h1>Foundations</h1>
     <p>
-      Color roles follow the active theme. Type and spacing scale with the browser’s base font
-      size.
+      Type and spacing scale with the browser’s base font size. Colors follow the selected theme
+      and mode.
     </p>
-    <h2 id="colors">Color</h2>
+    <h2 id="colors">
+      Color · {{ themeGuide[theme].name }} · {{ mode === 'siang' ? 'Siang' : 'Malam' }}
+    </h2>
+    <p>{{ themeGuide[theme].inspiration }}</p>
     <p role="status">{{ message }}</p>
     <div class="palette">
       <button

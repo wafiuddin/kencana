@@ -1,16 +1,21 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import type { Mode, ThemeName } from '../../index'
 import CodeBlock from './CodeBlock.vue'
 import { version } from '../../package.json'
-const sample = `<script setup lang="ts">
+const props = defineProps<{ theme: ThemeName; mode: Mode }>()
+const sample = computed(
+  () => `<script setup lang="ts">
 import { KcButton, KcTheme } from 'kencana-vue'
 import 'kencana-vue/css'
 <\/script>
 
 <template>
-  <KcTheme theme="siang">
+  <KcTheme theme="${props.theme}" mode="${props.mode}">
     <KcButton icon="wau">Launch</KcButton>
   </KcTheme>
-</template>`
+</template>`,
+)
 </script>
 <template>
   <section class="start">
@@ -24,10 +29,10 @@ import 'kencana-vue/css'
     <CodeBlock :code="'npm install ./kencana-vue-' + version + '.tgz'" />
     <h2>3. Add your first component</h2>
     <p>
-      Import the stylesheet once. Choose siang or malam for the whole page or for a single
-      section.
+      Import the stylesheet once. Choose a theme for the whole page or a single section. Try
+      another palette or switch between Siang (light) and Malam (dark) to update this example.
     </p>
-    <CodeBlock :code="sample" />
+    <CodeBlock :key="sample" :code="sample" />
     <p>
       For Nuxt, add <code>'kencana-vue/css'</code> to your configuration’s <code>css</code> array
       and omit the component’s style import.

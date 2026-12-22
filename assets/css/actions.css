@@ -16,9 +16,8 @@
   border: 1px solid transparent;
   border-radius: var(--kc-radius);
   cursor: pointer;
-  transition:
-    background-color var(--kc-duration),
-    transform var(--kc-duration) var(--kc-ease);
+  /* Keep button text and its background in the same mode on every frame. */
+  transition: transform var(--kc-duration) var(--kc-ease);
 }
 .kc-button:enabled:hover {
   background: var(--kc-brand-hover);

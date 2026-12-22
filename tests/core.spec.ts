@@ -13,6 +13,8 @@ import {
   KcProgress,
   KcSpinner,
   KcTheme,
+  palettes,
+  themeNames,
   themes,
   useTheme,
   type Theme,
@@ -186,6 +188,44 @@ describe('Content', () => {
 })
 
 describe('Theme boundaries', () => {
+  it('switches palettes without changing mode and toggles only the mode', () => {
+    const { theme, mode, tokens, toggle } = useTheme('samudera', 'malam')
+    expect(tokens.value).toBe(palettes.samudera.malam)
+    theme.value = 'nila'
+    expect(mode.value).toBe('malam')
+    expect(tokens.value).toBe(palettes.nila.malam)
+    toggle()
+    expect(theme.value).toBe('nila')
+    expect(tokens.value).toBe(palettes.nila.siang)
+    expect(useTheme('padi').mode.value).toBe('siang')
+  })
+
+  it('inherits each unspecified choice from its nearest KcTheme', async () => {
+    const scope = mount(KcTheme, {
+      props: { theme: 'tanah', mode: 'malam' },
+      slots: {
+        default: () => [
+          h(KcTheme, { theme: 'bakau' }),
+          h(KcTheme, null, () => h(KcTheme, { mode: 'siang' })),
+        ],
+      },
+    })
+    const bakau = scope.get('[data-kc-theme="bakau"]')
+    const light = scope.get('[data-kc-mode="siang"]')
+    expect(bakau.attributes('data-kc-mode')).toBe('malam')
+    expect(light.attributes('data-kc-theme')).toBe('tanah')
+    await scope.setProps({ theme: 'timah', mode: 'siang' })
+    expect(bakau.attributes('data-kc-mode')).toBe('siang')
+    expect(light.attributes('data-kc-theme')).toBe('timah')
+  })
+
+  it('resolves a named palette inside a legacy dark wrapper during SSR', async () => {
+    const html = await renderToString(
+      h(KcTheme, { theme: 'malam' }, () => h(KcTheme, { theme: 'orkid' })),
+    )
+    expect(html).toContain('data-kc-theme="orkid" data-kc-mode="malam"')
+  })
+
   it('inherits the surrounding theme when no explicit theme is provided', async () => {
     const scope = mount(KcTheme, { slots: { default: 'Gallery' } })
     expect(scope.text()).toBe('Gallery')
@@ -254,15 +294,20 @@ const textPairs = [
   ['ink', 'canvas'],
   ['ink', 'paper'],
   ['ink', 'soft'],
+  ['ink', 'tint'],
   ['muted', 'canvas'],
   ['muted', 'paper'],
   ['muted', 'soft'],
+  ['muted', 'tint'],
   ['gold-ink', 'canvas'],
   ['gold-ink', 'paper'],
+  ['gold-ink', 'soft'],
   ['clay', 'canvas'],
   ['clay', 'paper'],
+  ['clay', 'soft'],
   ['brand', 'canvas'],
   ['brand', 'paper'],
+  ['brand', 'soft'],
   ['brand', 'tint'],
   ['on-brand', 'brand'],
   ['on-brand', 'brand-hover'],
@@ -278,22 +323,35 @@ const controlPairs = [
   ['focus', 'canvas'],
   ['focus', 'paper'],
   ['focus', 'soft'],
+  ['focus', 'tint'],
   ['edge', 'canvas'],
   ['edge', 'paper'],
   ['edge', 'soft'],
-  ['brand', 'soft'],
   ['danger', 'soft'],
   ['good', 'soft'],
   ['caution', 'soft'],
 ] as const
 
 describe('Color tokens', () => {
-  it('provides the same tokens across both themes', () => {
-    expect(Object.keys(themes.siang).sort()).toEqual(Object.keys(themes.malam).sort())
+  it('provides both modes and a distinct brand color for every theme and mode', () => {
+    expect(themeNames).toHaveLength(10)
+    expect(themeNames).toEqual(Object.keys(palettes))
+    expect(palettes.zamrud).toEqual(themes)
+    const brands = new Set<string>()
+    const roles = Object.keys(themes.siang).sort()
+    for (const name of themeNames) {
+      expect(Object.keys(palettes[name]).sort()).toEqual(['malam', 'siang'])
+      for (const palette of Object.values(palettes[name])) {
+        expect(Object.keys(palette).sort()).toEqual(roles)
+        brands.add(palette.brand)
+      }
+    }
+    expect(brands.size).toBe(themeNames.length * 2)
   })
 
-  for (const [name, palette] of Object.entries(themes)) {
-    it(`maintains text and control contrast in ${name}`, () => {
+  for (const name of themeNames) {
+    it.each(['siang', 'malam'] as const)(`maintains contrast in ${name} · %s`, (mode) => {
+      const palette = palettes[name][mode]
       for (const [pairs, minimum] of [
         [textPairs, 4.5],
         [controlPairs, 3],
@@ -303,7 +361,7 @@ describe('Color tokens', () => {
           const b = luminance(palette[background])
           const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
           expect
-            .soft(ratio, `${name} · ${foreground} on ${background}`)
+            .soft(ratio, `${name} · ${mode} · ${foreground} on ${background}`)
             .toBeGreaterThanOrEqual(minimum)
         }
       }

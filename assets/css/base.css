@@ -1,8 +1,10 @@
-[data-kc-theme='malam'] {
-  color-scheme: dark;
-}
-[data-kc-theme='siang'] {
+[data-kc-theme],
+[data-kc-mode='siang'] {
   color-scheme: light;
+}
+[data-kc-theme='malam'],
+[data-kc-mode='malam'] {
+  color-scheme: dark;
 }
 .kc-theme {
   background: var(--kc-canvas);
@@ -32,7 +34,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :root,
-  [data-kc-theme] {
+  [data-kc-theme],
+  [data-kc-mode] {
     --kc-duration: 0s;
   }
 }
