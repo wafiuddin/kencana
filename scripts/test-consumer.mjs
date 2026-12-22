@@ -121,7 +121,7 @@ function buildApp() {
     import { themes, themeNames, type Theme, type Mode, type ThemeName } from 'kencana-vue/tokens'
     const legacy: Theme = 'malam'
     const start: ThemeName = 'samudera'
-    const initialMode: Mode = 'siang'
+    const initialMode: Mode = 'suria'
     const { theme, mode, tokens, toggle } = useTheme(start, initialMode)
     const icon: IconName = 'wau'
     const open = ref(false)
@@ -131,6 +131,7 @@ function buildApp() {
         <KcButton :icon="icon" @click="open = true">View route</KcButton>
         <KcDialog v-model="open" title="Route">Teluk Bahang</KcDialog>
         <KcTheme :theme="theme" :mode="mode">
+          <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
           <select v-model="theme" aria-label="Theme">
             <option v-for="name in themeNames" :key="name">{{ name }}</option>
           </select>
@@ -188,13 +189,19 @@ async function checkBrowser() {
     await expect(trigger).toBeFocused()
     const picker = page.getByRole('combobox', { name: 'Theme' })
     const toggle = page.getByRole('button', { name: 'Toggle mode' })
+    await expect(page.locator('.kc-title')).toHaveCSS('font-family', /Marhey/)
+    const titleFonts = await page.evaluate(async () => {
+      const fonts = await document.fonts.load('500 32px "Marhey Variable"', 'Kencana کنچان')
+      return fonts.map((font) => font.status)
+    })
+    assert.deepEqual(titleFonts, ['loaded', 'loaded'])
     const names = await picker.locator('option').allTextContents()
-    assert.equal(names.length, 10)
+    assert.equal(names.length, 16)
     for (const name of names) {
       await picker.selectOption(name)
-      for (const mode of ['siang', 'malam']) {
+      for (const mode of ['suria', 'purnama']) {
         const scope = page.locator('[data-kc-theme="' + name + '"][data-kc-mode="' + mode + '"]')
-        await expect(scope).toHaveCSS('color-scheme', mode === 'siang' ? 'light' : 'dark')
+        await expect(scope).toHaveCSS('color-scheme', mode === 'suria' ? 'light' : 'dark')
         const brand = await scope.locator('output').textContent()
         const cssBrand = await toggle.evaluate((el) =>
           getComputedStyle(el).getPropertyValue('--kc-brand').trim(),

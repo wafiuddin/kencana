@@ -19,6 +19,7 @@ import IconGallery from './IconGallery.vue'
 import FoundationsPanel from './FoundationsPanel.vue'
 import ThemeGallery from './ThemeGallery.vue'
 import { themeGuide } from './themeGuide'
+import { resolveMode } from '../../composables/mode'
 
 const props = defineProps<{ standalone?: boolean; theme?: ThemeName; mode?: Mode }>()
 const emit = defineEmits<{ change: [mode: Mode]; themeChange: [theme: ThemeName] }>()
@@ -69,7 +70,7 @@ function updateLink() {
 function fromLocation() {
   const { hash, searchParams } = new URL(window.location.href)
   theme.value = themeNames.find((name) => name === searchParams.get('theme')) ?? 'zamrud'
-  mode.value = searchParams.get('mode') === 'malam' ? 'malam' : 'siang'
+  mode.value = resolveMode(searchParams.get('mode'))
   const slug = hash.slice(1)
   page.value = Object.hasOwn(items, slug) ? (slug as Page) : 'overview'
 }
@@ -125,11 +126,13 @@ async function go(dest: Page, section?: string) {
           </label>
           <button
             class="mode"
-            :aria-label="'Switch to ' + (mode === 'siang' ? 'Malam' : 'Siang')"
+            :aria-label="
+              mode === 'suria' ? 'Switch to Purnama (dark)' : 'Switch to Suria (light)'
+            "
             @click="flip"
           >
-            <KcIcon :name="mode === 'siang' ? 'sun' : 'moon'" :size="19" />{{
-              mode === 'siang' ? 'Siang' : 'Malam'
+            <KcIcon :name="mode === 'suria' ? 'sun' : 'moon'" :size="19" />{{
+              mode === 'suria' ? 'Suria' : 'Purnama'
             }}<span class="mode-track"><span /></span>
           </button>
         </div>
@@ -140,16 +143,18 @@ async function go(dest: Page, section?: string) {
         <section
           class="hero"
           :style="{
-            '--hero-ink': palettes[theme].malam.canvas,
-            '--hero-brand': palettes[theme].siang.brand,
-            '--hero-accent': palettes[theme].malam.gold,
+            '--hero-ink': palettes[theme].purnama.canvas,
+            '--hero-brand': palettes[theme].suria.brand,
+            '--hero-accent': palettes[theme].purnama.gold,
           }"
         >
           <div class="intro">
             <div class="overline">
               <span />Vue 3 design system <span class="version">v{{ version }}</span>
             </div>
-            <h1>Kencana</h1>
+            <h1 class="kc-title">
+              Kencana <bdi lang="ms-Arab" dir="rtl" aria-hidden="true">کنچان</bdi>
+            </h1>
             <p>
               Vue components, colors and icons inspired by the patterns of Malaysian textiles and
               the curves of the wau bulan.
@@ -216,7 +221,7 @@ async function go(dest: Page, section?: string) {
       <IconGallery v-else-if="page === 'icons'" />
       <StartGuide v-else-if="page === 'start'" :theme="theme" :mode="mode" />
       <template v-else
-        ><h1 class="page-title">Components</h1>
+        ><h1 class="kc-title">Components</h1>
         <p class="hint">Try the controls and open the code for a Vue example.</p>
         <ComponentLab
       /></template>
@@ -368,7 +373,7 @@ nav button[aria-current]::after {
   background: var(--kc-brand);
   transition: transform var(--kc-duration);
 }
-[data-kc-mode='malam'] .mode-track span {
+[data-kc-mode='purnama'] .mode-track span {
   transform: translateX(1.125rem);
 }
 main {
@@ -427,7 +432,6 @@ main {
   padding: 0.125rem 0.45rem;
   border-radius: 0.25rem;
 }
-h1,
 h2 {
   margin: 0;
   font-family: var(--kc-display);
@@ -435,9 +439,15 @@ h2 {
   letter-spacing: -0.05em;
   line-height: 1.07;
 }
-h1 {
-  font-size: clamp(4rem, 7.2vw, 6.85rem);
+.hero .kc-title {
+  font-size: clamp(3rem, 6.8vw, 5.8rem);
+  letter-spacing: -0.035em;
   margin-top: 1rem;
+}
+.hero bdi {
+  color: color-mix(in srgb, var(--hero-accent), white 20%);
+  font-size: 0.5em;
+  vertical-align: 0.14em;
 }
 .hero p,
 .hint {
@@ -568,9 +578,6 @@ h2 {
 .motifs svg:nth-child(even) {
   color: var(--kc-gold-ink);
 }
-.page-title {
-  font-size: clamp(2rem, 5vw, 3rem);
-}
 .hint {
   margin: 0.65rem 0;
   color: var(--kc-muted);
@@ -641,8 +648,8 @@ footer code {
     font-size: 1rem;
     margin: 1rem auto 1.375rem;
   }
-  h1 {
-    font-size: clamp(3.25rem, 15vw, 5rem);
+  .hero .kc-title {
+    font-size: clamp(2.5rem, 14vw, 5rem);
   }
   .wau {
     width: min(94%, 27rem);
@@ -730,7 +737,7 @@ footer code {
     min-height: 2.35rem;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 405px) {
   .top .brand {
     font-size: 1.3rem;
     gap: 0.25rem;
@@ -739,6 +746,8 @@ footer code {
     width: 1.5rem;
     height: 1.5rem;
   }
+}
+@media (max-width: 370px) {
   .picker span {
     display: none;
   }
@@ -747,6 +756,11 @@ footer code {
   }
   .hero .kc-button {
     width: 100%;
+  }
+}
+@media (max-width: 337px) {
+  .mode svg {
+    display: none;
   }
 }
 </style>

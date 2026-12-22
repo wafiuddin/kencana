@@ -19,7 +19,7 @@ import 'kencana-vue/css'
 </script>
 <template>
   <section class="start">
-    <h1>Get started</h1>
+    <h1 class="kc-title">Get started</h1>
     <p>Kencana runs on Vue 3.5. Install the local package in a Vue or Nuxt app.</p>
     <h2>1. Build the package</h2>
     <p>From the Kencana project folder, run the following commands with Node 24 or newer.</p>
@@ -30,7 +30,7 @@ import 'kencana-vue/css'
     <h2>3. Add your first component</h2>
     <p>
       Import the stylesheet once. Choose a theme for the whole page or a single section. Try
-      another palette or switch between Siang (light) and Malam (dark) to update this example.
+      another palette or switch between Suria (light) and Purnama (dark) to update this example.
     </p>
     <CodeBlock :key="sample" :code="sample" />
     <p>
@@ -44,7 +44,6 @@ import 'kencana-vue/css'
   max-width: 46rem;
   margin-inline: auto;
 }
-h1,
 h2 {
   font: 700 clamp(2rem, 5vw, 3rem) / 1.15 var(--kc-display);
   letter-spacing: -0.045em;

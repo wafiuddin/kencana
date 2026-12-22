@@ -1,6 +1,6 @@
 {
   "samudera": {
-    "siang": {
+    "suria": {
       "canvas": "#f3f9fc",
       "paper": "#fcfeff",
       "soft": "#e6f1f6",
@@ -18,7 +18,7 @@
       "clay": "#915522",
       "shadow": "0 2px 4px #102f4508, 0 12px 36px -12px #102f4522"
     },
-    "malam": {
+    "purnama": {
       "canvas": "#061929",
       "paper": "#0e293e",
       "soft": "#18394f",
@@ -37,7 +37,7 @@
     }
   },
   "delima": {
-    "siang": {
+    "suria": {
       "canvas": "#fff6f7",
       "paper": "#fffdfc",
       "soft": "#f8e9ea",
@@ -55,7 +55,7 @@
       "clay": "#a02353",
       "shadow": "0 2px 4px #3f142708, 0 12px 36px -12px #3f142722"
     },
-    "malam": {
+    "purnama": {
       "canvas": "#260d18",
       "paper": "#391321",
       "soft": "#4b2032",
@@ -74,7 +74,7 @@
     }
   },
   "nila": {
-    "siang": {
+    "suria": {
       "canvas": "#f7f6fe",
       "paper": "#fefeff",
       "soft": "#eeecfa",
@@ -92,7 +92,7 @@
       "clay": "#7057a0",
       "shadow": "0 2px 4px #221b4c08, 0 12px 36px -12px #221b4c22"
     },
-    "malam": {
+    "purnama": {
       "canvas": "#13112b",
       "paper": "#201d41",
       "soft": "#302c55",
@@ -111,7 +111,7 @@
     }
   },
   "padi": {
-    "siang": {
+    "suria": {
       "canvas": "#fbfaef",
       "paper": "#fffff9",
       "soft": "#f1f0dd",
@@ -129,7 +129,7 @@
       "clay": "#93601c",
       "shadow": "0 2px 4px #2d351608, 0 12px 36px -12px #2d351622"
     },
-    "malam": {
+    "purnama": {
       "canvas": "#191d0c",
       "paper": "#262e13",
       "soft": "#353e1c",
@@ -148,7 +148,7 @@
     }
   },
   "tanah": {
-    "siang": {
+    "suria": {
       "canvas": "#fcf5ee",
       "paper": "#fffcf8",
       "soft": "#f4e8dc",
@@ -166,7 +166,7 @@
       "clay": "#9a3d25",
       "shadow": "0 2px 4px #42231608, 0 12px 36px -12px #42231622"
     },
-    "malam": {
+    "purnama": {
       "canvas": "#24140d",
       "paper": "#382015",
       "soft": "#4c3020",
@@ -185,7 +185,7 @@
     }
   },
   "orkid": {
-    "siang": {
+    "suria": {
       "canvas": "#fff6fd",
       "paper": "#fffcff",
       "soft": "#f6e8f5",
@@ -203,7 +203,7 @@
       "clay": "#77368c",
       "shadow": "0 2px 4px #42183a08, 0 12px 36px -12px #42183a22"
     },
-    "malam": {
+    "purnama": {
       "canvas": "#260e26",
       "paper": "#381538",
       "soft": "#492247",
@@ -222,7 +222,7 @@
     }
   },
   "kenanga": {
-    "siang": {
+    "suria": {
       "canvas": "#fffae9",
       "paper": "#fffef7",
       "soft": "#f9efcd",
@@ -240,7 +240,7 @@
       "clay": "#466725",
       "shadow": "0 2px 4px #39280908, 0 12px 36px -12px #39280922"
     },
-    "malam": {
+    "purnama": {
       "canvas": "#231a07",
       "paper": "#342509",
       "soft": "#493712",
@@ -259,7 +259,7 @@
     }
   },
   "timah": {
-    "siang": {
+    "suria": {
       "canvas": "#f5f6f7",
       "paper": "#ffffff",
       "soft": "#e9ecee",
@@ -277,7 +277,7 @@
       "clay": "#58616d",
       "shadow": "0 2px 4px #1c222a08, 0 12px 36px -12px #1c222a22"
     },
-    "malam": {
+    "purnama": {
       "canvas": "#111519",
       "paper": "#1d242b",
       "soft": "#2b343e",
@@ -296,7 +296,7 @@
     }
   },
   "bakau": {
-    "siang": {
+    "suria": {
       "canvas": "#effaf8",
       "paper": "#fcfffe",
       "soft": "#e1f1ef",
@@ -314,7 +314,7 @@
       "clay": "#13715f",
       "shadow": "0 2px 4px #0b343708, 0 12px 36px -12px #0b343722"
     },
-    "malam": {
+    "purnama": {
       "canvas": "#041d21",
       "paper": "#0a2d31",
       "soft": "#123d41",
@@ -330,6 +330,228 @@
       "gold": "#e39965",
       "gold-ink": "#f6b684",
       "clay": "#86e0bd"
+    }
+  },
+  "tekat": {
+    "suria": {
+      "canvas": "#faf6fc",
+      "paper": "#fffcff",
+      "soft": "#f3eaf7",
+      "line": "#e1cce8",
+      "edge": "#8e6c9b",
+      "ink": "#34163d",
+      "muted": "#6b5072",
+      "brand": "#642183",
+      "brand-hover": "#47135e",
+      "on-brand": "#fff8fd",
+      "tint": "#f0ddfc",
+      "focus": "#8234a3",
+      "gold": "#d4a53d",
+      "gold-ink": "#80520f",
+      "clay": "#a92c58",
+      "shadow": "0 2px 4px #34163d08, 0 12px 36px -12px #34163d22"
+    },
+    "purnama": {
+      "canvas": "#1d0c28",
+      "paper": "#30173e",
+      "soft": "#412250",
+      "line": "#604070",
+      "edge": "#ba95c6",
+      "ink": "#fbf0ff",
+      "muted": "#e0c2eb",
+      "brand": "#dfa3ff",
+      "brand-hover": "#edc6ff",
+      "on-brand": "#3e0a52",
+      "tint": "#502069",
+      "focus": "#eab8ff",
+      "gold": "#efc769",
+      "gold-ink": "#ffdd89",
+      "clay": "#ffa8bf"
+    }
+  },
+  "nyonya": {
+    "suria": {
+      "canvas": "#f2fbf5",
+      "paper": "#fdfffe",
+      "soft": "#e4f4e9",
+      "line": "#c0e1ce",
+      "edge": "#61846f",
+      "ink": "#103526",
+      "muted": "#426654",
+      "brand": "#007048",
+      "brand-hover": "#005334",
+      "on-brand": "#f6fffb",
+      "tint": "#ccf5df",
+      "focus": "#007e54",
+      "gold": "#eb7c98",
+      "gold-ink": "#a42356",
+      "clay": "#99355b",
+      "shadow": "0 2px 4px #10352608, 0 12px 36px -12px #10352622"
+    },
+    "purnama": {
+      "canvas": "#071e16",
+      "paper": "#0d3024",
+      "soft": "#1b4031",
+      "line": "#325b47",
+      "edge": "#86b5a0",
+      "ink": "#eefff5",
+      "muted": "#b6ddc9",
+      "brand": "#65e6a9",
+      "brand-hover": "#9df7cc",
+      "on-brand": "#04321f",
+      "tint": "#114d37",
+      "focus": "#78f3bf",
+      "gold": "#ff90ac",
+      "gold-ink": "#ffa6bf",
+      "clay": "#ffbfcb"
+    }
+  },
+  "cengal": {
+    "suria": {
+      "canvas": "#faf5eb",
+      "paper": "#fffdf6",
+      "soft": "#f0e8d7",
+      "line": "#dfcbb2",
+      "edge": "#90785a",
+      "ink": "#352619",
+      "muted": "#655342",
+      "brand": "#57310f",
+      "brand-hover": "#3b220d",
+      "on-brand": "#fff8e8",
+      "tint": "#f2e0c1",
+      "focus": "#93581a",
+      "gold": "#d09135",
+      "gold-ink": "#80500a",
+      "clay": "#78543e",
+      "shadow": "0 2px 4px #35261908, 0 12px 36px -12px #35261922"
+    },
+    "purnama": {
+      "canvas": "#1b130c",
+      "paper": "#2a2017",
+      "soft": "#3d3023",
+      "line": "#55422e",
+      "edge": "#b89b76",
+      "ink": "#fff5de",
+      "muted": "#ddc6a9",
+      "brand": "#dca964",
+      "brand-hover": "#f1ce9f",
+      "on-brand": "#32210e",
+      "tint": "#51391f",
+      "focus": "#ffd18c",
+      "gold": "#eca645",
+      "gold-ink": "#ffd079",
+      "clay": "#d9b495"
+    }
+  },
+  "pua": {
+    "suria": {
+      "canvas": "#fcf6ef",
+      "paper": "#fffdf6",
+      "soft": "#f5e9de",
+      "line": "#e6ccc2",
+      "edge": "#9f7161",
+      "ink": "#391c1c",
+      "muted": "#715150",
+      "brand": "#a22421",
+      "brand-hover": "#781417",
+      "on-brand": "#ffffed",
+      "tint": "#fadde0",
+      "focus": "#c02f30",
+      "gold": "#e3c392",
+      "gold-ink": "#845114",
+      "clay": "#34356d",
+      "shadow": "0 2px 4px #391c1c08, 0 12px 36px -12px #391c1c22"
+    },
+    "purnama": {
+      "canvas": "#200e10",
+      "paper": "#38191b",
+      "soft": "#4c2929",
+      "line": "#71403c",
+      "edge": "#c89a8a",
+      "ink": "#fff4db",
+      "muted": "#e4c1ae",
+      "brand": "#ff8a77",
+      "brand-hover": "#ffa995",
+      "on-brand": "#450f0a",
+      "tint": "#632123",
+      "focus": "#ff9b87",
+      "gold": "#f5d6ab",
+      "gold-ink": "#ffe6bc",
+      "clay": "#b2b9ef"
+    }
+  },
+  "lepa": {
+    "suria": {
+      "canvas": "#f3f7ff",
+      "paper": "#fdfdff",
+      "soft": "#e8efff",
+      "line": "#c9d7f6",
+      "edge": "#6c7fa8",
+      "ink": "#0e2351",
+      "muted": "#4b5b7e",
+      "brand": "#1543c2",
+      "brand-hover": "#0d2e90",
+      "on-brand": "#ffffff",
+      "tint": "#dce5ff",
+      "focus": "#265be2",
+      "gold": "#f4bd17",
+      "gold-ink": "#815600",
+      "clay": "#b22529",
+      "shadow": "0 2px 4px #0e235108, 0 12px 36px -12px #0e235122"
+    },
+    "purnama": {
+      "canvas": "#071638",
+      "paper": "#102452",
+      "soft": "#1d3663",
+      "line": "#3a5282",
+      "edge": "#90a6d7",
+      "ink": "#eff5ff",
+      "muted": "#c2d3ff",
+      "brand": "#85a0ff",
+      "brand-hover": "#bbd0ff",
+      "on-brand": "#071f5a",
+      "tint": "#193472",
+      "focus": "#b0c9ff",
+      "gold": "#ffcd31",
+      "gold-ink": "#ffdf73",
+      "clay": "#ff9993"
+    }
+  },
+  "sayong": {
+    "suria": {
+      "canvas": "#f7f6f3",
+      "paper": "#fffffd",
+      "soft": "#eeece8",
+      "line": "#dad7d2",
+      "edge": "#7f7c76",
+      "ink": "#211f1c",
+      "muted": "#5f5a55",
+      "brand": "#242220",
+      "brand-hover": "#0b0a09",
+      "on-brand": "#fffdfb",
+      "tint": "#e5e2dc",
+      "focus": "#60564e",
+      "gold": "#999791",
+      "gold-ink": "#524e4a",
+      "clay": "#944627",
+      "shadow": "0 2px 4px #211f1c08, 0 12px 36px -12px #211f1c22"
+    },
+    "purnama": {
+      "canvas": "#100f0e",
+      "paper": "#1f1d1b",
+      "soft": "#322f2b",
+      "line": "#494540",
+      "edge": "#aca49e",
+      "ink": "#faf8f0",
+      "muted": "#d3ccc4",
+      "brand": "#ece7dc",
+      "brand-hover": "#fffffc",
+      "on-brand": "#211f1c",
+      "tint": "#433e37",
+      "focus": "#ffd8ba",
+      "gold": "#b4b1ac",
+      "gold-ink": "#e0dbd3",
+      "clay": "#f6a576"
     }
   }
 }

@@ -46,7 +46,7 @@ async function copyIcon(name: IconName) {
 
 <template>
   <section class="kc-gallery">
-    <h1>Icons</h1>
+    <h1 class="kc-title">Icons</h1>
     <p>
       Explore eight Malaysian motifs and the everyday icons below. Choose an icon to copy its Vue
       markup.
@@ -100,12 +100,6 @@ async function copyIcon(name: IconName) {
   margin: 0 auto;
   color: var(--kc-ink);
   font-family: var(--kc-font);
-}
-h1 {
-  margin: 0;
-  font-family: var(--kc-display);
-  font-size: clamp(2rem, 5vw, 3rem);
-  letter-spacing: -0.045em;
 }
 p {
   margin: 0.5rem 0 1.5rem;

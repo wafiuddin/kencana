@@ -1,8 +1,11 @@
 [data-kc-theme],
+[data-kc-mode='suria'],
 [data-kc-mode='siang'] {
   color-scheme: light;
 }
 [data-kc-theme='malam'],
+[data-kc-theme='purnama'],
+[data-kc-mode='purnama'],
 [data-kc-mode='malam'] {
   color-scheme: dark;
 }
@@ -11,6 +14,15 @@
   color: var(--kc-ink);
   font: 400 1rem/1.5 var(--kc-font);
   -webkit-font-smoothing: antialiased;
+}
+.kc-title {
+  margin: 0;
+  font: 500 clamp(2rem, 5vw, 3rem) / 1.35 var(--kc-title);
+  letter-spacing: -0.025em;
+}
+.kc-title:lang(ms-Arab),
+.kc-title :lang(ms-Arab) {
+  letter-spacing: normal;
 }
 .kc-tone--brand {
   --kc-tone: var(--kc-brand);

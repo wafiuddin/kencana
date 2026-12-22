@@ -189,41 +189,56 @@ describe('Content', () => {
 
 describe('Theme boundaries', () => {
   it('switches palettes without changing mode and toggles only the mode', () => {
-    const { theme, mode, tokens, toggle } = useTheme('samudera', 'malam')
-    expect(tokens.value).toBe(palettes.samudera.malam)
+    const { theme, mode, tokens, toggle } = useTheme('samudera', 'purnama')
+    expect(tokens.value).toBe(palettes.samudera.purnama)
     theme.value = 'nila'
-    expect(mode.value).toBe('malam')
-    expect(tokens.value).toBe(palettes.nila.malam)
+    expect(mode.value).toBe('purnama')
+    expect(tokens.value).toBe(palettes.nila.purnama)
     toggle()
     expect(theme.value).toBe('nila')
-    expect(tokens.value).toBe(palettes.nila.siang)
-    expect(useTheme('padi').mode.value).toBe('siang')
+    expect(tokens.value).toBe(palettes.nila.suria)
+    expect(useTheme('padi').mode.value).toBe('suria')
   })
 
   it('inherits each unspecified choice from its nearest KcTheme', async () => {
     const scope = mount(KcTheme, {
-      props: { theme: 'tanah', mode: 'malam' },
+      props: { theme: 'tanah', mode: 'purnama' },
       slots: {
         default: () => [
           h(KcTheme, { theme: 'bakau' }),
-          h(KcTheme, null, () => h(KcTheme, { mode: 'siang' })),
+          h(KcTheme, null, () => h(KcTheme, { mode: 'suria' })),
         ],
       },
     })
     const bakau = scope.get('[data-kc-theme="bakau"]')
-    const light = scope.get('[data-kc-mode="siang"]')
-    expect(bakau.attributes('data-kc-mode')).toBe('malam')
+    const light = scope.get('[data-kc-mode="suria"]')
+    expect(bakau.attributes('data-kc-mode')).toBe('purnama')
     expect(light.attributes('data-kc-theme')).toBe('tanah')
-    await scope.setProps({ theme: 'timah', mode: 'siang' })
-    expect(bakau.attributes('data-kc-mode')).toBe('siang')
+    await scope.setProps({ theme: 'timah', mode: 'suria' })
+    expect(bakau.attributes('data-kc-mode')).toBe('suria')
     expect(light.attributes('data-kc-theme')).toBe('timah')
+  })
+
+  it('keeps old token lookups and mode inputs compatible without listing duplicate modes', () => {
+    expect(palettes.tekat.malam).toBe(palettes.tekat.purnama)
+    expect(palettes.zamrud.siang).toBe(palettes.zamrud.suria)
+    expect(useTheme('pua', 'malam').mode.value).toBe('purnama')
+    const legacy = useTheme('siang')
+    legacy.theme.value = 'malam'
+    expect(legacy.mode.value).toBe('purnama')
+    expect(legacy.tokens.value).toBe(palettes.zamrud.purnama)
+    legacy.mode.value = 'suria'
+    expect(legacy.theme.value).toBe('siang')
+    const modern = useTheme('purnama')
+    modern.toggle()
+    expect(modern.theme.value).toBe('suria')
   })
 
   it('resolves a named palette inside a legacy dark wrapper during SSR', async () => {
     const html = await renderToString(
       h(KcTheme, { theme: 'malam' }, () => h(KcTheme, { theme: 'orkid' })),
     )
-    expect(html).toContain('data-kc-theme="orkid" data-kc-mode="malam"')
+    expect(html).toContain('data-kc-theme="orkid" data-kc-mode="purnama"')
   })
 
   it('inherits the surrounding theme when no explicit theme is provided', async () => {
@@ -334,13 +349,13 @@ const controlPairs = [
 
 describe('Color tokens', () => {
   it('provides both modes and a distinct brand color for every theme and mode', () => {
-    expect(themeNames).toHaveLength(10)
+    expect(themeNames).toHaveLength(16)
     expect(themeNames).toEqual(Object.keys(palettes))
     expect(palettes.zamrud).toEqual(themes)
     const brands = new Set<string>()
-    const roles = Object.keys(themes.siang).sort()
+    const roles = Object.keys(themes.suria).sort()
     for (const name of themeNames) {
-      expect(Object.keys(palettes[name]).sort()).toEqual(['malam', 'siang'])
+      expect(Object.keys(palettes[name]).sort()).toEqual(['purnama', 'suria'])
       for (const palette of Object.values(palettes[name])) {
         expect(Object.keys(palette).sort()).toEqual(roles)
         brands.add(palette.brand)
@@ -350,7 +365,7 @@ describe('Color tokens', () => {
   })
 
   for (const name of themeNames) {
-    it.each(['siang', 'malam'] as const)(`maintains contrast in ${name} · %s`, (mode) => {
+    it.each(['suria', 'purnama'] as const)(`maintains contrast in ${name} · %s`, (mode) => {
       const palette = palettes[name][mode]
       for (const [pairs, minimum] of [
         [textPairs, 4.5],

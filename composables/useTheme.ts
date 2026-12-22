@@ -1,7 +1,8 @@
 import { computed, ref, type ComputedRef, type Ref } from 'vue'
-import { palettes, type Mode, type ThemeName } from './generated/tokens'
+import { palettes, type Mode, type Theme, type ThemeName } from './generated/tokens'
+import { isMode, resolveMode } from './mode'
 
-type ThemeState<Name extends ThemeName | Mode> = {
+type ThemeState<Name extends ThemeName | Mode | Theme> = {
   theme: Ref<Name>
   mode: Ref<Mode>
   tokens: ComputedRef<(typeof palettes)[Name extends ThemeName ? Name : 'zamrud'][Mode]>
@@ -9,16 +10,29 @@ type ThemeState<Name extends ThemeName | Mode> = {
 }
 
 /** Keep the original mode-only calls and their writable theme ref working. */
-export function useTheme(initial?: Mode): ThemeState<Mode>
+export function useTheme(initial?: Theme): ThemeState<Theme>
+export function useTheme(initial: Mode): ThemeState<Mode>
 /** Choose a palette and toggle its mode independently, with state local to this call. */
-export function useTheme(initial: ThemeName, mode?: Mode): ThemeState<ThemeName>
-export function useTheme(initial: ThemeName | Mode = 'siang', initialMode: Mode = 'siang') {
-  const legacy = initial === 'siang' || initial === 'malam'
-  const theme = ref<ThemeName>(legacy ? 'zamrud' : initial)
-  const mode = ref<Mode>(legacy ? initial : initialMode)
+export function useTheme(initial: ThemeName, mode?: Mode | Theme): ThemeState<ThemeName>
+export function useTheme(
+  initial: ThemeName | Mode | Theme = 'siang',
+  initialMode: Mode | Theme = 'suria',
+) {
+  const modeOnly = isMode(initial)
+  const theme = ref<ThemeName>(modeOnly ? 'zamrud' : initial)
+  const mode = ref<Mode>(resolveMode(modeOnly ? initial : initialMode))
   const tokens = computed(() => palettes[theme.value][mode.value])
   function toggle() {
-    mode.value = mode.value === 'siang' ? 'malam' : 'siang'
+    mode.value = mode.value === 'suria' ? 'purnama' : 'suria'
   }
-  return { theme: legacy ? mode : theme, mode, tokens, toggle }
+  if (initial === 'siang' || initial === 'malam') {
+    const legacy: Ref<Theme> = computed<Theme>({
+      get: () => (mode.value === 'suria' ? 'siang' : 'malam'),
+      set: (value) => {
+        mode.value = resolveMode(value)
+      },
+    })
+    return { theme: legacy, mode, tokens, toggle }
+  }
+  return { theme: modeOnly ? mode : theme, mode, tokens, toggle }
 }

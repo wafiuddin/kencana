@@ -41,10 +41,10 @@ export const Modes: StoryObj<typeof meta> = {
       setup: () => ({ theme, themeGuide }),
       template: `
         <div class="kc-story-stack">
-          <KcTheme v-for="mode in ['siang','malam']" :key="mode" :theme="theme" :mode="mode"
+          <KcTheme v-for="mode in ['suria','purnama']" :key="mode" :theme="theme" :mode="mode"
             style="padding:1.5rem;border-radius:var(--kc-radius-lg);border:1px solid var(--kc-line)">
             <h2 style="font-family:var(--kc-display);margin:0">
-              {{ themeGuide[theme].name }} · {{ mode === 'siang' ? 'Siang' : 'Malam' }}
+              {{ themeGuide[theme].name }} · {{ mode === 'suria' ? 'Suria' : 'Purnama' }}
             </h2>
             <p style="margin:.75rem 0 1.25rem;color:var(--kc-muted)">{{ themeGuide[theme].inspiration }}</p>
             <KcButton icon="bunga">Continue</KcButton>

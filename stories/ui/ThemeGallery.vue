@@ -19,11 +19,11 @@ const example = computed(
   <section class="theme-gallery">
     <div class="intro">
       <div>
-        <h1>Themes</h1>
+        <h1 class="kc-title">Themes</h1>
         <p>
-          Choose a palette for the page. Switch between Siang (light) and Malam (dark) to compare
-          all ten. You’re viewing
-          {{ mode === 'siang' ? 'Siang' : 'Malam' }} mode.
+          Choose from sixteen palettes. Suria takes its light from the sun and Purnama its glow
+          from the full moon. You’re viewing
+          {{ mode === 'suria' ? 'Suria (light)' : 'Purnama (dark)' }}.
         </p>
       </div>
       <CodeBlock :key="example" :code="example" />
@@ -142,6 +142,100 @@ const example = computed(
                 />
                 <path class="thread" d="M12 91H29M91 91H108M30 96H46M74 96H90M45 102H75" />
               </g>
+              <g v-else-if="name === 'tekat'">
+                <g v-for="i in 12" :key="i" :transform="`rotate(${i * 30} 60 40)`">
+                  <path class="gilt" d="M60 32C48 12 68 3 64 20Q63 26 60 32Z" />
+                  <path d="M65 28Q70 20 69 15" />
+                </g>
+                <circle cx="60" cy="40" r="5" />
+                <path d="M61 67Q72 90 45 104M63 81Q45 89 35 74T17 66M61 94Q79 92 83 80T101 70" />
+                <path
+                  class="gilt"
+                  d="M57 79Q51 63 32 61Q37 77 57 79ZM49 88Q36 81 24 93Q38 99 49 88ZM69 84Q89 78 94 57Q75 59 69 84ZM77 94Q94 87 99 98Q88 102 77 94Z"
+                />
+                <path class="thread" d="M22 34V48M15 41H29M99 29V43M92 36H106" />
+              </g>
+              <g v-else-if="name === 'nyonya'">
+                <circle cx="60" cy="60" r="46" />
+                <circle cx="60" cy="60" r="34" />
+                <g v-for="i in 12" :key="i" :transform="`rotate(${i * 30} 60 60)`">
+                  <path class="gilt" d="M52 21Q59 13 68 21Q61 27 52 21Z" />
+                </g>
+                <path
+                  d="M60 63C45 66 36 52 40 45Q47 45 52 49Q51 40 60 35Q69 40 68 49Q73 45 80 45C84 52 75 66 60 63ZM60 63Q48 53 60 45Q72 53 60 63Z"
+                />
+                <path d="M60 63Q62 79 51 87M59 80Q64 72 74 74" />
+                <path
+                  class="gilt"
+                  d="M55 76Q40 79 35 62Q51 62 55 76ZM66 70Q69 56 86 59Q81 71 66 70ZM64 81Q74 72 81 79Q72 87 64 81Z"
+                />
+              </g>
+              <g v-else-if="name === 'cengal'">
+                <path
+                  d="M15 22H105V98H15ZM21 40Q33 40 33 28H87Q87 40 99 40V80Q87 80 87 92H33Q33 80 21 80Z"
+                />
+                <g
+                  v-for="side in [1, -1]"
+                  :key="side"
+                  :transform="`translate(60 0) scale(${side} 1)`"
+                >
+                  <path
+                    d="M0 87Q1 71 15 64C41 51 23 34 14 46Q10 53 18 53M4 73C21 88 38 75 29 66Q23 61 20 69"
+                  />
+                  <path
+                    class="gilt"
+                    d="M5 65Q-2 47 14 39Q7 49 12 58ZM26 59Q26 46 36 43Q37 55 26 59ZM9 83Q22 78 29 88Q16 91 9 83Z"
+                  />
+                </g>
+                <path class="thread" d="M60 33L65 39L60 45L55 39Z" />
+              </g>
+              <g v-else-if="name === 'pua'">
+                <path
+                  d="M17 16H103V22H17ZM17 86H103V92H17ZM29 22V86M91 22V86M29 45H91M29 79H91M36 45V79M84 45V79"
+                />
+                <path class="thread" d="M29 39H91M40 51H80M40 74H80" />
+                <path v-for="i in 8" :key="i" :d="`M${24 + i * 8} 22v6m0 11v6m0 47v10`" />
+                <path
+                  class="gilt"
+                  d="M40 56L50 63L60 56L70 63L80 56V64L70 71L60 64L50 71L40 64Z"
+                />
+                <path d="M12 33L28 28H92L108 33L92 38H28Z" />
+                <path class="thread" d="M43 33H77" />
+              </g>
+              <g v-else-if="name === 'lepa'">
+                <path
+                  d="M11 65Q53 80 109 59Q99 79 85 85H33Q20 82 11 65ZM32 70V53M79 67V53M27 53L39 43H73L85 53ZM60 43V12M24 68V28M96 63V25"
+                />
+                <path
+                  class="gilt"
+                  d="M60 13L88 21L60 30ZM24 28L42 34L24 40ZM96 25L78 31L96 37Z"
+                />
+                <path
+                  class="thread"
+                  d="M24 41L60 32L96 41M22 74Q58 88 98 69M16 92H35M44 92H77M85 92H106M30 100H56M64 100H92"
+                />
+                <path v-for="i in 4" :key="i" :d="`M${30 + i * 10} 54v10l-7-10`" class="gilt" />
+              </g>
+              <g v-else-if="name === 'sayong'">
+                <path
+                  d="M51 20Q60 6 69 20M49 20H71V25H49ZM54 25C54 31 44 33 46 41Q47 46 52 49V55C24 61 21 89 44 98V103H76V98C99 89 96 61 68 55V49Q73 46 74 41C76 33 66 31 66 25M52 49H68M52 55H68M44 98H76"
+                />
+                <path
+                  class="thread"
+                  d="M46 39Q60 45 74 39M36 66Q60 75 84 66M31 82Q60 94 89 82M52 61Q60 64 68 61"
+                />
+                <g
+                  v-for="i in 5"
+                  :key="i"
+                  :transform="`translate(${24 + i * 12} ${79 - (i - 3) ** 2})`"
+                >
+                  <path class="gilt" d="M0-6L4 0L0 6L-4 0Z" />
+                </g>
+                <path
+                  class="thread"
+                  d="M28 28Q17 43 28 43Q39 43 28 28ZM91 37Q81 51 91 51Q101 51 91 37Z"
+                />
+              </g>
             </svg>
           </span>
           <span class="details">
@@ -201,11 +295,6 @@ const example = computed(
   align-items: center;
   margin-bottom: 2rem;
 }
-h1 {
-  margin: 0;
-  font: 600 clamp(2rem, 5vw, 3rem) / 1.1 var(--kc-display);
-  letter-spacing: -0.045em;
-}
 p {
   margin: 0.625rem 0 0;
   max-width: 44ch;
@@ -238,7 +327,7 @@ p {
   background: var(--kc-brand);
   color: var(--kc-on-brand);
 }
-[data-kc-mode='malam'].tile .art {
+[data-kc-mode='purnama'].tile .art {
   --thread: color-mix(in srgb, var(--kc-gold), var(--kc-on-brand) 60%);
 }
 .art::before,

@@ -1,8 +1,8 @@
 # Kencana
 
-Kencana is a Vue 3 design system inspired by Malaysian textiles and the wau bulan. A floral mark, woven borders and hand-drawn line icons give the interface its character. Fraunces sets headings and DM Sans carries body text. Both fonts ship in the full stylesheet.
+Kencana is a Vue 3 design system inspired by Malaysian textiles and the wau bulan. A floral mark, woven borders and hand-drawn line icons give the interface its character. Marhey pairs Rumi and Jawi lettering in the title. Fraunces sets smaller headings and DM Sans carries body text. All three fonts ship in the full stylesheet.
 
-[![Kencana playground in Siang with a wau bulan illustration, color palette, typography and icons](docs/images/playground-siang.webp)](https://wafiuddin.github.io/kencana/)
+[![Kencana playground in Suria with a wau bulan illustration, color palette, typography and icons](docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
 
 ## Explore the project
 
@@ -19,17 +19,17 @@ npm run dev
 
 Visit [the local playground](http://localhost:3000). Open **Themes** to choose a palette, **Foundations** to copy a CSS variable or **Icons** to copy Vue markup.
 
-## Ten themes, two modes
+## Sixteen themes, two modes
 
-Kencana starts with **Zamrud** in **Siang** (light). Every theme also has a **Malam** (dark) mode. The theme selector changes the colors across the playground. The mode switch keeps your chosen palette.
+Kencana starts with **Zamrud** in **Suria** (light). Switch to **Purnama** (dark) to see the same palette by moonlight. The [illustrated gallery](https://wafiuddin.github.io/kencana/#themes) lets you compare all sixteen palettes and copy the Vue code for your selection.
 
-Explore **Zamrud**, **Samudera**, **Delima**, **Nila**, **Padi**, **Tanah**, **Orkid**, **Kenanga**, **Timah** and **Bakau** in the [illustrated gallery](https://wafiuddin.github.io/kencana/#themes). The [theme guide](docs/themes.md) explains how songket, coastal waters, batik, pottery and other inspirations shaped each palette. It also shows how to switch themes in Vue.
+The six newest themes draw on Malaysian craft. **Tekat** pairs gold thread with velvet, **Nyonya** takes its colors from porcelain and **Cengal** follows the grain of carved timber. **Pua** draws on Iban weaving in Sarawak, **Lepa** on the boats of Semporna and **Sayong** on Perak’s black water jars. The [theme guide](docs/themes.md) explains the inspiration and colors behind every palette.
 
 ## Storybook
 
-Run `npm run storybook` for [Storybook](http://localhost:6006). It includes live controls, examples and component documentation. The [button matrix](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=theme:malam) compares sizes, disabled states and loading states across four variants.
+Run `npm run storybook` for [Storybook](http://localhost:6006). It includes live controls, examples and component documentation. The [button matrix](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=theme:purnama) compares sizes, disabled states and loading states across four variants.
 
-[![Storybook in Malam showing primary, secondary, ghost and danger buttons](docs/images/storybook-buttons-malam.webp)](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=theme:malam)
+[![Storybook in Purnama showing primary, secondary, ghost and danger buttons](docs/images/storybook-buttons-purnama.webp)](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=theme:purnama)
 
 ## Install in a Vue application
 
@@ -46,20 +46,21 @@ Vue 3.5 is the only runtime peer. Import the CSS once in your app entry point. T
 import { KcButton, KcIcon, KcTheme, useTheme } from 'kencana-vue'
 import 'kencana-vue/css'
 
-const { theme, mode, toggle } = useTheme('zamrud', 'siang')
+const { theme, mode, toggle } = useTheme('zamrud', 'suria')
 </script>
 
 <template>
   <KcTheme :theme="theme" :mode="mode">
+    <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
     <KcIcon name="wau" label="Wau bulan" :size="48" />
-    <KcButton :icon="mode === 'siang' ? 'moon' : 'sun'" @click="toggle">
-      {{ mode === 'siang' ? 'Switch to Malam' : 'Switch to Siang' }}
+    <KcButton :icon="mode === 'suria' ? 'moon' : 'sun'" @click="toggle">
+      {{ mode === 'suria' ? 'Switch to Purnama' : 'Switch to Suria' }}
     </KcButton>
   </KcTheme>
 </template>
 ```
 
-In Nuxt, set `css: ['kencana-vue/css']` in `nuxt.config.ts` and import the components explicitly. The composable keeps state local to its caller, so each server render and each nested section can have its own theme. For a page-wide palette, set both attributes on the root element, such as `data-kc-theme="samudera" data-kc-mode="malam"`. [Existing Siang and Malam projects](docs/themes.md#existing-siang-and-malam-projects) keep their original colors.
+In Nuxt, set `css: ['kencana-vue/css']` in `nuxt.config.ts` and import the components explicitly. The composable keeps state local to its caller, so each server render and each nested section can have its own theme. For a page-wide palette, set both attributes on the root element, such as `data-kc-theme="samudera" data-kc-mode="purnama"`. [Earlier mode names](docs/themes.md#earlier-mode-names) still work in Vue, CSS and shared links.
 
 ## Public surface
 

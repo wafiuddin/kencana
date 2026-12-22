@@ -51,4 +51,34 @@ export const themeGuide: Record<ThemeName, { name: string; inspiration: string }
     inspiration:
       'Teal water glints like sea glass beneath the mangroves. Copper picks out the roots at low tide.',
   },
+  tekat: {
+    name: 'Tekat',
+    inspiration:
+      'In Perak’s tekat embroidery, gold thread shapes flowers on velvet. Here the petals glow against royal violet.',
+  },
+  nyonya: {
+    name: 'Nyonya',
+    inspiration:
+      'A painted peony on a Peranakan porcelain plate brings rose pink and jade green to a milky white ground.',
+  },
+  cengal: {
+    name: 'Cengal',
+    inspiration:
+      'Sunlight through a carved cengal screen draws honey-colored curls of foliage against deep brown wood.',
+  },
+  pua: {
+    name: 'Pua',
+    inspiration:
+      'The pua kumbu cloth of Sarawak’s Iban weavers inspires bands of brick red, deep indigo and ivory.',
+  },
+  lepa: {
+    name: 'Lepa',
+    inspiration:
+      'Red and yellow pennants flutter above a Bajau lepa at the Semporna regatta. Cobalt blue recalls the sea off Sabah.',
+  },
+  sayong: {
+    name: 'Sayong',
+    inspiration:
+      'The black finish of Perak’s gourd-shaped labu sayong water jar inspires smoky gray with a glint of copper.',
+  },
 }

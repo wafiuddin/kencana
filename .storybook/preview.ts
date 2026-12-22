@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/vue3-vite'
 import { setup } from '@storybook/vue3'
-import { watchEffect } from 'vue'
+import { onMounted, watchEffect } from 'vue'
 import { KcTheme, themeNames } from '../index'
 import { useStoryTheme } from '../stories/ui/storyTheme'
 import { themeGuide } from '../stories/ui/themeGuide'
@@ -21,21 +21,21 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
-    // Keep the original global key so links with globals=theme:malam still open in Malam.
+    // Keep the original global key so links with globals=theme:malam still open in Purnama.
     theme: {
       name: 'Mode',
       description: 'Mode',
       toolbar: {
         icon: 'contrast',
         items: [
-          { value: 'siang', title: 'Siang', icon: 'sun' },
-          { value: 'malam', title: 'Malam', icon: 'moon' },
+          { value: 'suria', title: 'Suria', icon: 'sun' },
+          { value: 'purnama', title: 'Purnama', icon: 'moon' },
         ],
         dynamicTitle: true,
       },
     },
   },
-  initialGlobals: { palette: 'zamrud', theme: 'siang' },
+  initialGlobals: { palette: 'zamrud', theme: 'suria' },
   parameters: {
     backgrounds: { disable: true },
     options: {
@@ -54,10 +54,14 @@ const preview: Preview = {
   },
   decorators: [
     (story, context) => {
-      const { theme, mode } = useStoryTheme()
+      const { theme, mode, setMode } = useStoryTheme()
       return {
         components: { story, KcTheme },
         setup() {
+          // Give old bookmarks a matching toolbar selection as well as the right canvas colors.
+          if (context.globals.theme === 'siang' || context.globals.theme === 'malam') {
+            onMounted(() => setMode(mode.value))
+          }
           // Cover the area around centered stories without recoloring the surrounding Docs page.
           if (context.viewMode === 'story') {
             const { dataset } = document.body

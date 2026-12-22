@@ -1,5 +1,6 @@
 {
   "font": "'DM Sans Variable', 'Avenir Next', system-ui, sans-serif",
+  "title": "'Marhey Variable', 'Fraunces Variable', Georgia, serif",
   "display": "'Fraunces Variable', Georgia, serif",
   "mono": "ui-monospace, 'SFMono-Regular', Consolas, monospace",
   "text-xs": "0.75rem",

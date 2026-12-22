@@ -12,7 +12,7 @@ Start with the [README](../README.md) for setup, [usage guide](usage.md) for con
 
 ## 1. Preserve the Malaysian identity
 
-The wau bulan illustration, its crescent tail, the floral mark and the songket-inspired border give Kencana a recognizable silhouette. The default Zamrud theme pairs a deep green ground with ivory, warm gold and terracotta. Fraunces gives headings their shape. DM Sans carries labels, instructions and longer passages.
+The wau bulan illustration, its crescent tail, the floral mark and the songket-inspired border give Kencana a recognizable silhouette. The default Zamrud theme pairs a deep green ground with ivory, warm gold and terracotta. Marhey pairs the Rumi and Jawi title through `--kc-title`. Fraunces gives smaller headings their shape. DM Sans carries labels, instructions and longer passages.
 
 - Keep decorative detail in brand artwork and generous spaces. Leave room for short labels, focus rings, validation text and touch targets in dense controls.
 - Select colors by purpose. Use `--kc-gold-ink` for small accent text on a suitable surface. The decorative gold token has a different job. Check text against the actual background in both modes.
@@ -54,9 +54,9 @@ Exercise a switch and a radio group as well as the text field. The switch uses a
 
 ### Theme boundaries
 
-Zamrud in Siang is the root default. See [the theme guide](themes.md) for all ten palettes, their inspirations and their Siang and Malam modes. A nested `KcTheme` inherits any omitted choice from its nearest Vue parent. A bare wrapper inherits the surrounding CSS. Set both `data-kc-theme` and `data-kc-mode` together on a document root. Keep legacy `theme="siang"` and `theme="malam"` working as Zamrud modes.
+Zamrud in Suria is the root default. See [the theme guide](themes.md) for all sixteen palettes, their inspirations and their Suria and Purnama modes. A nested `KcTheme` inherits any omitted choice from its nearest Vue parent. A bare wrapper inherits the surrounding CSS. Set both `data-kc-theme` and `data-kc-mode` together on a document root. Keep legacy `theme="siang"` and `theme="malam"` working as Zamrud modes.
 
-Each `useTheme('zamrud', 'siang')` call owns separate theme and mode refs, a computed token set and a mode toggle. It performs no automatic storage or document writes. Share one instance deliberately when two controls should stay synchronized. If an app persists a choice, keep the first client render consistent with the server and isolate state per request.
+Each `useTheme('zamrud', 'suria')` call owns separate theme and mode refs, a computed token set and a mode toggle. It performs no automatic storage or document writes. Share one instance deliberately when two controls should stay synchronized. If an app persists a choice, keep the first client render consistent with the server and isolate state per request.
 
 ### Change a token once
 
@@ -74,7 +74,7 @@ Review the generated [CSS](../assets/css/tokens.css) and [TypeScript](../composa
 
 - Type, space and radii mostly use `rem`. Preserve the browser’s base font preference. Test a larger root size, zoom, long names and a narrow viewport independently.
 - `KcIcon` takes a numeric size in CSS pixels and defaults to 24. Avoid changing the meaning of existing numeric props. Read rendered dimensions for positioning because a CSS value can contain relative units or a calculation.
-- [The CSS index](../assets/css/index.css) groups styles by family. [The full entry](../assets/styles.css) also loads the two variable font families. For partial imports include styles used by nested controls. For example, a dismissible alert uses content, action and icon rules alongside the foundations.
+- [The CSS index](../assets/css/index.css) groups styles by family. [The full entry](../assets/styles.css) also loads the three variable font families. For partial imports include styles used by nested controls. For example, a dismissible alert uses content, action and icon rules alongside the foundations.
 - Selectors use the project prefix. There is no separate generated scoped bundle or runtime px/rem switch. If either becomes necessary, specify default behavior, overrides and compatibility first. Check unrelated page elements, nested components, popups outside their parent, keyframes and font faces.
 - Respect reduced motion. [Action styles](../assets/css/actions.css) animate the spinner only when motion is allowed. Feedback should still make sense when animation stops.
 
@@ -183,7 +183,7 @@ Use the Node version in [the version file](../.nvmrc) and install from the lockf
 
 | Area                                     | First evidence                                           | Additional check                                                                     |
 | ---------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Theme, actions, feedback, cards, avatars | [Core tests](../tests/core.spec.ts)                      | Siang and Malam, reduced motion, keyboard focus and readable status                  |
+| Theme, actions, feedback, cards, avatars | [Core tests](../tests/core.spec.ts)                      | Suria and Purnama, reduced motion, keyboard focus and readable status                |
 | Fields                                   | [Form tests](../tests/forms.spec.ts)                     | Native submission, browser validation and two independent instances                  |
 | Tabs, accordion, dialog, pagination      | [Navigation tests](../tests/navigation.spec.ts)          | Real browser focus, Escape, disabled items and shrinking result sets                 |
 | Data tables                              | [Table tests](../tests/table.spec.ts)                    | Stable ordering, sort reset, correct row after sorting and narrow scroll region      |
@@ -246,14 +246,14 @@ import { ref } from 'vue'
 import { KcButton, KcDialog, KcTheme, useTheme } from 'kencana-vue'
 import 'kencana-vue/css'
 
-const { theme, mode, toggle } = useTheme('zamrud', 'siang')
+const { theme, mode, toggle } = useTheme('zamrud', 'suria')
 const open = ref(false)
 </script>
 
 <template>
   <KcTheme :theme="theme" :mode="mode">
     <KcButton variant="secondary" @click="toggle">
-      {{ mode === 'siang' ? 'Switch to Malam' : 'Switch to Siang' }}
+      {{ mode === 'suria' ? 'Switch to Purnama' : 'Switch to Suria' }}
     </KcButton>
     <KcButton icon="wau" @click="open = true">View workshop</KcButton>
     <KcDialog v-model="open" title="Wau making">
@@ -310,7 +310,7 @@ An expanded record could include the Kencana design reference, last comparison d
 
 ## 10. If screenshot baselines are added, review every change
 
-Begin with stable story IDs and an explicit case list. Pick cases that reveal real failures, such as the button matrix, a long validation message, a dialog with focus, a sorted table and an icon gallery with a filtered result. Include Siang and Malam, desktop and narrow widths, and an increased text size where wrapping matters.
+Begin with stable story IDs and an explicit case list. Pick cases that reveal real failures, such as the button matrix, a long validation message, a dialog with focus, a sorted table and an icon gallery with a filtered result. Include Suria and Purnama, desktop and narrow widths, and an increased text size where wrapping matters.
 
 - Pin operating system, browser revision, fonts, viewport, device scale and rendering settings. Match the browser image to the Playwright version if using containers. Record intentional changes of environment.
 - Use fixed data, dates, network fixtures and animation preferences. Wait for fonts, images and the intended state. A stable empty frame can pass a pixel comparison, so assert meaningful content first.

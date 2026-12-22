@@ -1,20 +1,21 @@
 <script lang="ts">
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue'
-import type { Mode, ThemeName } from '../composables/generated/tokens'
+import type { Mode, Theme, ThemeName } from '../composables/generated/tokens'
+import { isMode, resolveMode } from '../composables/mode'
 
 type Appearance = { theme: ThemeName; mode: Mode }
 const appearanceKey: InjectionKey<ComputedRef<Appearance>> = Symbol('KcTheme')
 </script>
 
 <script setup lang="ts">
-const props = defineProps<{ theme?: ThemeName | Mode; mode?: Mode }>()
+const props = defineProps<{ theme?: ThemeName | Mode | Theme; mode?: Mode | Theme }>()
 const parent = inject(appearanceKey, null)
 const appearance = computed<Appearance>(() => {
   const { theme, mode } = props
-  if (theme === 'siang' || theme === 'malam') return { theme: 'zamrud', mode: mode ?? theme }
+  if (isMode(theme)) return { theme: 'zamrud', mode: resolveMode(mode ?? theme) }
   return {
     theme: theme ?? parent?.value.theme ?? 'zamrud',
-    mode: mode ?? parent?.value.mode ?? 'siang',
+    mode: resolveMode(mode ?? parent?.value.mode),
   }
 })
 provide(appearanceKey, appearance)
