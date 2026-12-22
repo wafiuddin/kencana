@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   computed,
+  provide,
   ref,
   watch,
   onMounted,
@@ -26,6 +27,8 @@ import RiversideVillage from './RiversideVillage.vue'
 import ScenePlayer from './ScenePlayer.vue'
 import WauFlight from './WauFlight.vue'
 import ComponentLab from './ComponentLab.vue'
+import FormatPicker from './FormatPicker.vue'
+import { exampleKey, type ExampleFormat } from './exampleFormat'
 import StartGuide from './StartGuide.vue'
 import IconGallery from './IconGallery.vue'
 import FoundationsPanel from './FoundationsPanel.vue'
@@ -62,6 +65,8 @@ function closeMenu() {
   menu.value?.focus()
 }
 const page = ref<Page>('overview')
+const format = ref<ExampleFormat>(props.standalone ? 'web' : 'vue')
+provide(exampleKey, format)
 const { theme, mode, toggle } = useTheme(props.theme ?? 'zamrud', props.mode)
 const slots = useSlots()
 const scene = computed(() => (slots.scene && theme.value !== 'zamrud' ? theme.value : null))
@@ -240,7 +245,7 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
           <RiversideVillage v-if="!scene" />
           <div class="container spread">
             <div class="intro">
-              <div class="eyebrow"><i aria-hidden="true" />Vue 3 design system</div>
+              <div class="eyebrow"><i aria-hidden="true" />Design system</div>
               <h1 class="kc-title">
                 <span>Kencana</span>
                 <bdi lang="ms-Arab" dir="rtl" aria-hidden="true">کنچان</bdi>
@@ -305,6 +310,7 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
           </div>
           <div class="section-head">
             <h2>Components</h2>
+            <FormatPicker v-model="format" />
             <button class="jump" @click="go('components')">
               All components <KcIcon name="arrow-right" :size="17" />
             </button>
@@ -327,15 +333,16 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
       <FoundationsPanel v-else-if="page === 'foundations'" :theme="theme" :mode="mode" />
       <IconGallery v-else-if="page === 'icons'" />
       <StartGuide v-else-if="page === 'start'" :theme="theme" :mode="mode" />
-      <template v-else
-        ><h1 class="kc-title">Components</h1>
-        <p class="hint">Try the controls and open the code for a Vue example.</p>
-        <ComponentLab
-      /></template>
+      <template v-else>
+        <h1 class="kc-title">Components</h1>
+        <p class="hint">Try the controls, then open Code to copy an example.</p>
+        <FormatPicker v-model="format" />
+        <ComponentLab />
+      </template>
     </main>
     <footer class="container">
       <span><img :src="mark" alt="" height="23" width="23" /> Kencana</span
-      ><code>kencana-vue · {{ version }}</code>
+      ><code>v{{ version }}</code>
     </footer>
   </KcTheme>
 </template>

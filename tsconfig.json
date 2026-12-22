@@ -16,6 +16,7 @@
   "include": [
     "*.ts",
     "components/**/*",
+    "web/*.ts",
     "utils/**/*",
     "types/**/*",
     "composables/**/*",

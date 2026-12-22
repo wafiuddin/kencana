@@ -52,7 +52,7 @@ describe('Icon gallery', () => {
 
   it('opens with the Malaysian motifs and includes the full catalog once', () => {
     const gallery = mount(IconGallery)
-    const names = gallery.findAll('button').map((button) => button.text())
+    const names = gallery.findAll('.kc-gallery__grid button').map((button) => button.text())
     expect(names.slice(0, 8)).toEqual([
       'wau',
       'bunga',
@@ -74,11 +74,29 @@ describe('Icon gallery', () => {
     vi.stubGlobal('navigator', { clipboard: { writeText } })
     const gallery = mount(IconGallery)
     await gallery.get('input[type="search"]').setValue('Arrow Up')
-    expect(gallery.findAll('button')).toHaveLength(1)
-    await gallery.get('button').trigger('click')
+    expect(gallery.findAll('.kc-gallery__grid button')).toHaveLength(1)
+    await gallery.get('.kc-gallery__grid button').trigger('click')
     await flushPromises()
     expect(writeText).toHaveBeenCalledWith('<KcIcon name="arrow-up-right" />')
     expect(gallery.text()).toContain('Copied arrow-up-right')
+  })
+
+  it('keeps the selected icon when switching formats and copies a custom element', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    const gallery = mount(IconGallery)
+    const choice = gallery.get('button[aria-label="Copy wind icon markup"]')
+    await choice.trigger('click')
+    await flushPromises()
+    await gallery
+      .get('[aria-label="Example format"] button[aria-pressed="false"]')
+      .trigger('click')
+    expect(gallery.get<HTMLInputElement>('input[readonly]').element.value).toBe(
+      '<kc-icon name="wind"></kc-icon>',
+    )
+    expect(gallery.text()).not.toContain('Copied wind')
+    await choice.trigger('click')
+    expect(writeText).toHaveBeenLastCalledWith('<kc-icon name="wind"></kc-icon>')
   })
 
   it('leaves selectable markup when clipboard access is unavailable', async () => {

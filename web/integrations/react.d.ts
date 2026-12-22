@@ -1,0 +1,103 @@
+// The runtime entry is identical to @kencana/web. Only this subpath opts in to JSX.
+import type { HTMLAttributes, RefAttributes } from 'react'
+import type {
+  ButtonVariant,
+  IconName,
+  KcColumn,
+  KcOption,
+  KcRow,
+  KcSort,
+  KencanaElements,
+  KencanaTag,
+  Mode,
+  NavigationItem,
+  Size,
+  ThemeName,
+  Tone,
+} from '../dist/web/index.js'
+export * from '../dist/web/index.js'
+
+type Change<T> = { 'onkc-change'?: (event: CustomEvent<T>) => void }
+type Action = {
+  disabled?: boolean
+  loading?: boolean
+  type?: 'button' | 'submit' | 'reset'
+  variant?: ButtonVariant
+  size?: Size
+  icon?: IconName
+  label?: string
+}
+type Field = {
+  label: string
+  name?: string
+  hint?: string
+  error?: string
+  disabled?: boolean
+  required?: boolean
+  value?: string
+}
+type Text = Field &
+  Change<string> & {
+    placeholder?: string
+    readonly?: boolean
+    minlength?: number
+    maxlength?: number
+    autocomplete?: string
+    inputmode?: string
+  }
+type Options = Field & Change<string> & { options: readonly KcOption[] }
+type Panels = Change<string> & { items: readonly NavigationItem[]; value?: string }
+
+interface Attributes {
+  'kc-theme': { theme?: ThemeName; mode?: Mode }
+  'kc-button': Action & { 'trailing-icon'?: IconName }
+  'kc-icon-button': Action & { icon: IconName; label: string }
+  'kc-icon': { name: IconName; size?: number; label?: string }
+  'kc-spinner': { size?: number; label?: string }
+  'kc-badge': { tone?: Tone; dot?: boolean }
+  'kc-card': { raised?: boolean }
+  'kc-avatar': { name: string; tone?: Tone; size?: Size; src?: string; decorative?: boolean }
+  'kc-progress': { label: string; value: number; tone?: Tone; 'hide-value'?: boolean }
+  'kc-alert': {
+    tone?: Tone
+    dismissible?: boolean
+    'dismiss-label'?: string
+    urgent?: boolean
+    'onkc-dismiss'?: (event: CustomEvent) => void
+  }
+  'kc-dialog': { title: string; open?: boolean; 'onkc-close'?: (event: CustomEvent) => void }
+  'kc-text-field': Text & { type?: string; icon?: IconName; pattern?: string }
+  'kc-textarea': Text & { rows?: number }
+  'kc-select': Options & { placeholder?: string }
+  'kc-radio-group': Options
+  'kc-checkbox': Field & Change<boolean> & { checked?: boolean }
+  'kc-switch': Field & Change<boolean> & { checked?: boolean }
+  'kc-tabs': Panels & { label: string }
+  'kc-accordion': Panels & { 'heading-level'?: number }
+  'kc-pagination': Change<number> & {
+    value?: number
+    pages: number
+    label?: string
+    disabled?: boolean
+  }
+  'kc-data-table': Change<KcSort> & {
+    caption: string
+    columns: readonly KcColumn[]
+    rows: readonly KcRow[]
+    sort?: KcSort
+    'row-key'?: string
+    'empty-text'?: string
+  }
+}
+
+type KencanaJSX = {
+  [K in KencanaTag]: Attributes[K] &
+    HTMLAttributes<KencanaElements[K]> &
+    RefAttributes<KencanaElements[K]>
+}
+declare module 'react' {
+  namespace JSX {
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+    interface IntrinsicElements extends KencanaJSX {}
+  }
+}

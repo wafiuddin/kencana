@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Import `KcIcon` from `kencana-vue`. Icons are decorative by default. Use a label for a standalone icon, such as `<KcIcon name="lock" label="Private" />`. For an icon button, give the button its accessible name and leave the icon decorative.',
+          'After registering `@kencana/web`, use `<kc-icon name="lock" label="Private"></kc-icon>`. In Vue, import `KcIcon` from `kencana-vue`. Icons are decorative by default. Use a label for a standalone icon. For an icon button, give the button its accessible name and leave the icon decorative.',
       },
     },
   },

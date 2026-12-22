@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 import type { KcColumn, KcRow, KcSort } from '../../types/table'
+import { activeSort, direction, nextSort, orderedRows } from '../../utils/table'
 import KcIcon from '../KcIcon.vue'
 
 const props = withDefaults(
@@ -21,57 +22,8 @@ const props = withDefaults(
 
 const sort = defineModel<KcSort>('sort', { default: null })
 const captionId = useId()
-const labels = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
-
-const active = computed(() => {
-  const order = sort.value
-  return props.columns.some((column) => column.key === order?.key && column.sortable)
-    ? order
-    : null
-})
-
-function direction(key: string) {
-  if (active.value?.key !== key) return
-  return active.value.direction === 'asc' ? 'ascending' : 'descending'
-}
-
-function toggle(key: string) {
-  const previous = active.value
-  if (previous?.key !== key) sort.value = { key, direction: 'asc' }
-  else if (previous.direction === 'asc') sort.value = { key, direction: 'desc' }
-  else sort.value = null
-}
-
-function compare(a: KcRow[string], b: KcRow[string], descending: boolean) {
-  // Missing values stay at the end in both directions.
-  const missingA = a == null || Number.isNaN(a)
-  const missingB = b == null || Number.isNaN(b)
-  if (missingA || missingB) return Number(missingA) - Number(missingB)
-
-  // Compare like types together to keep mixed columns transitive.
-  const numericA = typeof a === 'number'
-  const numericB = typeof b === 'number'
-  if (numericA !== numericB) return numericA !== descending ? -1 : 1
-  const result = numericA && numericB ? a - b : labels.compare(String(a), String(b))
-  return descending ? -result : result
-}
-
-const ordered = computed(() => {
-  const rows = props.rows.map((row, index) => {
-    const value = row[props.rowKey]
-    const key =
-      typeof value === 'string' || typeof value === 'number'
-        ? `${typeof value}-${value}`
-        : `index-${index}`
-    return { row, key }
-  })
-  const order = active.value
-  if (!order) return rows
-  // Sorting the fresh array preserves the input and the order of equal items.
-  return rows.sort((a, b) =>
-    compare(a.row[order.key], b.row[order.key], order.direction === 'desc'),
-  )
-})
+const active = computed(() => activeSort(props.columns, sort.value))
+const ordered = computed(() => orderedRows(props.rows, props.rowKey, active.value))
 </script>
 
 <template>
@@ -90,28 +42,28 @@ const ordered = computed(() => {
             scope="col"
             class="kc-table__heading"
             :class="{ 'kc-table__end': column.align === 'end' }"
-            :aria-sort="direction(column.key)"
+            :aria-sort="direction(active, column.key)"
           >
             <button
               v-if="column.sortable"
               type="button"
               class="kc-table__order"
               :title="
-                direction(column.key) === 'descending'
+                direction(active, column.key) === 'descending'
                   ? 'Restore original order'
                   : 'Sort by ' + column.label
               "
-              @click="toggle(column.key)"
+              @click="sort = nextSort(active, column.key)"
             >
               {{ column.label }}
               <span class="kc-table__arrows" aria-hidden="true">
                 <KcIcon
-                  v-if="direction(column.key) !== 'descending'"
+                  v-if="direction(active, column.key) !== 'descending'"
                   name="chevron-up"
                   :size="16"
                 />
                 <KcIcon
-                  v-if="direction(column.key) !== 'ascending'"
+                  v-if="direction(active, column.key) !== 'ascending'"
                   name="chevron-down"
                   :size="16"
                 />

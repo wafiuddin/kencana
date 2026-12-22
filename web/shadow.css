@@ -1,0 +1,31 @@
+/* The document stylesheet supplies the font faces and the inherited design tokens. */
+@import '../assets/css/base.css';
+@import '../assets/css/icon.css';
+@import '../assets/css/actions.css';
+@import '../assets/css/content.css';
+@import '../assets/css/forms.css';
+@import '../assets/css/navigation.css';
+@import '../assets/css/table.css';
+
+:host {
+  display: block;
+  min-width: 0;
+}
+:host(kc-button),
+:host(kc-icon-button),
+:host(kc-badge),
+:host(kc-avatar),
+:host(kc-icon),
+:host(kc-spinner) {
+  display: inline-block;
+  vertical-align: middle;
+}
+:host([hidden]),
+[hidden] {
+  display: none !important;
+}
+:host(kc-theme) {
+  background: var(--kc-canvas);
+  color: var(--kc-ink);
+  font: 400 1rem/1.5 var(--kc-font);
+}

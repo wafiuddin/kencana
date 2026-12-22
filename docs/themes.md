@@ -8,7 +8,7 @@ Start with **Zamrud** in **Suria** (light), the original Kencana look. Switch to
 
 Each collection groups palettes by what inspired their colors. In the [playground gallery](https://wafiuddin.github.io/kencana/#themes), choose a **Collection**, then a **Theme**. Switching collections keeps your current mode. If the current theme belongs to another collection, the first card in the new collection becomes the preview. Choose **All** to see every theme without changing your selection.
 
-Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Copy the Vue example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
+Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Choose Web Components or Vue and copy the example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
 
 Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 26 scenes.
 
@@ -116,7 +116,22 @@ Use `.kc-title` for a short title. In mixed text, isolate Jawi with `<bdi>` and 
 <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
 ```
 
-The full `kencana-vue/css` bundle embeds all four typefaces. The smaller `kencana-vue/css/index.css` entry leaves font loading to the application. Both use the same family tokens across all themes and modes.
+The full CSS entry (`@kencana/web/css` or `kencana-vue/css`) embeds all four typefaces. Each package also offers `/css/index.css` for apps that supply their own fonts and `/css/tokens.css` for custom properties alone.
+
+## Use a theme in HTML
+
+Load `@kencana/web/css` and call `defineKencana()` in your [browser entry file](../web/README.md#start-with-html). Choose `theme` and `mode` independently. Here the inner section inherits Purnama and changes only the palette.
+
+```html
+<kc-theme theme="nila" mode="purnama">
+  <kc-button>Join</kc-button>
+  <kc-theme theme="padi">
+    <kc-button>Next session</kc-button>
+  </kc-theme>
+</kc-theme>
+```
+
+To switch modes, assign `scope.mode = 'suria'` on the outer `kc-theme` element. For CSS alone, put both attributes on the same element, for example `<html data-kc-theme="bakau" data-kc-mode="purnama">`.
 
 ## Use a theme in Vue
 
@@ -181,12 +196,12 @@ Within another `KcTheme`, an omitted choice follows its parent. Here the navigat
 </template>
 ```
 
-A bare `<KcTheme>` inherits the surrounding CSS variables. For plain HTML, put both attributes on the same element, for example `<html data-kc-theme="bakau" data-kc-mode="purnama">`. Without a Vue parent, a named theme defaults to Suria and a mode alone defaults to Zamrud.
+A bare `<KcTheme>` inherits the surrounding CSS variables. Without a Vue parent, a named theme defaults to Suria and a mode alone defaults to Zamrud.
 
-### Read tokens without Vue
+## Read tokens in any framework
 
 ```ts
-import { palettes, type ThemeName, type Mode } from 'kencana-vue/tokens'
+import { palettes, type ThemeName, type Mode } from '@kencana/web/tokens'
 
 function brandColor(theme: ThemeName, mode: Mode) {
   return palettes[theme][mode].brand

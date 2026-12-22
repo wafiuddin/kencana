@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import KcIcon from '../../components/KcIcon.vue'
 import KcTextField from '../../components/KcTextField.vue'
 import { icons, type IconName } from '../../utils/icons'
+import FormatPicker from './FormatPicker.vue'
+import { useExampleFormat } from './exampleFormat'
 
 const motifs: IconName[] = [
   'wau',
@@ -22,20 +24,30 @@ const matches = computed(() => {
   return names.filter((name) => name.includes(search))
 })
 const selected = ref<IconName>('wau')
-const snippet = computed(() => `<KcIcon name="${selected.value}" />`)
+const format = useExampleFormat()
+const snippet = computed(() =>
+  format.value === 'web'
+    ? `<kc-icon name="${selected.value}"></kc-icon>`
+    : `<KcIcon name="${selected.value}" />`,
+)
 const codeInput = useTemplateRef<HTMLInputElement>('codeInput')
 const copied = ref(false)
 const manual = ref(false)
+watch(format, () => {
+  copied.value = false
+  manual.value = false
+})
 
 async function copyIcon(name: IconName) {
   selected.value = name
   copied.value = false
   manual.value = false
+  const markup = snippet.value
   try {
-    await navigator.clipboard.writeText(snippet.value)
-    if (selected.value === name) copied.value = true
+    await navigator.clipboard.writeText(markup)
+    if (snippet.value === markup) copied.value = true
   } catch {
-    if (selected.value !== name) return
+    if (snippet.value !== markup) return
     manual.value = true
     await nextTick()
     codeInput.value?.focus()
@@ -48,9 +60,10 @@ async function copyIcon(name: IconName) {
   <section class="kc-gallery">
     <h1 class="kc-title">Icons</h1>
     <p>
-      Explore eight Malaysian motifs and the everyday icons below. Choose an icon to copy its Vue
+      Explore eight Malaysian motifs and the everyday icons below. Choose an icon to copy its
       markup.
     </p>
+    <FormatPicker v-model="format" />
     <div class="kc-gallery__tools">
       <KcTextField
         v-model="query"
@@ -63,7 +76,7 @@ async function copyIcon(name: IconName) {
         <span role="status">
           <template v-if="manual">Select and copy the code below</template>
           <template v-else-if="copied">Copied {{ selected }}</template>
-          <template v-else>Vue markup</template>
+          <template v-else>{{ format === 'web' ? 'HTML' : 'Vue' }} markup</template>
         </span>
         <input ref="codeInput" readonly :value="snippet" @focus="codeInput?.select()" />
       </label>
@@ -107,6 +120,7 @@ p {
   color: var(--kc-muted);
 }
 .kc-gallery__tools {
+  margin-top: 1rem;
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));

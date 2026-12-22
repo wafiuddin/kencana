@@ -5,12 +5,12 @@ export default defineNuxtConfig({
   components: false,
   app: {
     head: {
-      title: 'Kencana • Vue design system',
+      title: 'Kencana • Malaysian design system',
       htmlAttrs: { lang: 'en' },
       meta: [
         {
           name: 'description',
-          content: 'Explore Kencana components, themes and SVG icons for Vue 3.',
+          content: 'Explore Malaysian-inspired themes, icons and components for the web.',
         },
       ],
     },

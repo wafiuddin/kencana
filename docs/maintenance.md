@@ -1,12 +1,13 @@
 # Maintaining Kencana
 
-Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository root. The package has no consumer install hooks.
+Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository root. Both packages install without consumer hooks. See the [roadmap](../ROADMAP.md) for framework coverage and planned checks.
 
 ## Source map
 
 | Path                                | Purpose                                                                                                              |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `design-tokens/`                    | Scales in `foundations.json`, Zamrud in `themes.json`, overrides in `palettes.json` and groups in `collections.json` |
+| `web/`, `vite.config.web.ts`        | Custom elements, shadow styles, packaging and optional React JSX declarations                                        |
 | `components/`, `components/widget/` | Vue components, widgets and public barrels                                                                           |
 | `types/`, `composables/`, `utils/`  | Shared contracts, theme state and the SVG path registry                                                              |
 | `assets/brand/`, `assets/css/`      | Original artwork and component styles                                                                                |
@@ -35,7 +36,9 @@ Run `npm test` to check both modes, SVG references and collection navigation. In
 
 ## Add a component
 
-Use a `Kc` prefix, `kc-` selectors and `--kc-` custom properties. Add a Vue file and export it from the appropriate component index. Export shared types from `index.ts`. Include styles in `assets/css/index.css` and use native controls where possible. Keep keyboard handling and unique IDs compatible with multiple server-rendered instances.
+Use a `Kc` prefix, `kc-` selectors and `--kc-` custom properties. Add a custom element to `web/` and register its kebab-case tag in `web/index.ts`. Update `web/integrations/react.d.ts`, the [web guide](../web/README.md), `stories/ui/webExamples.ts` and the packed app in `scripts/test-web.mjs`. Share types and pure behavior in `types/` and `utils/`. Include new component styles in `web/shadow.css` and keep the themes and fonts in the document stylesheet.
+
+Add a Vue file and export it from the appropriate component index. Export shared types from `index.ts`. Include styles in `assets/css/index.css` and use native controls where possible. Keep keyboard handling and unique IDs compatible with multiple server-rendered instances.
 
 Add a Storybook story, a test and an entry in the coverage file. The checker compares the inventory with runtime exports and verifies local references. It cannot assess visual fidelity. Check long labels, focus outlines, disabled states, both modes and a narrow viewport. Update the public list in the README.
 
@@ -47,15 +50,18 @@ npm run build
 npm run build-storybook
 npx playwright install chromium
 npm run test:storybook:smoke
+npm run test:web
 npm run test:consumer
+npm run pack:web
 npm pack
 ```
 
-- `check` runs formatting, lint, TypeScript, unit tests, token checks, the package build and inventory checks.
+- `check` runs formatting, lint, TypeScript, unit tests, token checks, both package builds and inventory checks. `build:web` writes `web/dist/` and `build:package` writes `dist/`. The coverage file tracks Vue source, stories and tests. `scripts/check-web.mjs` compares the custom element names to that inventory and checks the standalone exports.
 - `build` produces the Nuxt server in `playground/.output/`. For a production preview, run `node playground/.output/server/index.mjs`.
 - The browser suite uses the most recent `storybook-static/` build on loopback port 4182. Rebuild it after changing stories. Chromium installation is a one-time step per browser revision.
+- `test:web` installs the current `web/dist/` build from a tarball into a temporary Vite application. It checks a Vue-free install, Node imports, strict JSX types, HTML and React rendering, controls, form data, a modal, navigation, sorting and all theme and mode pairs in Chromium. Rebuild before both consumer tests. Both use npm or its cache.
 - `test:consumer` installs a tarball of the current `dist/` build in a temporary Vue application. It checks module formats, SSR, strict declarations, production compilation, Rumi and Jawi font loading, every theme and mode, and dialog behavior in Chromium. It needs npm access or a populated cache.
-- `npm pack` rebuilds the library and validates its public entries. Review the file list before sharing. It does not publish anything.
+- `npm run pack:web` rebuilds and packs `@kencana/web`. `npm pack` rebuilds and packs `kencana-vue`. Review the file list before sharing. It does not publish anything.
 
 ## Change the typography
 

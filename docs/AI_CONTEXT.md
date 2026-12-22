@@ -1,8 +1,8 @@
 # Kencana · AI project guide
 
-Kencana is an independent Vue 3 design system. Its users include people working with forms and tables, designers comparing states, and developers installing `kencana-vue`. A change is ready when it solves the reported problem in the place where the person encountered it.
+Kencana is an independent design system for the web. Its users include people working with forms and tables, designers comparing states, and developers installing `@kencana/web` or `kencana-vue`. A change is ready when it solves the reported problem in the place where the person encountered it.
 
-Start with the [README](../README.md) for setup, [usage guide](usage.md) for consumer examples and [maintenance guide](maintenance.md) for routine tasks. This guide connects design decisions to source files and regression checks. It stays in the repository through [the documentation package exclusion](.npmignore).
+Start with the [README](../README.md) for setup, [roadmap](../ROADMAP.md) for planned work, [web guide](../web/README.md) for custom elements, [usage guide](usage.md) for consumer examples and [maintenance guide](maintenance.md) for routine tasks. This guide connects design decisions to source files and regression checks. It stays in the repository through [the documentation package exclusion](.npmignore).
 
 **Current implementation** · [Identity](#identity) · [Source map](#source-map) · [Foundations](#foundations) · [Components](#components) · [Accessibility](#accessibility) · [Storybook](#storybook) · [Verification](#verification) · [Packaging](#packaging)
 
@@ -22,7 +22,7 @@ The wau bulan illustration, its crescent tail, the Bunga Emas logo and the songk
 ### Start from a symptom
 
 1. Record the affected page or story, model value, theme, mode, viewport, input method and expected result. For a consuming app, capture its installed package version and CSS import.
-2. Reproduce the smallest failing case. Compare the Vue component, story, Nuxt example and installed package as needed. Identify the first point where behavior changes.
+2. Reproduce the smallest failing case. Compare the custom element, Vue component, story, Nuxt example and installed package as needed. Identify the first point where behavior changes.
 3. Read shared code and its other callers before editing. Preserve public values, event names, slot data, import paths and defaults unless a change to that contract is intentional.
 4. Add a regression case and a nearby case that must continue working. Record which surfaces you exercised and any open questions.
 
@@ -32,15 +32,16 @@ The wau bulan illustration, its crescent tail, the Bunga Emas logo and the songk
 
 Paths start at the repository root. Follow the source links when an example and the current checkout disagree.
 
-| Concern                      | Start here                                                                                                                                                                                                                        | Check alongside it                                                                                                                             |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Public component or widget   | [Components](../components/index.ts), [widgets](../components/widget/index.ts)                                                                                                                                                    | [Root exports](../index.ts), [public types](../types/), [coverage inventory](../design-system-coverage.json)                                   |
-| Form labels, IDs and errors  | [Shared field frame](../components/KcFieldFrame.vue), [form contracts](../types/forms.ts)                                                                                                                                         | [Form styles](../assets/css/forms.css), [form tests](../tests/forms.spec.ts), native form submission                                           |
-| Theme and typography         | [Foundations](../design-tokens/foundations.json), [Zamrud](../design-tokens/themes.json), [palettes](../design-tokens/palettes.json), [collections](../design-tokens/collections.json), [theme state](../composables/useTheme.ts) | [Token generator](../scripts/tokens.mjs), [base styles](../assets/css/base.css), [contrast tests](../tests/core.spec.ts)                       |
-| Icons and identity           | [Icon paths](../utils/icons.ts), [icon renderer](../components/KcIcon.vue), [artwork](../assets/brand/)                                                                                                                           | [Gallery](../stories/ui/IconGallery.vue), [icon tests](../tests/icons.spec.ts), [font notices](../THIRD-PARTY-NOTICES.md)                      |
-| Interactive examples         | [Showcase](../stories/ui/ShowcasePage.vue), [component examples](../stories/ui/ComponentLab.vue)                                                                                                                                  | [Nuxt app](../playground/app/app.vue), [Welcome story](../stories/Welcome.stories.ts), [installation example](../stories/ui/StartGuide.vue)    |
-| Documentation and navigation | [Stories](../stories/), [preview](../.storybook/preview.ts), [manager](../.storybook/manager.ts)                                                                                                                                  | [Framework configuration](../.storybook/main.ts), [browser checks](../tests/browser/stories.spec.ts)                                           |
-| Distribution                 | [Package manifest](../package.json), [Vite entry](../scripts/bundle.ts), [build config](../vite.config.package.ts)                                                                                                                | [Declaration config](../tsconfig.build.json), [package checks](../scripts/check-package.mjs), [consumer harness](../scripts/test-consumer.mjs) |
+| Concern                      | Start here                                                                                                                                                                                                                        | Check alongside it                                                                                                                                           |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Public component or widget   | [Components](../components/index.ts), [widgets](../components/widget/index.ts)                                                                                                                                                    | [Root exports](../index.ts), [public types](../types/), [coverage inventory](../design-system-coverage.json)                                                 |
+| Form labels, IDs and errors  | [Shared field frame](../components/KcFieldFrame.vue), [form contracts](../types/forms.ts)                                                                                                                                         | [Form styles](../assets/css/forms.css), [form tests](../tests/forms.spec.ts), native form submission                                                         |
+| Theme and typography         | [Foundations](../design-tokens/foundations.json), [Zamrud](../design-tokens/themes.json), [palettes](../design-tokens/palettes.json), [collections](../design-tokens/collections.json), [theme state](../composables/useTheme.ts) | [Token generator](../scripts/tokens.mjs), [base styles](../assets/css/base.css), [contrast tests](../tests/core.spec.ts)                                     |
+| Icons and identity           | [Icon paths](../utils/icons.ts), [icon renderer](../components/KcIcon.vue), [artwork](../assets/brand/)                                                                                                                           | [Gallery](../stories/ui/IconGallery.vue), [icon tests](../tests/icons.spec.ts), [font notices](../THIRD-PARTY-NOTICES.md)                                    |
+| Interactive examples         | [Showcase](../stories/ui/ShowcasePage.vue), [component examples](../stories/ui/ComponentLab.vue)                                                                                                                                  | [Nuxt app](../playground/app/app.vue), [Welcome story](../stories/Welcome.stories.ts), [installation example](../stories/ui/StartGuide.vue)                  |
+| Documentation and navigation | [Stories](../stories/), [preview](../.storybook/preview.ts), [manager](../.storybook/manager.ts)                                                                                                                                  | [Framework configuration](../.storybook/main.ts), [browser checks](../tests/browser/stories.spec.ts)                                                         |
+| Custom elements              | [Web entry](../web/index.ts), [DOM helpers](../web/base.ts), [shadow styles](../web/shadow.css), [JSX declarations](../web/integrations/react.d.ts)                                                                               | [Package manifest](../web/package.json), [web build](../vite.config.web.ts), [web checks](../scripts/check-web.mjs), [web consumer](../scripts/test-web.mjs) |
+| Vue distribution             | [Package manifest](../package.json), [Vite entry](../scripts/bundle.ts), [build config](../vite.config.package.ts)                                                                                                                | [Declaration config](../tsconfig.build.json), [package checks](../scripts/check-package.mjs), [consumer harness](../scripts/test-consumer.mjs)               |
 
 ### Follow one field into a consuming application
 
@@ -88,7 +89,7 @@ The first eight gallery entries are `wau`, `bunga`, `songket`, `ketupat`, `gasin
 
 ## 4. Choose and extend components
 
-The [inventory](../design-system-coverage.json) connects each public Vue component to a file, story, test and stylesheet. Use the [usage examples](usage.md) for composition. Shared helpers such as `KcFieldFrame` remain internal.
+The [inventory](../design-system-coverage.json) connects each public Vue component to a file, story, test and stylesheet. The web build checks each matching `kc-` tag. Use the [usage examples](usage.md) for composition and the [custom element API](../web/README.md#api-guide) for properties, events and slots. The Vue examples below use Vue model and slot conventions. Shared helpers such as `KcFieldFrame` remain internal.
 
 | User intent                         | Choose                           | Contract to preserve                                                                                                                                          |
 | ----------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -119,8 +120,8 @@ Use `rowKey` when IDs come from another field. A `cell-<key>` slot receives the 
 
 1. Search the component, shared type, CSS selectors, model events and callers. Review the nearest stories and tests before choosing a new prop or variant.
 2. Define defaults, native semantics, value types, slot data and events. Decide how controlled and omitted values behave. Test an external update after a user interaction.
-3. Put the Vue implementation in `components/` or `components/widget/`. Export through the matching index. Expose consumer-facing types through `index.ts`. Keep implementation helpers private.
-4. Add family CSS to the index when needed. Check all callers of a shared class in both modes, including loading, disabled, focused, empty and error states where applicable.
+3. Register the custom element in `web/index.ts` and update `web/integrations/react.d.ts`. Put the Vue implementation in `components/` or `components/widget/`. Export through the matching index. Expose consumer-facing types through `index.ts`. Keep implementation helpers private.
+4. Add family CSS to the index and `web/shadow.css` when needed. Check all callers of a shared class in both modes, including loading, disabled, focused, empty and error states where applicable.
 5. Add an interactive story and observable tests. Update the inventory, public README list and relevant examples. Confirm any public entry and asset in an installed tarball.
 6. For a breaking change, record the previous behavior, migration and replacement example before release.
 
@@ -200,12 +201,13 @@ npm run build
 npm run build-storybook
 npx playwright install chromium
 npm run test:storybook:smoke
+npm run test:web
 npm run test:consumer
 ```
 
 The first command illustrates a focused run. Install Chromium once per browser revision. [Playwright configuration](../playwright.config.ts) uses port 4182 for the local static preview. Check for a port conflict before starting another run.
 
-- `npm run check` covers formatting, lint, TypeScript, Vitest, the library build and package checks. The library build checks for stale generated tokens. `npm run build` separately builds the Nuxt playground.
+- `npm run check` covers formatting, lint, TypeScript, Vitest, both library builds and package checks. The library build checks for stale generated tokens. `npm run build` separately builds the Nuxt playground.
 - The Storybook smoke suite reads the existing static build. Rebuild before testing. It visits story entries at 390px, runs accessibility checks on the overview and theme gallery in both modes and exercises selected interactions. It does not compare screenshot baselines or audit every Docs page.
 - The local coverage checker compares public `Kc` export names with the inventory, verifies file references and checks that stories and tests mention the component. Review the actual assertions and variants before claiming coverage.
 - Test production behavior when development and production differ. A browser running against the source checkout cannot establish what a clean installation receives.
@@ -224,7 +226,15 @@ The first command illustrates a focused run. Install Chromium once per browser r
 
 <a id="packaging"></a>
 
-## 8. Verify the npm package in a consumer
+## 8. Verify the npm packages in consumers
+
+### Framework-independent web package
+
+Run `npm run build:web` to build `web/dist/`. The [web consumer](../scripts/test-web.mjs) runs with `npm run test:web`. It packs that build and installs it in a clean Vite project without Vue. It exercises both module formats, server imports, strict JSX declarations, all tags, all palette and mode pairs, form submission, a dialog, navigation, sorting and React updates. Run `npm run pack:web` to rebuild and create the local archive.
+
+The web package has no runtime dependencies. Call `defineKencana()` from `@kencana/web` in the browser. React 19 users can select `@kencana/web/react` for JSX types. Both entries have the same runtime. The CSS, icons and tokens subpaths work independently. The browser attaches the shadow DOM. A successful Node import alone establishes no rendering or hydration support. See the [web guide](../web/README.md) for integration examples and [roadmap](../ROADMAP.md) for remaining work.
+
+### Vue package
 
 The runtime peer is Vue `^3.5.0`. The root export contains components, public types, icons, foundation values, themes and `useTheme`. Vue stays external to the library build. Vite emits ES modules and CommonJS. `vue-tsc` emits declarations separately.
 
@@ -266,7 +276,7 @@ const open = ref(false)
 </template>
 ```
 
-### Inspect exactly what ships
+### Inspect the Vue archive
 
 ```sh
 npm run build:package
@@ -338,7 +348,7 @@ Prefer a compatible direct update or a targeted upstream fix. Review lockfile ch
 
 ### Version, verify and recover
 
-The package currently uses `UNLICENSED`. Confirm ownership, license, intended audience, access level, registry and permission before a first publication. Local packaging reserves no npm name.
+Both packages currently use `UNLICENSED`. Confirm ownership, license, intended audience, access level, registry and permission before a first publication. Local packaging reserves no npm name.
 
 1. Define how fixes, features, deprecations and breaking changes affect versions, including the policy while the library is below 1.0. Review changes to CSS roles, slots, event timing, imports and peer requirements alongside TypeScript signatures.
 2. If versions are derived from commits, exercise the analyzer and release-note generator against the final merged or squashed message. Cover scopes, breaking markers and entries that should produce no release. Check the commits since the last accepted tag.

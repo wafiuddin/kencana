@@ -13,6 +13,8 @@ import {
   type ThemeName,
 } from '../../index'
 import CodeBlock from './CodeBlock.vue'
+import FormatPicker from './FormatPicker.vue'
+import { useExampleFormat } from './exampleFormat'
 import ThemeArt from './ThemeArt.vue'
 import { collectionGuide, themeGuide } from './themeGuide'
 import { resolveCollection, type CollectionFilter } from './collection'
@@ -60,8 +62,13 @@ const count = computed(() =>
 )
 const group = useId()
 const roles = ['brand', 'gold', 'clay', 'tint', 'soft'] as const
-const example = computed(
-  () => `<KcTheme theme="${props.theme}" mode="${props.mode}">
+const format = useExampleFormat()
+const example = computed(() =>
+  format.value === 'web'
+    ? `<kc-theme theme="${props.theme}" mode="${props.mode}">
+  <kc-button>Save</kc-button>
+</kc-theme>`
+    : `<KcTheme theme="${props.theme}" mode="${props.mode}">
   <KcButton>Save</KcButton>
 </KcTheme>`,
 )
@@ -79,7 +86,10 @@ const example = computed(
         </p>
         <slot />
       </div>
-      <CodeBlock :key="example" :code="example" />
+      <div class="theme-example">
+        <FormatPicker v-model="format" />
+        <CodeBlock :key="example" :code="example" />
+      </div>
     </div>
 
     <div class="browser">
@@ -309,6 +319,11 @@ const example = computed(
 .intro {
   align-items: center;
   margin-bottom: 2rem;
+}
+.theme-example {
+  min-width: 0;
+  display: grid;
+  gap: 0.75rem;
 }
 p {
   margin: 0.625rem 0 0;

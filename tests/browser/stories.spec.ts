@@ -134,6 +134,41 @@ test('mobile navigation keeps the theme and opens a family of examples', async (
   await expect(page.locator('.showcase pre')).toContainText('KcSwitch')
 })
 
+test('the example format follows the reader from setup to themes, icons and components', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await visit(page, 'overview-welcome--explore', 'purnama')
+  const app = page.locator('.showcase')
+  const go = (name: string) =>
+    app.getByRole('navigation', { name: 'Design system' }).getByRole('button', { name }).click()
+  const formats = app.getByRole('group', { name: 'Example format' })
+  const code = app.locator('pre')
+  await go('Get started')
+  await expect(code.last()).toContainText("from 'kencana-vue'")
+  await formats.getByRole('button', { name: 'Web Components' }).click()
+  await expect(code).toHaveCount(4)
+  await expect(code.nth(0)).toContainText('npm run pack:web')
+  await expect(code.nth(1)).toContainText('npm install ./kencana-web-')
+  await expect(code.nth(2)).toContainText("import '@kencana/web/css'")
+  await expect(code.nth(2)).toContainText('defineKencana()')
+  await app.getByRole('combobox', { name: 'Theme' }).selectOption('tekat')
+  await expect(code.last()).toContainText('<kc-theme theme="tekat" mode="purnama">')
+  await go('Themes')
+  await expect(code).toContainText('<kc-theme theme="tekat" mode="purnama">')
+  await go('Icons')
+  await app.getByRole('button', { name: 'Copy songket icon markup' }).click()
+  await expect(app.locator('input[readonly]')).toHaveValue('<kc-icon name="songket"></kc-icon>')
+  await go('Components')
+  await app.getByRole('button', { name: 'Show Single choice code' }).click()
+  await expect(code).toContainText('<kc-radio-group')
+  await expect(code).toContainText('.options = [')
+  await formats.getByRole('button', { name: 'Vue' }).click()
+  await expect(code).toContainText('KcRadioGroup')
+  await go('Get started')
+  await expect(code.last()).toContainText('<KcTheme theme="tekat" mode="purnama">')
+})
+
 test('Rumi and Jawi type samples can be tried and reset independently of the active palette', async ({
   page,
 }) => {

@@ -1,4 +1,4 @@
-import type { Mode, Theme } from './generated/tokens'
+import type { Mode, Theme } from './generated/tokens.js'
 
 export function resolveMode(value: unknown): Mode {
   return value === 'purnama' || value === 'malam' ? 'purnama' : 'suria'

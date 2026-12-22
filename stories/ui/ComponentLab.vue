@@ -23,6 +23,7 @@ import {
   KcPagination,
 } from '../../index'
 import SpecimenBox from './SpecimenBox.vue'
+import { webExamples } from './webExamples'
 
 defineProps<{ compact?: boolean }>()
 const alerts = ref(true)
@@ -97,6 +98,7 @@ function save() {
         v-if="visible('Actions')"
         :compact="compact"
         label="Buttons"
+        :web="webExamples.buttons"
         code='<KcButton icon="edit">Rename</KcButton>&#10;<KcIconButton icon="heart" label="Favorite" />'
       >
         <div class="row">
@@ -124,6 +126,7 @@ function save() {
         v-if="visible('Forms')"
         :compact="compact"
         label="Form controls"
+        :web="webExamples.controls"
         code='<KcSwitch v-model="alerts" label="Wind alerts" />&#10;<KcCheckbox v-model="subscribed" label="Weekly forecast" />'
       >
         <KcSwitch v-model="alerts" label="Wind alerts" />
@@ -133,6 +136,7 @@ function save() {
         v-if="visible('Feedback')"
         :compact="compact"
         label="Status &amp; progress"
+        :web="webExamples.status"
         code='<KcBadge tone="good" dot>Ready</KcBadge>&#10;<KcProgress label="Checklist" :value="65" />'
       >
         <div class="row">
@@ -160,6 +164,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Forms')"
           label="Text inputs"
+          :web="webExamples.text"
           code='<KcTextField v-model="email" type="email" label="Email" icon="mail" />&#10;<KcTextarea v-model="note" label="Notes" />'
         >
           <KcTextField
@@ -179,6 +184,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Forms')"
           label="Single choice"
+          :web="webExamples.choice"
           code='<KcSelect v-model="location" label="Meet at" :options="places" />&#10;<KcRadioGroup v-model="route" label="Route" :options="routes" />'
         >
           <KcSelect v-model="location" label="Meet at" :options="places" />
@@ -194,6 +200,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Content')"
           label="Cards &amp; avatars"
+          :web="webExamples.card"
           code='<KcCard raised>&#10;  <KcAvatar name="Ali Chen" />&#10;</KcCard>'
         >
           <KcCard raised
@@ -210,6 +217,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Feedback')"
           label="Alerts"
+          :web="webExamples.alert"
           code='<KcAlert v-if="show" tone="good" dismissible @dismiss="show=false">Saved</KcAlert>'
         >
           <KcAlert v-if="show" tone="good" title="Saved" dismissible @dismiss="show = false"
@@ -220,6 +228,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Feedback')"
           label="Dialog"
+          :web="webExamples.dialog"
           code='<KcDialog v-model="open" title="Rename location">Edit the location here.</KcDialog>'
         >
           <KcButton variant="secondary" @click="edit">Open dialog</KcButton
@@ -228,6 +237,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Navigation')"
           label="Tabs"
+          :web="webExamples.tabs"
           code='<KcTabs v-model="view" label="Conditions" :items="items">&#10;  <template #wind>12 km/h</template>&#10;  <template #sky>Clear</template>&#10;</KcTabs>'
         >
           <KcTabs
@@ -245,6 +255,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Navigation')"
           label="Accordion"
+          :web="webExamples.accordion"
           code='<KcAccordion v-model="answer" :items="items">&#10;  <template #where>Teluk Bahang</template>&#10;</KcAccordion>'
         >
           <KcAccordion
@@ -261,6 +272,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Widgets')"
           label="Data table"
+          :web="webExamples.table"
           code='<KcDataTable caption="Wind report" :columns="columns" :rows="rows" />'
         >
           <KcDataTable caption="Wind report" :columns="columns" :rows="rows" />
@@ -268,6 +280,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Widgets')"
           label="Pagination"
+          :web="webExamples.pagination"
           code='<KcPagination v-model="page" :pages="4" />'
         >
           <strong>{{ rows[page - 1].name }}</strong>
