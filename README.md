@@ -2,6 +2,8 @@
 
 Kencana is a Vue 3 design system inspired by Malaysian textiles and the wau bulan. A floral mark, woven borders and hand-drawn line icons give the interface its character. Fraunces sets headings and DM Sans carries body text. Both fonts ship in the full stylesheet.
 
+[![Kencana playground in Siang with a wau bulan illustration, color palette, typography and icons](docs/images/playground-siang.webp)](https://wafiuddin.github.io/kencana/)
+
 ## Explore the project
 
 Try the [live playground](https://wafiuddin.github.io/kencana/) or browse
@@ -17,7 +19,9 @@ npm run dev
 
 Visit [the playground](http://localhost:3000). Use the Siang and Malam switch to compare daytime and nighttime palettes. Select a color to copy its CSS variable, or an icon to copy its Vue markup.
 
-Run `npm run storybook` for [Storybook](http://localhost:6006). It includes live controls, examples, component documentation and a separate button matrix.
+Run `npm run storybook` for [Storybook](http://localhost:6006). It includes live controls, examples and component documentation. The [button matrix](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=theme:malam) compares sizes, disabled states and loading states across four variants.
+
+[![Storybook in Malam showing primary, secondary, ghost and danger buttons](docs/images/storybook-buttons-malam.webp)](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=theme:malam)
 
 ## Install in a Vue application
 
