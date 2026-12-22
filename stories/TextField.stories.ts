@@ -8,6 +8,10 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: {
+        code: '<kc-text-field label="Search locations" type="search" icon="search"></kc-text-field>',
+        language: 'html',
+      },
       description: {
         component:
           'Use a single line for short answers. Choose an input type and forward attributes such as autocomplete for the appropriate keyboard and browser suggestions. Keep the label visible when text is entered.',

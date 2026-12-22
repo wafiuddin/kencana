@@ -1,7 +1,8 @@
 import type { Preview } from '@storybook/vue3-vite'
 import { setup } from '@storybook/vue3'
 import { watchEffect } from 'vue'
-import { KcTheme, collectionNames, collections } from '../index'
+import { KcTheme } from '../components'
+import { collectionNames, collections } from '../composables/generated/tokens'
 import { useStoryTheme } from '../stories/ui/storyTheme'
 import { collectionGuide, themeGuide } from '../stories/ui/themeGuide'
 import '../assets/styles.css'
@@ -11,6 +12,35 @@ setup((app) => {
   app.config.idPrefix = 'kc-preview-' + ++roots
 })
 const preview: Preview = {
+  // The interactive demos use Vue internally. Label the controls with the public DOM API.
+  argTypesEnhancers: [
+    ({ argTypes, title }) => {
+      const names: Record<string, string> = {
+        modelValue: /\/(Checkbox|Switch)$/.test(title)
+          ? 'checked'
+          : title.endsWith('/Dialog')
+            ? 'open'
+            : 'value',
+        trailingIcon: 'trailing-icon',
+        dismissLabel: 'dismiss-label',
+        hideValue: 'hide-value',
+        headingLevel: 'heading-level',
+        rowKey: 'row-key',
+        emptyText: 'empty-text',
+      }
+      return Object.fromEntries(
+        Object.entries(argTypes).map(([key, item]) => {
+          // Only editable text slots belong in Controls. Scoped slot callbacks
+          // and model update handlers are internal to the demo renderer.
+          const control = typeof item.control === 'object' ? item.control.type : item.control
+          const internalSlot = item.table?.category === 'slots' && control !== 'text'
+          if (key.startsWith('update:') || key === 'dismiss' || internalSlot)
+            return [key, { ...item, table: { ...item.table, disable: true } }]
+          return [key, names[key] ? { ...item, name: names[key] } : item]
+        }),
+      )
+    },
+  ],
   globalTypes: {
     collection: {
       name: 'Collection',
@@ -24,7 +54,7 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
-    palette: {
+    theme: {
       name: 'Theme',
       description: 'Theme',
       toolbar: {
@@ -39,8 +69,7 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
-    // Keep the original global key so links with globals=theme:malam still open in Purnama.
-    theme: {
+    mode: {
       name: 'Mode',
       description: 'Mode',
       toolbar: {
@@ -53,7 +82,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { collection: 'all', palette: 'zamrud', theme: 'suria' },
+  initialGlobals: { collection: 'all', theme: 'zamrud', mode: 'suria' },
   parameters: {
     backgrounds: { disable: true },
     options: {

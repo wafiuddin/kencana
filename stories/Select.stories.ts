@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { useArgs } from 'storybook/preview-api'
 import KcSelect from '../components/KcSelect.vue'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Components/Forms/Select',
@@ -8,6 +9,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: webExamples.choice, language: 'html' },
       description: {
         component:
           'Use a native select for a longer list of known options. Give each option a distinct string value. A placeholder reserves the empty string and lets people clear optional fields.',

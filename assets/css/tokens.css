@@ -29,7 +29,7 @@
   --kc-duration: 150ms;
   --kc-ease: cubic-bezier(.22, .68, .25, 1);
 }
-:root, [data-kc-theme="suria"], [data-kc-theme="siang"], [data-kc-mode="suria"], [data-kc-mode="siang"], [data-kc-theme="zamrud"] {
+:root, [data-kc-mode="suria"], [data-kc-theme="zamrud"] {
   --kc-canvas: #fbf8f0;
   --kc-paper: #fffef9;
   --kc-soft: #f3efe4;
@@ -55,7 +55,7 @@
   --kc-clay: #a94832;
   --kc-shadow: 0 2px 4px #43291508, 0 12px 36px -12px #43291522;
 }
-[data-kc-theme="purnama"], [data-kc-theme="malam"], [data-kc-mode="purnama"], [data-kc-mode="malam"], [data-kc-theme="zamrud"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-mode="purnama"], [data-kc-theme="zamrud"][data-kc-mode="purnama"] {
   --kc-canvas: #091e1c;
   --kc-paper: #122e2b;
   --kc-soft: #1d3c36;
@@ -107,7 +107,7 @@
   --kc-clay: #915522;
   --kc-shadow: 0 2px 4px #102f4508, 0 12px 36px -12px #102f4522;
 }
-[data-kc-theme="samudera"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="samudera"][data-kc-mode="purnama"] {
   --kc-canvas: #061929;
   --kc-paper: #0e293e;
   --kc-soft: #18394f;
@@ -159,7 +159,7 @@
   --kc-clay: #a02353;
   --kc-shadow: 0 2px 4px #3f142708, 0 12px 36px -12px #3f142722;
 }
-[data-kc-theme="delima"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="delima"][data-kc-mode="purnama"] {
   --kc-canvas: #260d18;
   --kc-paper: #391321;
   --kc-soft: #4b2032;
@@ -211,7 +211,7 @@
   --kc-clay: #7057a0;
   --kc-shadow: 0 2px 4px #221b4c08, 0 12px 36px -12px #221b4c22;
 }
-[data-kc-theme="nila"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="nila"][data-kc-mode="purnama"] {
   --kc-canvas: #13112b;
   --kc-paper: #201d41;
   --kc-soft: #302c55;
@@ -263,7 +263,7 @@
   --kc-clay: #93601c;
   --kc-shadow: 0 2px 4px #2d351608, 0 12px 36px -12px #2d351622;
 }
-[data-kc-theme="padi"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="padi"][data-kc-mode="purnama"] {
   --kc-canvas: #191d0c;
   --kc-paper: #262e13;
   --kc-soft: #353e1c;
@@ -315,7 +315,7 @@
   --kc-clay: #9a3d25;
   --kc-shadow: 0 2px 4px #42231608, 0 12px 36px -12px #42231622;
 }
-[data-kc-theme="tanah"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="tanah"][data-kc-mode="purnama"] {
   --kc-canvas: #24140d;
   --kc-paper: #382015;
   --kc-soft: #4c3020;
@@ -367,7 +367,7 @@
   --kc-clay: #77368c;
   --kc-shadow: 0 2px 4px #42183a08, 0 12px 36px -12px #42183a22;
 }
-[data-kc-theme="orkid"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="orkid"][data-kc-mode="purnama"] {
   --kc-canvas: #260e26;
   --kc-paper: #381538;
   --kc-soft: #492247;
@@ -419,7 +419,7 @@
   --kc-clay: #466725;
   --kc-shadow: 0 2px 4px #39280908, 0 12px 36px -12px #39280922;
 }
-[data-kc-theme="kenanga"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="kenanga"][data-kc-mode="purnama"] {
   --kc-canvas: #231a07;
   --kc-paper: #342509;
   --kc-soft: #493712;
@@ -471,7 +471,7 @@
   --kc-clay: #58616d;
   --kc-shadow: 0 2px 4px #1c222a08, 0 12px 36px -12px #1c222a22;
 }
-[data-kc-theme="timah"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="timah"][data-kc-mode="purnama"] {
   --kc-canvas: #111519;
   --kc-paper: #1d242b;
   --kc-soft: #2b343e;
@@ -523,7 +523,7 @@
   --kc-clay: #13715f;
   --kc-shadow: 0 2px 4px #0b343708, 0 12px 36px -12px #0b343722;
 }
-[data-kc-theme="bakau"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="bakau"][data-kc-mode="purnama"] {
   --kc-canvas: #041d21;
   --kc-paper: #0a2d31;
   --kc-soft: #123d41;
@@ -575,7 +575,7 @@
   --kc-clay: #a92c58;
   --kc-shadow: 0 2px 4px #34163d08, 0 12px 36px -12px #34163d22;
 }
-[data-kc-theme="tekat"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="tekat"][data-kc-mode="purnama"] {
   --kc-canvas: #1d0c28;
   --kc-paper: #30173e;
   --kc-soft: #412250;
@@ -627,7 +627,7 @@
   --kc-clay: #99355b;
   --kc-shadow: 0 2px 4px #10352608, 0 12px 36px -12px #10352622;
 }
-[data-kc-theme="nyonya"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="nyonya"][data-kc-mode="purnama"] {
   --kc-canvas: #071e16;
   --kc-paper: #0d3024;
   --kc-soft: #1b4031;
@@ -679,7 +679,7 @@
   --kc-clay: #78543e;
   --kc-shadow: 0 2px 4px #35261908, 0 12px 36px -12px #35261922;
 }
-[data-kc-theme="cengal"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="cengal"][data-kc-mode="purnama"] {
   --kc-canvas: #1b130c;
   --kc-paper: #2a2017;
   --kc-soft: #3d3023;
@@ -731,7 +731,7 @@
   --kc-clay: #34356d;
   --kc-shadow: 0 2px 4px #391c1c08, 0 12px 36px -12px #391c1c22;
 }
-[data-kc-theme="pua"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="pua"][data-kc-mode="purnama"] {
   --kc-canvas: #200e10;
   --kc-paper: #38191b;
   --kc-soft: #4c2929;
@@ -783,7 +783,7 @@
   --kc-clay: #b22529;
   --kc-shadow: 0 2px 4px #0e235108, 0 12px 36px -12px #0e235122;
 }
-[data-kc-theme="lepa"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="lepa"][data-kc-mode="purnama"] {
   --kc-canvas: #071638;
   --kc-paper: #102452;
   --kc-soft: #1d3663;
@@ -835,7 +835,7 @@
   --kc-clay: #944627;
   --kc-shadow: 0 2px 4px #211f1c08, 0 12px 36px -12px #211f1c22;
 }
-[data-kc-theme="sayong"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="sayong"][data-kc-mode="purnama"] {
   --kc-canvas: #100f0e;
   --kc-paper: #1f1d1b;
   --kc-soft: #322f2b;
@@ -887,7 +887,7 @@
   --kc-clay: #1b647e;
   --kc-shadow: 0 2px 4px #1d351408, 0 12px 36px -12px #1d351422;
 }
-[data-kc-theme="bendang"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="bendang"][data-kc-mode="purnama"] {
   --kc-canvas: #101e0b;
   --kc-paper: #1c2d14;
   --kc-soft: #2a4120;
@@ -939,7 +939,7 @@
   --kc-clay: #754222;
   --kc-shadow: 0 2px 4px #381a2008, 0 12px 36px -12px #381a2022;
 }
-[data-kc-theme="cengkih"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="cengkih"][data-kc-mode="purnama"] {
   --kc-canvas: #201011;
   --kc-paper: #321c1d;
   --kc-soft: #432a2b;
@@ -991,7 +991,7 @@
   --kc-clay: #196598;
   --kc-shadow: 0 2px 4px #08353308, 0 12px 36px -12px #08353322;
 }
-[data-kc-theme="mahsuri"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="mahsuri"][data-kc-mode="purnama"] {
   --kc-canvas: #031d1b;
   --kc-paper: #0b2e2c;
   --kc-soft: #123e3b;
@@ -1043,7 +1043,7 @@
   --kc-clay: #48632e;
   --kc-shadow: 0 2px 4px #3e271608, 0 12px 36px -12px #3e271622;
 }
-[data-kc-theme="serambi"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="serambi"][data-kc-mode="purnama"] {
   --kc-canvas: #21160f;
   --kc-paper: #322317;
   --kc-soft: #463223;
@@ -1095,7 +1095,7 @@
   --kc-clay: #78513b;
   --kc-shadow: 0 2px 4px #121f3708, 0 12px 36px -12px #121f3722;
 }
-[data-kc-theme="selat"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="selat"][data-kc-mode="purnama"] {
   --kc-canvas: #080f20;
   --kc-paper: #101d34;
   --kc-soft: #1b304b;
@@ -1147,7 +1147,7 @@
   --kc-clay: #9b4434;
   --kc-shadow: 0 2px 4px #24373108, 0 12px 36px -12px #24373122;
 }
-[data-kc-theme="gunung"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="gunung"][data-kc-mode="purnama"] {
   --kc-canvas: #0e1916;
   --kc-paper: #1b2724;
   --kc-soft: #2a3836;
@@ -1199,7 +1199,7 @@
   --kc-clay: #92466f;
   --kc-shadow: 0 2px 4px #302a4508, 0 12px 36px -12px #302a4522;
 }
-[data-kc-theme="mutiara"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="mutiara"][data-kc-mode="purnama"] {
   --kc-canvas: #181524;
   --kc-paper: #251f34;
   --kc-soft: #38304b;
@@ -1251,7 +1251,7 @@
   --kc-clay: #893d2f;
   --kc-shadow: 0 2px 4px #1c301a08, 0 12px 36px -12px #1c301a22;
 }
-[data-kc-theme="gambir"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="gambir"][data-kc-mode="purnama"] {
   --kc-canvas: #0b180d;
   --kc-paper: #16291a;
   --kc-soft: #243a26;
@@ -1303,7 +1303,7 @@
   --kc-clay: #35624f;
   --kc-shadow: 0 2px 4px #211b2208, 0 12px 36px -12px #211b2222;
 }
-[data-kc-theme="belian"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="belian"][data-kc-mode="purnama"] {
   --kc-canvas: #100c10;
   --kc-paper: #201920;
   --kc-soft: #312731;
@@ -1355,7 +1355,7 @@
   --kc-clay: #446594;
   --kc-shadow: 0 2px 4px #0c334808, 0 12px 36px -12px #0c334822;
 }
-[data-kc-theme="bayu"]:is([data-kc-mode="purnama"], [data-kc-mode="malam"]) {
+[data-kc-theme="bayu"][data-kc-mode="purnama"] {
   --kc-canvas: #041c27;
   --kc-paper: #0d2c3b;
   --kc-soft: #123d4f;

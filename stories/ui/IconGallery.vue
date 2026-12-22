@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, useTemplateRef } from 'vue'
 import KcIcon from '../../components/KcIcon.vue'
 import KcTextField from '../../components/KcTextField.vue'
 import { icons, type IconName } from '../../utils/icons'
-import FormatPicker from './FormatPicker.vue'
-import { useExampleFormat } from './exampleFormat'
 
 const motifs: IconName[] = [
   'wau',
@@ -24,19 +22,10 @@ const matches = computed(() => {
   return names.filter((name) => name.includes(search))
 })
 const selected = ref<IconName>('wau')
-const format = useExampleFormat()
-const snippet = computed(() =>
-  format.value === 'web'
-    ? `<kc-icon name="${selected.value}"></kc-icon>`
-    : `<KcIcon name="${selected.value}" />`,
-)
+const snippet = computed(() => `<kc-icon name="${selected.value}"></kc-icon>`)
 const codeInput = useTemplateRef<HTMLInputElement>('codeInput')
 const copied = ref(false)
 const manual = ref(false)
-watch(format, () => {
-  copied.value = false
-  manual.value = false
-})
 
 async function copyIcon(name: IconName) {
   selected.value = name
@@ -63,7 +52,6 @@ async function copyIcon(name: IconName) {
       Explore eight Malaysian motifs and the everyday icons below. Choose an icon to copy its
       markup.
     </p>
-    <FormatPicker v-model="format" />
     <div class="kc-gallery__tools">
       <KcTextField
         v-model="query"
@@ -76,7 +64,7 @@ async function copyIcon(name: IconName) {
         <span role="status">
           <template v-if="manual">Select and copy the code below</template>
           <template v-else-if="copied">Copied {{ selected }}</template>
-          <template v-else>{{ format === 'web' ? 'HTML' : 'Vue' }} markup</template>
+          <template v-else>HTML markup</template>
         </span>
         <input ref="codeInput" readonly :value="snippet" @focus="codeInput?.select()" />
       </label>

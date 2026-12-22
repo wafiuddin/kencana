@@ -8,6 +8,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: '<kc-textarea label="Notes" rows="4"></kc-textarea>', language: 'html' },
       description: {
         component:
           'Use a resizable field for longer answers. Set rows for the initial height and pair native maxlength with a visible hint for limits.',

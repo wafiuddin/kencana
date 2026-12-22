@@ -10,9 +10,13 @@ const meta = {
   parameters: {
     layout: 'centered',
     docs: {
+      source: {
+        code: '<kc-icon-button icon="edit" label="Edit workshop"></kc-icon-button>',
+        language: 'html',
+      },
       description: {
         component:
-          'Use a familiar symbol for a compact action. Write the label as an action so it works as a tooltip and an accessible name. For a toggle, keep the name stable and pass aria-pressed.',
+          'Use a familiar symbol for a compact action. Write the label as an action so it works as a tooltip and an accessible name.',
       },
     },
   },

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { useArgs } from 'storybook/preview-api'
 import KcPagination from '../components/widget/KcPagination.vue'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Widgets/Pagination',
@@ -8,9 +9,10 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: webExamples.pagination, language: 'html' },
       description: {
         component:
-          'Provide a one-based page number with v-model and the total page count with pages. Update the result list in the parent and reset its page when filters change.',
+          'Provide a one-based page number with value and the total page count with pages. Update the result list in the parent and reset its page when filters change.',
       },
     },
   },

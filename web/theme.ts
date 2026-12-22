@@ -1,5 +1,5 @@
 import { KcElement, el } from './base.js'
-import { isMode, resolveMode } from '../composables/mode.js'
+import { resolveMode } from '../composables/mode.js'
 import { themeNames, type Mode, type ThemeName } from '../composables/generated/tokens.js'
 
 export class KcTheme extends KcElement {
@@ -37,10 +37,8 @@ export class KcTheme extends KcElement {
         attributeFilter: ['data-kc-theme', 'data-kc-mode'],
       })
     }
-    const theme = isMode(name) ? 'zamrud' : name || parent?.dataset.kcTheme
+    const theme = name || parent?.dataset.kcTheme
     this.dataset.kcTheme = themeNames.find((t) => t === theme) ?? 'zamrud'
-    this.dataset.kcMode = resolveMode(
-      this.getAttribute('mode') ?? (isMode(name) ? name : parent?.dataset.kcMode),
-    )
+    this.dataset.kcMode = resolveMode(this.getAttribute('mode') ?? parent?.dataset.kcMode)
   }
 }

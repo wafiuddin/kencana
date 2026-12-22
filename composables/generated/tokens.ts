@@ -29,7 +29,7 @@ export const foundations = {
   "duration": "150ms",
   "ease": "cubic-bezier(.22, .68, .25, 1)"
 } as const
-const colors = {
+export const palettes = {
   "zamrud": {
     "suria": {
       "canvas": "#fbf8f0",
@@ -1463,10 +1463,8 @@ export const themeNames = [
   "belian",
   "bayu"
 ] as const
-export type ThemeName = keyof typeof colors
-export type Mode = keyof typeof colors.zamrud
-/** Original mode-only API. Use ThemeName for palettes and Mode for new controls. */
-export type Theme = 'siang' | 'malam'
+export type ThemeName = keyof typeof palettes
+export type Mode = keyof typeof palettes.zamrud
 
 export const collections = {
   "warisan": [
@@ -1545,18 +1543,3 @@ export const themeCollections = {
   "tanah": "pusaka",
   "sayong": "pusaka"
 } as const satisfies Record<ThemeName, CollectionName>
-
-// Preserve old lookups without listing duplicate modes in dropdowns and token tools.
-export const palettes = colors as {
-  [K in ThemeName]: (typeof colors)[K] & {
-    readonly siang: (typeof colors)[K]['suria']
-    readonly malam: (typeof colors)[K]['purnama']
-  }
-}
-for (const pair of Object.values(palettes)) {
-  Object.defineProperties(pair, {
-    siang: { value: pair.suria },
-    malam: { value: pair.purnama },
-  })
-}
-export const themes = palettes.zamrud

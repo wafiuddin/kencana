@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { useArgs } from 'storybook/preview-api'
 import KcSwitch from '../components/KcSwitch.vue'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Components/Forms/Switch',
@@ -8,6 +9,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: webExamples.controls, language: 'html' },
       description: {
         component:
           'Use a switch for a setting that takes effect immediately. Keep its label stable, and let the checked state communicate whether the setting is on.',

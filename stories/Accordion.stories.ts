@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { useArgs } from 'storybook/preview-api'
 import KcAccordion from '../components/KcAccordion.vue'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Components/Navigation/Accordion',
@@ -8,9 +9,10 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: webExamples.accordion, language: 'html' },
       description: {
         component:
-          'Group short, independent answers with headings. Use v-model for the open item and a named slot for each value. Selecting the open item collapses it. Choose the heading level to follow your page structure.',
+          'Group short, independent answers with headings. Assign the items property and use a matching named slot for each value. The value property identifies the open item. Selecting the open item collapses it. Choose the heading level to follow your page structure.',
       },
     },
   },

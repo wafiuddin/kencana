@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { useArgs } from 'storybook/preview-api'
 import KcTabs from '../components/KcTabs.vue'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Components/Navigation/Tabs',
@@ -8,6 +9,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: webExamples.tabs, language: 'html' },
       description: {
         component:
           'Use tabs for related views of the same content. Give each item a unique value and supply a matching named slot. Left and Right move between available tabs. Home and End jump to the first and last.',

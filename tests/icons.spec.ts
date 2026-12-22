@@ -65,11 +65,11 @@ describe('Icon gallery', () => {
     ])
     expect(names.sort()).toEqual(Object.keys(icons).sort())
     expect(gallery.get<HTMLInputElement>('input[readonly]').element.value).toBe(
-      '<KcIcon name="wau" />',
+      '<kc-icon name="wau"></kc-icon>',
     )
   })
 
-  it('filters icon names and copies the selected Vue snippet', async () => {
+  it('filters icon names and copies the selected custom element', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('navigator', { clipboard: { writeText } })
     const gallery = mount(IconGallery)
@@ -77,25 +77,26 @@ describe('Icon gallery', () => {
     expect(gallery.findAll('.kc-gallery__grid button')).toHaveLength(1)
     await gallery.get('.kc-gallery__grid button').trigger('click')
     await flushPromises()
-    expect(writeText).toHaveBeenCalledWith('<KcIcon name="arrow-up-right" />')
+    expect(writeText).toHaveBeenCalledWith('<kc-icon name="arrow-up-right"></kc-icon>')
     expect(gallery.text()).toContain('Copied arrow-up-right')
   })
 
-  it('keeps the selected icon when switching formats and copies a custom element', async () => {
-    const writeText = vi.fn().mockResolvedValue(undefined)
+  it('ignores a clipboard failure for a previously selected icon', async () => {
+    let fail!: () => void
+    const first = new Promise<void>((_, reject) => {
+      fail = reject
+    })
+    const writeText = vi.fn().mockReturnValueOnce(first).mockResolvedValue(undefined)
     vi.stubGlobal('navigator', { clipboard: { writeText } })
     const gallery = mount(IconGallery)
-    const choice = gallery.get('button[aria-label="Copy wind icon markup"]')
-    await choice.trigger('click')
+    await gallery.get('button[aria-label="Copy wau icon markup"]').trigger('click')
+    await gallery.get('button[aria-label="Copy wind icon markup"]').trigger('click')
+    fail()
     await flushPromises()
-    await gallery
-      .get('[aria-label="Example format"] button[aria-pressed="false"]')
-      .trigger('click')
     expect(gallery.get<HTMLInputElement>('input[readonly]').element.value).toBe(
       '<kc-icon name="wind"></kc-icon>',
     )
-    expect(gallery.text()).not.toContain('Copied wind')
-    await choice.trigger('click')
+    expect(gallery.text()).toContain('Copied wind')
     expect(writeText).toHaveBeenLastCalledWith('<kc-icon name="wind"></kc-icon>')
   })
 
@@ -105,7 +106,7 @@ describe('Icon gallery', () => {
     await gallery.get('button[aria-label="Copy wind icon markup"]').trigger('click')
     await flushPromises()
     const input = gallery.get<HTMLInputElement>('input[readonly]').element
-    expect(input.value).toBe('<KcIcon name="wind" />')
+    expect(input.value).toBe('<kc-icon name="wind"></kc-icon>')
     expect(input.selectionEnd).toBe(input.value.length)
     expect(gallery.text()).toContain('Select and copy')
   })

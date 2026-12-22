@@ -7,9 +7,13 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: {
+        code: '<kc-progress label="Uploading catalogue photos" value="65"></kc-progress>',
+        language: 'html',
+      },
       description: {
         component:
-          'Use a progress bar when the total work is known. Supply a descriptive label and a percentage from 0 to 100. The hideValue option hides the printed number while keeping the value available to assistive technology.',
+          'Use a progress bar when the total work is known. Supply a descriptive label and a percentage from 0 to 100. The hide-value attribute hides the printed number while keeping the value available to assistive technology.',
       },
     },
   },

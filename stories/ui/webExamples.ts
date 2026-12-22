@@ -1,5 +1,7 @@
 // Each fragment can go in an HTML page after the registration step in Get started.
 export const webExamples = {
+  icon: `<kc-icon name="wau"></kc-icon>`,
+
   buttons: `<kc-button icon="edit">Rename</kc-button>
 <kc-icon-button icon="heart" label="Favorite"></kc-icon-button>`,
 

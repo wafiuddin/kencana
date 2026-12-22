@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { KcIcon } from '../../components'
 import {
-  KcIcon,
   palettes,
   foundations,
   themeCollections,
   type Mode,
   type ThemeName,
-} from '../../index'
+} from '../../composables/generated/tokens'
 import TypeSpecimen from './TypeSpecimen.vue'
 import { collectionGuide, themeGuide } from './themeGuide'
 const props = defineProps<{ theme: ThemeName; mode: Mode }>()

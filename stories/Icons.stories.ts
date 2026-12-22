@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import KcIcon from '../components/KcIcon.vue'
 import { icons } from '../utils/icons'
 import IconGallery from './ui/IconGallery.vue'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Design System/Icons',
@@ -14,9 +15,10 @@ const meta = {
   },
   parameters: {
     docs: {
+      source: { code: webExamples.icon, language: 'html' },
       description: {
         component:
-          'After registering `@kencana/web`, use `<kc-icon name="lock" label="Private"></kc-icon>`. In Vue, import `KcIcon` from `kencana-vue`. Icons are decorative by default. Use a label for a standalone icon. For an icon button, give the button its accessible name and leave the icon decorative.',
+          'After registering `@kencana/web`, use `<kc-icon name="lock" label="Private"></kc-icon>`. Icons are decorative by default. Use a label for a standalone icon. For an icon button, give the button its accessible name and leave the icon decorative.',
       },
     },
   },
@@ -29,7 +31,6 @@ export const Gallery: Story = {
   render: () => ({ components: { IconGallery }, template: '<IconGallery />' }),
   parameters: {
     controls: { disable: true },
-    docs: { source: { code: '<KcIcon name="wau" />' } },
   },
   tags: ['!autodocs'],
 }

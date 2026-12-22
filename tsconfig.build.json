@@ -7,5 +7,5 @@
     "rootDir": ".",
     "noEmit": false
   },
-  "include": ["index.ts", "components/**/*", "types/**/*", "utils/**/*", "composables/**/*"]
+  "include": ["web/index.ts"]
 }

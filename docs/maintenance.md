@@ -1,20 +1,21 @@
 # Maintaining Kencana
 
-Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository root. Both packages install without consumer hooks. See the [roadmap](../ROADMAP.md) for framework coverage and planned checks.
+Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository root. The root package is `@kencana/web`. Vue powers the development previews and stays out of the consumer build. See the [roadmap](../ROADMAP.md) for framework coverage and planned checks.
 
 ## Source map
 
-| Path                                | Purpose                                                                                                              |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `design-tokens/`                    | Scales in `foundations.json`, Zamrud in `themes.json`, overrides in `palettes.json` and groups in `collections.json` |
-| `web/`, `vite.config.web.ts`        | Custom elements, shadow styles, packaging and optional React JSX declarations                                        |
-| `components/`, `components/widget/` | Vue components, widgets and public barrels                                                                           |
-| `types/`, `composables/`, `utils/`  | Shared contracts, theme state and the SVG path registry                                                              |
-| `assets/brand/`, `assets/css/`      | Original artwork and component styles                                                                                |
-| `stories/`, `.storybook/`           | Developer examples, interactive controls, matrices and foundations                                                   |
-| `playground/`                       | Nuxt app that shares the overview with Storybook                                                                     |
-| `design-system-coverage.json`       | Source, story, test and stylesheet paths for each public component                                                   |
-| `scripts/`, `tests/`                | Token generation, package checks, unit tests and browser tests                                                       |
+| Path                                                            | Purpose                                                                                                              |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `design-tokens/`                                                | Scales in `foundations.json`, Zamrud in `themes.json`, overrides in `palettes.json` and groups in `collections.json` |
+| `web/`, `integrations/react.d.ts`                               | Custom elements, shadow styles, public exports in `web/index.ts` and optional React JSX declarations                 |
+| `package.json`, `vite.config.package.ts`, `tsconfig.build.json` | Public import paths, ES module and CommonJS builds, and declaration output                                           |
+| `components/`, `components/widget/`                             | Internal Vue components and widgets for Storybook and the playground                                                 |
+| `types/`, `composables/`, `utils/`                              | Shared contracts, theme state and the SVG path registry                                                              |
+| `assets/brand/`, `assets/css/`                                  | Original artwork and component styles                                                                                |
+| `stories/`, `.storybook/`                                       | Developer examples, interactive controls, matrices and foundations                                                   |
+| `playground/`                                                   | Nuxt app that shares the overview with Storybook                                                                     |
+| `design-system-coverage.json`                                   | Component inventory with source, story, test and stylesheet references                                               |
+| `scripts/`, `tests/`                                            | Token generation, package checks, unit tests and browser tests                                                       |
 
 ## Change a token
 
@@ -36,11 +37,11 @@ Run `npm test` to check both modes, SVG references and collection navigation. In
 
 ## Add a component
 
-Use a `Kc` prefix, `kc-` selectors and `--kc-` custom properties. Add a custom element to `web/` and register its kebab-case tag in `web/index.ts`. Update `web/integrations/react.d.ts`, the [web guide](../web/README.md), `stories/ui/webExamples.ts` and the packed app in `scripts/test-web.mjs`. Share types and pure behavior in `types/` and `utils/`. Include new component styles in `web/shadow.css` and keep the themes and fonts in the document stylesheet.
+Add a custom element in `web/`. Register its `kc-` tag and export its public types in `web/index.ts`. Extend the JSX declarations in `integrations/react.d.ts`. Keep reusable types in `types/` and pure behavior in `utils/`. Prefer native controls and test keyboard behavior, focus and accessible names with multiple instances on the page.
 
-Add a Vue file and export it from the appropriate component index. Export shared types from `index.ts`. Include styles in `assets/css/index.css` and use native controls where possible. Keep keyboard handling and unique IDs compatible with multiple server-rendered instances.
+Use `kc-` selectors and `--kc-` custom properties. Include new component styles in `assets/css/index.css` and `web/shadow.css`. Themes and font faces belong in the document stylesheet. Confirm that the component inherits the active palette and mode inside its shadow root.
 
-Add a Storybook story, a test and an entry in the coverage file. The checker compares the inventory with runtime exports and verifies local references. It cannot assess visual fidelity. Check long labels, focus outlines, disabled states, both modes and a narrow viewport. Update the public list in the README.
+Update the [usage guide](usage.md#api-guide), `stories/ui/webExamples.ts`, the relevant Storybook story and the component inventory. Keep the Vue previews consistent with the packaged behavior. Add unit tests for the custom element and exercise it in the packed app in `scripts/test-consumer.mjs`. Verify long labels, focus outlines, disabled states, both modes and a narrow viewport.
 
 ## Validate changes
 
@@ -50,23 +51,20 @@ npm run build
 npm run build-storybook
 npx playwright install chromium
 npm run test:storybook:smoke
-npm run test:web
 npm run test:consumer
-npm run pack:web
 npm pack
 ```
 
-- `check` runs formatting, lint, TypeScript, unit tests, token checks, both package builds and inventory checks. `build:web` writes `web/dist/` and `build:package` writes `dist/`. The coverage file tracks Vue source, stories and tests. `scripts/check-web.mjs` compares the custom element names to that inventory and checks the standalone exports.
+- `check` runs formatting, lint, TypeScript, unit tests, the package build and package checks. To repeat the distribution checks alone, run `npm run build:package` and then `npm run package:check`. The build checks generated tokens and writes `dist/`. The checker compares registered tags with the inventory and validates its paths, styles, stories and test references.
 - `build` produces the Nuxt server in `playground/.output/`. For a production preview, run `node playground/.output/server/index.mjs`.
 - The browser suite uses the most recent `storybook-static/` build on loopback port 4182. Rebuild it after changing stories. Chromium installation is a one-time step per browser revision.
-- `test:web` installs the current `web/dist/` build from a tarball into a temporary Vite application. It checks a Vue-free install, Node imports, strict JSX types, HTML and React rendering, controls, form data, a modal, navigation, sorting and all theme and mode pairs in Chromium. Rebuild before both consumer tests. Both use npm or its cache.
-- `test:consumer` installs a tarball of the current `dist/` build in a temporary Vue application. It checks module formats, SSR, strict declarations, production compilation, Rumi and Jawi font loading, every theme and mode, and dialog behavior in Chromium. It needs npm access or a populated cache.
-- `npm run pack:web` rebuilds and packs `@kencana/web`. `npm pack` rebuilds and packs `kencana-vue`. Review the file list before sharing. It does not publish anything.
+- `test:consumer` packs the current build and installs it in a temporary Vite application. It checks module formats, server imports, strict TypeScript and JSX, and browser behavior in HTML and React. Coverage includes fonts, theme and mode pairs, form submission, a dialog, navigation and sorting. The installation needs npm access or a populated cache.
+- `npm pack` runs the build and package checks through `prepack`, then writes a local archive. Review the file list and verify the archive in a clean app before sharing.
 
 ## Change the typography
 
-The [type samples](../stories/ui/TypeSpecimen.vue) show the [font roles and weights](themes.md#titles-in-rumi-and-jawi). The full entry in `assets/styles.css` loads variable DM Sans and the WOFF2 files for Cormorant Upright, Cormorant Garamond and Noto Naskh Arabic. Keep the partial entry in `assets/css/index.css` free of font files.
+The interactive samples in `stories/ui/TypeSpecimen.vue` show the [font roles and weights](themes.md#titles-in-rumi-and-jawi). The full entry in `assets/styles.css` loads variable DM Sans and the WOFF2 files for Cormorant Upright, Cormorant Garamond and Noto Naskh Arabic. Keep the partial entry in `assets/css/index.css` free of font files.
 
 When changing a face, update the dependencies, CSS sources, `design-tokens/foundations.json` and `THIRD-PARTY-NOTICES.md`. Regenerate the tokens. The Latin extended ranges come from the Fontsource packages’ `unicode.json` files. The Storybook wordmark in `assets/brand/wordmark.svg` uses the outlines of Cormorant Upright SemiBold so it can render outside the preview frame.
 
-Rebuild the package before running `npm run test:consumer`. It checks the fonts Chromium actually draws for the Rumi title, Jawi title, additional Jawi letters, heading and body, then checks that the partial entry works without embedded fonts. Inspect both scripts together at desktop and phone widths.
+After rebuilding, run `npm run test:consumer` to check the fonts Chromium renders for Rumi and Jawi titles, additional Jawi letters, headings and body text. Use `@kencana/web/css` for the embedded fonts, then verify that `@kencana/web/css/index.css` also works when your app provides its own fonts. Inspect both scripts together at desktop and phone widths.

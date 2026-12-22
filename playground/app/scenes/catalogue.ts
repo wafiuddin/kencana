@@ -1,5 +1,5 @@
 import type { AsyncComponentLoader } from 'vue'
-import type { ThemeName } from '../../../index'
+import type { ThemeName } from '../../../composables/generated/tokens'
 
 // Zamrud uses the original wau and riverside village shared with Storybook.
 export type IllustratedTheme = Exclude<ThemeName, 'zamrud'>

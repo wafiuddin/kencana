@@ -2,12 +2,13 @@ import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
 import { collections, themeNames } from '../../composables/generated/tokens'
+import manifest from '../../package.json' with { type: 'json' }
 
-const entries: Record<string, { id: string; type: string }> = JSON.parse(
+const entries: Record<string, { id: string; type: string; importPath: string }> = JSON.parse(
   readFileSync('storybook-static/index.json', 'utf8'),
 ).entries
 async function visit(page: Page, id: string, mode = 'suria') {
-  await page.goto('/iframe.html?id=' + id + '&viewMode=story&globals=theme:' + mode)
+  await page.goto('/iframe.html?id=' + id + '&viewMode=story&globals=mode:' + mode)
   await expect(page.locator('#storybook-root .kc-story').first()).toBeVisible()
   await expect(page.locator('.sb-errordisplay')).not.toBeVisible()
 }
@@ -22,6 +23,28 @@ for (const entry of Object.values(entries).filter((e) => e.type === 'story')) {
       390,
     )
     expect(errors).toEqual([])
+  })
+}
+
+const inventory: Record<string, { story: string }> = JSON.parse(
+  readFileSync('design-system-coverage.json', 'utf8'),
+)
+for (const entry of Object.values(entries).filter((e) => e.type === 'docs')) {
+  test('copyable custom element · ' + entry.id, async ({ page }) => {
+    const name = Object.keys(inventory).find(
+      (key) => './' + inventory[key].story === entry.importPath,
+    )
+    if (!name) throw new Error('Missing inventory entry for ' + entry.importPath)
+    const tag = name.replace(/[A-Z]/g, (letter) => '-' + letter.toLowerCase()).slice(1)
+    await page.goto('/iframe.html?viewMode=docs&id=' + entry.id)
+    const docs = page.locator('#storybook-docs')
+    await docs.getByText('Show code', { exact: true }).first().click()
+    const example = docs
+      .locator('pre')
+      .filter({ hasText: '<' + tag })
+      .first()
+    await expect(example).toBeVisible()
+    await expect(example).not.toContainText(/<Kc[A-Z]|v-model|v-bind/)
   })
 }
 
@@ -131,31 +154,30 @@ test('mobile navigation keeps the theme and opens a family of examples', async (
   await expect(page.locator('.showcase')).toHaveAttribute('data-kc-theme', 'tekat')
   await page.getByRole('button', { name: 'Forms', exact: true }).click()
   await page.getByRole('button', { name: 'Show Form controls code' }).click()
-  await expect(page.locator('.showcase pre')).toContainText('KcSwitch')
+  await expect(page.locator('.showcase pre')).toContainText('<kc-switch')
+  await expect(page.locator('.showcase pre')).toContainText("addEventListener('kc-change'")
 })
 
-test('the example format follows the reader from setup to themes, icons and components', async ({
-  page,
-}) => {
+test('setup, themes, icons and components provide Web Component examples', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await visit(page, 'overview-welcome--explore', 'purnama')
   const app = page.locator('.showcase')
   const go = (name: string) =>
     app.getByRole('navigation', { name: 'Design system' }).getByRole('button', { name }).click()
-  const formats = app.getByRole('group', { name: 'Example format' })
   const code = app.locator('pre')
   await go('Get started')
-  await expect(code.last()).toContainText("from 'kencana-vue'")
-  await formats.getByRole('button', { name: 'Web Components' }).click()
   await expect(code).toHaveCount(4)
-  await expect(code.nth(0)).toContainText('npm run pack:web')
-  await expect(code.nth(1)).toContainText('npm install ./kencana-web-')
+  await expect(code.nth(0)).toHaveText('npm ci\nnpm pack')
+  await expect(code.nth(1)).toHaveText(`npm install ./kencana-web-${manifest.version}.tgz`)
   await expect(code.nth(2)).toContainText("import '@kencana/web/css'")
+  await expect(code.nth(2)).toContainText("import { defineKencana } from '@kencana/web'")
   await expect(code.nth(2)).toContainText('defineKencana()')
+  await expect(code.last()).toContainText('<kc-button icon="wau">Launch</kc-button>')
   await app.getByRole('combobox', { name: 'Theme' }).selectOption('tekat')
   await expect(code.last()).toContainText('<kc-theme theme="tekat" mode="purnama">')
   await go('Themes')
   await expect(code).toContainText('<kc-theme theme="tekat" mode="purnama">')
+  await expect(code).toContainText('<kc-button>Save</kc-button>')
   await go('Icons')
   await app.getByRole('button', { name: 'Copy songket icon markup' }).click()
   await expect(app.locator('input[readonly]')).toHaveValue('<kc-icon name="songket"></kc-icon>')
@@ -163,10 +185,6 @@ test('the example format follows the reader from setup to themes, icons and comp
   await app.getByRole('button', { name: 'Show Single choice code' }).click()
   await expect(code).toContainText('<kc-radio-group')
   await expect(code).toContainText('.options = [')
-  await formats.getByRole('button', { name: 'Vue' }).click()
-  await expect(code).toContainText('KcRadioGroup')
-  await go('Get started')
-  await expect(code.last()).toContainText('<KcTheme theme="tekat" mode="purnama">')
 })
 
 test('Rumi and Jawi type samples can be tried and reset independently of the active palette', async ({
@@ -191,11 +209,19 @@ test('Rumi and Jawi type samples can be tried and reset independently of the act
     (await new AxeBuilder({ page }).include('.specimen').analyze()).violations.map((v) => v.id),
   ).toEqual([])
 })
-test('existing Malam links open in Purnama', async ({ page }) => {
-  await page.goto('/?path=/story/overview-welcome--explore&globals=theme:malam')
+test('shared links set the collection, theme and mode in the manager and preview', async ({
+  page,
+}) => {
+  await page.goto(
+    '/?path=/story/overview-welcome--explore&globals=collection:nusantara;theme:cengkih;mode:purnama',
+  )
   const preview = page.frameLocator('#storybook-preview-iframe')
+  await expect(preview.getByRole('combobox', { name: 'Collection' })).toHaveValue('nusantara')
+  await expect(preview.locator('.showcase')).toHaveAttribute('data-kc-theme', 'cengkih')
   await expect(preview.locator('.showcase')).toHaveAttribute('data-kc-mode', 'purnama')
   await expect(preview.getByRole('button', { name: 'Switch to Suria (light)' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Collection Nusantara' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Theme Cengkih' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Mode Purnama' })).toBeVisible()
 })
 
@@ -249,10 +275,10 @@ test('manager and playground share independent theme and mode controls', async (
   await expect(preview.locator('.theme-gallery pre')).toContainText('theme="padi" mode="suria"')
 })
 
-test('collection choices, mode and Vue example stay in sync across the toolbar and gallery', async ({
+test('collection choices, mode and HTML example stay in sync across the toolbar and gallery', async ({
   page,
 }) => {
-  await page.goto('/?path=/story/overview-welcome--explore&globals=theme:purnama')
+  await page.goto('/?path=/story/overview-welcome--explore&globals=mode:purnama')
   const preview = page.frameLocator('#storybook-preview-iframe')
   const collection = preview.getByRole('combobox', { name: 'Collection' })
   const theme = preview.getByRole('combobox', { name: 'Theme', exact: true })

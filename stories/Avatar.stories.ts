@@ -8,6 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
     docs: {
+      source: { code: '<kc-avatar name="Nur Aisyah"></kc-avatar>', language: 'html' },
       description: {
         component:
           'Supply a full name for the accessible label and initials. A missing or unavailable image falls back to the first and last initials. Set decorative when the same name appears beside the avatar.',

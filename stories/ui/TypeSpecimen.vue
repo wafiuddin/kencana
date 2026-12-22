@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { KcButton, KcIcon } from '../../index'
+import { KcButton, KcIcon } from '../../components'
 
 const rumi = ref('Kencana')
 const jawi = ref('کنچان')

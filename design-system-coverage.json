@@ -1,128 +1,170 @@
 {
   "KcTheme": {
-    "component": "components/KcTheme.vue",
+    "component": "web/theme.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcTheme.vue",
+    "demoTest": "tests/core.spec.ts",
     "story": "stories/Foundations.stories.ts",
-    "test": "tests/core.spec.ts",
     "css": "assets/css/base.css"
   },
   "KcButton": {
-    "component": "components/KcButton.vue",
+    "component": "web/actions.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcButton.vue",
+    "demoTest": "tests/core.spec.ts",
     "story": "stories/Button.stories.ts",
-    "test": "tests/core.spec.ts",
     "css": "assets/css/actions.css"
   },
   "KcIconButton": {
-    "component": "components/KcIconButton.vue",
+    "component": "web/actions.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcIconButton.vue",
+    "demoTest": "tests/core.spec.ts",
     "story": "stories/IconButton.stories.ts",
-    "test": "tests/core.spec.ts",
     "css": "assets/css/actions.css"
   },
   "KcSpinner": {
-    "component": "components/KcSpinner.vue",
+    "component": "web/actions.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcSpinner.vue",
+    "demoTest": "tests/core.spec.ts",
     "story": "stories/Spinner.stories.ts",
-    "test": "tests/core.spec.ts",
     "css": "assets/css/actions.css"
   },
   "KcAvatar": {
-    "component": "components/KcAvatar.vue",
+    "component": "web/content.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcAvatar.vue",
+    "demoTest": "tests/core.spec.ts",
     "story": "stories/Avatar.stories.ts",
-    "test": "tests/core.spec.ts",
     "css": "assets/css/content.css"
   },
   "KcCard": {
-    "component": "components/KcCard.vue",
+    "component": "web/content.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcCard.vue",
+    "demoTest": "tests/core.spec.ts",
     "story": "stories/Card.stories.ts",
-    "test": "tests/core.spec.ts",
     "css": "assets/css/content.css"
   },
   "KcAlert": {
-    "component": "components/KcAlert.vue",
+    "component": "web/content.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcAlert.vue",
+    "demoTest": "tests/core.spec.ts",
     "story": "stories/Alert.stories.ts",
-    "test": "tests/core.spec.ts",
     "css": "assets/css/content.css"
   },
   "KcProgress": {
-    "component": "components/KcProgress.vue",
+    "component": "web/content.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcProgress.vue",
+    "demoTest": "tests/core.spec.ts",
     "story": "stories/Progress.stories.ts",
-    "test": "tests/core.spec.ts",
     "css": "assets/css/content.css"
   },
   "KcBadge": {
-    "component": "components/KcBadge.vue",
+    "component": "web/content.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcBadge.vue",
+    "demoTest": "tests/core.spec.ts",
     "story": "stories/Badge.stories.ts",
-    "test": "tests/core.spec.ts",
     "css": "assets/css/content.css"
   },
   "KcIcon": {
-    "component": "components/KcIcon.vue",
+    "component": "web/actions.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcIcon.vue",
+    "demoTest": "tests/icons.spec.ts",
     "story": "stories/Icons.stories.ts",
-    "test": "tests/icons.spec.ts",
     "css": "assets/css/icon.css"
   },
   "KcCheckbox": {
-    "component": "components/KcCheckbox.vue",
+    "component": "web/forms.ts",
+    "test": "tests/web-forms.spec.ts",
+    "demo": "components/KcCheckbox.vue",
+    "demoTest": "tests/forms.spec.ts",
     "story": "stories/Checkbox.stories.ts",
-    "test": "tests/forms.spec.ts",
     "css": "assets/css/forms.css"
   },
   "KcRadioGroup": {
-    "component": "components/KcRadioGroup.vue",
+    "component": "web/forms.ts",
+    "test": "tests/web-forms.spec.ts",
+    "demo": "components/KcRadioGroup.vue",
+    "demoTest": "tests/forms.spec.ts",
     "story": "stories/RadioGroup.stories.ts",
-    "test": "tests/forms.spec.ts",
     "css": "assets/css/forms.css"
   },
   "KcSelect": {
-    "component": "components/KcSelect.vue",
+    "component": "web/forms.ts",
+    "test": "tests/web-forms.spec.ts",
+    "demo": "components/KcSelect.vue",
+    "demoTest": "tests/forms.spec.ts",
     "story": "stories/Select.stories.ts",
-    "test": "tests/forms.spec.ts",
     "css": "assets/css/forms.css"
   },
   "KcSwitch": {
-    "component": "components/KcSwitch.vue",
+    "component": "web/forms.ts",
+    "test": "tests/web-forms.spec.ts",
+    "demo": "components/KcSwitch.vue",
+    "demoTest": "tests/forms.spec.ts",
     "story": "stories/Switch.stories.ts",
-    "test": "tests/forms.spec.ts",
     "css": "assets/css/forms.css"
   },
   "KcTextarea": {
-    "component": "components/KcTextarea.vue",
+    "component": "web/forms.ts",
+    "test": "tests/web-forms.spec.ts",
+    "demo": "components/KcTextarea.vue",
+    "demoTest": "tests/forms.spec.ts",
     "story": "stories/Textarea.stories.ts",
-    "test": "tests/forms.spec.ts",
     "css": "assets/css/forms.css"
   },
   "KcTextField": {
-    "component": "components/KcTextField.vue",
+    "component": "web/forms.ts",
+    "test": "tests/web-forms.spec.ts",
+    "demo": "components/KcTextField.vue",
+    "demoTest": "tests/forms.spec.ts",
     "story": "stories/TextField.stories.ts",
-    "test": "tests/forms.spec.ts",
     "css": "assets/css/forms.css"
   },
   "KcAccordion": {
-    "component": "components/KcAccordion.vue",
+    "component": "web/navigation.ts",
+    "test": "tests/web-navigation.spec.ts",
+    "demo": "components/KcAccordion.vue",
+    "demoTest": "tests/navigation.spec.ts",
     "story": "stories/Accordion.stories.ts",
-    "test": "tests/navigation.spec.ts",
     "css": "assets/css/navigation.css"
   },
   "KcTabs": {
-    "component": "components/KcTabs.vue",
+    "component": "web/navigation.ts",
+    "test": "tests/web-navigation.spec.ts",
+    "demo": "components/KcTabs.vue",
+    "demoTest": "tests/navigation.spec.ts",
     "story": "stories/Tabs.stories.ts",
-    "test": "tests/navigation.spec.ts",
     "css": "assets/css/navigation.css"
   },
   "KcDialog": {
-    "component": "components/KcDialog.vue",
+    "component": "web/content.ts",
+    "test": "scripts/test-consumer.mjs",
+    "demo": "components/KcDialog.vue",
+    "demoTest": "tests/navigation.spec.ts",
     "story": "stories/Dialog.stories.ts",
-    "test": "tests/navigation.spec.ts",
     "css": "assets/css/navigation.css"
   },
   "KcPagination": {
-    "component": "components/widget/KcPagination.vue",
+    "component": "web/navigation.ts",
+    "test": "tests/web-navigation.spec.ts",
+    "demo": "components/widget/KcPagination.vue",
+    "demoTest": "tests/navigation.spec.ts",
     "story": "stories/Pagination.stories.ts",
-    "test": "tests/navigation.spec.ts",
     "css": "assets/css/navigation.css"
   },
   "KcDataTable": {
-    "component": "components/widget/KcDataTable.vue",
+    "component": "web/table.ts",
+    "test": "tests/web-navigation.spec.ts",
+    "demo": "components/widget/KcDataTable.vue",
+    "demoTest": "tests/table.spec.ts",
     "story": "stories/DataTable.stories.ts",
-    "test": "tests/table.spec.ts",
     "css": "assets/css/table.css"
   }
 }

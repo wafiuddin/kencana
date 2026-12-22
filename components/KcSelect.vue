@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { KcFieldProps, KcOption } from '../types/forms'
+import type { KcFieldProps } from './props'
+import type { KcOption } from '../types/forms'
 import KcFieldFrame from './KcFieldFrame.vue'
 import KcIcon from './KcIcon.vue'
 

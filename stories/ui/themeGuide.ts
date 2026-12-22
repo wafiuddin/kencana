@@ -1,4 +1,5 @@
-import type { CollectionName, IconName, ThemeName } from '../../index'
+import type { CollectionName, ThemeName } from '../../composables/generated/tokens'
+import type { IconName } from '../../utils/icons'
 
 export const collectionGuide: Record<
   CollectionName,

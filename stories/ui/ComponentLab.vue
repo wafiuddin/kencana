@@ -21,7 +21,7 @@ import {
   KcAccordion,
   KcDataTable,
   KcPagination,
-} from '../../index'
+} from '../../components'
 import SpecimenBox from './SpecimenBox.vue'
 import { webExamples } from './webExamples'
 
@@ -98,8 +98,7 @@ function save() {
         v-if="visible('Actions')"
         :compact="compact"
         label="Buttons"
-        :web="webExamples.buttons"
-        code='<KcButton icon="edit">Rename</KcButton>&#10;<KcIconButton icon="heart" label="Favorite" />'
+        :code="webExamples.buttons"
       >
         <div class="row">
           <KcButton icon="edit" @click="edit">Rename</KcButton>
@@ -126,8 +125,7 @@ function save() {
         v-if="visible('Forms')"
         :compact="compact"
         label="Form controls"
-        :web="webExamples.controls"
-        code='<KcSwitch v-model="alerts" label="Wind alerts" />&#10;<KcCheckbox v-model="subscribed" label="Weekly forecast" />'
+        :code="webExamples.controls"
       >
         <KcSwitch v-model="alerts" label="Wind alerts" />
         <KcCheckbox v-model="subscribed" label="Weekly forecast" />
@@ -136,8 +134,7 @@ function save() {
         v-if="visible('Feedback')"
         :compact="compact"
         label="Status &amp; progress"
-        :web="webExamples.status"
-        code='<KcBadge tone="good" dot>Ready</KcBadge>&#10;<KcProgress label="Checklist" :value="65" />'
+        :code="webExamples.status"
       >
         <div class="row">
           <KcBadge dot tone="good">Ready</KcBadge><KcBadge dot tone="caution">Pending</KcBadge
@@ -161,12 +158,7 @@ function save() {
         </div>
       </SpecimenBox>
       <template v-if="!compact">
-        <SpecimenBox
-          v-if="visible('Forms')"
-          label="Text inputs"
-          :web="webExamples.text"
-          code='<KcTextField v-model="email" type="email" label="Email" icon="mail" />&#10;<KcTextarea v-model="note" label="Notes" />'
-        >
+        <SpecimenBox v-if="visible('Forms')" label="Text inputs" :code="webExamples.text">
           <KcTextField
             v-model="email"
             label="Email"
@@ -181,12 +173,7 @@ function save() {
             :rows="2"
           />
         </SpecimenBox>
-        <SpecimenBox
-          v-if="visible('Forms')"
-          label="Single choice"
-          :web="webExamples.choice"
-          code='<KcSelect v-model="location" label="Meet at" :options="places" />&#10;<KcRadioGroup v-model="route" label="Route" :options="routes" />'
-        >
+        <SpecimenBox v-if="visible('Forms')" label="Single choice" :code="webExamples.choice">
           <KcSelect v-model="location" label="Meet at" :options="places" />
           <KcRadioGroup
             v-model="route"
@@ -200,8 +187,7 @@ function save() {
         <SpecimenBox
           v-if="visible('Content')"
           label="Cards &amp; avatars"
-          :web="webExamples.card"
-          code='<KcCard raised>&#10;  <KcAvatar name="Ali Chen" />&#10;</KcCard>'
+          :code="webExamples.card"
         >
           <KcCard raised
             ><template #header>Saturday crew</template>
@@ -214,32 +200,17 @@ function save() {
             <template #footer><KcBadge tone="brand">3 members</KcBadge></template></KcCard
           >
         </SpecimenBox>
-        <SpecimenBox
-          v-if="visible('Feedback')"
-          label="Alerts"
-          :web="webExamples.alert"
-          code='<KcAlert v-if="show" tone="good" dismissible @dismiss="show=false">Saved</KcAlert>'
-        >
+        <SpecimenBox v-if="visible('Feedback')" label="Alerts" :code="webExamples.alert">
           <KcAlert v-if="show" tone="good" title="Saved" dismissible @dismiss="show = false"
             >Your route is available offline.</KcAlert
           >
           <KcButton v-else variant="secondary" @click="show = true">Show alert</KcButton>
         </SpecimenBox>
-        <SpecimenBox
-          v-if="visible('Feedback')"
-          label="Dialog"
-          :web="webExamples.dialog"
-          code='<KcDialog v-model="open" title="Rename location">Edit the location here.</KcDialog>'
-        >
+        <SpecimenBox v-if="visible('Feedback')" label="Dialog" :code="webExamples.dialog">
           <KcButton variant="secondary" @click="edit">Open dialog</KcButton
           ><span>{{ name }}</span>
         </SpecimenBox>
-        <SpecimenBox
-          v-if="visible('Navigation')"
-          label="Tabs"
-          :web="webExamples.tabs"
-          code='<KcTabs v-model="view" label="Conditions" :items="items">&#10;  <template #wind>12 km/h</template>&#10;  <template #sky>Clear</template>&#10;</KcTabs>'
-        >
+        <SpecimenBox v-if="visible('Navigation')" label="Tabs" :code="webExamples.tabs">
           <KcTabs
             v-model="view"
             label="Conditions"
@@ -252,12 +223,7 @@ function save() {
             ><template #sky>Clear until 5 pm.</template></KcTabs
           >
         </SpecimenBox>
-        <SpecimenBox
-          v-if="visible('Navigation')"
-          label="Accordion"
-          :web="webExamples.accordion"
-          code='<KcAccordion v-model="answer" :items="items">&#10;  <template #where>Teluk Bahang</template>&#10;</KcAccordion>'
-        >
+        <SpecimenBox v-if="visible('Navigation')" label="Accordion" :code="webExamples.accordion">
           <KcAccordion
             v-model="open"
             :items="[
@@ -269,20 +235,10 @@ function save() {
             ><template #when>Saturday at 3 pm.</template></KcAccordion
           >
         </SpecimenBox>
-        <SpecimenBox
-          v-if="visible('Widgets')"
-          label="Data table"
-          :web="webExamples.table"
-          code='<KcDataTable caption="Wind report" :columns="columns" :rows="rows" />'
-        >
+        <SpecimenBox v-if="visible('Widgets')" label="Data table" :code="webExamples.table">
           <KcDataTable caption="Wind report" :columns="columns" :rows="rows" />
         </SpecimenBox>
-        <SpecimenBox
-          v-if="visible('Widgets')"
-          label="Pagination"
-          :web="webExamples.pagination"
-          code='<KcPagination v-model="page" :pages="4" />'
-        >
+        <SpecimenBox v-if="visible('Widgets')" label="Pagination" :code="webExamples.pagination">
           <strong>{{ rows[page - 1].name }}</strong>
           <KcPagination v-model="page" :pages="rows.length" />
         </SpecimenBox>

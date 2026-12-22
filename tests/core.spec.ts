@@ -13,15 +13,16 @@ import {
   KcProgress,
   KcSpinner,
   KcTheme,
+} from '../components'
+import {
   collectionNames,
   collections,
   palettes,
   themeCollections,
   themeNames,
-  themes,
-  useTheme,
-  type Theme,
-} from '../index'
+  type Mode,
+} from '../composables/generated/tokens'
+import { useTheme } from '../composables/useTheme'
 
 describe('Actions', () => {
   it('defaults to a non-submitting button and forwards the native click once', async () => {
@@ -222,25 +223,21 @@ describe('Theme boundaries', () => {
     expect(light.attributes('data-kc-theme')).toBe('timah')
   })
 
-  it('keeps old token lookups and mode inputs compatible without listing duplicate modes', () => {
-    expect(palettes.tekat.malam).toBe(palettes.tekat.purnama)
-    expect(palettes.zamrud.siang).toBe(palettes.zamrud.suria)
-    expect(useTheme('pua', 'malam').mode.value).toBe('purnama')
-    const legacy = useTheme('siang')
-    legacy.theme.value = 'malam'
-    expect(legacy.mode.value).toBe('purnama')
-    expect(legacy.tokens.value).toBe(palettes.zamrud.purnama)
-    legacy.mode.value = 'suria'
-    expect(legacy.theme.value).toBe('siang')
-    const modern = useTheme('purnama')
-    modern.toggle()
-    expect(modern.theme.value).toBe('suria')
+  it('defaults to Zamrud in Suria with separate, writable theme and mode refs', () => {
+    const { theme, mode, tokens } = useTheme()
+    expect(theme.value).toBe('zamrud')
+    expect(mode.value).toBe('suria')
+    theme.value = 'tekat'
+    expect(tokens.value).toBe(palettes.tekat.suria)
+    mode.value = 'purnama'
+    expect(tokens.value).toBe(palettes.tekat.purnama)
   })
 
-  it('resolves a named palette inside a legacy dark wrapper during SSR', async () => {
+  it('resolves a named palette inside a dark wrapper during SSR', async () => {
     const html = await renderToString(
-      h(KcTheme, { theme: 'malam' }, () => h(KcTheme, { theme: 'orkid' })),
+      h(KcTheme, { mode: 'purnama' }, () => h(KcTheme, { theme: 'orkid' })),
     )
+    expect(html).toContain('data-kc-theme="zamrud" data-kc-mode="purnama"')
     expect(html).toContain('data-kc-theme="orkid" data-kc-mode="purnama"')
   })
 
@@ -248,49 +245,53 @@ describe('Theme boundaries', () => {
     const scope = mount(KcTheme, { slots: { default: 'Gallery' } })
     expect(scope.text()).toBe('Gallery')
     expect(scope.attributes('data-kc-theme')).toBeUndefined()
-    await scope.setProps({ theme: 'malam' })
-    expect(scope.attributes('data-kc-theme')).toBe('malam')
-    await scope.setProps({ theme: 'siang' })
-    expect(scope.attributes('data-kc-theme')).toBe('siang')
+    expect(scope.attributes('data-kc-mode')).toBeUndefined()
+    await scope.setProps({ theme: 'nila' })
+    expect(scope.attributes('data-kc-theme')).toBe('nila')
+    expect(scope.attributes('data-kc-mode')).toBe('suria')
+    await scope.setProps({ theme: undefined })
+    expect(scope.attributes('data-kc-theme')).toBeUndefined()
+    expect(scope.attributes('data-kc-mode')).toBeUndefined()
   })
 
   it('keeps theme state local to each caller without mutating the document or storage', () => {
     const original = document.documentElement.getAttribute('data-kc-theme')
     const save = vi.spyOn(Storage.prototype, 'setItem')
     const first = useTheme()
-    const second = useTheme('malam')
-    expect(first.tokens.value).toBe(themes.siang)
-    expect(second.tokens.value).toBe(themes.malam)
+    const second = useTheme('pua', 'purnama')
+    expect(first.tokens.value).toBe(palettes.zamrud.suria)
+    expect(second.tokens.value).toBe(palettes.pua.purnama)
     first.toggle()
+    expect(second.mode.value).toBe('purnama')
     second.toggle()
-    expect(first.theme.value).toBe('malam')
-    expect(second.theme.value).toBe('siang')
-    expect(first.tokens.value).toBe(themes.malam)
-    expect(second.tokens.value).toBe(themes.siang)
+    expect(first.tokens.value).toBe(palettes.zamrud.purnama)
+    expect(second.tokens.value).toBe(palettes.pua.suria)
     expect(document.documentElement.getAttribute('data-kc-theme')).toBe(original)
     expect(save).not.toHaveBeenCalled()
   })
 
   it('renders different theme contexts on the server without browser globals or shared state', async () => {
-    const page = (initial: Theme) =>
+    const page = (initialMode: Mode) =>
       defineComponent({
         setup() {
-          const { theme, tokens } = useTheme(initial)
+          const { theme, mode, tokens } = useTheme('zamrud', initialMode)
           return () =>
-            h(KcTheme, { theme: theme.value }, () => h(KcButton, null, () => tokens.value.ink))
+            h(KcTheme, { theme: theme.value, mode: mode.value }, () =>
+              h(KcButton, null, () => tokens.value.ink),
+            )
         },
       })
     vi.stubGlobal('document', undefined)
     vi.stubGlobal('window', undefined)
     try {
       const [light, dark] = await Promise.all([
-        renderToString(h(page('siang'))),
-        renderToString(h(page('malam'))),
+        renderToString(h(page('suria'))),
+        renderToString(h(page('purnama'))),
       ])
-      expect(light).toContain('data-kc-theme="siang"')
-      expect(light).toContain(themes.siang.ink)
-      expect(dark).toContain('data-kc-theme="malam"')
-      expect(dark).toContain(themes.malam.ink)
+      expect(light).toContain('data-kc-mode="suria"')
+      expect(light).toContain(palettes.zamrud.suria.ink)
+      expect(dark).toContain('data-kc-mode="purnama"')
+      expect(dark).toContain(palettes.zamrud.purnama.ink)
     } finally {
       vi.unstubAllGlobals()
     }
@@ -378,11 +379,10 @@ describe('Color tokens', () => {
   it('provides both modes and a distinct brand color for every theme and mode', () => {
     expect(themeNames).toHaveLength(26)
     expect(themeNames).toEqual(Object.keys(palettes))
-    expect(palettes.zamrud).toEqual(themes)
     const brands = new Set<string>()
-    const roles = Object.keys(themes.suria).sort()
+    const roles = Object.keys(palettes.zamrud.suria).sort()
     for (const name of themeNames) {
-      expect(Object.keys(palettes[name]).sort()).toEqual(['purnama', 'suria'])
+      expect(Object.getOwnPropertyNames(palettes[name]).sort()).toEqual(['purnama', 'suria'])
       for (const palette of Object.values(palettes[name])) {
         expect(Object.keys(palette).sort()).toEqual(roles)
         brands.add(palette.brand)

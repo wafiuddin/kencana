@@ -5,7 +5,6 @@ export default defineConfigWithVueTs(
   {
     ignores: [
       'dist/**',
-      'web/dist/**',
       '**/.nuxt/**',
       '**/.output/**',
       'coverage/**',

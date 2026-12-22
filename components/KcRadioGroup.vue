@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { KcFieldProps, KcOption } from '../types/forms'
+import type { KcFieldProps } from './props'
+import type { KcOption } from '../types/forms'
 import KcFieldFrame from './KcFieldFrame.vue'
 
 defineOptions({ inheritAttrs: false })

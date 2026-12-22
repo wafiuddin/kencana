@@ -16,6 +16,10 @@ const meta = {
   parameters: {
     layout: 'centered',
     docs: {
+      source: {
+        code: '<kc-button icon="calendar">Reserve a place</kc-button>',
+        language: 'html',
+      },
       description: {
         component:
           'Lead with a verb that describes the result. Make one action primary in each group and use the danger variant for destructive choices. Set type="submit" inside a form. During a request, loading disables repeat clicks and sets aria-busy.',

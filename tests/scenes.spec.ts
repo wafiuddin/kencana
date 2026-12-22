@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { collectionNames, collections, themeNames } from '../index'
+import { collectionNames, collections, themeNames } from '../composables/generated/tokens'
 import SceneGuide from '../playground/app/scenes/SceneGuide.vue'
 import ThemeIllustration from '../playground/app/scenes/ThemeIllustration.vue'
 import { themeGuide } from '../stories/ui/themeGuide'

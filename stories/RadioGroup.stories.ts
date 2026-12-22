@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { useArgs } from 'storybook/preview-api'
 import KcRadioGroup from '../components/KcRadioGroup.vue'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Components/Forms/Radio group',
@@ -8,6 +9,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: webExamples.choice, language: 'html' },
       description: {
         component:
           'Use radio buttons when people need to compare a few mutually exclusive choices at a glance. Set a name for form submission. Arrow keys change the active choice.',

@@ -8,9 +8,13 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: {
+        code: '<kc-checkbox label="Include route details" checked></kc-checkbox>',
+        language: 'html',
+      },
       description: {
         component:
-          'Use a checkbox for an independent choice submitted with a form. The value is a boolean. The entire label toggles the control.',
+          'Use a checkbox for an independent choice submitted with a form. The checked property is a boolean. The entire label toggles the control.',
       },
     },
   },

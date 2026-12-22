@@ -8,7 +8,7 @@ Start with **Zamrud** in **Suria** (light), the original Kencana look. Switch to
 
 Each collection groups palettes by what inspired their colors. In the [playground gallery](https://wafiuddin.github.io/kencana/#themes), choose a **Collection**, then a **Theme**. Switching collections keeps your current mode. If the current theme belongs to another collection, the first card in the new collection becomes the preview. Choose **All** to see every theme without changing your selection.
 
-Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Choose Web Components or Vue and copy the example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
+Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Copy the HTML example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
 
 Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 26 scenes.
 
@@ -16,7 +16,7 @@ Pause or play the illustration with the round button beside it. A pause carries 
 
 [![Selat in Purnama with the four illustrated Nusantara palettes](images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
 
-In Storybook, use **Collection**, **Theme** and **Mode** on any story. The **Theme** menu lists every palette with its collection so you can jump between groups. Open [Foundations → Themes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--theme) to browse, or [Compare modes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--modes&globals=palette:bendang) to see one theme in both modes.
+In Storybook, use **Collection**, **Theme** and **Mode** on any story. The **Theme** menu lists every palette with its collection so you can jump between groups. Open [Foundations → Themes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--theme) to browse, or [Compare modes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--modes&globals=theme:bendang) to see one theme in both modes.
 
 ## Where the colors come from
 
@@ -116,56 +116,34 @@ Use `.kc-title` for a short title. In mixed text, isolate Jawi with `<bdi>` and 
 <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
 ```
 
-The full CSS entry (`@kencana/web/css` or `kencana-vue/css`) embeds all four typefaces. Each package also offers `/css/index.css` for apps that supply their own fonts and `/css/tokens.css` for custom properties alone.
+The full CSS entry `@kencana/web/css` embeds all four typefaces. Import `@kencana/web/css/index.css` if your app supplies its own fonts or `@kencana/web/css/tokens.css` for custom properties alone.
 
 ## Use a theme in HTML
 
-Load `@kencana/web/css` and call `defineKencana()` in your [browser entry file](../web/README.md#start-with-html). Choose `theme` and `mode` independently. Here the inner section inherits Purnama and changes only the palette.
+Load `@kencana/web/css` and call `defineKencana()` in your [browser entry file](usage.md#start-with-html). Set `theme` to a palette such as `nila` and `mode` to `suria` or `purnama`.
 
 ```html
-<kc-theme theme="nila" mode="purnama">
-  <kc-button>Join</kc-button>
-  <kc-theme theme="padi">
-    <kc-button>Next session</kc-button>
-  </kc-theme>
+<kc-theme id="workshop" theme="nila" mode="purnama">
+  <kc-button id="toggle">Switch to Suria</kc-button>
 </kc-theme>
 ```
 
-To switch modes, assign `scope.mode = 'suria'` on the outer `kc-theme` element. For CSS alone, put both attributes on the same element, for example `<html data-kc-theme="bakau" data-kc-mode="purnama">`.
+In the browser entry file, set the `.mode` property when the button is pressed. Change `.theme` to switch the palette independently.
 
-## Use a theme in Vue
-
-Import the full CSS once. To choose a fixed appearance, wrap a page or section in `<KcTheme theme="samudera" mode="purnama">`. For interactive controls, bind both refs returned by `useTheme`.
-
-```vue
-<script setup lang="ts">
-import { KcButton, KcTheme, themeNames, useTheme } from 'kencana-vue'
-import 'kencana-vue/css'
-
-const { theme, mode, tokens, toggle } = useTheme('samudera', 'purnama')
-</script>
-
-<template>
-  <KcTheme :theme="theme" :mode="mode">
-    <label>
-      Theme
-      <select v-model="theme">
-        <option v-for="name in themeNames" :key="name" :value="name">{{ name }}</option>
-      </select>
-    </label>
-    <KcButton @click="toggle">
-      {{ mode === 'suria' ? 'Switch to Purnama' : 'Switch to Suria' }}
-    </KcButton>
-    <p>Current brand color · {{ tokens.brand }}</p>
-  </KcTheme>
-</template>
+```js
+const scope = document.querySelector('#workshop')
+const toggle = document.querySelector('#toggle')
+toggle.addEventListener('click', () => {
+  scope.mode = scope.mode === 'suria' ? 'purnama' : 'suria'
+  toggle.textContent = scope.mode === 'suria' ? 'Switch to Purnama' : 'Switch to Suria'
+})
 ```
 
-Each call owns its state. Assigning `theme.value` changes the palette. Calling `toggle()` changes only the mode. The composable leaves the URL, document and storage to the application.
+For CSS alone, put both attributes on the same element, for example `<html data-kc-theme="bakau" data-kc-mode="purnama">`.
 
 ### Group a theme picker
 
-Collections organize the choices in your interface. Continue passing only `theme` and `mode` to `KcTheme`. Use `collectionNames` for display order and `themeCollections` to find the group for a saved selection.
+Collections organize the choices in your interface. Pass `theme` and `mode` to `kc-theme`. Use `collectionNames` for display order and `themeCollections` to find the group for a saved selection.
 
 ```ts
 import {
@@ -173,30 +151,26 @@ import {
   collectionNames,
   themeCollections,
   type CollectionName,
-} from 'kencana-vue/tokens'
+} from '@kencana/web/tokens'
 
 const groups = collectionNames.map((name) => ({ name, themes: collections[name] }))
 const current: CollectionName = themeCollections.mahsuri // 'pesisir'
 const choices = collections[current] // ['samudera', 'lepa', 'mahsuri', 'bayu']
 ```
 
-The flat `themeNames` array still begins with `zamrud`. Changing collection order leaves that default in place.
+The flat `themeNames` array begins with `zamrud`. Changing collection order leaves that default in place.
 
 ### Nest sections
 
-Within another `KcTheme`, an omitted choice follows its parent. Here the navigation uses Nila in Purnama, the button uses Padi in Purnama, and the card uses Nila in Suria.
+A nested `kc-theme` inherits whichever choice you omit. Here the navigation uses Nila in Purnama, the button uses Padi in Purnama, and the card uses Nila in Suria.
 
-```vue
-<template>
-  <KcTheme theme="nila" mode="purnama">
-    <nav>Workshop</nav>
-    <KcTheme theme="padi"><KcButton>Join</KcButton></KcTheme>
-    <KcTheme mode="suria"><KcCard>Next session</KcCard></KcTheme>
-  </KcTheme>
-</template>
+```html
+<kc-theme theme="nila" mode="purnama">
+  <nav>Workshop</nav>
+  <kc-theme theme="padi"><kc-button>Join</kc-button></kc-theme>
+  <kc-theme mode="suria"><kc-card>Next session</kc-card></kc-theme>
+</kc-theme>
 ```
-
-A bare `<KcTheme>` inherits the surrounding CSS variables. Without a Vue parent, a named theme defaults to Suria and a mode alone defaults to Zamrud.
 
 ## Read tokens in any framework
 

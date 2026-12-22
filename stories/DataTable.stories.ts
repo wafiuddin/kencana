@@ -3,6 +3,7 @@ import { useArgs } from 'storybook/preview-api'
 import KcBadge from '../components/KcBadge.vue'
 import KcDataTable from '../components/widget/KcDataTable.vue'
 import type { KcSort } from '../types/table'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Widgets/Data table',
@@ -10,9 +11,10 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: webExamples.table, language: 'html' },
       description: {
         component:
-          'Use a table to compare small sets of records. Each sortable header cycles through ascending, descending and original order. Bind v-model:sort to manage the order from outside. Provide a unique id or set rowKey to another field. A cell slot such as #cell-status receives row, column and value. The #empty slot replaces the empty message.',
+          'Use a table to compare small sets of records. Each sortable header cycles through ascending, descending and original order. Assign columns and rows as properties. Listen for kc-change to read the sort order. Give each row a unique id or set row-key. Use slot="cell-status-bay" for the status of the row with id "bay" or slot="empty" for an empty result.',
       },
     },
   },

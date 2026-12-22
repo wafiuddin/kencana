@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
-import { KcIcon } from '../../index'
+import { KcIcon } from '../../components'
 import CodeBlock from './CodeBlock.vue'
-import { useExampleFormat } from './exampleFormat'
 
-defineProps<{ label: string; code: string; web: string; compact?: boolean }>()
-const format = useExampleFormat()
+defineProps<{ label: string; code: string; compact?: boolean }>()
 const show = ref(false)
 const codeId = useId()
 </script>
@@ -24,7 +22,7 @@ const codeId = useId()
       </button>
     </div>
     <div class="example"><slot /></div>
-    <CodeBlock v-if="show" :key="format" :id="codeId" :code="format === 'web' ? web : code" />
+    <CodeBlock v-if="show" :id="codeId" :code="code" />
   </section>
 </template>
 <style scoped>

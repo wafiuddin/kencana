@@ -1,177 +1,109 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { chromium, expect } from '@playwright/test'
 import { preview } from 'vite'
 
-// Test the existing build. All application imports must resolve from the fresh installation.
-const root = fileURLToPath(new URL('..', import.meta.url))
-const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'))
-const consumer = mkdtempSync(join(tmpdir(), 'kencana-consumer-'))
-const write = (name, content) => writeFileSync(join(consumer, name), content)
-const run = (command, ...args) => execFileSync(command, args, { cwd: consumer, stdio: 'inherit' })
-const selectProps = {
-  name: 'site',
-  label: 'Launch site',
-  modelValue: 'ridge',
-  options: [
-    { value: 'fern', label: 'Teluk Bahang' },
-    { value: 'ridge', label: 'East Ridge' },
-  ],
-}
+const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
+const dir = mkdtempSync(join(tmpdir(), 'kencana-web-'))
+const write = (name, text) => writeFileSync(join(dir, name), text)
+const run = (command, ...args) => execFileSync(command, args, { cwd: dir, stdio: 'inherit' })
 
 function install() {
   const [packed] = JSON.parse(
-    execFileSync('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', consumer], {
-      cwd: root,
+    execFileSync('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', dir], {
       encoding: 'utf8',
     }),
   )
-  const dependencies = { 'kencana-vue': 'file:' + packed.filename }
-  for (const name of ['vue', 'vite', '@vitejs/plugin-vue', 'typescript', 'vue-tsc']) {
+  assert.equal(packed.name, '@kencana/web')
+  const files = packed.files.map(({ path }) => path)
+  for (const path of [
+    'dist/index.js',
+    'dist/web/index.d.ts',
+    'integrations/react.d.ts',
+    'assets/brand/mark.svg',
+    'assets/css/index.css',
+    'design-tokens/collections.json',
+    'THIRD-PARTY-NOTICES.md',
+  ])
+    assert.ok(files.includes(path), 'Missing from archive: ' + path)
+  for (const path of files)
+    assert.doesNotMatch(
+      path,
+      /\.vue(\.d\.ts)?$|^(components|stories|playground|tests|scripts)\/|AI_CONTEXT/,
+    )
+  const dependencies = { '@kencana/web': 'file:' + packed.filename }
+  for (const name of ['vite', 'typescript', 'react', 'react-dom', '@types/react'])
     dependencies[name] = lock.packages['node_modules/' + name].version
-  }
   write('package.json', JSON.stringify({ private: true, type: 'module', dependencies }))
-  run('npm', 'install', '--prefer-offline', '--no-fund', '--no-audit')
+  run('npm', 'install', '--ignore-scripts', '--prefer-offline', '--no-audit', '--no-fund')
+  assert.ok(!existsSync(join(dir, 'node_modules/vue')))
 }
 
 function checkModules() {
   write(
-    'ssr.mjs',
+    'server.mjs',
     `
-    import assert from 'node:assert/strict'
-    import { writeFileSync } from 'node:fs'
     import { createRequire } from 'node:module'
-    import { h } from 'vue'
-    import { renderToString } from 'vue/server-renderer'
-    import * as esm from 'kencana-vue'
-    import { collectionNames, collections, themeCollections, palettes, themeNames, themes } from 'kencana-vue/tokens'
+    import assert from 'node:assert/strict'
+    import { createElement } from 'react'
+    import { renderToString } from 'react-dom/server'
+    import { defineKencana, tagNames } from '@kencana/web'
+    import { icons } from '@kencana/web/icons'
+    import { palettes } from '@kencana/web/tokens'
     const require = createRequire(import.meta.url)
-    const cjs = require('kencana-vue')
-    assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort())
-    assert.deepEqual(require('kencana-vue/tokens').themes, themes)
-    assert.deepEqual(require('kencana-vue/tokens').palettes, palettes)
-    assert.deepEqual(esm.themeNames, themeNames)
-    assert.deepEqual(esm.palettes, palettes)
-    for (const kit of [esm, cjs, require('kencana-vue/tokens')]) {
-      assert.deepEqual(kit.collectionNames, collectionNames)
-      assert.deepEqual(kit.collections, collections)
-      assert.deepEqual(kit.themeCollections, themeCollections)
-    }
-    const props = ${JSON.stringify(selectProps)}
-    const renderForm = (kit) => renderToString(h('form', [h(kit.KcSelect, props)]))
-    const form = await renderForm(esm)
-    assert.equal(await renderForm(cjs), form)
-    writeFileSync('form.html', form)
-    for (const kit of [esm, cjs]) {
-      const html = await renderToString(h(kit.KcButton, { icon: 'wau' }, () => 'Fly'))
-      assert.match(html, /<button/)
-      assert.match(html, /<svg/)
-      assert.match(html, /Fly/)
-    }
+    defineKencana()
+    assert.deepEqual(require('@kencana/web').tagNames, tagNames)
+    assert.deepEqual(require('@kencana/web/icons').icons, icons)
+    assert.deepEqual(require('@kencana/web/tokens').palettes, palettes)
+    assert.match(renderToString(createElement('kc-button', {icon:'wau'}, 'Fly')), /<kc-button icon="wau">Fly<\\/kc-button>/)
   `,
   )
-  run(process.execPath, 'ssr.mjs')
-}
-
-function buildApp() {
+  run(process.execPath, 'server.mjs')
   write(
-    'tsconfig.json',
-    JSON.stringify({
-      compilerOptions: {
-        target: 'ES2022',
-        module: 'ESNext',
-        moduleResolution: 'Bundler',
-        strict: true,
-        skipLibCheck: false,
-        types: ['vite/client'],
-      },
-      vueCompilerOptions: { strictTemplates: true },
-    }),
-  )
-  write(
-    'vite.config.mjs',
-    `import vue from '@vitejs/plugin-vue'
-    export default {
-      plugins: [vue()],
-      build: { rolldownOptions: { input: ['index.html', 'partial.html'] } },
-    }`,
-  )
-  const form = readFileSync(join(consumer, 'form.html'), 'utf8')
-  for (const [file, css] of [
-    ['index.html', 'kencana-vue/css'],
-    ['partial.html', 'kencana-vue/css/index.css'],
-  ]) {
-    write(
-      file,
-      `<div id="app"></div><div id="booking">${form}</div>
-      <script type="module">import '${css}'; import './main.ts'</script>`,
-    )
-  }
-  write(
-    'main.ts',
+    'app.tsx',
     `
-    import { createApp, createSSRApp, h } from 'vue'
-    import { KcSelect } from 'kencana-vue'
-    import App from './App.vue'
-    const booking = document.querySelector<HTMLElement>('#booking')!
-    const props = {
-      ...${JSON.stringify(selectProps)},
-      'onUpdate:modelValue': (value: string) => { booking.dataset.site = value },
-    }
-    createSSRApp({ render: () => h('form', [h(KcSelect, props)]) }).mount(booking)
-    createApp(App).mount('#app')
-  `,
-  )
-  write(
-    'App.vue',
-    `
-    <script setup lang="ts">
-    import { ref } from 'vue'
-    import { KcButton, KcDialog, KcTheme, useTheme, type IconName } from 'kencana-vue'
-    import { themes, collections, collectionNames, themeCollections, type CollectionName, type Theme, type Mode, type ThemeName } from 'kencana-vue/tokens'
-    const legacy: Theme = 'malam'
-    const group: CollectionName = 'pesisir'
-    const start: ThemeName = collections[group][0]
-    const initialMode: Mode = 'suria'
-    const { theme, mode, tokens, toggle } = useTheme(start, initialMode)
+    import { useState } from 'react'
+    import { defineKencana, type KencanaElements } from '@kencana/web/react'
+    import type { Mode } from '@kencana/web/tokens'
+    import type { IconName } from '@kencana/web/icons'
+    const field: KencanaElements['kc-select'] = document.createElement('kc-select')
     const icon: IconName = 'wau'
-    const open = ref(false)
-    </script>
-    <template>
-      <KcTheme :theme="legacy"><output>{{ themes[legacy].brand }}</output>
-        <KcButton :icon="icon" @click="open = true">View route</KcButton>
-        <KcDialog v-model="open" title="Route">Teluk Bahang</KcDialog>
-        <KcTheme :theme="theme" :mode="mode">
-          <h1 class="kc-title">
-            <span id="rumi">Kencana</span>
-            <bdi id="jawi" lang="ms-Arab" dir="rtl">کنچان</bdi>
-            <bdi id="letters" lang="ms-Arab" dir="rtl">چ ڠ ڤ ڽ ݢ ۏ</bdi>
-          </h1>
-          <h2 id="heading" style="font-family: var(--kc-display)">Workshop</h2>
-          <p id="body-copy">Choose a theme</p>
-          <select v-model="theme" aria-label="Theme" :title="themeCollections[theme]">
-            <optgroup v-for="key in collectionNames" :key="key" :label="key">
-              <option v-for="name in collections[key]" :key="name">{{ name }}</option>
-            </optgroup>
-          </select>
-          <KcButton @click="toggle">Toggle mode</KcButton>
-          <output>{{ tokens.brand }}</output>
-        </KcTheme>
-      </KcTheme>
-    </template>
+    const options = [{label:'Kite',value:'wau'}, {label:'Boat',value:'perahu'}]
+    field.options = options
+    defineKencana()
+    export function App() {
+      const [mode, setMode] = useState<Mode>('suria')
+      const [motif, setMotif] = useState('wau')
+      return <kc-theme theme="nila" mode={mode}>
+        <kc-button icon={icon} onClick={() => setMode('purnama')}>Night</kc-button>
+        <kc-select label="Motif" options={options} value={motif}
+          onkc-change={event => setMotif(event.detail)} />
+        <output>{mode} {motif}</output>
+      </kc-theme>
+    }
   `,
   )
-  run('npm', 'exec', '--offline', '--', 'vue-tsc', '--noEmit')
-  run('npm', 'exec', '--offline', '--', 'vite', 'build')
+  run(
+    'node_modules/.bin/tsc',
+    '--strict',
+    '--noEmit',
+    '--module',
+    'NodeNext',
+    '--target',
+    'ES2022',
+    '--jsx',
+    'react-jsx',
+    'app.tsx',
+  )
 }
 
 // A loaded face can still fall back for individual glyphs. Inspect the actual rendered runs.
 async function checkFonts(page, embedded) {
   await expect(page.locator('#rumi')).toBeVisible()
+  await expect(page.locator('#jawi')).toHaveText('کنچان')
   await page.evaluate(() => document.fonts.ready)
   if (!embedded) assert.equal(await page.evaluate(() => document.fonts.size), 0)
   const client = await page.context().newCDPSession(page)
@@ -182,7 +114,7 @@ async function checkFonts(page, embedded) {
     ['#rumi', /^Cormorant Upright/i, '600'],
     ['#jawi', /^Noto Naskh Arabic/i, '500'],
     ['#letters', /^Noto Naskh Arabic/i, '500'],
-    ['#heading', /^Cormorant Garamond/i, '700'],
+    ['#specimen-heading', /^Cormorant Garamond/i, '700'],
     ['#body-copy', /^DM Sans/i, '400'],
   ]) {
     await expect(page.locator(selector)).toHaveCSS('font-weight', weight)
@@ -201,96 +133,185 @@ async function checkFonts(page, embedded) {
   await client.detach()
 }
 
+function buildApp() {
+  write(
+    'vite.config.mjs',
+    "export default {build:{rolldownOptions:{input:['index.html','partial.html']}}}",
+  )
+  const specimen = `<h1 class="kc-title">
+    <span id="rumi">Kencana</span>
+    <bdi id="jawi" lang="ms-Arab" dir="rtl">کنچان</bdi>
+    <bdi id="letters" lang="ms-Arab" dir="rtl">چ ڠ ڤ ڽ ݢ ۏ</bdi>
+  </h1>
+  <h2 id="specimen-heading" style="font-family:var(--kc-display)">Flight plan</h2>
+  <p id="body-copy" style="font-family:var(--kc-font)">Choose a theme</p>`
+  write(
+    'partial.html',
+    `<!doctype html><html lang="en"><meta charset="utf-8"><title>System fonts</title>
+    <script type="module">import '@kencana/web/css/index.css'</script>
+    <main>${specimen}</main></html>`,
+  )
+  write(
+    'index.html',
+    `<!doctype html><html lang="en"><meta charset="utf-8"><title>Kencana</title>
+    <script type="module" src="/main.js"></script>
+    <main><kc-theme theme="selat">
+      ${specimen}
+      <kc-card><strong slot="header">Workshop</strong>
+        <kc-icon name="wau" label="Wau"></kc-icon><kc-avatar name="Aina Ali"></kc-avatar>
+        <kc-badge dot>Open</kc-badge><kc-spinner label="Loading"></kc-spinner>
+        <kc-progress label="Bookings" value="52"></kc-progress>
+        <kc-icon-button icon="heart" label="Save"></kc-icon-button>
+      </kc-card>
+      <form>
+        <kc-text-field label="Name" name="name" required></kc-text-field>
+        <kc-textarea label="Message" name="message"></kc-textarea>
+        <kc-select label="Craft" name="craft" value="wau"></kc-select>
+        <kc-radio-group label="Kit" name="kit" value="wau"></kc-radio-group>
+        <kc-checkbox name="paid" label="Paid"></kc-checkbox>
+        <kc-switch name="alerts" label="Alerts" checked></kc-switch>
+        <kc-button type="submit">Join</kc-button><kc-button type="reset">Reset</kc-button>
+      </form>
+      <kc-dialog title="Details">Registered</kc-dialog>
+      <kc-alert dismissible>Ready</kc-alert>
+      <kc-tabs label="Menu"><span slot="boat">Boat trip</span></kc-tabs>
+      <kc-accordion><span slot="wau">Kite making</span></kc-accordion>
+      <kc-pagination pages="3"></kc-pagination>
+      <kc-data-table caption="Places"></kc-data-table>
+    </kc-theme></main></html>`,
+  )
+  write(
+    'main.js',
+    `
+    import '@kencana/web/css'
+    import {defineKencana, tagNames, palettes, themeNames} from '@kencana/web'
+    const get = name => document.querySelector('kc-' + name)
+    const options = [{value:'wau',label:'Kite'},{value:'boat',label:'Boat'}]
+    get('select').options = options
+    defineKencana()
+    defineKencana()
+    if(location.search === '?react'){
+      document.querySelector('main').replaceChildren()
+      const {createRoot} = await import('react-dom/client')
+      const {createElement} = await import('react')
+      const {App} = await import('./app.tsx')
+      createRoot(document.querySelector('main')).render(createElement(App))
+    }else{
+      get('radio-group').options = get('tabs').items = get('accordion').items = options
+      get('data-table').columns = [{key:'seats', label:'Seats',sortable:true}]
+      get('data-table').rows = [{id:1,seats:20},{id:2,seats:8}]
+      window.changes = []
+      document.addEventListener('kc-change', e => changes.push(e.detail))
+      document.addEventListener('kc-dismiss', e => e.target.remove())
+      document.addEventListener('kc-close', () => window.closedDialog = true)
+      get('text-field').addEventListener('invalid', () => window.invalidField = true)
+      document.querySelector('form').onsubmit = e => {
+        e.preventDefault()
+        window.submission = Object.fromEntries(new FormData(e.target))
+        get('dialog').showModal()
+      }
+      window.missing = tagNames.filter(tag => !document.querySelector(tag)?.shadowRoot?.childElementCount)
+      window.mismatches = []
+      const theme = get('theme')
+      const button = get('button').shadowRoot.querySelector('button')
+      for (const name of themeNames) for (const mode of ['suria','purnama']){
+        theme.theme = name
+        theme.mode = mode
+        const style = getComputedStyle(button)
+        if (style.getPropertyValue('--kc-brand').trim() !== palettes[name][mode].brand ||
+          style.display !== 'inline-flex') mismatches.push([name,mode])
+      }
+    }
+  `,
+  )
+  run('node_modules/.bin/vite', 'build')
+}
+
 async function checkBrowser() {
   const server = await preview({
-    root: consumer,
+    root: dir,
     configFile: false,
-    preview: { host: '127.0.0.1', port: 0 },
+    preview: { port: 0, host: '127.0.0.1' },
   })
   let browser
   try {
     browser = await chromium.launch()
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    const page = await browser.newPage()
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
-    page.on('console', (message) => {
-      if (/hydration/i.test(message.text())) errors.push(message.text())
-    })
-    page.on('response', (response) => {
-      if (response.status() >= 400) errors.push(response.url())
-    })
-    const select = page.getByRole('combobox', { name: 'Launch site' })
-    const submittedSite = () => select.evaluate((el) => new FormData(el.form).get('site'))
-    await page.setContent(readFileSync(join(consumer, 'form.html'), 'utf8'))
-    assert.equal(await submittedSite(), 'ridge')
-    await page.goto(server.resolvedUrls.local[0] + 'partial.html')
+    const url = server.resolvedUrls.local[0]
+    const button = (name) => page.getByRole('button', { name, exact: true })
+    await page.goto(url + 'partial.html')
     await checkFonts(page, false)
-    await page.goto(server.resolvedUrls.local[0])
+    await page.goto(url)
     await checkFonts(page, true)
-    await expect(select).toHaveValue('ridge')
-    assert.equal(await submittedSite(), 'ridge')
-    await select.selectOption('fern')
-    await expect(page.locator('#booking')).toHaveAttribute('data-site', 'fern')
-    assert.equal(await submittedSite(), 'fern')
-    const trigger = page.getByRole('button', { name: 'View route' })
-    await expect(trigger).toHaveCSS('display', 'inline-flex')
-    const brand = await page.locator('[data-kc-theme="malam"] > output').textContent()
-    const token = await trigger.evaluate((el) =>
-      getComputedStyle(el).getPropertyValue('--kc-brand').trim(),
-    )
-    assert.equal(token, brand)
-    await trigger.click()
-    const dialog = page.getByRole('dialog', { name: 'Route' })
-    await expect(dialog).toBeVisible()
+    assert.deepEqual(errors, [])
+    assert.deepEqual(await page.evaluate(() => window.missing), [])
+    assert.deepEqual(await page.evaluate(() => window.mismatches), [])
+    await expect(page.getByText('Workshop')).toBeVisible()
+    await button('Join').click()
+    await page.waitForFunction(() => window.invalidField)
+    assert.equal(await page.evaluate(() => window.submission), undefined)
+    await page.locator('kc-text-field input').fill('Aina')
+    await page.locator('textarea').fill('Hello')
+    await page.locator('select').selectOption('boat')
+    await page.getByRole('radio', { name: 'Boat' }).check()
+    await page.getByText('Paid').click()
+    // The click travels from a native shadow button through the host to the app.
+    await page.locator('form').evaluate((form) => {
+      form.addEventListener('click', (event) => event.preventDefault(), { once: true })
+    })
+    await button('Join').click()
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 0)))
+    assert.equal(await page.evaluate(() => window.submission), undefined)
+    await button('Join').click()
+    await expect(page.getByRole('dialog', { name: 'Details' })).toBeVisible()
+    assert.deepEqual(await page.evaluate(() => window.submission), {
+      name: 'Aina',
+      message: 'Hello',
+      craft: 'boat',
+      kit: 'boat',
+      paid: 'on',
+      alerts: 'on',
+    })
     await page.keyboard.press('Escape')
-    await expect(dialog).toBeHidden()
-    await expect(trigger).toBeFocused()
-    const picker = page.getByRole('combobox', { name: 'Theme' })
-    const toggle = page.getByRole('button', { name: 'Toggle mode' })
-    await expect(picker.locator('optgroup')).toHaveCount(6)
-    const names = await picker.locator('option').allTextContents()
-    assert.equal(names.length, 26)
-    for (const name of names) {
-      await picker.selectOption(name)
-      const group = await picker.evaluate((el) => el.selectedOptions[0].parentElement.label)
-      await expect(picker).toHaveAttribute('title', group)
-      for (const mode of ['suria', 'purnama']) {
-        const scope = page.locator('[data-kc-theme="' + name + '"][data-kc-mode="' + mode + '"]')
-        await expect(scope).toHaveCSS('color-scheme', mode === 'suria' ? 'light' : 'dark')
-        const brand = await scope.locator('output').textContent()
-        const cssBrand = await toggle.evaluate((el) =>
-          getComputedStyle(el).getPropertyValue('--kc-brand').trim(),
-        )
-        assert.equal(cssBrand, brand, name + ' in ' + mode)
-        // A fading background can leave the new text color on the previous mode's surface.
-        const firstFrame = await toggle.evaluate(async (el) => {
-          el.click()
-          await new Promise(requestAnimationFrame)
-          const style = getComputedStyle(el)
-          const expected = style.getPropertyValue('--kc-brand').trim()
-          const channels = expected
-            .slice(1)
-            .match(/../g)
-            .map((hex) => parseInt(hex, 16))
-          return { actual: style.backgroundColor, expected: 'rgb(' + channels.join(', ') + ')' }
-        })
-        assert.equal(firstFrame.actual, firstFrame.expected, name + ' switching from ' + mode)
-      }
-    }
+    await page.waitForFunction(() => window.closedDialog)
+    await expect(button('Join')).toBeFocused()
+    await button('Reset').click()
+    await expect(page.locator('select')).toHaveValue('wau')
+    await button('Dismiss').click()
+    await expect(page.locator('kc-alert')).toHaveCount(0)
+    await page.getByRole('tab', { name: 'Kite' }).press('ArrowRight')
+    await expect(page.getByText('Boat trip')).toBeVisible()
+    await button('Kite').click()
+    await expect(page.getByText('Kite making')).toBeVisible()
+    await button('Next page').click()
+    await button('Seats').click()
+    await expect(page.getByRole('cell').first()).toHaveAccessibleName('8')
+    assert.deepEqual(await page.evaluate(() => window.changes.slice(-4)), [
+      'boat',
+      'wau',
+      2,
+      { key: 'seats', direction: 'asc' },
+    ])
+    await page.goto(url + '?react')
+    await button('Night').click()
+    await page.getByRole('combobox', { name: 'Motif' }).selectOption('perahu')
+    await expect(page.locator('output')).toHaveText('purnama perahu')
+    await expect(page.locator('kc-theme')).toHaveAttribute('data-kc-mode', 'purnama')
     assert.deepEqual(errors, [])
   } finally {
     await Promise.all([browser?.close(), server.close()])
   }
 }
-
 try {
   install()
   checkModules()
   buildApp()
   await checkBrowser()
   console.log(
-    'Packed consumer passed ESM, CommonJS, SSR, strict Vue types, Vite and Chromium checks in every theme and mode.',
+    'Packed web consumer passed without Vue. Verified files, modules, strict TSX, HTML, React, fonts, themes, forms, dialog and widgets in Chromium.',
   )
 } finally {
-  rmSync(consumer, { recursive: true, force: true })
+  rmSync(dir, { recursive: true, force: true })
 }

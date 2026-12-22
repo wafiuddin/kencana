@@ -1,93 +1,189 @@
 # Using Kencana
 
-## Choose an integration
+`@kencana/web` provides 21 custom elements, 26 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
-Use [`@kencana/web`](../web/README.md) for browser custom elements. It works with plain HTML and frontend frameworks that can render custom tags. The [installation guide](../README.md#install-in-a-web-application) shows how to pack and install it and how to keep an existing Vue integration. Use one package per example.
+## Start with HTML
 
-## Choose a theme
+From the Kencana repository root, use Node 24 and run `npm ci` followed by `npm pack`. Copy the resulting archive into your app and run `npm install ./kencana-web-0.1.0.tgz`. This is a local package.
 
-Start with Zamrud in Suria (light) or choose another palette with `<kc-theme theme="nila" mode="purnama">` in HTML or `<KcTheme theme="nila" mode="purnama">` in Vue. All components inside the wrapper follow its colors. For a grouped picker, use `collections` and `collectionNames` from `@kencana/web/tokens` or `kencana-vue/tokens`. The [theme guide](themes.md) covers all six collections, the inspiration behind each palette, the mode switch and nested sections.
+In a browser entry file processed by a bundler such as Vite, load the CSS once and register the elements before mounting your application.
+
+```js
+import '@kencana/web/css'
+import { defineKencana } from '@kencana/web'
+
+defineKencana()
+```
+
+Place the following markup in the page. `kc-theme` sets the palette for this section. See the [theme guide](themes.md) for the six collections, the inspiration behind each palette and how to switch modes.
+
+```html
+<kc-theme theme="nila" mode="purnama">
+  <form id="booking">
+    <kc-text-field label="Name" name="name" required></kc-text-field>
+    <kc-select label="Workshop" name="workshop" value="wau"></kc-select>
+    <kc-button type="submit" icon="wau">Review</kc-button>
+  </form>
+  <kc-dialog title="Your booking"></kc-dialog>
+</kc-theme>
+```
+
+In the same entry file, assign the choices and handle submission after the markup is available.
+
+```js
+const form = document.querySelector('#booking')
+const dialog = document.querySelector('kc-dialog')
+const workshop = document.querySelector('kc-select')
+workshop.options = [
+  { label: 'Kite making', value: 'wau' },
+  { label: 'Batik painting', value: 'batik' },
+]
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const data = new FormData(form)
+  const choice = workshop.options.find((item) => item.value === data.get('workshop'))
+  if (!choice) return
+  dialog.textContent = data.get('name') + ' · ' + choice.label
+  dialog.showModal()
+})
+```
+
+Without a bundler, serve the contents of `node_modules/@kencana/web/dist/` under a public path such as `/kencana/`. Link `/kencana/kencana.css` and use `import { defineKencana } from '/kencana/index.js'` in a module script. Keep the sibling JavaScript files together. Always use closing tags for custom elements in HTML.
 
 ## Choose a control
 
 Use a button to run an action and an icon button for a compact action with a clear accessible label. A checkbox records an independent choice. A switch changes a setting immediately. For one choice from a short list, use a radio group. A select accommodates a longer list in a small space.
 
-Use a single source of truth for each value. Checkbox and switch models are booleans. Select, radio group, text field and textarea models are strings.
+Listen for `kc-change` to react to an edit before submission. Selects, radio groups, text fields and textareas report strings. Switches and checkboxes report booleans. Assign the corresponding property to update a field from your app.
 
-### Web Components
+```js
+workshop.addEventListener('kc-change', (event) => {
+  const choice = workshop.options.find((item) => item.value === event.detail)
+  dialog.title = choice ? 'Review ' + choice.label : 'Your booking'
+})
+```
 
-After registration, set options through a property and handle `kc-change`. Setting `name` lets the browser include the field in `FormData`. Setting `value` in the markup gives the field a reset default.
+## Framework examples
 
-```html
-<kc-select label="Workshop" name="workshop" value="wau"></kc-select>
-<output></output>
-<script type="module">
-  const workshop = document.querySelector('kc-select')
-  const result = document.querySelector('output')
-  workshop.options = [
-    { value: 'wau', label: 'Wau making' },
-    { value: 'batik', label: 'Batik painting' },
+These examples use the browser entry above. Import the CSS once. Register before rendering so the framework can assign arrays and objects to element properties. With other frameworks, use element references to assign properties and `addEventListener('kc-change', handler)` to read changes. Remove listeners when the view unmounts.
+
+### React 19
+
+For TypeScript, import the same registration function from `@kencana/web/react` to enable React JSX declarations. The runtime is the same. The app provides React and its types.
+
+```tsx
+import { useState } from 'react'
+import { defineKencana } from '@kencana/web/react'
+import '@kencana/web/css'
+
+defineKencana()
+
+export function Workshop() {
+  const [craft, setCraft] = useState('wau')
+  return (
+    <kc-select
+      label="Workshop"
+      options={[
+        { label: 'Kite making', value: 'wau' },
+        { label: 'Batik painting', value: 'batik' },
+      ]}
+      value={craft}
+      onkc-change={(event) => setCraft(event.detail)}
+    />
+  )
+}
+```
+
+### Angular 21
+
+Call `defineKencana()` before `bootstrapApplication`. Allow custom elements on the standalone component. Bind arrays as properties and read the custom event.
+
+```ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+
+@Component({
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `
+    <kc-select
+      label="Workshop"
+      [options]="choices"
+      [value]="craft"
+      (kc-change)="choose($event)"
+    ></kc-select>
+  `,
+})
+export class Workshop {
+  choices = [
+    { label: 'Kite making', value: 'wau' },
+    { label: 'Batik painting', value: 'batik' },
   ]
-  result.value = workshop.value
-  workshop.addEventListener('kc-change', (event) => {
-    result.value = event.detail
-  })
-</script>
+  craft = 'wau'
+  choose(event: Event) {
+    this.craft = (event as CustomEvent<string>).detail
+  }
+}
 ```
 
-See the [web guide](../web/README.md) for a complete form and dialog, React JSX, Angular templates, Svelte events and a table of element properties.
+This uses DOM bindings. Angular form directives such as `ngModel` would need a value accessor.
 
-### Vue controls
+### Svelte 5
 
-Use `kencana-vue` for Vue components, including server-rendered views. Import `kencana-vue/css` once in the app entry file.
+Register before `mount`. Bind data as properties and listen with the lowercase event name. For form actions, put `onsubmit` on the form and use `<kc-button type="submit">` inside it.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { KcButton, KcDialog, KcSelect, KcSwitch, KcTextField } from 'kencana-vue'
-
-const name = ref('')
-const workshop = ref('wau')
-const reminders = ref(true)
-const open = ref(false)
-const workshops = [
-  { value: 'wau', label: 'Wau making' },
-  { value: 'batik', label: 'Batik painting' },
-]
+```svelte
+<script lang="ts">
+  let page = $state(1)
 </script>
 
-<template>
-  <form @submit.prevent="open = true">
-    <KcTextField v-model="name" label="Name" required />
-    <KcSelect v-model="workshop" label="Workshop" :options="workshops" />
-    <KcSwitch v-model="reminders" label="Reminders" />
-    <KcButton type="submit" :disabled="!name.trim()">Review</KcButton>
-  </form>
-  <KcDialog v-model="open" title="Workshop details">
-    {{ name }} · {{ workshops.find((item) => item.value === workshop)?.label }}
-    <template #footer>
-      <KcButton @click="open = false">Close</KcButton>
-    </template>
-  </KcDialog>
-</template>
+<kc-pagination
+  pages={5}
+  value={page}
+  onkc-change={(event: CustomEvent<number>) => (page = event.detail)}
+></kc-pagination>
+<p>Page {page}</p>
 ```
 
-Keep native labels visible. Pass help text in `hint` and validation feedback in `error`. The controls generate SSR-safe IDs. If you supply your own IDs, make each unique. The dialog uses the browser’s modal dialog API for keyboard focus and Escape.
+## API guide
 
-## Show feedback
+Use attributes for strings and numbers. Boolean attributes such as `disabled` are true when present. Remove them to turn them off. Use properties for arrays and objects, replacing the array when it changes. For form controls, the `value` and `checked` attributes specify reset defaults. The properties hold current values. Set a visible `label` and a `name` on each submitted field. Use `hint` for help and `error` for validation feedback.
 
-Use a badge for a state and include its text. Use a progress bar for a known percentage. During indeterminate work, provide a spinner with a label or a nearby status message. Place an alert beside the affected task. Reserve `urgent` for interruptions that require immediate attention. A dismissible alert emits `kc-dismiss` on the web or `dismiss` in Vue. The parent controls its visibility.
+| Element                        | Inputs, content and events                                                                                                                                                                                                                   |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kc-theme`                     | Set `theme` and `mode`. A nested theme inherits whichever choice you omit. The defaults are `zamrud` and `suria`.                                                                                                                            |
+| `kc-button`, `kc-icon-button`  | Use `variant`, `size`, `icon`, `disabled`, `loading` and `type`. For a text button, supply content and optionally `trailing-icon`. Give an icon button a `label`. Listen for `click`.                                                        |
+| `kc-icon`, `kc-spinner`        | Use numeric `size` and an accessible `label` for meaningful graphics. An icon takes a `name` such as `wau`. Unlabelled graphics are decorative.                                                                                              |
+| `kc-text-field`, `kc-textarea` | Read or set the string `.value`. For a field use `type`, `icon` and `pattern`. For a textarea use `rows`.                                                                                                                                    |
+| `kc-select`, `kc-radio-group`  | Assign `.options` as an array of objects with a unique string `value`, a `label` and optional `disabled`. Use `.value` for the selection.                                                                                                    |
+| `kc-switch`, `kc-checkbox`     | Use boolean `.checked`. The form receives the checked control’s `value` or `on` by default.                                                                                                                                                  |
+| `kc-card`                      | Place content inside. Optional named slots are `media`, `header` and `footer`. Use `raised` for a shadow.                                                                                                                                    |
+| `kc-avatar`, `kc-badge`        | Use `tone` for color. Avatars use `name`, `src`, `size` and optional `decorative`. Badges take text content and optional `dot`.                                                                                                              |
+| `kc-alert`                     | Supply content, `title` and `tone`. With `dismissible`, handle `kc-dismiss` to remove it. Use `urgent` for interruptions.                                                                                                                    |
+| `kc-progress`                  | Give a `label` and numeric `.value` from 0 to 100. Optional `tone` and `hide-value`.                                                                                                                                                         |
+| `kc-dialog`                    | Supply a `title`, content and optional `footer` slot. Use `.open`, `.showModal()` or `.close()`. Listen for `kc-close`, including Escape.                                                                                                    |
+| `kc-tabs`, `kc-accordion`      | Assign `.items` with `label`, unique `value` and optional `disabled`. Each value names a slot, e.g. `<p slot="wind">Breezy</p>`. Set `.value` to select a panel. Label tabs and set `heading-level` on accordions as needed.                 |
+| `kc-pagination`                | Set `pages` and a one-based `.value`. Supply a unique `label` for multiple pagers.                                                                                                                                                           |
+| `kc-data-table`                | Supply a `caption`, `.columns` with `key`, `label` and optional `sortable`, and `.rows` with unique `id` values. Set `row-key` for another identifier. Use `slot="cell-name-7"` for the name cell of row 7 or `slot="empty"` for no results. |
 
-## Present data
+The `kc-change` event bubbles and crosses shadow boundaries. Read `event.detail` for the string value, boolean checked state or page number. For tables the detail matches `.sort`, either `{ key, direction: 'asc' | 'desc' }` or `null` to restore the supplied order. Handle user changes in your state and assign new values back to the element.
 
-On the web, give `kc-data-table` a `caption` and assign `.columns` and `.rows`. To customize one cell, place an element with `slot="cell-name-7"` inside the table for column `name` and row ID `7`. Listen to `kc-change` for the sort order.
+### Feedback and navigation
 
-In Vue, `KcDataTable` takes a caption, columns and rows. Give each row a unique `id` or set `rowKey`. Set `sortable: true` per column. Selecting the same heading cycles through ascending, descending and original order. Missing values remain last. Use `#cell-name` to render the field named `name`. A cell slot receives the row, column and value.
-
-Sorting applies to the rows supplied. For paginated data, sort the full collection before slicing it, or request sorted pages from the server. Disable local column sorting when the server owns the order. `KcPagination` uses a one-based page number.
-
-## Navigate and decorate
+Use a badge for a state and include its text. Use a progress bar for a known percentage. During indeterminate work, provide a spinner with a label or a nearby status message. Place an alert beside the affected task. Reserve `urgent` for interruptions that require immediate attention. A dismissible alert emits `kc-dismiss`. The parent controls its visibility.
 
 Use tabs to switch between views of a subject. Use an accordion to expand a short answer. Each item’s unique `value` names its panel slot. Tabs support the arrow keys, Home and End. The accordion allows one expanded item and uses an empty string to collapse all.
 
-Icons inherit the text color. Unlabelled icons are decorative. Use the `label` prop for meaningful standalone symbols. The library includes eight Malaysian motifs called `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi` and `pelita`.
+Icons inherit the text color. Unlabelled icons are decorative. Use the `label` attribute for meaningful standalone symbols. The library includes eight Malaysian motifs called `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi` and `pelita`.
+
+### Present data
+
+Set `sortable: true` on each sortable column. Selecting the same heading cycles through ascending, descending and original order. Missing values remain last. Sorting applies to the supplied rows. For paginated data, sort the full collection before slicing it, or request sorted pages from the server. Disable local column sorting when the server owns the order.
+
+## Styles, tokens and server rendering
+
+- `@kencana/web/css` supplies the themes, component styles and embedded fonts. Choose `@kencana/web/css/index.css` if the app provides fonts, or `@kencana/web/css/tokens.css` for CSS variables alone. Use `data-kc-theme="nila" data-kc-mode="purnama"` on one element to theme your own markup without registering anything.
+- Import `palettes`, `themeNames`, `collections` and `foundations` from `@kencana/web/tokens`. Read SVG paths from `@kencana/web/icons` or the mark from `@kencana/web/brand/mark.svg`. Source JSON is available under `@kencana/web/tokens/*.json`.
+- The JavaScript entries support ES modules and CommonJS. In TypeScript, use `KencanaElements['kc-select']` for a reference or `document.createElement('kc-select')` for automatic typing.
+- Importing the modules on a Node server is safe. Calling `defineKencana()` there does nothing. A server can emit the host tags and their children. The shadow DOM, native controls and interactions appear when the browser registers the elements. Initialize object properties in the client. Test hydration in your framework before relying on it.
+- Use a browser with custom elements, shadow DOM, `ElementInternals` for forms and native modal dialogs. These components target browser applications. See the [third-party notices](../THIRD-PARTY-NOTICES.md) for font licenses.

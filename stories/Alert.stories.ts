@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { ref } from 'vue'
 import KcAlert from '../components/KcAlert.vue'
 import KcButton from '../components/KcButton.vue'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Components/Feedback/Alert',
@@ -9,9 +10,10 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: webExamples.alert, language: 'html' },
       description: {
         component:
-          'Describe the outcome and the next step. Alerts announce updates politely by default. Reserve urgent for time-sensitive problems. A dismissible alert emits dismiss and the parent controls its visibility.',
+          'Describe the outcome and the next step. Alerts announce updates politely by default. Reserve urgent for time-sensitive problems. A dismissible alert emits kc-dismiss and the parent controls its visibility.',
       },
     },
   },

@@ -2,7 +2,7 @@
 
 Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its 21 components in plain HTML or a frontend framework that supports custom elements. The same 26 themes, typography and icons are also available as CSS and data.
 
-[Get started](#install-in-a-web-application) · [Web Components](web/README.md) · [Vue and Nuxt](#install-in-a-vue-application) · [Roadmap](ROADMAP.md)
+[Get started](#install-in-a-web-application) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Roadmap](ROADMAP.md)
 
 In the [Bunga Emas logo](assets/brand/mark.svg), four open petals alternate with four gold leaves around a diamond. The openings echo the cutouts of a carved screen. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
 
@@ -25,7 +25,7 @@ Visit [the local playground](http://localhost:3000). Each theme has its own anim
 
 Use the button beside the illustration to pause or resume it. Scenes pause offscreen and start still if your device prefers reduced motion. The playground loads new artwork as you browse. Storybook keeps the wau. The animations stay in the demos.
 
-Choose **Web Components** or **Vue** in **Get started**. That choice follows you through the theme gallery, icons and component examples. Under **Components**, open **Code** to copy an example. Visit **Foundations** for CSS variables. On smaller screens, use the swatch to change themes and the menu to reach the collection picker.
+Open **Get started** for installation instructions. The theme gallery and icon browser provide copyable HTML. Under **Components**, open **Code** to copy an example. Visit **Foundations** for CSS variables. On smaller screens, use the swatch to change themes and the menu to reach the collection picker.
 
 ## Typography
 
@@ -44,25 +44,24 @@ Kencana starts with **Zamrud** in **Suria** (light). Choose a collection in the 
 | [Rimba](https://wafiuddin.github.io/kencana/?collection=rimba#themes)         | Mountain forests, timber and mangroves | Gunung, Belian, Cengal, Bakau          |
 | [Pusaka](https://wafiuddin.github.io/kencana/?collection=pusaka#themes)       | The family home and its heirlooms      | Serambi, Mutiara, Timah, Tanah, Sayong |
 
-The [theme guide](docs/themes.md) explains the inspiration and brand colors for each palette. Collections help you browse. Use `<kc-theme theme="selat" mode="purnama">` for Web Components or `<KcTheme theme="selat" mode="purnama">` for Vue.
+The [theme guide](docs/themes.md) explains the inspiration and brand colors for each palette. Collections help you browse. Set the two choices independently, for example `<kc-theme theme="selat" mode="purnama">`.
 
 [![Nusantara in Purnama, with Selat, Cengkih, Gambir and Nyonya](docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
 
 ## Storybook
 
-Run `npm run storybook` for [Storybook](http://localhost:6006). The stories render the Vue components. The overview lets you copy either example format. The [button matrix](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=theme:purnama) compares sizes, disabled states and loading states across four variants.
+Run `npm run storybook` for [Storybook](http://localhost:6006). Use the toolbar to change a collection, theme or mode. The Docs pages include Web Component examples. The [button matrix](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=mode:purnama) compares sizes, disabled states and loading states across four variants.
 
-[![Storybook in Purnama showing primary, secondary, ghost and danger buttons](docs/images/storybook-buttons-purnama.webp)](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=theme:purnama)
+[![Storybook in Purnama showing primary, secondary, ghost and danger buttons](docs/images/storybook-buttons-purnama.webp)](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=mode:purnama)
 
 ## Install in a web application
 
-Choose one package. Both are local builds. Run `npm ci` in this repository before packing.
+Kencana ships one package, `@kencana/web`. It has no runtime dependencies or framework peers. In the repository root, build a local archive with Node 24.
 
-| Project                                                                                | Package                 | Build an archive   |
-| -------------------------------------------------------------------------------------- | ----------------------- | ------------------ |
-| Plain HTML, React, Angular, Svelte and other browser apps that support custom elements | `@kencana/web`          | `npm run pack:web` |
-| CSS, theme data or icon paths without registering elements                             | `@kencana/web` subpaths | `npm run pack:web` |
-| Vue and Nuxt apps using Vue components, slots, SSR and `v-model`                       | `kencana-vue`           | `npm pack`         |
+```sh
+npm ci
+npm pack
+```
 
 Copy `kencana-web-0.1.0.tgz` to your app and install it there.
 
@@ -85,56 +84,26 @@ defineKencana()
 </kc-theme>
 ```
 
-The web package has no runtime dependencies or framework peers. A Node server can import the modules and send the tags as HTML. The browser creates the controls when you register them. See [the web guide](web/README.md) for React JSX types, Angular and Svelte examples, forms, events and slots.
+A Node server can import the modules and send the tags as HTML. The browser creates the controls when you register them. For React JSX types, Angular templates, Svelte events, forms and slots, see the [usage guide](docs/usage.md).
 
-## Install in a Vue application
+## Components
 
-The package name is `kencana-vue`. To use a local build, run `npm pack` in the project folder. This builds the library, checks its public files and produces `kencana-vue-0.1.0.tgz`. Copy the archive into the consuming app or install from its absolute path.
+| Area       | Custom elements                                                                           |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| Actions    | `kc-button`, `kc-icon-button`                                                             |
+| Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-switch`, `kc-textarea`, `kc-text-field` |
+| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-icon`                                             |
+| Navigation | `kc-accordion`, `kc-tabs`                                                                 |
+| Feedback   | `kc-alert`, `kc-dialog`, `kc-progress`, `kc-spinner`                                      |
+| Widgets    | `kc-data-table`, `kc-pagination`                                                          |
+| Theme      | `kc-theme`                                                                                |
 
-```sh
-npm install ./kencana-vue-0.1.0.tgz
-```
+Import `@kencana/web/tokens` for palette and foundation data and `@kencana/web/icons` for SVG paths. Use `@kencana/web/css` for all styles and fonts, `@kencana/web/css/index.css` when providing your own fonts, or `@kencana/web/css/tokens.css` for variables alone. The Bunga Emas mark is available at `@kencana/web/brand/mark.svg`.
 
-Vue 3.5 is the only runtime peer. Import the CSS once in your app entry point. The example below includes it so you can paste the whole example into a Vue single-file component.
+## Development
 
-```vue
-<script setup lang="ts">
-import { KcButton, KcIcon, KcTheme, useTheme } from 'kencana-vue'
-import 'kencana-vue/css'
-
-const { theme, mode, toggle } = useTheme('zamrud', 'suria')
-</script>
-
-<template>
-  <KcTheme :theme="theme" :mode="mode">
-    <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
-    <KcIcon name="wau" label="Wau bulan" :size="48" />
-    <KcButton :icon="mode === 'suria' ? 'moon' : 'sun'" @click="toggle">
-      {{ mode === 'suria' ? 'Switch to Purnama' : 'Switch to Suria' }}
-    </KcButton>
-  </KcTheme>
-</template>
-```
-
-In Nuxt, set `css: ['kencana-vue/css']` in `nuxt.config.ts` and import the components explicitly. The composable keeps state local to its caller, so each server render and each nested section can have its own theme. For a page-wide palette, set both attributes on the root element, such as `data-kc-theme="samudera" data-kc-mode="purnama"`.
-
-## Vue exports
-
-| Area           | Exports                                                                           |
-| -------------- | --------------------------------------------------------------------------------- |
-| Actions        | `KcButton`, `KcIconButton`                                                        |
-| Forms          | `KcCheckbox`, `KcRadioGroup`, `KcSelect`, `KcSwitch`, `KcTextarea`, `KcTextField` |
-| Content        | `KcAvatar`, `KcBadge`, `KcCard`, `KcIcon`                                         |
-| Navigation     | `KcAccordion`, `KcTabs`                                                           |
-| Feedback       | `KcAlert`, `KcDialog`, `KcProgress`, `KcSpinner`                                  |
-| Widgets        | `KcDataTable`, `KcPagination`                                                     |
-| Theme and data | `KcTheme`, `useTheme`, `themeNames`, `palettes`, `themes`, `foundations`, `icons` |
-| Collections    | `collections`, `collectionNames`, `themeCollections`, `CollectionName` (type)     |
-
-The root entry ships ES modules, CommonJS and TypeScript declarations. Use `kencana-vue/tokens` for values without Vue. `kencana-vue/css` includes the complete styles and fonts. `kencana-vue/css/index.css` includes styles with system font fallbacks. `kencana-vue/css/tokens.css` exposes the custom properties alone. Brand artwork is available at `kencana-vue/brand/mark.svg`.
-
-For a form, widget and accessibility examples, see the [usage guide](docs/usage.md). Maintainers can follow the [project workflow](docs/maintenance.md) to change components or regenerate tokens.
+Vue powers the playground and Storybook previews internally. The [maintenance guide](docs/maintenance.md) explains how to update a component, regenerate tokens and verify the installed package.
 
 ## Ownership
 
-The project is set to `UNLICENSED`. GitHub Pages publishes the playground and Storybook only. Both npm packages are built locally. Font licenses appear in [third-party notices](THIRD-PARTY-NOTICES.md).
+The project is set to `UNLICENSED`. GitHub Pages deploys the demos. The npm archive is built locally. Font licenses appear in [third-party notices](THIRD-PARTY-NOTICES.md).

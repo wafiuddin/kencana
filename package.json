@@ -1,53 +1,61 @@
 {
-  "name": "kencana-vue",
+  "name": "@kencana/web",
   "version": "0.1.0",
-  "description": "Vue components for the Kencana design system, with Malaysian motifs, themes and icons.",
-  "type": "module",
+  "description": "Kencana design system for the web. Custom elements, Malaysian motifs, themes and design tokens.",
   "license": "UNLICENSED",
+  "type": "module",
   "keywords": [
     "design-system",
-    "vue",
-    "components",
-    "icons",
-    "nuxt"
+    "web-components",
+    "custom-elements",
+    "design-tokens",
+    "css",
+    "malaysia"
   ],
-  "main": "./dist/kencana.cjs",
-  "module": "./dist/kencana.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/web/index.d.ts",
   "style": "./dist/kencana.css",
   "sideEffects": [
     "**/*.css"
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/kencana.js",
-      "require": "./dist/kencana.cjs"
+      "types": "./dist/web/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
     },
-    "./css": "./dist/kencana.css",
-    "./css/*.css": "./assets/css/*.css",
+    "./react": {
+      "types": "./integrations/react.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
     "./tokens": {
       "types": "./dist/composables/generated/tokens.d.ts",
       "import": "./dist/tokens.js",
       "require": "./dist/tokens.cjs"
     },
+    "./icons": {
+      "types": "./dist/utils/icons.d.ts",
+      "import": "./dist/icons.js",
+      "require": "./dist/icons.cjs"
+    },
+    "./css": "./dist/kencana.css",
+    "./css/*.css": "./assets/css/*.css",
     "./tokens/*.json": "./design-tokens/*.json",
     "./brand/mark.svg": "./assets/brand/mark.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "integrations/react.d.ts",
     "assets/brand/mark.svg",
     "assets/css",
     "design-tokens",
     "docs",
-    "web/README.md",
     "ROADMAP.md",
-    "./THIRD-PARTY-NOTICES.md"
+    "THIRD-PARTY-NOTICES.md"
   ],
-  "peerDependencies": {
-    "vue": "^3.5.0"
-  },
   "scripts": {
     "dev": "nuxt dev playground",
     "build": "nuxt build playground",
@@ -58,17 +66,14 @@
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:storybook:smoke": "playwright test",
-    "build:package": "npm run tokens:check && vite build --config vite.config.package.ts && vue-tsc -p tsconfig.build.json",
-    "build:web": "npm run tokens:check && vite build --config vite.config.web.ts && tsc -p web/tsconfig.json && node scripts/check-web.mjs",
-    "pack:web": "npm pack ./web",
-    "test:web": "node scripts/test-web.mjs",
+    "build:package": "npm run tokens:check && vite build --config vite.config.package.ts && tsc -p tsconfig.build.json",
     "package:check": "node scripts/check-package.mjs",
     "test:consumer": "node scripts/test-consumer.mjs",
     "prepack": "npm run build:package && npm run package:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build:package && npm run package:check && npm run build:web"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build:package && npm run package:check"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",

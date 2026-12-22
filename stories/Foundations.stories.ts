@@ -3,7 +3,7 @@ import FoundationsPanel from './ui/FoundationsPanel.vue'
 import ThemeGallery from './ui/ThemeGallery.vue'
 import { useStoryTheme } from './ui/storyTheme'
 import { themeGuide } from './ui/themeGuide'
-import { KcButton, KcTheme } from '../index'
+import { KcButton, KcTheme } from '../components'
 const meta = {
   title: 'Design System/Foundations',
   component: KcTheme,

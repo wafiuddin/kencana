@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KcButtonProps } from '../types/appearance'
+import type { KcButtonProps } from './props'
 import KcIcon from './KcIcon.vue'
 import KcSpinner from './KcSpinner.vue'
 

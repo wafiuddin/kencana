@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { KcIcon } from '../../../components'
 import {
-  KcIcon,
   collectionNames,
   collections,
   themeCollections,
   type ThemeName,
-} from '../../../index'
+} from '../../../composables/generated/tokens'
 import { collectionGuide, themeGuide } from '../../../stories/ui/themeGuide'
 import type { CollectionFilter } from '../../../stories/ui/collection'
 

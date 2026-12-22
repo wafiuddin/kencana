@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
   computed,
-  provide,
   ref,
   watch,
   onMounted,
@@ -10,25 +9,21 @@ import {
   useTemplateRef,
   useSlots,
 } from 'vue'
+import { KcButton, KcIcon, KcTheme } from '../../components'
 import {
-  KcButton,
-  KcIcon,
-  KcTheme,
   collectionNames,
   collections,
   palettes,
-  useTheme,
   type Mode,
   type ThemeName,
-} from '../../index'
+} from '../../composables/generated/tokens'
+import { useTheme } from '../../composables/useTheme'
 import { version } from '../../package.json'
 import bungaEmas from '../../assets/brand/mark.svg?raw'
 import RiversideVillage from './RiversideVillage.vue'
 import ScenePlayer from './ScenePlayer.vue'
 import WauFlight from './WauFlight.vue'
 import ComponentLab from './ComponentLab.vue'
-import FormatPicker from './FormatPicker.vue'
-import { exampleKey, type ExampleFormat } from './exampleFormat'
 import StartGuide from './StartGuide.vue'
 import IconGallery from './IconGallery.vue'
 import FoundationsPanel from './FoundationsPanel.vue'
@@ -65,8 +60,6 @@ function closeMenu() {
   menu.value?.focus()
 }
 const page = ref<Page>('overview')
-const format = ref<ExampleFormat>(props.standalone ? 'web' : 'vue')
-provide(exampleKey, format)
 const { theme, mode, toggle } = useTheme(props.theme ?? 'zamrud', props.mode)
 const slots = useSlots()
 const scene = computed(() => (slots.scene && theme.value !== 'zamrud' ? theme.value : null))
@@ -310,7 +303,6 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
           </div>
           <div class="section-head">
             <h2>Components</h2>
-            <FormatPicker v-model="format" />
             <button class="jump" @click="go('components')">
               All components <KcIcon name="arrow-right" :size="17" />
             </button>
@@ -335,8 +327,7 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
       <StartGuide v-else-if="page === 'start'" :theme="theme" :mode="mode" />
       <template v-else>
         <h1 class="kc-title">Components</h1>
-        <p class="hint">Try the controls, then open Code to copy an example.</p>
-        <FormatPicker v-model="format" />
+        <p class="hint">Try the controls, then open Code to copy a Web Components example.</p>
         <ComponentLab />
       </template>
     </main>

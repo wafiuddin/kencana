@@ -1,12 +1,8 @@
 [data-kc-theme],
-[data-kc-mode='suria'],
-[data-kc-mode='siang'] {
+[data-kc-mode='suria'] {
   color-scheme: light;
 }
-[data-kc-theme='malam'],
-[data-kc-theme='purnama'],
-[data-kc-mode='purnama'],
-[data-kc-mode='malam'] {
+[data-kc-mode='purnama'] {
   color-scheme: dark;
 }
 .kc-theme {

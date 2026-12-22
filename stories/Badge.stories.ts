@@ -8,6 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
     docs: {
+      source: { code: '<kc-badge tone="good" dot>Approved</kc-badge>', language: 'html' },
       description: {
         component:
           'Use a short text label for a category or status. The optional dot adds emphasis. Keep the meaning clear in words so people can understand it without seeing the colour.',

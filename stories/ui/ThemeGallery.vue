@@ -1,20 +1,15 @@
 <script setup lang="ts">
 import { computed, ref, useId, useTemplateRef, watch } from 'vue'
+import { KcButton, KcIcon, KcTabs, KcTheme } from '../../components'
 import {
-  KcButton,
-  KcIcon,
-  KcTabs,
-  KcTheme,
   palettes,
   collectionNames,
   collections,
   themeNames,
   type Mode,
   type ThemeName,
-} from '../../index'
+} from '../../composables/generated/tokens'
 import CodeBlock from './CodeBlock.vue'
-import FormatPicker from './FormatPicker.vue'
-import { useExampleFormat } from './exampleFormat'
 import ThemeArt from './ThemeArt.vue'
 import { collectionGuide, themeGuide } from './themeGuide'
 import { resolveCollection, type CollectionFilter } from './collection'
@@ -62,15 +57,10 @@ const count = computed(() =>
 )
 const group = useId()
 const roles = ['brand', 'gold', 'clay', 'tint', 'soft'] as const
-const format = useExampleFormat()
-const example = computed(() =>
-  format.value === 'web'
-    ? `<kc-theme theme="${props.theme}" mode="${props.mode}">
+const example = computed(
+  () => `<kc-theme theme="${props.theme}" mode="${props.mode}">
   <kc-button>Save</kc-button>
-</kc-theme>`
-    : `<KcTheme theme="${props.theme}" mode="${props.mode}">
-  <KcButton>Save</KcButton>
-</KcTheme>`,
+</kc-theme>`,
 )
 </script>
 
@@ -86,10 +76,7 @@ const example = computed(() =>
         </p>
         <slot />
       </div>
-      <div class="theme-example">
-        <FormatPicker v-model="format" />
-        <CodeBlock :key="example" :code="example" />
-      </div>
+      <CodeBlock :key="example" :code="example" />
     </div>
 
     <div class="browser">
@@ -319,11 +306,6 @@ const example = computed(() =>
 .intro {
   align-items: center;
   margin-bottom: 2rem;
-}
-.theme-example {
-  min-width: 0;
-  display: grid;
-  gap: 0.75rem;
 }
 p {
   margin: 0.625rem 0 0;

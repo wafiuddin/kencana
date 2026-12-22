@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
-import { KcIcon } from '../../index'
+import { KcIcon } from '../../components'
 
 const props = defineProps<{ subject: string }>()
 const stage = useTemplateRef<HTMLDivElement>('stage')

@@ -4,6 +4,7 @@ import songket from '../assets/brand/songket.svg'
 import KcBadge from '../components/KcBadge.vue'
 import KcButton from '../components/KcButton.vue'
 import KcCard from '../components/KcCard.vue'
+import { webExamples } from './ui/webExamples'
 
 const meta = {
   title: 'Components/Content/Card',
@@ -11,6 +12,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     docs: {
+      source: { code: webExamples.card, language: 'html' },
       description: {
         component:
           'Group one subject and its actions. The media slot spans the card, the header introduces the content and the footer holds related actions. Use a real link or button for each interaction.',

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs, useId } from 'vue'
-import type { KcFieldProps } from '../types/forms'
+import type { KcFieldProps } from './props'
 
 defineOptions({ inheritAttrs: false })
 const { field, mode = 'field' } = defineProps<{

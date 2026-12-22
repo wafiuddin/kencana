@@ -8,6 +8,10 @@ const meta = {
   parameters: {
     layout: 'centered',
     docs: {
+      source: {
+        code: '<kc-spinner label="Loading available dates" size="28"></kc-spinner>',
+        language: 'html',
+      },
       description: {
         component:
           'Show a spinner when work is underway and the remaining time is unknown. Give a standalone spinner an accessible label. Omit the label when an adjacent status message already describes the activity. The icon stays still for people who prefer reduced motion.',

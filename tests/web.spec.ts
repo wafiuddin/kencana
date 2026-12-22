@@ -14,6 +14,15 @@ it('can register repeatedly and creates typed elements for the entire inventory'
   })
 })
 
+it('uses the mode attribute alone to switch to Purnama', () => {
+  const scope = document.createElement('kc-theme')
+  scope.setAttribute('theme', 'purnama')
+  document.body.append(scope)
+  expect(scope.dataset).toMatchObject({ kcTheme: 'zamrud', kcMode: 'suria' })
+  scope.mode = 'purnama'
+  expect(scope.dataset).toMatchObject({ kcTheme: 'zamrud', kcMode: 'purnama' })
+})
+
 it('updates inherited theme and mode independently, including after moving the section', async () => {
   const outer = document.createElement('kc-theme')
   const section = document.createElement('kc-theme')

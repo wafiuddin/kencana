@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ThemeName } from '../../index'
+import type { ThemeName } from '../../composables/generated/tokens'
 defineProps<{ theme: ThemeName }>()
 </script>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KcFieldProps } from '../types/forms'
+import type { KcFieldProps } from './props'
 import type { IconName } from '../utils/icons'
 import KcFieldFrame from './KcFieldFrame.vue'
 import KcIcon from './KcIcon.vue'
