@@ -240,6 +240,8 @@ The root package `@kaikid/kencana` has no runtime dependencies or framework peer
 | `@kaikid/kencana/tokens/*.json`  | Source JSON for tooling                                 |
 | `@kaikid/kencana/icons`          | SVG paths and icon names                                |
 
+The [consumer skill](../skills/use-kencana/SKILL.md) ships with the npm package and supports several coding agents. Keep this repository guide out of npm. Follow the [release procedure](maintenance.md#publish-a-stable-release) for trusted publishing from version tags.
+
 ### Inspect the archive
 
 ```sh
@@ -258,7 +260,7 @@ When validating a specific release, install that exact archive in a clean applic
 
 ## Future practices
 
-The following four sections describe options for future work. Kencana currently has local source coverage, tests and packaging. No live design audit, approved screenshot baseline suite, remote release pipeline or MCP server is configured by this guide.
+The following four sections describe options for future work. Kencana already has package tests and a tag-driven npm release workflow. A live design audit, approved screenshot baseline suite and MCP server remain future work.
 
 <a id="design-audits"></a>
 
@@ -312,7 +314,7 @@ Prefer a compatible direct update or a targeted upstream fix. Review lockfile ch
 
 ### Version, verify and recover
 
-The [MIT License](../LICENSE) covers original code, documentation and artwork except for the Bunga Emas logo. The bundled fonts retain their own licenses. Confirm scope ownership, access level, registry and permission before a first publication. Local packaging reserves no npm name.
+The [MIT License](../LICENSE) covers original code, documentation and artwork except for the Bunga Emas logo. The bundled fonts retain their own licenses. The release tag triggers public npm publication. Follow the maintained release instructions above.
 
 1. Define how fixes, features, deprecations and breaking changes affect versions, including the policy while the library is below 1.0. Review changes to CSS roles, slots, event timing, imports and peer requirements alongside TypeScript signatures.
 2. If versions are derived from commits, exercise the analyzer and release-note generator against the final merged or squashed message. Cover scopes, breaking markers and entries that should produce no release. Check the commits since the last accepted tag.

@@ -10,6 +10,8 @@ Kencana brings Malaysian craft to web interfaces. A team should be able to chang
 | Web Components | [`@kaikid/kencana`](docs/usage.md) is the single package. It registers 21 custom elements with no runtime dependencies. React JSX declarations are opt-in.                                |
 | Theme controls | Choose a theme and a mode independently. The same names work in the package, playground and Storybook.                                                                                    |
 | Learning       | The playground and Storybook share Web Component examples. Vue is internal to the demos.                                                                                                  |
+| Agent skill    | [use-kencana](docs/agents.md) is available through the Skills CLI and as a portable Markdown file bundled with the package.                                                               |
+| npm releases   | [Version tags](docs/maintenance.md#publish-a-stable-release) trigger archive checks, trusted publishing with provenance and public download verification.                                 |
 | Verification   | [Local checks](docs/maintenance.md#validate-changes) cover the component inventory and a clean install in HTML and React. Angular and Svelte sample apps have also passed browser checks. |
 
 Node runs the build and can read the data on a server. Web Components require a browser DOM. A framework that supports custom elements can use the same package. Each framework and rendering mode still needs its own compatibility checks.
@@ -19,7 +21,6 @@ Node runs the build and can read the data on a server. Web Components require a 
 1. **Repeatable framework tests.** Move the Angular and Svelte sample apps into automated checks alongside HTML and React. Run them from clean archives in CI. Verify properties, custom events, named slots, form reset and production compilation on each update.
 2. **Accessibility and browser coverage.** Exercise keyboard navigation, modal focus return, validation feedback, zoom and reduced motion in Chromium, Firefox and WebKit. Check the shadow DOM controls with screen readers and compare the package with the demos across the theme gallery.
 3. **Server-rendered applications.** Test registration timing, initial HTML, form state and hydration in Next.js, Nuxt and SvelteKit. Document any client-only boundaries. Explore declarative shadow DOM for content that must be visible before JavaScript runs.
-4. **Release automation.** Document the version policy before 1.0. Use npm trusted publishing for approved releases from GitHub Actions. [Test each archive](docs/maintenance.md#check-a-release-candidate) and verify installation from the public registry. Keep GitHub Pages deployments independent of npm releases.
 
 ## Later
 

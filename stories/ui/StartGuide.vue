@@ -37,6 +37,19 @@ const sample = computed(
       Suria (light) and Purnama (dark) to update this example.
     </p>
     <CodeBlock :key="sample" :code="sample" />
+    <h2>Working with an AI coding agent?</h2>
+    <p>
+      Install the optional <code>use-kencana</code> skill for Claude Code, Cursor, GitHub Copilot,
+      Codex or another agent. Run this command in your app folder and choose your tools.
+    </p>
+    <CodeBlock code="npx skills add wafiuddin/kencana --skill use-kencana" />
+    <p>Try this prompt with the current palette.</p>
+    <CodeBlock
+      :code="`Use the Kencana skill to build a workshop form in ${props.theme} with ${props.mode} mode. Test submission and keyboard navigation.`"
+    />
+    <a href="https://github.com/wafiuddin/kencana/blob/main/docs/agents.md">
+      Agent setup and manual installation
+    </a>
   </section>
 </template>
 <style scoped>
@@ -59,5 +72,10 @@ p {
 code {
   font-family: var(--kc-mono);
   font-size: 0.875em;
+}
+a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--kc-brand);
 }
 </style>

@@ -50,7 +50,12 @@ function install() {
   assert.equal(manifest.version, packed.version)
   assert.equal(manifest.license, 'MIT')
   assert.ok(!Object.keys(manifest.exports).some((key) => key.startsWith('./brand/')))
-  for (const file of ['LICENSE', 'THIRD-PARTY-NOTICES.md'])
+  for (const file of [
+    'LICENSE',
+    'THIRD-PARTY-NOTICES.md',
+    'docs/agents.md',
+    'skills/use-kencana/SKILL.md',
+  ])
     assert.equal(readFileSync(join(installed, file), 'utf8'), readFileSync(file, 'utf8'))
   assert.ok(!existsSync(join(dir, 'node_modules/vue')))
 }

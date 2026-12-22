@@ -2,7 +2,7 @@
 
 Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its 21 components in plain HTML or a frontend framework that supports custom elements. The same 26 themes, typography and icons are also available as CSS and data.
 
-[Get started](#install-in-a-web-application) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Roadmap](ROADMAP.md)
+[Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Roadmap](ROADMAP.md)
 
 In the [Bunga Emas logo](https://github.com/wafiuddin/kencana/blob/main/assets/brand/mark.svg), four open petals alternate with four gold leaves around a diamond. The openings echo the cutouts of a carved screen. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
 
@@ -32,6 +32,18 @@ defineKencana()
 ```
 
 A Node server can import the modules and send the tags as HTML. The browser creates the controls when you register them. For React JSX types, Angular templates, Svelte events, forms and slots, see the [usage guide](docs/usage.md).
+
+## Use with an AI coding agent
+
+Install the optional `use-kencana` skill from your app folder. Choose Claude Code, Cursor, GitHub Copilot, Codex or another supported agent.
+
+```sh
+npx skills add wafiuddin/kencana --skill use-kencana
+```
+
+> Use the Kencana skill to build a workshop form in Selat with Purnama mode. Keep my framework and test submission and keyboard navigation.
+
+See [agent setup and example prompts](https://github.com/wafiuddin/kencana/blob/main/docs/agents.md) for per-tool instructions or copy the single Markdown file from `node_modules/@kaikid/kencana/skills/use-kencana/SKILL.md` (version 0.1.1 and later).
 
 ## Explore the project
 

@@ -17,6 +17,10 @@ Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository roo
 | `design-system-coverage.json`                                   | Component inventory with source, story, test and stylesheet references                                               |
 | `scripts/`, `tests/`                                            | Token generation, package checks, unit tests and browser tests                                                       |
 
+## Maintain the agent skill
+
+The portable [use-kencana skill](../skills/use-kencana/SKILL.md) describes how to consume the package. Keep it usable as a single Markdown file. The [agent setup guide](agents.md) lists the install command and manual paths. When the public API changes, check the skill against the installed declarations and try the sample request in a clean app. The consumer test checks that the installed guide and skill match the repository.
+
 ## Change a token
 
 1. Edit the source JSON. Each palette in `design-tokens/palettes.json` supplies overrides for both Suria and Purnama. The generator fills missing roles from the matching Zamrud mode in `design-tokens/themes.json`. This keeps status colors consistent.
@@ -63,17 +67,36 @@ npm pack
 
 ## Check a release candidate
 
-Run these commands from the repository root. Use the filename printed by `npm pack` if the version has changed.
+Run these commands from the repository root using Node 24.
 
 ```sh
 npm pack
-npm run test:consumer -- ./kaikid-kencana-0.1.0.tgz
-npm publish ./kaikid-kencana-0.1.0.tgz --access public --dry-run
+archive="./kaikid-kencana-$(node -p "require('./package.json').version").tgz"
+npm run test:consumer -- "$archive"
+npm publish "$archive" --access public --dry-run
 ```
 
 The consumer test installs the specified archive in a temporary app. It verifies the [MIT License](../LICENSE) and font notices and fails if the archive contains brand files or demo screenshots. Keep the Bunga Emas logo and the wordmark that includes it in the demos.
 
 The dry run previews the registry submission. Neither command publishes the package or establishes permission to publish under the npm scope.
+
+## Publish a stable release
+
+The [npm workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/publish.yml) runs on newly pushed version tags. A push to `main` alone updates the documentation sites. Before 1.0, use a patch for compatible fixes and documentation, and a minor version for new components or breaking changes. Document any migration before releasing a breaking change.
+
+1. Run `npm version patch --no-git-tag-version` or substitute `minor` as appropriate. Review both manifest and lockfile. Check the archive, commit the intended changes and land them on `main`.
+2. On a clean checkout of the approved release commit, confirm its version is newer than the public `latest`. Push the matching tag only when ready to publish publicly.
+
+```sh
+version=$(node -p "require('./package.json').version")
+git tag "v$version"
+git push origin "refs/tags/v$version"
+```
+
+3. Follow the [publish run](https://github.com/wafiuddin/kencana/actions/workflows/publish.yml). The tag must match `vX.Y.Z`, the package version and the lockfile, and point to a commit on `main`. The check job builds and tests a single archive in Chromium. Only the publish job in the tag-restricted `npm` environment receives OIDC permission. It verifies the checksum and publishes that archive with provenance. The verify job waits for the public download, compares its SHA-512 checksum and checks `latest`.
+4. If verification fails after upload, inspect the registry version and run logs first. [Registry scanning](https://blog.github.com/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata/) can delay downloads. Rerun only failed jobs after confirming the version exists. Correct published contents with a new version and tag.
+
+The [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/) for `@kaikid/kencana` must match GitHub repository `wafiuddin/kencana`, workflow filename `publish.yml` and environment `npm` with direct publishing enabled. No npm token secret is needed. If these names change, update the trust relationship as part of the migration.
 
 ## Change the typography
 

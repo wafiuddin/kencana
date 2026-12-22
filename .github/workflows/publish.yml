@@ -1,0 +1,100 @@
+name: Publish Kencana to npm
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kencana-npm
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'wafiuddin/kencana' && github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      checksum: ${{ steps.pack.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Check the tag, main history and lockfile before installing
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import { readFileSync } from 'node:fs'
+          const manifest = JSON.parse(readFileSync('package.json', 'utf8'))
+          const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
+          assert.equal(manifest.name, '@kaikid/kencana')
+          assert.match(manifest.version, /^\d+\.\d+\.\d+$/)
+          assert.equal(process.env.GITHUB_REF_NAME, 'v' + manifest.version)
+          for (const entry of [lock, lock.packages['']]) {
+            assert.equal(entry.name, manifest.name)
+            assert.equal(entry.version, manifest.version)
+          }
+          JS
+      - run: npm ci
+      - run: npm run check
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Pack once and test the archive in a clean app
+        id: pack
+        run: |
+          npm pack --ignore-scripts
+          mv "kaikid-kencana-${GITHUB_REF_NAME#v}.tgz" kencana.tgz
+          npm run test:consumer -- ./kencana.tgz
+          echo "checksum=$(sha512sum kencana.tgz | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-package
+          path: kencana.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tested-package
+      - name: Verify and publish with npm trusted publishing
+        env:
+          CHECKSUM: ${{ needs.check.outputs.checksum }}
+        run: |
+          echo "$CHECKSUM  kencana.tgz" | sha512sum --check -
+          npm publish ./kencana.tgz --ignore-scripts --access public --provenance --registry=https://registry.npmjs.org/
+
+  verify:
+    needs: [check, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: {}
+    steps:
+      - name: Check the public download after npm scanning
+        env:
+          CHECKSUM: ${{ needs.check.outputs.checksum }}
+        run: |
+          curl --fail --silent --show-error --location --retry 40 --retry-all-errors \
+            --retry-delay 30 --max-time 30 --retry-max-time 1200 \
+            "https://registry.npmjs.org/@kaikid/kencana/-/kencana-${GITHUB_REF_NAME#v}.tgz" -o public.tgz
+          echo "$CHECKSUM  public.tgz" | sha512sum --check -
+          test "$(npm view @kaikid/kencana@latest version --prefer-online)" = "${GITHUB_REF_NAME#v}"

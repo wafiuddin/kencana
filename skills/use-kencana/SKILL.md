@@ -1,0 +1,57 @@
+---
+name: use-kencana
+description: Build or debug web application UI with @kaikid/kencana. Use when a user asks for Kencana components, kc-* elements, Malaysian-inspired Kencana themes or integration with HTML, React, Vue, Angular, Svelte or server rendering.
+license: MIT
+---
+
+# Use Kencana
+
+Work in the consuming app. Follow its existing framework, package manager, styling and state conventions. Check its installed version before choosing APIs. If Kencana is missing and the task needs it, install `@kaikid/kencana` as an application dependency.
+
+## Find the public API
+
+The installed package includes `docs/usage.md` (examples, events and slots), `docs/themes.md` (palette names and tokens) and types in `dist/web/index.d.ts`. Check these when the requested behavior depends on a particular release. From the app root, discover available tags, themes and icon names without a browser.
+
+```sh
+node --input-type=module -e "import { tagNames, themeNames, icons } from '@kaikid/kencana'; console.log(tagNames, themeNames, Object.keys(icons))"
+```
+
+Use the public exports. The Vue components seen in the Kencana demos are internal. Use the Web Components in the app.
+
+## Load only what the app needs
+
+For components, import the stylesheet once and register the elements in the browser entry before mounting. Reuse an existing registration.
+
+```js
+import '@kaikid/kencana/css'
+import { defineKencana } from '@kaikid/kencana'
+
+defineKencana()
+```
+
+```html
+<kc-theme theme="selat" mode="purnama">
+  <kc-button icon="wau">Explore</kc-button>
+</kc-theme>
+```
+
+- **React 19 with TypeScript** — import `defineKencana` from `@kaikid/kencana/react` to enable JSX types. Use `onkc-change={(event) => setChoice(event.detail)}` and pass arrays as props.
+- **Vue** — configure the template compiler to recognize `kc-` tags as custom elements. Bind arrays with `:options.prop="choices"` and handle `@kc-change="choice = $event.detail"`.
+- **Angular** — add `CUSTOM_ELEMENTS_SCHEMA` to the relevant component or module. Use `[options]="choices"` and `(kc-change)="choose($event)"`. Native form submission works without an Angular value accessor.
+- **Svelte 5** — register before mount and use `onkc-change` with a typed `CustomEvent`. For other renderers, set properties on element refs and clean up listeners on unmount.
+- **SSR** — render the host tags and register on the client. A server call to `defineKencana()` does nothing. Set complex properties in the browser and verify hydration with the actual framework.
+- **Styles only** — use `@kaikid/kencana/css/index.css` for app-provided fonts or `@kaikid/kencana/css/tokens.css` for variables alone. Set `data-kc-theme` and `data-kc-mode` on a wrapper. No registration is needed for CSS alone.
+
+Keep the palette and mode independent. Defaults are `zamrud` and `suria` (light). Use `purnama` for dark mode. Compose layouts with tokens such as `--kc-space-4`, `--kc-paper` and `--kc-ink`. Pair `--kc-brand` with `--kc-on-brand`. Use the public tokens and slots for styling across shadow boundaries.
+
+## Wire behavior
+
+- Use explicit closing tags in HTML. Remove false boolean attributes. Set arrays and objects as properties and replace them when state changes.
+- Give fields visible labels and submitted controls a `name`. Use a native form with `<kc-button type="submit">`. Read `FormData` on submit. The `value` and `checked` attributes are reset defaults. Their properties are live state.
+- Supply `.options` on `kc-select` and `kc-radio-group` as objects with a unique string `value` and a `label`. Read `kc-change` from the host via `event.detail`. Fields send strings, switches and checkboxes send booleans, pagination sends a one-based page number.
+- Give `kc-data-table` a caption, `.columns` and `.rows` with stable IDs. Use `row-key` for an alternate ID. Sort events carry `{ key, direction }` or `null`. When paginating, sort the entire dataset before slicing.
+- On `kc-tabs` and `kc-accordion`, match each item's unique `value` to a child’s `slot`. Give `kc-icon-button` a `label`. For `kc-dialog`, set `title`, call `.showModal()` on the element and synchronize on `kc-close`.
+
+## Check the result
+
+Run the app’s relevant build or type checks. Exercise the actual interaction in a browser, including keyboard use, the requested palette and narrow screens. For forms verify validation, submitted values and reset. Wait for the resulting state after submit or reset. Test Enter inside a text field separately from activating the submit button. If tags render as plain text or inert hosts, check the client registration, stylesheet import and `customElements.get('kc-button')` first. Report what you could verify.

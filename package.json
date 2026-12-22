@@ -1,6 +1,6 @@
 {
   "name": "@kaikid/kencana",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Kencana design system for the web. Custom elements, Malaysian motifs, themes and design tokens.",
   "homepage": "https://wafiuddin.github.io/kencana/",
   "repository": {
@@ -63,6 +63,7 @@
     "assets/css",
     "design-tokens",
     "docs",
+    "skills/use-kencana/SKILL.md",
     "ROADMAP.md",
     "THIRD-PARTY-NOTICES.md"
   ],
