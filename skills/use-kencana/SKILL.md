@@ -8,6 +8,8 @@ license: MIT
 
 Work in the consuming app. Follow its existing framework, package manager, styling and state conventions. Check its installed version before choosing APIs. If Kencana is missing and the task needs it, install `@kaikid/kencana` as an application dependency.
 
+For upgrades, check the target package’s `docs/releases/vX.Y.Z.md` files when available. Apply migration steps for the versions crossed. If the project copied this skill, compare it with the target package’s `skills/use-kencana/SKILL.md` and preserve local customizations.
+
 ## Find the public API
 
 The installed package includes `docs/usage.md` (examples, events and slots), `docs/themes.md` (palette names and tokens) and types in `dist/web/index.d.ts`. Check these when the requested behavior depends on a particular release. From the app root, discover available tags, themes and icon names without a browser.

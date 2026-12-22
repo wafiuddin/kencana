@@ -242,6 +242,8 @@ The root package `@kaikid/kencana` has no runtime dependencies or framework peer
 
 The [consumer skill](../skills/use-kencana/SKILL.md) ships with the npm package and supports several coding agents. Keep this repository guide out of npm. Follow the [release procedure](maintenance.md#publish-a-stable-release) for trusted publishing from version tags.
 
+Update the skill alongside changes to components, events, themes, styling, installation or framework integration that affect consumers. Review it against the installed package for every release. Write user-facing notes in `docs/releases/vX.Y.Z.md` for the exact version being shipped, including upgrade steps and any changes to agent guidance.
+
 ### Inspect the archive
 
 ```sh

@@ -2,7 +2,7 @@
 
 Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its 21 components in plain HTML or a frontend framework that supports custom elements. The same 26 themes, typography and icons are also available as CSS and data.
 
-[Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Roadmap](ROADMAP.md)
+[Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) · [Roadmap](ROADMAP.md)
 
 In the [Bunga Emas logo](https://github.com/wafiuddin/kencana/blob/main/assets/brand/mark.svg), four open petals alternate with four gold leaves around a diamond. The openings echo the cutouts of a carved screen. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
 

@@ -51,12 +51,16 @@ jobs:
         run: |
           npm pack --ignore-scripts
           mv "kaikid-kencana-${GITHUB_REF_NAME#v}.tgz" kencana.tgz
+          tar -xOzf kencana.tgz "package/docs/releases/$GITHUB_REF_NAME.md" > release-notes.md
+          grep -q '[^[:space:]]' release-notes.md || { echo "::error::Empty release notes for $GITHUB_REF_NAME"; exit 1; }
           npm run test:consumer -- ./kencana.tgz
           echo "checksum=$(sha512sum kencana.tgz | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tested-package
-          path: kencana.tgz
+          path: |
+            kencana.tgz
+            release-notes.md
           if-no-files-found: error
           retention-days: 7
 
@@ -98,3 +102,26 @@ jobs:
             "https://registry.npmjs.org/@kaikid/kencana/-/kencana-${GITHUB_REF_NAME#v}.tgz" -o public.tgz
           echo "$CHECKSUM  public.tgz" | sha512sum --check -
           test "$(npm view @kaikid/kencana@latest version --prefer-online)" = "${GITHUB_REF_NAME#v}"
+
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tested-package
+      - name: Publish the bundled notes on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null); then
+            echo "Keeping the existing release for $GITHUB_REF_NAME."
+            test "$draft" = false
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Kencana $GITHUB_REF_NAME" --notes-file release-notes.md
