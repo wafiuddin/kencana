@@ -10,6 +10,10 @@ Each collection groups palettes by what inspired their colors. In the [playgroun
 
 Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Copy the Vue example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
 
+Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 26 scenes.
+
+Pause or play the illustration with the round button beside it. A pause carries over when you change themes. With reduced motion enabled, each scene opens as a still illustration.
+
 [![Selat in Purnama with the four illustrated Nusantara palettes](images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
 
 In Storybook, use **Collection**, **Theme** and **Mode** on any story. The **Theme** menu lists every palette with its collection so you can jump between groups. Open [Foundations → Themes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--theme) to browse, or [Compare modes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--modes&globals=palette:bendang) to see one theme in both modes.

@@ -23,6 +23,14 @@ Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository roo
 4. Keep the [theme guide](themes.md), README table, `stories/ui/themeGuide.ts` and gallery illustrations in `stories/ui/ThemeArt.vue` in sync. Describe the detail behind each color. Leave geographic and community labels out of the captions.
 5. Run `npm run tokens:check` and `npm test`. Review both modes in the playground. Contrast assertions cover selected opaque combinations in every theme. Check the gallery, search, toolbar and shared links after changing membership or order.
 
+## Add a playground scene
+
+Pick one movement from the theme’s inspiration, such as the shuttle passing through Pua’s loom. Draw the scene in `playground/app/scenes/art/` as an SVG group inside the shared 660 × 540 view box. Use the `night` prop for Purnama, `useId()` for paint and clip references, and scoped CSS keyframes. Make the first frame a complete illustration so the scene works with reduced motion.
+
+Add the dynamic import and a short description of the movement in `playground/app/scenes/catalogue.ts`. The gallery drawing appears if the scene is slow to load. The playground supplies the illustration and guide through slots in `ShowcasePage.vue`. Zamrud and the Storybook overview share `WauFlight.vue` and `RiversideVillage.vue`. Keep scene imports in the playground so the other illustrations stay out of Storybook and the component library.
+
+Run `npm test` to check both modes, SVG references and collection navigation. In the playground, check the scene at phone and desktop widths, switch themes while paused and scroll the illustration out of view. `ScenePlayer.vue` handles playback and the device’s motion preference.
+
 ## Add a component
 
 Use a `Kc` prefix, `kc-` selectors and `--kc-` custom properties. Add a Vue file and export it from the appropriate component index. Export shared types from `index.ts`. Include styles in `assets/css/index.css` and use native controls where possible. Keep keyboard handling and unique IDs compatible with multiple server-rendered instances.

@@ -17,7 +17,9 @@ npm ci
 npm run dev
 ```
 
-Visit [the local playground](http://localhost:3000). Switch between Suria and Purnama to see the village by day and by night. The button beside the wau pauses or resumes its flight. The kite starts still if your device prefers reduced motion.
+Visit [the local playground](http://localhost:3000). Each theme has its own animated scene. Follow the wau over Zamrud’s riverside village, then use the arrows below the illustration to watch a needle stitch gold thread into Tekat’s violet velvet. The arrows follow the selected collection. Switch between Suria and Purnama to see each scene by day and by night.
+
+Use the button beside the illustration to pause or resume it. Scenes pause offscreen and start still if your device prefers reduced motion. The playground loads new artwork as you browse. Storybook keeps the wau, and the Vue package ships without the animation code.
 
 Open **Themes** to browse the collections, **Foundations** to copy a CSS variable or **Icons** to copy Vue markup. On smaller screens, use the swatch to change themes and the menu to reach the collection picker. Under **Components**, choose a family and open **Code** beside an example to see its Vue markup.
 

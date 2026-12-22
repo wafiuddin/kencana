@@ -77,6 +77,7 @@ const example = computed(
           Choose a collection to preview its colors in
           {{ mode === 'suria' ? 'Suria (light)' : 'Purnama (dark)' }}.
         </p>
+        <slot />
       </div>
       <CodeBlock :key="example" :code="example" />
     </div>

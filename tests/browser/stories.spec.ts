@@ -118,6 +118,8 @@ test('mobile navigation keeps the theme and opens a family of examples', async (
   await visit(page, 'overview-welcome--explore')
   const menu = page.getByRole('button', { name: 'Navigation menu' })
   await page.getByRole('combobox', { name: 'Theme' }).selectOption('tekat')
+  await expect(page.getByRole('img', { name: /wau bulan/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next scene' })).toHaveCount(0)
   await menu.click()
   const collection = page.getByRole('combobox', { name: 'Collection' })
   await expect(collection).toBeVisible()

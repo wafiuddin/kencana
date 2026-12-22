@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, onUnmounted, nextTick, useTemplateRef } from 'vue'
+import {
+  computed,
+  ref,
+  watch,
+  onMounted,
+  onUnmounted,
+  nextTick,
+  useTemplateRef,
+  useSlots,
+} from 'vue'
 import {
   KcButton,
   KcIcon,
@@ -14,6 +23,7 @@ import {
 import { version } from '../../package.json'
 import bungaEmas from '../../assets/brand/mark.svg?raw'
 import RiversideVillage from './RiversideVillage.vue'
+import ScenePlayer from './ScenePlayer.vue'
 import WauFlight from './WauFlight.vue'
 import ComponentLab from './ComponentLab.vue'
 import StartGuide from './StartGuide.vue'
@@ -53,6 +63,8 @@ function closeMenu() {
 }
 const page = ref<Page>('overview')
 const { theme, mode, toggle } = useTheme(props.theme ?? 'zamrud', props.mode)
+const slots = useSlots()
+const scene = computed(() => (slots.scene && theme.value !== 'zamrud' ? theme.value : null))
 const mark = computed(() => {
   const palette = palettes[theme.value][mode.value]
   // Keep the original gold in Zamrud Suria. Other light palettes use their deeper accent.
@@ -225,7 +237,7 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
     <main ref="main" :class="{ container: page !== 'overview' }" tabindex="-1">
       <template v-if="page === 'overview'">
         <section class="cover">
-          <RiversideVillage />
+          <RiversideVillage v-if="!scene" />
           <div class="container spread">
             <div class="intro">
               <div class="eyebrow"><i aria-hidden="true" />Vue 3 design system</div>
@@ -244,9 +256,13 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
                 </button>
               </div>
             </div>
-            <WauFlight :night="mode === 'purnama'" />
+            <ScenePlayer :subject="scene ? themeGuide[scene].name : 'wau'">
+              <slot v-if="scene" name="scene" :theme="scene" :mode="mode" />
+              <WauFlight v-else :night="mode === 'purnama'" />
+            </ScenePlayer>
           </div>
         </section>
+        <slot name="sceneGuide" :theme="theme" :collection="collection" :select="selectTheme" />
         <div class="container">
           <div class="section-head">
             <h2>Foundations</h2>
@@ -303,7 +319,11 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
         :theme="theme"
         :mode="mode"
         @select="selectTheme"
-      />
+      >
+        <button v-if="slots.scene" class="jump" @click="go('overview')">
+          View {{ themeGuide[theme].name }} scene <KcIcon name="arrow-up-right" :size="17" />
+        </button>
+      </ThemeGallery>
       <FoundationsPanel v-else-if="page === 'foundations'" :theme="theme" :mode="mode" />
       <IconGallery v-else-if="page === 'icons'" />
       <StartGuide v-else-if="page === 'start'" :theme="theme" :mode="mode" />
