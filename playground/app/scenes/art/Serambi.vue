@@ -7,8 +7,8 @@ const id = useId()
 <template>
   <g stroke-linejoin="round">
     <defs>
-      <linearGradient :id="id + '-sky'" x2="0" y2="1">
-        <stop :stop-color="night ? '#173542' : '#ffe4ab'" />
+      <linearGradient :id="id + '-sky'" gradientUnits="userSpaceOnUse" x2="0" y2="466">
+        <stop offset=".55" :stop-color="night ? '#173542' : '#ffe4ab'" />
         <stop offset="1" :stop-color="night ? '#9c7050' : '#fff0ca'" />
       </linearGradient>
       <linearGradient :id="id + '-room'" x2="0" y2="1">
@@ -52,8 +52,129 @@ const id = useId()
       <clipPath :id="id + '-boards'"
         ><path d="M181 328H479V351H403L454 435H206L257 351H181Z"
       /></clipPath>
+      <g :id="id + '-palm'">
+        <path d="M-16 309Q24 125-5 0H6Q43 95 14 309Z" fill="#674126" />
+        <path
+          d="M-8 309Q25 125 1 0"
+          fill="none"
+          stroke="#d6a566"
+          stroke-dasharray="6 12"
+          stroke-width="9"
+        />
+        <path d="M-10 308L15 306M-5 277L20 275M0 240L24 238" stroke="#472c23" stroke-width="3" />
+        <g v-for="side in [1, -1]" :key="side" :transform="'scale(' + side + ' 1)'">
+          <g v-for="angle in [-42, -7, 32, 65]" :key="angle" :transform="'rotate(' + angle + ')'">
+            <path
+              d="M0 0Q74-89 154 24L123 9L134 30L104 9L110 24L87 5L90 19L68 0L67 17L54 0L52 10L41-4Z"
+              :fill="angle > 0 ? '#375035' : '#638044'"
+            />
+            <path d="M0 0Q65-53 140 15" stroke="#e7cc87" stroke-width="2" fill="none" />
+          </g>
+        </g>
+        <circle cx="-14" cy="16" r="13" fill="#756625" /><circle
+          cx="11"
+          cy="9"
+          r="11"
+          fill="#b39741"
+        />
+      </g>
+      <g :id="id + '-flower'">
+        <path
+          v-for="i in 5"
+          :key="i"
+          :transform="'rotate(' + i * 72 + ')'"
+          d="M0 0C-43-20-16-46 0-27C15-48 32-8 0 0"
+          fill="#db5a35"
+          stroke="#ffb960"
+          stroke-width="2"
+        />
+        <circle r="9" fill="#84371c" />
+        <path d="M0 0Q15-11 20-34" fill="none" stroke="#f6cb66" stroke-width="3" />
+        <circle cx="20" cy="-34" r="5" fill="#ffcb52" />
+      </g>
+      <pattern :id="id + '-fence'" width="46" height="116" patternUnits="userSpaceOnUse">
+        <path d="M0 26H46V38H0ZM0 88H46V100H0Z" fill="#763c19" />
+        <path d="M4 116V23L23 2L42 23V116Z" fill="#b98349" stroke="#5e361e" stroke-width="3" />
+        <path d="M11 46V26L23 10M12 81V108" stroke="#ffd980" stroke-width="3" fill="none" />
+      </pattern>
+      <pattern :id="id + '-grass'" width="252" height="95" patternUnits="userSpaceOnUse">
+        <path
+          d="M14 39L23 47L30 33M76 71L91 81L100 69M125 6L141 20L145 12M170 51L176 63L189 46M211 27L216 34L227 20"
+          fill="none"
+          stroke="#435325"
+          stroke-width="4"
+        />
+        <path d="M36 74H69M119 50H154M199 75H217" stroke="#cfca74" stroke-width="3" />
+      </pattern>
     </defs>
-    <circle cx="330" cy="252" r="204" :fill="'url(#' + id + '-sky)'" />
+    <path d="M-3000-260H3000V466H-3000Z" :fill="'url(#' + id + '-sky)'" />
+    <circle cx="475" cy="68" r="32" :fill="night ? '#ffffcc' : '#ffd576'" />
+    <path
+      d="M-3000 168H-1240Q-971 128-737 230T-256 227Q-86 112 141 197T432 220Q619 121 805 210H3000V420H-3000Z"
+      :fill="night ? '#253e40' : '#b6bd79'"
+    />
+    <path
+      d="M-3000 234H-1100Q-802 184-551 240T-176 236Q119 160 354 259T773 211H3000V416H-3000Z"
+      :fill="night ? '#152d29' : '#647d47'"
+    />
+    <g :opacity="night ? 0.45 : 0.87">
+      <use
+        v-for="x in [-968, -760, -266, 32, 664, 844]"
+        :key="x"
+        :href="'#' + id + '-palm'"
+        :transform="
+          'translate(' +
+          x +
+          ' ' +
+          (x === 664 ? 93 : 139) +
+          ') scale(' +
+          (x === 664 ? 1.13 : 0.92) +
+          ')'
+        "
+      />
+      <path d="M-3000 232H3000V348H-3000Z" :fill="'url(#' + id + '-fence)'" />
+    </g>
+    <path d="M-3000 344H3000V800H-3000Z" :fill="night ? '#323c26' : '#93a444'" />
+    <path
+      d="M-3000 344H3000V800H-3000Z"
+      :fill="'url(#' + id + '-grass)'"
+      :opacity="night ? 0.21 : 0.78"
+    />
+    <path d="M226 400H434L826 800H-166Z" :fill="night ? '#886246' : '#ebc283'" />
+    <path
+      d="M228 430H430M211 440H450M182 470H477M151 506H506M109 549H554"
+      stroke="#724728"
+      stroke-width="4"
+      opacity=".48"
+      stroke-linecap="round"
+    />
+    <path
+      d="M211 447H349M198 477H271M409 477H462M271 514H432"
+      stroke="#ffe7af"
+      stroke-width="4"
+      opacity=".7"
+      stroke-linecap="round"
+    />
+    <g :opacity="night ? 0.68 : 1">
+      <g
+        v-for="x in [-904, -694, -442, -169, 29, 612, 857]"
+        :key="x"
+        :transform="
+          'translate(' + x + ' ' + (x === 29 || x === -442 || x === -904 ? 427 : 453) + ')'
+        "
+      >
+        <ellipse rx="128" ry="24" fill="#223d1b" opacity=".51" />
+        <use
+          v-for="angle in [-98, -75, -49, -24, -4, 17, 36, 52]"
+          :key="angle"
+          :href="'#' + id + '-leaf'"
+          :transform="'rotate(' + angle + ') scale(' + (angle % 2 ? 1.3 : 1.7) + ')'"
+        />
+        <use :href="'#' + id + '-flower'" transform="translate(-58 -75) rotate(-38) scale(.73)" />
+        <use :href="'#' + id + '-flower'" transform="translate(0 -118)" />
+        <use :href="'#' + id + '-flower'" transform="translate(52 -55) rotate(22) scale(.86)" />
+      </g>
+    </g>
     <ellipse cx="330" cy="429" rx="167" ry="16" fill="#41260f" opacity=".23" />
     <g v-for="side in [1, -1]" :key="side" :transform="'translate(330 0) scale(' + side + ' 1)'">
       <g transform="translate(-145 353)" :opacity="night ? 0.54 : 1">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import ThreadReels from '../backdrops/ThreadReels.vue'
 defineOptions({ name: 'TekatScene' })
 defineProps<{ night: boolean }>()
 const id = useId()
@@ -44,7 +45,101 @@ const id = useId()
         <path d="M0-21Q-9-50 0-79Q7-47 0-21" fill="#9b551a" />
         <path d="M0-21Q-4-53 0-79" stroke="#fff9cf" stroke-width="2" />
       </g>
+      <linearGradient :id="id + '-silhouette'" x2="0" y2="1">
+        <stop stop-color="var(--kc-brand)" stop-opacity="0" />
+        <stop offset=".92" stop-color="var(--kc-brand)" :stop-opacity="night ? 0.14 : 0.24" />
+      </linearGradient>
+      <linearGradient :id="id + '-folds'" x2=".05" y2="1">
+        <stop stop-color="#461452" /><stop offset=".24" stop-color="#903071" /><stop
+          offset=".38"
+          stop-color="#5c185b"
+        /><stop offset=".65" stop-color="#2c0a46" /><stop offset="1" stop-color="#782768" />
+      </linearGradient>
+      <g :id="id + '-spray'">
+        <path
+          d="M0 0Q-35-107 8-218T-30-422M0-41Q-53-144-153-153M-4-186Q32-221 90-222"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        />
+        <path
+          d="M-19-96Q-15-192-126-258Q-115-155-19-96M-3-56Q119-99 103-202Q26-179-3-56M9-211Q88-227 77-319Q2-280 9-211M14-268Q-76-294-91-362Q0-367 14-268"
+        />
+        <g transform="translate(-29 -410)">
+          <path
+            v-for="i in 10"
+            :key="i"
+            :transform="'rotate(' + i * 36 + ')'"
+            d="M0-18Q-34-63 0-107Q34-63 0-18Z"
+          />
+          <circle r="15" />
+        </g>
+      </g>
+      <pattern :id="id + '-trim'" width="60" height="44" patternUnits="userSpaceOnUse">
+        <path
+          d="M0 22L30 2L60 22L30 42ZM18 22Q30 2 42 22Q30 42 18 22"
+          fill="none"
+          stroke="#ffbe66"
+          stroke-width="2"
+        />
+        <path d="M30 17L35 22L30 27L25 22Z" fill="#fff6c6" />
+      </pattern>
     </defs>
+    <g transform="translate(-330 -252)">
+      <path d="M-3000 0H3000V500H-3000Z" :fill="'url(#' + id + '-silhouette)'" />
+      <g fill="currentColor" color="var(--kc-brand)" :opacity="night ? 0.09 : 0.12">
+        <use :href="'#' + id + '-spray'" transform="translate(740 476) rotate(-4)" />
+        <use :href="'#' + id + '-spray'" transform="translate(38 448) scale(-.72 .72)" />
+        <use :href="'#' + id + '-spray'" transform="translate(891 465) rotate(11) scale(.75)" />
+      </g>
+      <path
+        d="M-3000 456H-1080C-778 447-578 538-242 416S116 443 288 421S497 346 693 373T1213 425H3000V800H-3000Z"
+        :fill="'url(#' + id + '-folds)'"
+      />
+      <path
+        d="M-1243 454Q-769 574-422 484T115 465Q-80 353-362 474T-1243 454M321 469Q616 294 797 408Q622 336 321 469"
+        :fill="night ? '#611350' : '#bb517e'"
+        opacity=".69"
+      />
+      <path
+        d="M-3000 497H-740C-383 532-268 405 42 480S473 433 743 434T1155 476H3000V800H-3000Z"
+        :fill="night ? '#1f0a30' : '#421454'"
+      />
+      <path
+        d="M-3000 497H-740C-383 532-268 405 42 480S473 433 743 434T1155 476H3000"
+        stroke="#ffcf70"
+        stroke-width="4"
+        fill="none"
+      />
+      <path
+        d="M-3000 506H-740C-383 541-268 414 42 489S473 442 743 443T1155 485H3000"
+        stroke="#ffbf68"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-dasharray=".2 8"
+        fill="none"
+      />
+      <path
+        d="M-3000 528H3000V572H-3000Z"
+        :fill="'url(#' + id + '-trim)'"
+        transform="translate(0 -5) rotate(-4 211 500)"
+      />
+      <ellipse cx="304" cy="449" rx="201" ry="19" fill="#230a33" opacity=".5" />
+      <ThreadReels transform="translate(34 456)" color="#bb4661" />
+      <ThreadReels transform="translate(578 464) scale(.9)" color="#ebc259" />
+      <path
+        d="M657 444C737 511 371 445 503 507S985 458 1334 519M67 450Q76 482-63 462T-426 507T-1177 469"
+        stroke="#e4a03e"
+        stroke-width="4"
+        fill="none"
+      />
+      <path
+        d="M657 443C737 510 371 444 503 506S985 457 1334 518M67 449Q76 481-63 461T-426 506T-1177 468"
+        stroke="#fff5b0"
+        stroke-width="1.4"
+        fill="none"
+      />
+    </g>
     <g transform="rotate(-10)">
       <path
         d="M-30-191V-220H-16V-204H16V-220H30V-193M-41-212H42"

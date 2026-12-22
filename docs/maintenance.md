@@ -25,7 +25,9 @@ Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository roo
 
 ## Add a playground scene
 
-Pick one movement from the theme’s inspiration, such as the shuttle passing through Pua’s loom. Draw the scene in `playground/app/scenes/art/` as an SVG group inside the shared 660 × 540 view box. Use the `night` prop for Purnama, `useId()` for paint and clip references, and scoped CSS keyframes. Make the first frame a complete illustration so the scene works with reduced motion.
+Pick one movement from the theme’s inspiration, such as the shuttle passing through Pua’s loom. Draw the scene in `playground/app/scenes/art/` as an SVG group. Keep the main subject inside the 660 × 540 view box and extend the setting beyond it. The cover crops the outer edges. On desktop the foreground runs beneath the introduction, while on phones the illustration sits below the text. Check both layouts for gaps along the bottom and sides.
+
+Reuse scenery from `playground/app/scenes/backdrops/` where it fits the subject. Use the `night` prop for Purnama, `useId()` for paint and clip references, and scoped CSS keyframes. Make the first frame a complete illustration so the scene works with reduced motion.
 
 Add the dynamic import and a short description of the movement in `playground/app/scenes/catalogue.ts`. The gallery drawing appears if the scene is slow to load. The playground supplies the illustration and guide through slots in `ShowcasePage.vue`. Zamrud and the Storybook overview share `WauFlight.vue` and `RiversideVillage.vue`. Keep scene imports in the playground so the other illustrations stay out of Storybook and the component library.
 

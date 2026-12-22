@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import WorkshopTable from '../backdrops/WorkshopTable.vue'
 defineOptions({ name: 'TimahScene' })
 defineProps<{ night: boolean }>()
 const id = useId()
@@ -39,11 +40,96 @@ const id = useId()
       </clipPath>
       <path :id="id + '-flash'" d="M0-31Q3-2 28 0Q3 2 0 31Q-3 2-28 0Q-3-2 0-31" fill="#ffffff" />
     </defs>
-    <circle cx="330" cy="252" r="204" :fill="night ? '#29394d' : '#d5e2e8'" />
-    <g transform="translate(330 252)" stroke="var(--kc-paper)" opacity=".62">
-      <path v-for="n in 48" :key="n" d="M0-197V-135" :transform="'rotate(' + n * 7.5 + ')'" />
-      <circle r="184" stroke-width="3" fill="none" />
-      <circle r="179" fill="none" />
+    <WorkshopTable
+      :night="night"
+      timber="#91705b"
+      shade="#433730"
+      :wall="night ? '#2b3f56' : '#cadce3'"
+      glaze="#b6ccd8"
+    >
+      <!-- Cool daylight through the leaded workshop windows. -->
+      <g :opacity="night ? 0.64 : 0.7">
+        <path d="M100-180H574V320H100Z" :fill="night ? '#37526b' : '#bcd9e3'" />
+        <path
+          d="M100 219L338-30H427L100 299ZM324 320L574 60V126L393 320Z"
+          fill="#fff7db"
+          :opacity="night ? 0.1 : 0.7"
+        />
+        <path
+          d="M100 224L240 310L370 263L475 288L574 194V320H100Z"
+          fill="#4c6d77"
+          opacity=".35"
+        />
+        <path
+          d="M100-180V320H574V-180M189-180V320M476-180V320M100 76H574"
+          stroke="#3c4852"
+          stroke-width="12"
+          fill="none"
+        />
+        <path
+          d="M100 147L145 76L189 147L145 218ZM476 147L525 76L574 147L525 218ZM100 88H574M200-180V320M465-180V320"
+          stroke="#3c4852"
+          stroke-width="3"
+          fill="none"
+        />
+      </g>
+    </WorkshopTable>
+    <!-- Chasing hammer and punches -->
+    <g :opacity="night ? 0.81 : 1">
+      <g
+        v-for="x in [-816, 63, 574]"
+        :key="x"
+        :transform="
+          'translate(' +
+          x +
+          ' ' +
+          (x === 574 ? 432 : 500) +
+          ') rotate(' +
+          (x === 574 ? 16 : -21) +
+          ')'
+        "
+      >
+        <ellipse rx="129" ry="15" fill="#2b2333" opacity=".32" />
+        <path
+          d="M-58-22Q-3-15 90-23C120-25 120 7 90 4Q10-2-58-1Z"
+          fill="#773e25"
+          stroke="#40291e"
+          stroke-width="3"
+        />
+        <path d="M-31-14H94M45-8H83" stroke="#cb8353" stroke-width="3" />
+        <path
+          d="M-89-58Q-60-54-35-58L-42-33V-7L-27 21Q-62 31-98 21L-81-8V-33Z"
+          :fill="'url(#' + id + '-tin)'"
+          stroke="#2a3442"
+          stroke-width="3"
+        />
+        <ellipse
+          cx="-62"
+          cy="-58"
+          rx="27"
+          ry="5"
+          fill="#e7f9ff"
+          stroke="#586874"
+          stroke-width="2"
+        />
+        <path d="M-79-32H-43M-81-8H-42" stroke="#2a3442" stroke-width="4" />
+        <path d="M-76-28V-12" stroke="#fff" stroke-width="4" />
+      </g>
+      <g
+        v-for="x in [-617, -266, 489]"
+        :key="x"
+        :transform="'translate(' + x + ' 498) rotate(' + (x === -266 ? -25 : -7) + ')'"
+      >
+        <g
+          v-for="n in 3"
+          :key="n"
+          :transform="'rotate(' + n * 7 + ') translate(0 ' + (n * 7 - 29) + ')'"
+        >
+          <path d="M-88 0L-52-6H78V6H-52Z" fill="#526277" stroke="#27384a" stroke-width="2" />
+          <path d="M-78-1L-50-4H76V0Z" fill="#dfeced" />
+          <path d="M-29 0H38" stroke="#c19661" stroke-width="11" stroke-dasharray="3 2" />
+        </g>
+      </g>
     </g>
     <ellipse cx="333" cy="403" rx="148" ry="23" fill="#0e1c27" opacity=".28" />
     <use

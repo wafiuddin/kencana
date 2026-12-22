@@ -120,6 +120,12 @@ button:focus-visible {
   outline: 3px solid var(--kc-focus);
   outline-offset: 3px;
 }
+/* Reserve three lines for the longest captions on narrow two-column layouts. */
+@media (48rem < width <= 64rem) {
+  .caption {
+    min-height: 4.5rem;
+  }
+}
 @media (max-width: 48rem) {
   .guide {
     display: grid;

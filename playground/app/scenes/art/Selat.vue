@@ -8,10 +8,8 @@ const id = useId()
 <template>
   <g stroke-linecap="round" stroke-linejoin="round" fill="none">
     <defs>
-      <clipPath :id="id"><circle cx="330" cy="252" r="205" /></clipPath>
-
-      <linearGradient :id="id + '-sky'" x2="0" y2="1">
-        <stop :stop-color="night ? '#101a3f' : '#7194bd'" />
+      <linearGradient :id="id + '-sky'" gradientUnits="userSpaceOnUse" x2="0" y2="300">
+        <stop offset=".31" :stop-color="night ? '#101a3f' : '#7194bd'" />
         <stop offset=".68" :stop-color="night ? '#364b73' : '#ffc993'" />
         <stop offset="1" :stop-color="night ? '#b16a55' : '#ed8051'" />
       </linearGradient>
@@ -42,15 +40,15 @@ const id = useId()
       </g>
       <path :id="id + '-spark'" d="M0-16Q1-1 12 0Q1 1 0 16Q-1 1-12 0Q-1-1 0-16" fill="#fffbd5" />
     </defs>
-    <g :clip-path="'url(#' + id + ')'">
-      <path d="M110 40H550V300H110Z" :fill="'url(#' + id + '-sky)'" />
+    <g>
+      <path d="M-3000-260H3000V300H-3000Z" :fill="'url(#' + id + '-sky)'" />
       <circle cx="444" cy="194" r="40" :fill="night ? '#fff2d9' : '#ffecaa'" />
       <circle cx="444" cy="194" r="47" stroke="#fff4c0" opacity=".6" />
       <g v-if="night" fill="#ffe4ac"
         ><circle
-          v-for="i in 34"
+          v-for="i in 96"
           :key="i"
-          :cx="132 + ((i * 137) % 400)"
+          :cx="-1100 + ((i * 317) % 2100)"
           :cy="50 + ((i * 63) % 133)"
           r="1.3"
       /></g>
@@ -61,22 +59,35 @@ const id = useId()
         stroke-width="2"
       />
       <path
-        d="M96 225L151 202L174 218L191 214L241 265H391L452 233L466 236L506 202L562 185V300H100Z"
+        d="M-3000 190H-1100L-976 153L-845 193L-697 148L-373 222L-61 196L-21 154L24 173L48 202L63 199L96 225L151 202L174 218L191 214L241 265H391L452 233L466 236L506 202L562 185L618 143L667 183L686 175L732 201L814 178L964 222H3000V300H-3000Z"
         fill="#475377"
       />
       <path
-        d="M123 280L153 261L166 268L188 261L214 273L385 290Q453 245 463 257L481 246L505 258L553 232V306H120"
+        d="M-3000 226H-1090L-963 209L-837 242L-743 205L-499 236L-120 245L-31 202L13 229L33 221L70 255L82 252L123 280L153 261L166 268L188 261L214 273L385 290Q453 245 463 257L481 246L505 258L553 232L585 223L601 209L639 233L707 201L772 217L830 206L1012 240H3000V306H-3000Z"
         fill="#222f54"
       />
       <g
-        v-for="x in [152, 184, 455, 483, 516]"
+        v-for="x in [
+          -920, -871, -843, -796, -38, 3, 34, 87, 117, 152, 184, 455, 483, 516, 560, 597, 627,
+          680, 712, 741,
+        ]"
         :key="x"
         :transform="'translate(' + x + ' ' + (276 - (x % 11)) + ')'"
       >
         <path d="M-12 22V-2H-18L-6-13H10L18-2H13V22" fill="#0f1d3d" />
         <path stroke="#ffd690" stroke-width="3" d="M-7 3V8M0 3V8M7 3V8" />
       </g>
-      <path d="M115 286H545V473H115Z" :fill="night ? '#0d1e42' : '#132f61'" />
+      <path d="M-3000 286H3000V800H-3000Z" :fill="night ? '#0d1e42' : '#132f61'" />
+      <g stroke="#6992b1" opacity=".62">
+        <path
+          v-for="n in 29"
+          :key="n"
+          :d="'M-1240 ' + (295 + n * 5 + n * n * 0.17) + 'h2390'"
+          :stroke-dasharray="[30 + n * 1.4, 41 + n * 3, 15, 64 + n, 12, 57, 37, 81].join(' ')"
+          :stroke-dashoffset="n * n * 34"
+          :stroke-width="1 + n * 0.09"
+        />
+      </g>
       <path
         stroke="#547fa4"
         stroke-width="2"
@@ -87,77 +98,110 @@ const id = useId()
           d="M436 302H502M461 312H520M435 322H484M411 344H471M459 353H495M404 361H458M393 372H431M466 364H494M431 386H465M412 397H449"
         />
       </g>
-      <g class="merchant">
-        <path stroke="#4f342a" stroke-width="4" d="M231 298V152M309 292V76M394 284V170" />
+      <g
+        v-for="([x, y, s], i) in [
+          [-879, 331, 1.5],
+          [-712, 302, 0.55],
+          [38, 309, 0.85],
+          [636, 324, 1.31],
+          [717, 304, 0.66],
+        ]"
+        :key="i"
+        :transform="'translate(' + x + ' ' + y + ') scale(' + s + ')'"
+      >
         <path
-          stroke="#132747"
-          stroke-width="1.6"
-          d="M162 266L231 152L309 87L394 175L478 258M229 159L309 277L391 179M301 89L180 289"
+          d="M-36-16Q-2-5 40-19L25 0H-22ZM-21-19L-2-68V-19ZM3-70Q32-52 25-21L3-18Z"
+          fill="#080e25"
+          stroke="#bea296"
+          stroke-width=".8"
         />
-        <path fill="#972b24" d="M307 80Q287 66 256 91L265 91L255 99Q278 83 307 94" />
-        <use :href="'#' + id + '-sail'" transform="translate(392 267) scale(.54)" />
-        <use :href="'#' + id + '-sail'" transform="translate(310 259) scale(.89 1)" />
-        <use :href="'#' + id + '-sail'" transform="translate(226 257) scale(.57 .59)" />
-        <path
-          d="M174 281V257H168L186 240H239L258 256H251V290Z"
-          fill="#753623"
-          stroke="#3f2322"
-          stroke-width="2"
-        />
-        <path
-          stroke="#ffcf76"
-          stroke-width="5"
-          d="M184 261V269M198 261V270M212 261V272M226 261V274M240 261V276"
-        />
-        <path d="M177 260L246 255M167 256H258" stroke="#fbd08c" stroke-width="2" />
-        <path
-          d="M146 260Q312 314 497 247Q465 298 423 328H217Q177 322 146 260Z"
-          fill="#673122"
-          stroke="#201c31"
-          stroke-width="4"
-        />
-        <path
-          d="M147 261Q312 315 496 247M160 277Q320 324 476 268"
-          stroke="#ebb85a"
-          stroke-width="5"
-        />
-        <path stroke="#b7653d" stroke-width="3" d="M198 309Q319 337 450 298M208 318H428" />
-        <circle
-          v-for="i in 9"
-          :key="i"
-          :cx="194 + i * 25"
-          :cy="309 - (i - 5) ** 2 * 0.8"
-          r="5"
-          fill="#142344"
-          stroke="#e6b760"
-          stroke-width="2"
-        />
-        <path d="M247 278H396" stroke="#d6a653" stroke-width="3" />
-        <path
-          v-for="i in 11"
-          :key="i"
-          :d="'M' + (247 + 12 * i) + ' 278v' + (8 - (i - 6) ** 2 * 0.26)"
-          stroke="#e4b866"
-          stroke-width="3"
-        />
-        <circle cx="449" cy="283" r="7" stroke="#ffdc83" fill="#32232d" stroke-width="3" />
-        <g stroke="#fccc71" transform="translate(449 283)">
-          <path stroke-width="3" stroke-dasharray="2 4" class="chain" d="M0 0V62" />
-          <g class="anchor" stroke-width="5" fill="#132f61">
-            <circle r="6" />
-            <path
-              d="M0 6V42M-12 14H12M-20 25Q-19 36 0 42Q19 36 20 25M-23 31L-20 24L-14 29M23 31L20 24L14 29"
-            />
-          </g>
-        </g>
-        <g transform="translate(387 278)"><use class="glint" :href="'#' + id + '-spark'" /></g>
+        <path d="M0-73V-10" stroke="#101936" stroke-width="2" />
+        <path d="M0-72L-19-69L0-65" fill="#db6334" />
+        <path d="M-30 5H27M-19 10H8M-23 16H14" stroke="#d9a862" stroke-width="2" />
       </g>
-      <path
-        d="M200 330H299M317 330H428M259 337H358M327 350H370M240 345H262"
-        stroke="#b6e4f5"
-        stroke-width="3"
+      <g transform="translate(-84 -15) scale(1.26)">
+        <g class="merchant">
+          <path stroke="#4f342a" stroke-width="4" d="M231 298V152M309 292V76M394 284V170" />
+          <path
+            stroke="#132747"
+            stroke-width="1.6"
+            d="M162 266L231 152L309 87L394 175L478 258M229 159L309 277L391 179M301 89L180 289"
+          />
+          <path fill="#972b24" d="M307 80Q287 66 256 91L265 91L255 99Q278 83 307 94" />
+          <use :href="'#' + id + '-sail'" transform="translate(392 267) scale(.54)" />
+          <use :href="'#' + id + '-sail'" transform="translate(310 259) scale(.89 1)" />
+          <use :href="'#' + id + '-sail'" transform="translate(226 257) scale(.57 .59)" />
+          <path
+            d="M174 281V257H168L186 240H239L258 256H251V290Z"
+            fill="#753623"
+            stroke="#3f2322"
+            stroke-width="2"
+          />
+          <path
+            stroke="#ffcf76"
+            stroke-width="5"
+            d="M184 261V269M198 261V270M212 261V272M226 261V274M240 261V276"
+          />
+          <path d="M177 260L246 255M167 256H258" stroke="#fbd08c" stroke-width="2" />
+          <path
+            d="M146 260Q312 314 497 247Q465 298 423 328H217Q177 322 146 260Z"
+            fill="#673122"
+            stroke="#201c31"
+            stroke-width="4"
+          />
+          <path
+            d="M147 261Q312 315 496 247M160 277Q320 324 476 268"
+            stroke="#ebb85a"
+            stroke-width="5"
+          />
+          <path stroke="#b7653d" stroke-width="3" d="M198 309Q319 337 450 298M208 318H428" />
+          <circle
+            v-for="i in 9"
+            :key="i"
+            :cx="194 + i * 25"
+            :cy="309 - (i - 5) ** 2 * 0.8"
+            r="5"
+            fill="#142344"
+            stroke="#e6b760"
+            stroke-width="2"
+          />
+          <path d="M247 278H396" stroke="#d6a653" stroke-width="3" />
+          <path
+            v-for="i in 11"
+            :key="i"
+            :d="'M' + (247 + 12 * i) + ' 278v' + (8 - (i - 6) ** 2 * 0.26)"
+            stroke="#e4b866"
+            stroke-width="3"
+          />
+          <circle cx="449" cy="283" r="7" stroke="#ffdc83" fill="#32232d" stroke-width="3" />
+          <g stroke="#fccc71" transform="translate(449 283)">
+            <path stroke-width="3" stroke-dasharray="2 4" class="chain" d="M0 0V62" />
+            <g class="anchor" stroke-width="5" fill="#132f61">
+              <circle r="6" />
+              <path
+                d="M0 6V42M-12 14H12M-20 25Q-19 36 0 42Q19 36 20 25M-23 31L-20 24L-14 29M23 31L20 24L14 29"
+              />
+            </g>
+          </g>
+          <g transform="translate(387 278)"><use class="glint" :href="'#' + id + '-spark'" /></g>
+        </g>
+        <path
+          d="M200 330H299M317 330H428M259 337H358M327 350H370M240 345H262"
+          stroke="#b6e4f5"
+          stroke-width="3"
+        /> </g
+      ><path
+        fill="#080f29"
+        d="M-3000 407H-1100Q-895 493-673 420T-138 412T327 456T823 393H3000V800H-3000Z"
+        opacity=".44"
       />
-      <path fill="#080f29" d="M130 354Q220 451 324 433T537 373V480H119Z" opacity=".44" />
+
+      <path
+        class="glitter"
+        stroke="#ffcd80"
+        stroke-width="4"
+        d="M368 432H425M403 440H473M410 449H421M380 462H443M427 472H477M391 486H455M362 504H390M471 520H523M584 391H627M675 406H716M48 359H123M35 383H82M-42 441H18M-857 402H-776M-842 433H-789M-951 468H-800M-855 500H-811"
+      />
     </g>
   </g>
 </template>

@@ -236,7 +236,7 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
     </header>
     <main ref="main" :class="{ container: page !== 'overview' }" tabindex="-1">
       <template v-if="page === 'overview'">
-        <section class="cover">
+        <section class="cover" :class="{ panorama: scene }">
           <RiversideVillage v-if="!scene" />
           <div class="container spread">
             <div class="intro">
@@ -484,12 +484,13 @@ main.container {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(
+  --paper-wash: linear-gradient(
     174deg,
     var(--kc-paper) 6%,
     var(--kc-canvas) 55%,
     color-mix(in srgb, var(--kc-gold) 18%, var(--kc-canvas))
   );
+  background: var(--paper-wash);
 }
 .cover::after {
   content: '';
@@ -513,6 +514,20 @@ main.container {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   align-items: center;
+}
+/* A curved paper edge keeps the lettering clear of the full-width scene. */
+.panorama .intro::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: -20% -13% 12% -100vw;
+  background: var(--paper-wash);
+  border-bottom-right-radius: min(30vw, 29rem) 84%;
+  box-shadow:
+    0 0 0 2px var(--kc-gold),
+    0 0 0 6px var(--kc-paper),
+    0 0 0 7px var(--kc-gold);
 }
 .intro {
   position: relative;
@@ -717,6 +732,10 @@ footer code {
   .intro {
     padding-block: 2.75rem 6rem;
   }
+  .panorama .intro::before {
+    right: -16%;
+    border-bottom-right-radius: 19vw 42%;
+  }
   .actions {
     gap: 0.5rem 1rem;
   }
@@ -797,6 +816,12 @@ footer code {
   .intro {
     padding-block: 2.75rem 0;
   }
+  .panorama .intro::before {
+    inset: 0 auto -1.05rem 50%;
+    width: 160vw;
+    transform: translateX(-50%);
+    border-radius: 0 0 50% 50% / 0 0 2.7rem 2.7rem;
+  }
   .intro p {
     max-width: 26em;
     margin: 0 auto;
@@ -829,6 +854,10 @@ footer code {
   .spread .flight {
     width: min(100%, 29rem);
     margin: 0.75rem auto 0;
+  }
+  .panorama .spread .flight {
+    /* Keep the scene controls in place when switching to and from Zamrud. */
+    margin-block: 1.5rem -0.75rem;
   }
   .section-head {
     margin: 2rem 0 1rem;

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import TimberBench from '../backdrops/TimberBench.vue'
+import ThreadReels from '../backdrops/ThreadReels.vue'
 defineOptions({ name: 'PuaScene' })
 defineProps<{ night: boolean }>()
 const id = useId()
@@ -45,8 +47,80 @@ const id = useId()
           />
         </g>
       </g>
+      <linearGradient :id="id + '-dawn'" gradientUnits="userSpaceOnUse" x2="0" y2="420">
+        <stop :stop-color="night ? '#3d3357' : '#ffd185'" />
+        <stop offset=".7" :stop-color="night ? '#624775' : '#ffd791'" />
+      </linearGradient>
+      <pattern :id="id + '-rail'" width="66" height="102" patternUnits="userSpaceOnUse">
+        <path
+          fill="#532736"
+          d="M5 0H52L38 17L49 30L37 50L47 77L40 84L55 102H4L16 84L9 77L20 50L8 30L18 17Z"
+        />
+        <path
+          fill="#ad6241"
+          d="M11 0L24 17L14 30L27 50L14 77L23 84L10 102H6L18 84L10 77L21 50L9 30L20 17L6 0Z"
+        />
+        <path d="M18 31L29 20L40 31L29 44Z" fill="#c8804d" />
+      </pattern>
     </defs>
-    <circle r="204" :fill="night ? '#1d1726' : '#f5c995'" />
+    <g transform="translate(-330 -252)">
+      <path d="M-3000-260H3000V420H-3000Z" :fill="'url(#' + id + '-dawn)'" />
+      <circle cx="516" cy="168" r="64" :fill="night ? '#fff3c7' : '#fff2b9'" />
+      <path
+        d="M-3000 235H-190L-56 162L0 176L62 139L160 184L224 166L380 238L466 209L503 224L624 143L682 138L811 62L945 132L1004 97L1406 184H3000V421H-3000Z"
+        fill="var(--kc-brand)"
+        opacity=".25"
+      />
+      <path
+        d="M-3000 317H-155L-48 262L-6 286L139 199L235 252L336 271L394 254L457 291L529 264L646 183L713 203L777 171L1000 296H3000V411H-3000Z"
+        :fill="night ? '#41223b' : '#c76a47'"
+      />
+      <path d="M-3000 309H3000V414H-3000Z" :fill="'url(#' + id + '-rail)'" />
+      <path d="M-3000 292H3000V312H-3000Z" fill="#66282c" stroke="#ce7f49" stroke-width="4" />
+      <g v-for="x in [37, 633, 888]" :key="x" :transform="'translate(' + x + ')'">
+        <path d="M-21-670H21V413H-21Z" :fill="night ? '#2c1c2c' : '#864235'" />
+        <path d="M14-600V408M-16-680V409" stroke="#ab5d3a" stroke-width="4" />
+        <path d="M-25 296H25L18 335H-18Z" fill="#321630" />
+        <path d="M-23 300H23M-20 327H20" stroke="#e1a862" stroke-width="4" />
+      </g>
+      <path
+        d="M-88-760H103V229L36 268L-88 243ZM581-760H710V215L646 248L581 216Z"
+        fill="#92282b"
+      />
+      <path
+        d="M-88-760H103V229L36 268L-88 243ZM581-760H710V215L646 248L581 216Z"
+        :fill="'url(#' + id + '-ikat)'"
+        opacity=".56"
+      />
+      <path
+        d="M98-660V227L35 264L-37 245M586-661V213L646 245L704 213V-610"
+        fill="none"
+        stroke="#f1ab6c"
+        stroke-width="5"
+      />
+      <TimberBench :night="night" transform="translate(0 386)" />
+      <path
+        d="M-3000 470H-477Q-264 467-171 432Q-60 389 141 484L174 536Q-104 471-195 512T-555 570H-3000Z"
+        fill="#251d38"
+      />
+      <path
+        d="M-3000 483H-477Q-264 482-171 447Q-51 403 143 499L159 524Q-104 453-195 494T-555 557H-3000Z"
+        fill="#a83425"
+      />
+      <path
+        d="M-3000 483H-477Q-264 482-171 447Q-51 403 143 499L159 524Q-104 453-195 494T-555 557H-3000Z"
+        :fill="'url(#' + id + '-ikat)'"
+      />
+      <ellipse cx="340" cy="470" rx="198" ry="23" fill="#381122" opacity=".45" />
+      <ThreadReels transform="translate(563 443)" color="#a51e26" />
+      <ThreadReels transform="translate(114 463) scale(-.77 .77)" color="#27253f" />
+      <path
+        d="M614 447C594 506 753 513 705 471S548 473 436 522M102 445C168 418 114 548 29 504S-115 466-162 539"
+        fill="none"
+        stroke="#f3cf8d"
+        stroke-width="4"
+      />
+    </g>
     <g transform="rotate(-7)">
       <g fill="none" stroke="#743222" stroke-width="12">
         <path d="M-154-161V173M154-161V173" />

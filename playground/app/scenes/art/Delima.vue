@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import OrchardGarden from '../backdrops/OrchardGarden.vue'
 
 defineOptions({ name: 'DelimaScene' })
 defineProps<{ night: boolean }>()
@@ -17,7 +18,6 @@ const arils = [
   [0, -26, 0, 0.54],
 ]
 </script>
-
 <template>
   <g>
     <defs>
@@ -63,16 +63,81 @@ const arils = [
         stroke-width="3"
       />
     </defs>
-    <circle cx="330" cy="252" r="204" :fill="night ? '#521334' : '#fbdde4'" />
-    <circle
-      cx="330"
-      cy="252"
-      r="185"
-      fill="none"
-      stroke="var(--kc-gold)"
-      stroke-width="2"
-      stroke-dasharray="1 6"
+    <OrchardGarden :night="night" tree="delima" />
+    <path d="M-3000 338H3000V800H-3000Z" :fill="night ? '#52252b' : '#bd7152'" />
+    <path
+      d="M-3000 346H3000M-3000 391H3000M-3000 470H3000M-3000 475H3000M-945 342L-1526 605M-362 342L-763 607M29 341L-142 597M462 341L718 605M695 341L1099 603"
+      stroke="#512229"
+      opacity=".62"
+      stroke-width="4"
     />
+    <path
+      d="M-3000 351H3000M-3000 397H3000M-3000 480H3000M69 436H168M451 369H659M-522 504H-275M-893 521H-668M-147 522H206M321 495H559"
+      stroke="#f8c885"
+      opacity=".57"
+      stroke-width="3"
+    />
+    <g
+      v-for="n in 8"
+      :key="n"
+      :transform="'translate(' + (n * 240 - 1214) + ' 409)'"
+      fill="none"
+      stroke="#713028"
+      stroke-width="2"
+      opacity=".5"
+    >
+      <path
+        d="M-122 13Q-98 5-38 10T92 12M-104 25Q-71 12-23 20T63 22M-138 93Q-58 78 45 104T138 104M21 75Q119 86 143 73M-121 115H-53M18 118H37M-88-24H13"
+      />
+      <ellipse cx="77" cy="30" rx="26" ry="5" />
+      <ellipse cx="77" cy="30" rx="11" ry="2" />
+    </g>
+    <ellipse cx="383" cy="351" rx="126" ry="14" fill="#521e2c" opacity=".54" />
+    <ellipse cx="246" cy="448" rx="142" ry="17" fill="#521e2c" opacity=".65" />
+    <g
+      v-for="[x, y, size] in [
+        [-898, 425, 1.45],
+        [-729, 378, 0.82],
+        [-56, 493, 1.19],
+        [671, 409, 1.18],
+        [818, 454, 1.3],
+      ]"
+      :key="x"
+      :transform="'translate(' + x + ' ' + y + ') scale(' + size + ')'"
+    >
+      <use :href="'#' + id + '-leaf'" transform="rotate(-71) scale(1.24)" color="#344e39" />
+      <use :href="'#' + id + '-leaf'" transform="rotate(64)" color="#497337" />
+      <use :href="'#' + id + '-leaf'" transform="rotate(128) scale(.73)" color="#304933" />
+    </g>
+    <g
+      v-for="[x, y] in [
+        [-832, 331],
+        [736, 308],
+      ]"
+      :key="x"
+      :transform="'translate(' + x + ' ' + y + ') rotate(-19) scale(.75)'"
+    >
+      <use :href="'#' + id + '-crown'" />
+      <circle r="117" :fill="'url(#' + id + '-rind)'" stroke="#e4966c" stroke-width="3" />
+    </g>
+    <path
+      d="M-279 568Q-132 535-56 493Q-24 467 74 452M-95 490L-24 496"
+      fill="none"
+      stroke="#552d18"
+      stroke-width="7"
+    />
+    <use
+      :href="'#' + id + '-leaf'"
+      transform="translate(10 464) rotate(19) scale(.76)"
+      color="#507140"
+    />
+    <use
+      :href="'#' + id + '-leaf'"
+      transform="translate(49 459) rotate(117) scale(1.2)"
+      color="#25442f"
+    />
+    <use :href="'#' + id + '-seed'" transform="translate(347 490) rotate(62)" />
+    <use :href="'#' + id + '-seed'" transform="translate(373 482) rotate(-34)" />
     <g transform="translate(392 224)">
       <path d="M-38-26Q-90-130-246-87" fill="none" stroke="#7f4a2c" stroke-width="7" />
       <use
@@ -154,9 +219,9 @@ const arils = [
       <path d="M-38 16Q10 7 75 14Q42 20-38 16" fill="var(--kc-gold)" opacity=".58" />
       <use :href="'#' + id + '-seed'" transform="translate(-13 -4) rotate(-52) scale(1.18)" />
       <g transform="translate(16 -3) rotate(27)"
-        ><use class="rock" :href="'#' + id + '-seed'"
-      /></g>
-      <g transform="translate(56 -2)"><use class="fall" :href="'#' + id + '-seed'" /></g>
+        ><use class="rock" :href="'#' + id + '-seed'" />
+      </g>
+      <g transform="translate(56 -2)"><use class="fall" :href="'#' + id + '-seed'" /> </g>
     </g>
   </g>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import WorkshopTable from '../backdrops/WorkshopTable.vue'
 defineOptions({ name: 'SayongScene' })
 defineProps<{ night: boolean }>()
 const id = useId()
@@ -21,26 +22,115 @@ const id = useId()
         <stop offset=".9" stop-color="#1d1916" />
         <stop offset="1" stop-color="#a57b63" />
       </linearGradient>
-      <linearGradient :id="id + '-wall'" x2="1" y2=".28">
-        <stop :stop-color="night ? '#2a2624' : '#decec0'" />
-        <stop offset=".57" :stop-color="night ? '#675043' : '#fbf0db'" />
-        <stop offset="1" :stop-color="night ? '#373032' : '#c6b6a9'" />
-      </linearGradient>
       <path
         :id="id + '-belly'"
         d="M291 217C198 241 169 339 259 410Q330 431 401 410C491 339 462 241 369 217Z"
       />
       <clipPath :id="id + '-trim'"><use :href="'#' + id + '-belly'" /></clipPath>
     </defs>
-    <circle cx="330" cy="252" r="203" :fill="'url(#' + id + '-wall)'" />
-    <g fill="none" stroke="#c47947" stroke-width="1.7" opacity=".7">
+    <WorkshopTable
+      :night="night"
+      timber="#b37f53"
+      shade="#48251c"
+      :wall="night ? '#443530' : '#dbbe99'"
+      glaze="#c39167"
+    >
+      <!-- Vertical bamboo slats behind the potter's wheel. -->
+      <path d="M99 157H575V346H99Z" :fill="night ? '#533325' : '#a26548'" opacity=".33" />
+      <path d="M99 157H575M99 168H575" :stroke="night ? '#43291e' : '#a16240'" stroke-width="5" />
       <path
-        v-for="n in 6"
+        v-for="n in 18"
         :key="n"
-        :transform="'translate(0 ' + n * 11 + ')'"
-        d="M126 194Q178 163 237 186T353 191T456 195Q493 217 533 186"
+        :d="'M' + (83 + n * 26) + ' 170v172'"
+        stroke="#794528"
+        stroke-width="3"
+        opacity=".36"
       />
-      <path d="M139 311Q258 263 327 326T509 324M159 343Q258 287 327 345T495 355" />
+    </WorkshopTable>
+    <g :opacity="night ? 0.74 : 1">
+      <g
+        v-for="x in [-785, 45, 624]"
+        :key="x"
+        :transform="
+          'translate(' +
+          x +
+          ' ' +
+          (x === 624 ? 401 : 444) +
+          ') scale(' +
+          (x === 45 ? 0.85 : 1) +
+          ')'
+        "
+      >
+        <ellipse rx="108" ry="18" fill="#422222" opacity=".44" />
+        <path
+          d="M-40-201H40L31-151C118-111 90-68 65-6Q0 8-65-6C-90-68-118-111-31-151Z"
+          fill="#b2603f"
+          stroke="#6d3824"
+          stroke-width="3"
+        />
+        <path
+          d="M12-195H38L29-150C103-111 92-80 62-6Q20-1-41-4C45-24 88-109 9-143Z"
+          fill="#7b3725"
+          opacity=".74"
+        />
+        <path d="M-24-189V-148Q-97-107-63-64Q-66-120-11-143V-189Z" fill="#f9a966" />
+        <ellipse cy="-201" rx="42" ry="8" fill="#6d3727" stroke="#eb955e" stroke-width="5" />
+        <path
+          d="M-35-161Q0-154 35-161M-72-119Q0-103 72-119M-76-37Q0-18 76-37"
+          fill="none"
+          stroke="#ffc786"
+          stroke-width="3"
+        />
+        <path
+          d="M-83-91Q0-72 83-91"
+          fill="none"
+          stroke="#f9ba75"
+          stroke-width="18"
+          stroke-dasharray="4 9"
+        />
+        <g transform="translate(-86 20) scale(.8)">
+          <path
+            d="M-94-65Q-80 10-27 9H27Q80 10 94-65"
+            fill="#975036"
+            stroke="#5b301d"
+            stroke-width="4"
+          />
+          <ellipse cy="-65" rx="94" ry="19" fill="#602e1d" stroke="#f6a265" stroke-width="6" />
+          <path
+            d="M-83-40Q0-15 83-40M-75-29Q0-4 75-29"
+            fill="none"
+            stroke="#ffbe84"
+            stroke-width="4"
+          />
+        </g>
+      </g>
+      <g
+        v-for="x in [-511, -277, 451]"
+        :key="x"
+        :transform="'translate(' + x + ' 491) rotate(' + (x === -277 ? 18 : -12) + ')'"
+      >
+        <ellipse rx="101" ry="16" fill="#482516" opacity=".3" />
+        <path
+          d="M-23-4L-80-22Q-107-26-94-4L-83 10Q-79 15-69 14L-23 1"
+          fill="none"
+          stroke="#32241e"
+          stroke-width="7"
+        />
+        <path
+          d="M-23-4L-80-22Q-107-26-94-4L-83 10Q-79 15-69 14L-23 1"
+          fill="none"
+          stroke="#f5ddad"
+          stroke-width="3"
+        />
+        <path
+          d="M-32-7Q15-25 104-3Q74 10-32 5Z"
+          fill="#663621"
+          stroke="#442318"
+          stroke-width="3"
+        />
+        <path d="M-26-5L84-6Q7-20-26-5Z" fill="#ffbd7f" />
+        <path d="M-27-2H-4" stroke="#ddb36a" stroke-width="16" stroke-dasharray="2 2" />
+      </g>
     </g>
     <ellipse cx="332" cy="430" rx="139" ry="16" fill="#231912" opacity=".21" />
     <!-- The jar spins around its axis. Flatten the concentric marks on the wheel into perspective. -->

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import WorkshopTable from '../backdrops/WorkshopTable.vue'
 defineOptions({ name: 'TanahScene' })
 defineProps<{ night: boolean }>()
 const id = useId()
@@ -8,10 +9,6 @@ const id = useId()
 <template>
   <g>
     <defs>
-      <linearGradient :id="id + '-wall'" x2="0" y2="1">
-        <stop :stop-color="night ? '#372033' : '#dfab7b'" />
-        <stop offset="1" :stop-color="night ? '#a4552c' : '#ffe9c9'" />
-      </linearGradient>
       <radialGradient :id="id + '-pot'" cx=".3" cy=".17" r=".83">
         <stop :stop-color="night ? '#ffc27e' : '#f39758'" />
         <stop offset=".46" stop-color="#ca5c2e" />
@@ -26,7 +23,6 @@ const id = useId()
         <stop offset=".94" stop-color="#8e3219" />
         <stop offset="1" stop-color="#ef9252" />
       </linearGradient>
-      <clipPath :id="id + '-ground'"><circle cx="330" cy="252" r="204" /></clipPath>
       <g :id="id + '-handle'">
         <path
           d="M0 0C-42-65-139-6-58 42L-17 61L-6 30C-51 25-82 6-57-5Q-25-9-19 5Z"
@@ -41,26 +37,103 @@ const id = useId()
         d="M0 0C-44-38 32-56 2-92C-22-116 1-127 3-145C20-121-8-117 17-94C53-52-21-29 0 0"
       />
     </defs>
-    <g :clip-path="'url(#' + id + '-ground)'">
-      <path :fill="'url(#' + id + '-wall)'" d="M121 45H540V460H121Z" />
-      <path d="M135 350H535V460H124Z" :fill="night ? '#653627' : '#ac6640'" />
-      <path
-        v-for="n in 6"
-        :key="n"
-        d="M145 0H510"
-        :transform="'translate(0 ' + (350 + n * 16) + ')'"
-        stroke="#5c3627"
-        opacity=".54"
-      />
-      <path d="M215 350H445L521 465H137Z" fill="#dfb885" />
+    <WorkshopTable
+      :night="night"
+      timber="#a9623d"
+      shade="#662911"
+      :wall="night ? '#70342a' : '#edc490'"
+      glaze="#e89d5d"
+      runner="#edc393"
+    >
+      <!-- Bunches of bird's eye chillies hung to dry. -->
       <g
-        v-for="side in [1, -1]"
-        :key="side"
-        :transform="'translate(330 350) scale(' + side + ' 1)'"
+        v-for="x in [106, 535]"
+        :key="x"
+        :transform="'translate(' + x + ' ' + (x === 106 ? 27 : 87) + ')'"
+        :opacity="night ? 0.55 : 0.9"
       >
-        <path d="M53 0L122 115H148L79 0Z" fill="#91381b" />
-        <path d="M37 0L106 115M92 0L161 115" stroke="#994826" stroke-width="4" />
-        <path d="M66 0L135 115" stroke="#ffdfa5" stroke-width="9" stroke-dasharray="8 5" />
+        <path d="M0-260V87M-6 4L7-1M-6 8L6 4" stroke="#805022" stroke-width="3" fill="none" />
+        <g
+          v-for="n in 7"
+          :key="n"
+          :transform="
+            'translate(0 ' + n * 11 + ') rotate(' + (n % 2 ? 67 - n * 7 : n * 7 - 70) + ')'
+          "
+        >
+          <path
+            d="M0 9C23 10 7 46 14 59C3 55-19 16 0 9"
+            :fill="n % 3 ? '#b33618' : '#eb6b24'"
+            stroke="#813618"
+            stroke-width="1.5"
+          />
+          <path d="M-5 20Q-3 33 6 45" stroke="#ffd28b" stroke-width="2" fill="none" />
+          <path d="M0-4L4 7L10 15Q1 10-8 15L-1 5Z" fill="#424f1c" />
+        </g>
+      </g>
+    </WorkshopTable>
+    <g :opacity="night ? 0.82 : 1">
+      <!-- Fresh leaves and shallots on the table. -->
+      <g
+        v-for="x in [-874, 56, 568]"
+        :key="x"
+        :transform="'translate(' + x + ' ' + (x === 568 ? 412 : 482) + ')'"
+      >
+        <ellipse cx="16" rx="89" ry="14" fill="#452211" opacity=".38" />
+        <g v-for="angle in [-60, -28, 6, 46]" :key="angle" :transform="'rotate(' + angle + ')'">
+          <path
+            d="M0 0Q-47-71 8-124Q46-50 0 0"
+            :fill="angle > 0 ? '#466632' : '#6e8235'"
+            stroke="#2d431a"
+            stroke-width="2"
+          />
+          <path
+            d="M0 0L6-113M2-39L-12-68M3-56L16-77"
+            fill="none"
+            stroke="#ffe593"
+            stroke-width="1.5"
+          />
+        </g>
+        <g
+          v-for="n in [1, 2, 3]"
+          :key="n"
+          :transform="
+            'translate(' +
+            (n * 34 - 42) +
+            ' ' +
+            (n === 2 ? -8 : 6) +
+            ') rotate(' +
+            (n * 18 - 43) +
+            ')'
+          "
+        >
+          <path
+            d="M0-69C1-33 32-43 28-14C25 7-25 8-29-15C-34-42-5-33 0-69"
+            fill="#9e3544"
+            stroke="#5b2021"
+            stroke-width="3"
+          />
+          <path
+            d="M0-53C0-26-26-35-15-8M-1-46Q15-23 4-9"
+            stroke="#ffb47c"
+            stroke-width="3"
+            fill="none"
+          />
+        </g>
+      </g>
+      <g
+        v-for="x in [-684, -220, 473]"
+        :key="x"
+        :transform="'translate(' + x + ' 490) rotate(' + (x === -220 ? -22 : 12) + ')'"
+      >
+        <ellipse rx="66" ry="8" fill="#4b1713" opacity=".4" />
+        <path
+          d="M-48-13C-36-36-4-9 69-19Q0 7-44-2Z"
+          fill="#b62010"
+          stroke="#6a2416"
+          stroke-width="2"
+        />
+        <path d="M-36-15Q0-7 31-13" fill="none" stroke="#f99149" stroke-width="3" />
+        <path d="M-73-27Q-53-28-47-17L-32-20L-41-12L-38-2L-50-7Q-58-23-73-27" fill="#54662a" />
       </g>
     </g>
     <ellipse cx="342" cy="386" rx="160" ry="29" opacity=".3" fill="#451d12" />

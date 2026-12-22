@@ -7,7 +7,17 @@ const id = useId()
 <template>
   <g transform="translate(330 252)">
     <defs>
-      <clipPath :id="id + '-cloth'"><circle r="205" /></clipPath>
+      <path
+        :id="id + '-bolt'"
+        d="M-3350 157H-1210C-707 282-620 1-394 86S-232-58-203-169Q-111-282 93-228C325-153 313 119 635 61T1312 97H3000V632H-3350Z"
+      />
+      <clipPath :id="id + '-cloth'"><use :href="'#' + id + '-bolt'" /></clipPath>
+      <linearGradient :id="id + '-silk'" x2=".03" y2="1">
+        <stop stop-color="#6666bf" /><stop offset=".25" stop-color="#30267e" /><stop
+          offset=".5"
+          stop-color="#7365bb"
+        /><stop offset=".61" stop-color="#343091" /><stop offset="1" stop-color="#170f41" />
+      </linearGradient>
       <radialGradient :id="id + '-indigo'">
         <stop :stop-color="night ? '#49329a' : '#7553c1'" />
         <stop offset=".55" :stop-color="night ? '#201354' : '#4334a0'" />
@@ -48,9 +58,70 @@ const id = useId()
           stroke-dasharray=".5 7"
         />
       </g>
+      <pattern
+        :id="id + '-print'"
+        patternUnits="userSpaceOnUse"
+        width="202"
+        height="202"
+        patternTransform="rotate(-13)"
+      >
+        <g transform="translate(101 101) scale(.58)">
+          <g v-for="i in 8" :key="i" :transform="'rotate(' + i * 45 + ')'">
+            <use :href="'#' + id + '-wax'" />
+            <use :href="'#' + id + '-sprig'" transform="rotate(22.5) scale(.82)" />
+          </g>
+          <circle r="10" fill="#ffc65f" />
+          <circle r="163" stroke="#ead6ff" stroke-width="3" stroke-dasharray="2 8" fill="none" />
+        </g>
+        <path d="M0 0H65Q52 17 0 0Q18 51 0 65Z" fill="#f1dfab" />
+      </pattern>
     </defs>
+    <g opacity=".17">
+      <path
+        d="M-917 223Q-526 9-387 32C-178 52-205-212 57-155S253 46 469-57T924-17"
+        stroke="var(--kc-brand)"
+        stroke-width="42"
+        fill="none"
+      />
+      <path
+        d="M-917 223Q-526 9-387 32C-178 52-205-212 57-155S253 46 469-57T924-17"
+        stroke="var(--kc-gold)"
+        stroke-width="7"
+        stroke-dasharray="2 10"
+        fill="none"
+      />
+    </g>
+    <use
+      :href="'#' + id + '-bolt'"
+      :fill="'url(#' + id + '-silk)'"
+      stroke="#f6ba61"
+      stroke-width="5"
+    />
     <g :clip-path="'url(#' + id + '-cloth)'">
-      <circle r="205" :fill="night ? '#414176' : '#8685cf'" />
+      <use :href="'#' + id + '-bolt'" :fill="'url(#' + id + '-print)'" opacity=".62" />
+      <path
+        d="M-1440 171C-827 354-663 69-393 126S-197-231 23-173C316-165 296 231 733 69L1126 656H-1668Z"
+        :fill="night ? '#0b082d' : '#282065'"
+        :opacity="night ? 0.53 : 0.27"
+      />
+      <path
+        d="M-1205 201C-710 321-640 40-396 120S-251-125-93-231M468 119Q266 104 164-137"
+        stroke="#efdbb9"
+        stroke-width="3"
+        fill="none"
+      />
+      <path
+        d="M-1205 212C-710 332-640 51-396 131S-251-114-93-220M468 130Q266 115 164-126"
+        stroke="#eeceff"
+        stroke-linecap="round"
+        stroke-dasharray=".2 9"
+        stroke-width="5"
+        fill="none"
+      />
+      <path
+        d="M-219-12Q-214-206-40-217Q138-234 204-75Q277 135 40 219Q-182 243-219-12"
+        :fill="night ? '#20134e' : '#4f47ac'"
+      />
       <circle class="wash" r="235" :fill="'url(#' + id + '-indigo)'" />
       <circle
         class="bloom"
@@ -84,7 +155,7 @@ const id = useId()
         <path d="M0-10L10 0L0 10L-10 0Z" fill="#ffdc88" />
       </g>
     </g>
-    <g transform="translate(172 -7) rotate(-11)">
+    <g transform="translate(208 20) rotate(3)">
       <path
         class="pool"
         d="M-23 45C-10 1 37 5 36 36Q34 66 2 75Q-29 86-23 45"

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import OrchardGarden from '../backdrops/OrchardGarden.vue'
 
 defineOptions({ name: 'KenangaScene' })
 defineProps<{ night: boolean }>()
 const id = useId()
 const flowers = [
+  [647, 284, 0.57, -14],
   [419, 198, 0.72, -21],
   [405, 314, 1.05, 7],
   [222, 227, 1.09, -17],
@@ -27,7 +29,6 @@ const pollen = [
   [301, 407],
 ]
 </script>
-
 <template>
   <g>
     <defs>
@@ -61,17 +62,41 @@ const pollen = [
           stroke="#e2cf71"
           stroke-width="1.5"
         />
-      </g>
-    </defs>
-    <circle cx="330" cy="252" r="205" :fill="night ? '#2a301e' : '#ffedb6'" />
+      </g> </defs
+    ><OrchardGarden :night="night" tree="kenanga" />
     <path
-      d="M151 259Q146 145 280 83M285 430Q467 475 512 280"
-      stroke="var(--kc-gold)"
-      stroke-dasharray=".1 9"
-      stroke-linecap="round"
-      stroke-width="3"
-      fill="none"
+      d="M611 582C665 398 521 229 454 161Q543 211 563 270Q594 221 582 143Q600 158 600 193Q676 98 859 131Q617 145 608 262Q590 309 670 353Q746 390 729 576Z"
+      fill="#4c3a1a"
+      stroke="#372d18"
+      stroke-width="4"
     />
+    <path
+      d="M657 526Q676 396 551 261M654 401Q627 352 598 301Q563 248 588 213M611 201Q635 159 720 143"
+      fill="none"
+      stroke="#b6904b"
+      stroke-width="4"
+    />
+    <g
+      v-for="([x, y, a, s], i) in [
+        [582, 185, 133, 0.82],
+        [599, 186, -78, 1.2],
+        [602, 202, -16, 1.1],
+        [598, 261, 64, 0.77],
+        [655, 157, -168, 1.1],
+        [699, 145, 19, 0.88],
+        [710, 141, -77, 0.87],
+        [629, 384, -60, 1.2],
+        [624, 403, 89, 0.81],
+        [657, 406, 29, 1.05],
+      ]"
+      :key="i"
+    >
+      <use
+        :href="'#' + id + '-leaf'"
+        :transform="'translate(' + x + ' ' + y + ') rotate(' + a + ') scale(' + s + ')'"
+        :color="i % 2 ? '#457331' : '#285528'"
+      />
+    </g>
     <path
       d="M502 215C456 121 367 119 276 148Q209 165 164 156M406 133Q336 104 308 66"
       stroke="#5d5820"
@@ -127,7 +152,7 @@ const pollen = [
       color="#38692f"
     />
     <path
-      d="M252 158Q263 199 222 236M386 130Q379 192 413 198M466 175Q494 272 404 315"
+      d="M675 141Q643 219 647 284M252 158Q263 199 222 236M386 130Q379 192 413 198M466 175Q494 272 404 315"
       fill="none"
       stroke="#586b1e"
       stroke-width="6"
@@ -174,7 +199,6 @@ const pollen = [
     </g>
   </g>
 </template>
-
 <style scoped>
 .flower {
   animation: sway 7s ease-in-out infinite;

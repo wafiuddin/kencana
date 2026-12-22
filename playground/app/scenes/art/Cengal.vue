@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import TimberBench from '../backdrops/TimberBench.vue'
 defineOptions({ name: 'CengalScene' })
 defineProps<{ night: boolean }>()
 const id = useId()
@@ -47,8 +48,55 @@ const id = useId()
         />
         <circle r="37" />
       </g>
+      <pattern :id="id + '-fret'" width="252" height="252" patternUnits="userSpaceOnUse">
+        <path d="M-4 126L126-4L256 126L126 256Z" fill="none" stroke="#492818" stroke-width="20" />
+        <path d="M0 126L126 0L252 126L126 252Z" fill="none" stroke="#dd924e" stroke-width="4" />
+        <use
+          :href="'#' + id + '-panel'"
+          transform="translate(126 126) rotate(45) scale(.48)"
+          fill="#703912"
+          stroke="#d08f41"
+          stroke-width="3"
+        />
+        <use
+          :href="'#' + id + '-panel'"
+          v-for="(corner, i) in ['0 0', '252 0', '0 252', '252 252']"
+          :key="i"
+          :transform="'translate(' + corner + ') rotate(45) scale(.48)'"
+          fill="#74361c"
+          stroke="#da9750"
+          stroke-width="3"
+        />
+      </pattern>
+      <linearGradient :id="id + '-shade'" x2="0" y2="1">
+        <stop stop-color="#1f0d0e" stop-opacity=".8" />
+        <stop offset=".6" stop-color="#77431b" stop-opacity=".05" />
+        <stop offset="1" stop-color="#120c12" stop-opacity=".68" />
+      </linearGradient>
+      <pattern :id="id + '-inlay'" patternUnits="userSpaceOnUse" width="80" height="42">
+        <path
+          d="M0 21L20 3L40 21L60 3L80 21L60 39L40 21L20 39Z"
+          stroke="#b27033"
+          stroke-width="3"
+          fill="#45221b"
+        />
+        <path d="M18 21Q20 7 23 21Q21 34 18 21M53 21L60 15L67 21L60 27Z" fill="#ffcc73" />
+      </pattern>
     </defs>
-    <g transform="rotate(45) scale(.98)">
+    <path d="M-3350-715H3000V205H-3350Z" :fill="night ? '#53637a' : '#ffc069'" />
+    <path d="M-3350-715H3000V205H-3350Z" :fill="'url(#' + id + '-fret)'" />
+    <path
+      d="M-3350-318H3000V194H-3350Z"
+      :fill="'url(#' + id + '-shade)'"
+      :opacity="night ? 1 : 0.62"
+    />
+    <path d="M-3350 110H3000V212H-3350Z" fill="#44221a" stroke="#b97237" stroke-width="6" />
+    <path d="M-3350 126H3000V168H-3350Z" :fill="'url(#' + id + '-inlay)'" />
+    <TimberBench transform="translate(-330 176)" :night="night" />
+    <path d="M-3370 225H3000V295H-3370Z" fill="#32170e" opacity=".36" />
+    <path d="M-3300 238H3000V280H-3300Z" :fill="'url(#' + id + '-inlay)'" />
+    <ellipse cy="222" rx="165" ry="20" fill="#200b09" opacity=".7" />
+    <g transform="translate(0 -5) rotate(45) scale(.93)">
       <rect x="-161" y="-161" width="322" height="322" :fill="'url(#' + id + '-sky)'" />
       <g :clip-path="'url(#' + id + '-window)'">
         <circle :cx="night ? 15 : -54" cy="-94" r="43" fill="#fff7be" />
@@ -127,6 +175,36 @@ const id = useId()
           :fill="night ? '#e3f8ff' : '#fff7ab'"
         />
       </g>
+    </g>
+    <g fill="none" stroke="#f9bf78" stroke-width="7">
+      <path
+        v-for="i in 6"
+        :key="i"
+        :transform="
+          'translate(' + (i * 33 + 98) + ' ' + (190 + (i % 3) * 9) + ') rotate(' + i * 35 + ')'
+        "
+        d="M0 0C-16-9-31 18-15 25Q-1 31-3 14Q-8 3-14 15"
+      />
+    </g>
+    <g transform="translate(-286 220) rotate(-9)">
+      <path
+        d="M12 0H147L189-13H207L197 6L189 14H12Z"
+        fill="#bcc1bc"
+        stroke="#412226"
+        stroke-width="3"
+      />
+      <path d="M163 1H192L204-10M22 3H131" stroke="#eee7bf" stroke-width="4" />
+      <rect
+        x="-31"
+        y="-12"
+        width="141"
+        height="33"
+        rx="13"
+        fill="#773c1c"
+        stroke="#3c190c"
+        stroke-width="4"
+      />
+      <path d="M-22-3H103M80-11V20M91-11V20" fill="none" stroke="#ffbb5a" stroke-width="4" />
     </g>
   </g>
 </template>

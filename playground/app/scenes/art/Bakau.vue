@@ -12,12 +12,15 @@ const roots = [
   'M9-15C-29 25 62 38-18 172',
 ]
 const canopy = [
+  [139, 127, -25, 1.35],
   [164, 162, -32, 1.16],
   [232, 112, -26, 1.14],
   [299, 108, 10, 1.2],
   [349, 78, -5, 1.05],
   [414, 88, 16, 1.1],
   [446, 119, 43, 1.2],
+  [476, 63, 26, 1.27],
+  [560, 86, 36, 1.43],
   [517, 149, 61, 1.32],
 ]
 const lights = [
@@ -28,13 +31,11 @@ const lights = [
   [194, 332],
 ]
 </script>
-
 <template>
   <g>
     <defs>
-      <clipPath :id="id + '-frame'"><circle cx="330" cy="252" r="205" /></clipPath>
-      <linearGradient :id="id + '-sky'" x2="0" y2="1">
-        <stop :stop-color="night ? '#092e43' : '#6bc7b5'" />
+      <linearGradient :id="id + '-sky'" gradientUnits="userSpaceOnUse" x2="0" y2="300">
+        <stop offset=".4" :stop-color="night ? '#092e43' : '#6bc7b5'" />
         <stop offset="1" :stop-color="night ? '#12686f' : '#f4f3c4'" />
       </linearGradient>
       <linearGradient :id="id + '-sea'" x2="0" y2="1">
@@ -86,26 +87,56 @@ const lights = [
         />
       </g>
     </defs>
-    <g :clip-path="'url(#' + id + '-frame)'">
-      <path d="M125 45H535V300H125Z" :fill="'url(#' + id + '-sky)'" />
+    <g>
+      <path d="M-3000-260H3000V300H-3000Z" :fill="'url(#' + id + '-sky)'" />
       <circle cx="265" cy="200" r="65" :fill="night ? '#ddfff6' : '#fff0ba'" />
       <circle cx="265" cy="200" r="72" stroke="#f4ffd1" opacity=".8" fill="none" />
       <path
-        d="M121 190Q168 143 195 198Q235 178 244 222Q280 192 316 210Q334 177 371 199L420 168L538 176V283H121Z"
+        d="M-3000 169H-981Q-918 123-820 166Q-740 132-688 171T-234 169Q-105 153-57 183Q-9 157 51 180Q98 158 121 190Q168 143 195 198Q235 178 244 222Q280 192 316 210Q334 177 371 199L420 168L538 176Q591 124 669 160T843 142H3000V283H-3000Z"
         fill="#378579"
       />
       <path
-        d="M115 212Q158 198 196 226Q238 214 273 255Q287 223 326 228Q341 206 391 209Q441 158 544 172V286H115Z"
+        d="M-3000 202H-960Q-784 164-683 234T-215 216Q-93 223-36 195Q71 165 115 212Q158 198 196 226Q238 214 273 255Q287 223 326 228Q341 206 391 209Q441 158 544 172Q618 170 671 195Q781 142 858 198H3000V286H-3000Z"
         fill="#266452"
       />
       <path
-        d="M120 238L190 251L211 267H237L268 279L321 268L418 212L546 240V297H120Z"
+        d="M-3000 241H-818Q-530 276-167 222Q-27 192 120 238L190 251L211 267H237L268 279L321 268L418 212L546 240Q609 184 683 214T950 205H3000V297H-3000Z"
         fill="#073f46"
       />
       <path
-        d="M121 266Q220 289 280 280Q414 245 540 265V466H121Z"
+        d="M-3000 256H-850Q-623 283-315 256T121 266Q220 289 280 280Q414 245 540 265Q702 242 768 266H3000V800H-3000Z"
         :fill="'url(#' + id + '-sea)'"
       />
+      <g
+        v-for="[x, y, s] in [
+          [-950, 218, 1.09],
+          [-725, 210, 0.73],
+          [-145, 232, 0.94],
+          [29, 203, 0.93],
+          [674, 174, 0.64],
+          [834, 217, 1],
+        ]"
+        :key="x"
+        :transform="'translate(' + x + ' ' + y + ') scale(' + s + ')'"
+      >
+        <use :href="'#' + id + '-trunk'" />
+        <use
+          v-for="([a, b], i) in [
+            [-100, -130],
+            [-51, -155],
+            [-28, -115],
+            [22, -153],
+            [92, -130],
+            [151, -121],
+          ]"
+          :key="i"
+          :href="'#' + id + '-tuft'"
+          :transform="
+            'translate(' + a + ' ' + b + ') rotate(' + (i % 2 ? 25 : -23) + ') scale(1.45)'
+          "
+          :color="i % 2 ? '#245c36' : '#067055'"
+        />
+      </g>
       <g class="current" stroke="#a0e5bb" fill="none" stroke-width="2" stroke-linecap="round">
         <path
           d="M186 286H235M219 291H268M261 298H347M356 286H377M162 322H247M258 317H310M329 334H387M314 349H361M183 383H270M225 404H278M312 388H485M385 424H445M240 431H293"
@@ -120,7 +151,7 @@ const lights = [
       <use :href="'#' + id + '-trunk'" transform="translate(441 219) scale(1.1 1.02)" />
       <g class="tide">
         <path
-          d="M134 306Q169 322 212 304L227 320L286 343L258 362L338 374Q422 358 513 349L539 453L125 470Z"
+          d="M-3000 338H-875Q-649 376-367 325T134 306Q169 322 212 304L227 320L286 343L258 362L338 374Q422 358 513 349Q629 338 822 369H3000V800H-3000Z"
           :fill="night ? '#0b3c4b' : '#04626b'"
         />
         <path
@@ -140,6 +171,28 @@ const lights = [
           stroke-width="2"
           fill="none"
         />
+        <path
+          d="M-3000 445H-1032Q-770 478-532 432T2 407Q158 409 284 466T687 429H3000V800H-3000Z"
+          :fill="night ? '#082e3b' : '#004956'"
+        />
+        <g
+          v-for="n in 9"
+          :key="n"
+          :transform="'translate(' + (n * 259 - 1271) + ' ' + (367 + (n % 3) * 24) + ')'"
+          fill="none"
+          stroke-linecap="round"
+        >
+          <path
+            d="M-78 53H-24M-43 65H24M55 56H83M43 71H67M13 109H63M44 116H130M105 132H165M14 16H113M66 20H92M135 9H148"
+            stroke="#65baab"
+            stroke-width="3"
+          />
+          <path
+            d="M-45 73H41M32 78H66M-72 145H48M-37 154H-6M78 91H132"
+            stroke="#e7c381"
+            stroke-width="2"
+          />
+        </g>
         <g v-for="([x, y], i) in lights" :key="x" :transform="'translate(' + x + ' ' + y + ')'">
           <path
             class="spark"
@@ -151,6 +204,44 @@ const lights = [
       </g>
     </g>
     <g
+      v-for="[x, y, s] in [
+        [-903, 325, 1.28],
+        [-64, 288, 1.17],
+        [676, 286, 1.24],
+      ]"
+      :key="x"
+      :transform="'translate(' + x + ' ' + y + ') scale(' + s + ')'"
+    >
+      <path
+        d="M-170 169L-125 155L-41 162L-5 143L73 142L125 126L157 158L-9 178Z"
+        fill="#052e33"
+        opacity=".82"
+      />
+      <use :href="'#' + id + '-trunk'" />
+      <use
+        v-for="([a, b], i) in [
+          [-122, -138],
+          [-78, -153],
+          [-32, -136],
+          [9, -151],
+          [49, -166],
+          [94, -123],
+          [142, -153],
+        ]"
+        :key="i"
+        :href="'#' + id + '-tuft'"
+        :transform="
+          'translate(' + a + ' ' + b + ') rotate(' + (i % 2 ? 30 : -32) + ') scale(1.54)'
+        "
+        :color="i % 2 ? '#064e37' : '#22724c'"
+      />
+      <path
+        d="M-201 149H-156M-192 154H-116M-121 171H-68M-93 176H-32M-43 174H12M44 148H100M113 138H163"
+        stroke="#ffc886"
+        stroke-width="2"
+      />
+    </g>
+    <g
       v-for="([x, y, angle, size], i) in canopy"
       :key="x"
       :transform="'translate(' + x + ' ' + y + ') rotate(' + angle + ') scale(' + size + ')'"
@@ -159,7 +250,6 @@ const lights = [
     </g>
   </g>
 </template>
-
 <style scoped>
 .tide {
   animation: tide 10s ease-in-out infinite;

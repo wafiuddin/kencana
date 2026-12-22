@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import OrchardGarden from '../backdrops/OrchardGarden.vue'
 
 defineOptions({ name: 'OrkidScene' })
 defineProps<{ night: boolean }>()
 const id = useId()
 const blooms = [
+  [78, 374, 0.51, 21],
+  [634, 397, 0.46, -23],
+  [722, 315, 0.32, 12],
   [392, 133, 0.73, 18],
   [430, 302, 0.99, 22],
   [236, 227, 1.13, -21],
 ]
 </script>
-
 <template>
   <g>
     <defs>
@@ -82,13 +85,39 @@ const blooms = [
         />
         <path d="M0 0Q19-29 19-51Q32-19 0 0" fill="#cd3d8b" />
         <path d="M0 2Q-13-9-11-30L2-13L18-17Z" fill="#6c984b" />
-      </g>
-    </defs>
-    <circle cx="330" cy="252" r="205" :fill="night ? '#42183a' : '#f9dff3'" />
-    <g stroke="var(--kc-gold)" fill="none">
-      <circle cx="330" cy="252" r="185" stroke-dasharray="1 6" stroke-width="2" />
-      <circle cx="330" cy="252" r="161" />
+      </g> </defs
+    ><OrchardGarden :night="night" tree="orkid" />
+    <g
+      v-for="[x, y, size] in [
+        [-919, 550, 1.4],
+        [-713, 572, 0.93],
+        [4, 542, 1.01],
+        [128, 567, 0.67],
+        [304, 556, 0.92],
+        [536, 566, 0.87],
+        [689, 537, 1.14],
+      ]"
+      :key="x"
+      :transform="'translate(' + x + ' ' + y + ') scale(' + size + ')'"
+    >
+      <use
+        v-for="(angle, i) in [-84, -51, -27, 7, 48]"
+        :key="angle"
+        :href="'#' + id + '-leaf'"
+        :transform="'rotate(' + angle + ') scale(' + (i % 2 ? 0.85 : 1) + ')'"
+        :color="i % 2 ? '#31755d' : '#144e48'"
+      />
     </g>
+    <path
+      d="M76 373Q49 396 104 498M635 394L674 417M653 465Q748 215 569 250M701 367Q751 214 790 291M30 502Q79 299-35 231"
+      stroke="#375b38"
+      fill="none"
+      stroke-width="5"
+    />
+    <use :href="'#' + id + '-bud'" transform="translate(570 250) rotate(130)" />
+    <use :href="'#' + id + '-bud'" transform="translate(623 248) rotate(-119) scale(.8)" />
+    <use :href="'#' + id + '-bud'" transform="translate(666 271) rotate(-88)" />
+    <use :href="'#' + id + '-bud'" transform="translate(5 278) rotate(-124)" />
     <g transform="translate(258 441)">
       <use :href="'#' + id + '-leaf'" color="#184a41" transform="rotate(-77) scale(.88)" />
       <use :href="'#' + id + '-leaf'" color="#347764" transform="rotate(-44) scale(1.2)" />
