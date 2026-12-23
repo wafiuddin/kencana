@@ -71,6 +71,7 @@ The package ships the editable [Rumah Seni examples](templates.md) from `templat
 npm run check
 npm run build
 npx --no-install playwright install chromium firefox webkit
+npm run test:playground
 archive=$(npm pack --ignore-scripts --silent)
 npm run test:archive -- "$archive"
 npm run test:storybook:smoke
@@ -79,7 +80,8 @@ npm run test:visual
 
 - `check` runs formatting, lint, TypeScript, unit tests, the package build and package checks. To repeat the distribution checks alone, run `npm run build:package` and then `npm run package:check`. The build checks generated tokens and writes `dist/`. The checker compares registered tags with the inventory and validates its paths, styles, stories and test references.
 - `build` produces the Nuxt server in `playground/.output/`. For a production preview, run `node playground/.output/server/index.mjs`.
-- The browser suite uses the most recent `storybook-static/` build on loopback port 4182. Rebuild it after changing stories. Install the browsers once per Playwright browser revision.
+- `test:playground` starts the production Nuxt server on loopback port 4183 under `/kencana/`. Run `npm run build` first. A static export from `nuxt generate` replaces the server output, so rebuild after generating the site.
+- `test:storybook:smoke` uses the most recent `storybook-static/` build on loopback port 4182. Rebuild it after changing stories. Install the browsers once per Playwright browser revision.
 - `test:consumer` builds HTML, React, Angular and Svelte examples in clean projects and checks them in Chromium. It also checks module formats, server imports, strict TypeScript and JSX, fonts, themes, form submission, a dialog, navigation and sorting.
 - `test:studio` builds [Ruang Cetak](https://github.com/wafiuddin/kencana/tree/main/examples/print-studio) in isolation. It exercises order entry, filtering, focus and local persistence across all three browser engines.
 - `test:templates` builds all four starter pages from the archive and verifies keyboard interaction, layout and axe results at two widths.

@@ -14,6 +14,14 @@ Kencana brings Malaysian craft to web interfaces. A team should be able to chang
 
 Check the [release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) for the features in an installed version.
 
+## After 1.0.0
+
+### Playground and Storybook accessibility
+
+The playground keeps navigation, spacing samples and color values readable with enlarged text. The Color palette and Typography shortcuts move keyboard focus to the selected section. Storybook checks every component Docs page at 320px with the example code closed and open.
+
+The [browser checks](docs/compatibility.md#playground-and-storybook) cover the standalone playground separately so changes to the shared examples also exercise direct links and browser history.
+
 ## Compatibility and design milestones
 
 | Milestone              | Implementation and verification                                                                                                                                                                                                 |

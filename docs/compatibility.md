@@ -37,6 +37,12 @@ The bundle test builds the same one-button page with `defineKencana()` and `defi
 
 The [visual regression suite](visual.md) checks Storybook separately in pinned Linux Chromium with Docker.
 
+## Playground and Storybook
+
+The Storybook smoke suite checks each story at 390px and each component Docs page at 320px before and after opening its code example. The overview checks cover keyboard navigation to Color palette and Typography, enlarged text, spacing samples and editable hex values.
+
+The standalone playground runs from a production Nuxt build at `/kencana/` on loopback. At 320px in Chromium, Firefox and WebKit, the test opens a Typography link in Purnama, tabs into the samples, increases the text size to 150% and changes scenes. Back and Forward must restore the section and selected theme. This check uses the Nuxt server. GitHub Pages serves a static export.
+
 ## Run the matrix
 
 Use Node 24 in a checkout with npm registry access or a populated cache. The fixture manifests pin direct tool versions. Their transitive dependencies resolve at installation time.
@@ -49,6 +55,8 @@ archive=$(npm pack --ignore-scripts --silent)
 npm run test:archive -- "$archive"
 npm run test:storybook:smoke
 npm run test:visual
+npm run build
+npm run test:playground
 ```
 
 Both the [compatibility workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/compatibility.yml) and the [release workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/publish.yml) run `test:archive`. It builds Storybook before the accessibility suite and stops if any step fails or changes the archive. On pull requests and pushes to `main`, the Storybook smoke and visual suites reuse that build. A version tag starts the separate release workflow.
