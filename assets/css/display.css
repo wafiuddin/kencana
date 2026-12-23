@@ -291,3 +291,10 @@
     text-decoration: underline;
   }
 }
+
+:host(kc-chip),
+:host(kc-avatar-group),
+:host(kc-circular-progress) {
+  display: inline-block;
+  vertical-align: middle;
+}

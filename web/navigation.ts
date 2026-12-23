@@ -4,13 +4,13 @@ import { KcElement, el, icon } from './base.js'
 
 abstract class Panels extends KcElement {
   static upgradeProperties = ['items', 'value']
-  private entries: readonly NavigationItem[] = []
+  #entries: readonly NavigationItem[] = []
 
   get items() {
-    return this.entries
+    return this.#entries
   }
   set items(items: readonly NavigationItem[]) {
-    this.entries = items ?? []
+    this.#entries = items ?? []
     this.refresh()
   }
   get value() {
@@ -106,17 +106,17 @@ export class KcTabs extends SinglePanel {
 
   protected render() {
     const list = el('div', 'kc-tabs__list')
-    list.setAttribute('role', 'tablist')
-    list.setAttribute('aria-label', this.attr('label'))
+    list.role = 'tablist'
+    list.ariaLabel = this.attr('label')
     const wrapper = el('div', 'kc-tabs', list)
     this.items.forEach((item, index) => {
       const { button, panel } = this.pair(item, index)
       button.className = 'kc-tabs__tab'
-      button.setAttribute('role', 'tab')
+      button.role = 'tab'
       button.onclick = () => this.choose(item.value)
       button.onkeydown = (event) => this.navigate(event, button)
       panel.className = 'kc-tabs__panel'
-      panel.setAttribute('role', 'tabpanel')
+      panel.role = 'tabpanel'
       panel.tabIndex = 0
       list.append(button)
       wrapper.append(panel)
@@ -147,7 +147,7 @@ export class KcAccordion extends Panels {
       button.className = 'kc-accordion__trigger'
       button.onclick = () => this.choose(this.value === item.value ? '' : item.value)
       panel.className = 'kc-accordion__panel'
-      panel.setAttribute('role', 'region')
+      panel.role = 'region'
       const heading = el(tag, 'kc-accordion__heading', button)
       group.append(el('div', 'kc-accordion__item', heading, panel))
     })
@@ -175,11 +175,11 @@ export class KcPagination extends KcElement {
   set pages(pages: number) {
     this.setAttribute('pages', String(pages))
   }
-  private get state() {
+  get #state() {
     return pagination(this.pages, Number(this.attr('value')))
   }
   get value() {
-    return this.state.current
+    return this.#state.current
   }
   set value(page: number) {
     this.setAttribute('value', String(page))
@@ -192,14 +192,14 @@ export class KcPagination extends KcElement {
   }
 
   protected render() {
-    const { current, total, links } = this.state
+    const { current, total, links } = this.#state
     const nav = el('nav', 'kc-pagination')
-    nav.setAttribute('aria-label', this.attr('label', 'Pagination'))
+    nav.ariaLabel = this.attr('label', 'Pagination')
     const addButton = (page: number, label: string, child: string | SVGSVGElement) => {
       const button = el('button', 'kc-pagination__button', child)
       button.type = 'button'
       button.disabled = this.disabled || page < 1 || page > total
-      button.setAttribute('aria-label', label)
+      button.ariaLabel = label
       if (page === current) button.setAttribute('aria-current', 'page')
       button.onclick = () => {
         if (page === current) return
@@ -212,7 +212,7 @@ export class KcPagination extends KcElement {
     for (const page of links) {
       if (page === null) {
         const gap = el('span', 'kc-pagination__gap', '…')
-        gap.setAttribute('aria-hidden', 'true')
+        gap.ariaHidden = 'true'
         nav.append(gap)
       } else addButton(page, 'Page ' + page, String(page))
     }
@@ -234,7 +234,7 @@ export class KcStepper extends SinglePanel {
 
   protected render() {
     const list = el('ol', 'kc-stepper__steps')
-    list.setAttribute('aria-label', this.attr('label', 'Steps'))
+    list.ariaLabel = this.attr('label', 'Steps')
     const wrapper = el('div', 'kc-stepper', list)
     this.items.forEach((item, index) => {
       const { button, panel } = this.pair(item, index)
@@ -242,9 +242,9 @@ export class KcStepper extends SinglePanel {
       button.onclick = () => this.choose(item.value)
       button.onkeydown = (event) => this.navigate(event, button)
       const number = el('span', 'kc-stepper__number', String(index + 1))
-      number.setAttribute('aria-hidden', 'true')
+      number.ariaHidden = 'true'
       button.prepend(number)
-      panel.setAttribute('role', 'region')
+      panel.role = 'region'
       list.append(el('li', '', button))
       wrapper.append(panel)
     })

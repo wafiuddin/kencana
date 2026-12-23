@@ -1,4 +1,4 @@
-import { el, glyph, icon, KcElement } from './base.js'
+import { el, glyph, svgNode, icon, KcElement } from './base.js'
 
 function glyphSize(value: string) {
   const size = Number(value)
@@ -7,9 +7,9 @@ function glyphSize(value: string) {
 
 function labelGlyph(svg: SVGSVGElement, label: string, role: string) {
   if (!label.trim()) return
-  svg.removeAttribute('aria-hidden')
-  svg.setAttribute('aria-label', label.trim())
-  svg.setAttribute('role', role)
+  svg.ariaHidden = null
+  svg.ariaLabel = label.trim()
+  svg.role = role
 }
 
 function spinner(size: number) {
@@ -18,7 +18,7 @@ function spinner(size: number) {
   svg.setAttribute('stroke', 'none')
   svg.setAttribute('fill', 'currentColor')
   for (let i = 1; i <= 8; i++) {
-    const petal = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    const petal = svgNode('path')
     petal.setAttribute('d', 'M12 0Q7 5 12 9Q17 5 12 0Z')
     petal.setAttribute('transform', `rotate(${i * 45} 12 12)`)
     svg.append(petal)
@@ -47,7 +47,7 @@ export class KcSpinner extends KcElement {
 export function iconButton(name: string, label: string, className: string) {
   const button = el('button', className, icon(name, 20))
   button.type = 'button'
-  button.setAttribute('aria-label', label)
+  button.ariaLabel = label
   button.title = label
   return button
 }
@@ -66,9 +66,9 @@ export class KcButton extends KcElement {
   ]
   static upgradeProperties = ['disabled', 'loading']
   static formAssociated = true
-  private readonly internals = this.attachInternals()
-  private readonly button = el('button')
-  private formDisabled = false
+  readonly #internals = this.attachInternals()
+  readonly #button = el('button')
+  #formDisabled = false
   protected readonly iconOnly: boolean = false
 
   get disabled() {
@@ -86,44 +86,44 @@ export class KcButton extends KcElement {
 
   constructor() {
     super()
-    this.button.type = 'button'
-    this.button.addEventListener('click', (event) => {
-      const form = this.internals.form
+    this.#button.type = 'button'
+    this.#button.addEventListener('click', (event) => {
+      const form = this.#internals.form
       const type = this.attr('type')
-      if (!form || this.button.disabled || (type !== 'submit' && type !== 'reset')) return
+      if (!form || this.#button.disabled || (type !== 'submit' && type !== 'reset')) return
       // A trusted click can run microtasks between listeners. Wait for the host
       // and framework handlers to finish bubbling so preventDefault() wins.
       setTimeout(() => {
-        if (event.defaultPrevented || !this.isConnected || this.internals.form !== form) return
+        if (event.defaultPrevented || !this.isConnected || this.#internals.form !== form) return
         // A form control's name or id (e.g. "reset") can shadow either method.
         if (type === 'submit') HTMLFormElement.prototype.requestSubmit.call(form)
         else HTMLFormElement.prototype.reset.call(form)
       }, 0)
     })
-    this.root.append(this.button)
+    this.root.append(this.#button)
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.formDisabled = disabled
+    this.#formDisabled = disabled
     this.refresh()
   }
 
   click() {
-    this.button.click()
+    this.#button.click()
   }
 
   protected render() {
-    const button = this.button
+    const button = this.#button
     const size = this.attr('size', 'md')
     const variant = this.attr('variant', this.iconOnly ? 'secondary' : 'primary')
     button.className = 'kc-button kc-button--' + variant + ' kc-button--' + size
     button.classList.toggle('kc-icon-button', this.iconOnly)
-    button.disabled = this.disabled || this.loading || this.formDisabled
+    button.disabled = this.disabled || this.loading || this.#formDisabled
     if (this.loading) button.setAttribute('aria-busy', 'true')
     else button.removeAttribute('aria-busy')
     const label = this.attr('label') || this.attr('aria-label')
-    if (label) button.setAttribute('aria-label', label)
-    else button.removeAttribute('aria-label')
+    if (label) button.ariaLabel = label
+    else button.ariaLabel = null
     if (this.iconOnly) button.title = label
     const px = this.iconOnly
       ? size === 'sm'

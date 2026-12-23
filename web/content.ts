@@ -8,7 +8,7 @@ export class KcBadge extends KcElement {
     const badge = el('span', 'kc-badge kc-tone--' + this.attr('tone', 'neutral'), el('slot'))
     if (this.hasAttribute('dot')) {
       const dot = el('span', 'kc-badge__dot')
-      dot.setAttribute('aria-hidden', 'true')
+      dot.ariaHidden = 'true'
       badge.prepend(dot)
     }
     this.root.replaceChildren(badge)
@@ -31,10 +31,10 @@ export class KcAvatar extends KcElement {
         this.attr('tone', 'brand'),
       initials.toUpperCase(),
     )
-    if (this.hasAttribute('decorative')) avatar.setAttribute('aria-hidden', 'true')
+    if (this.hasAttribute('decorative')) avatar.ariaHidden = 'true'
     else {
-      avatar.setAttribute('role', 'img')
-      avatar.setAttribute('aria-label', name)
+      avatar.role = 'img'
+      avatar.ariaLabel = name
     }
     if (this.attr('src')) {
       const img = el('img')
@@ -63,8 +63,8 @@ export class KcProgress extends KcElement {
     const bar = el('div')
     bar.style.width = this.value + '%'
     const track = el('div', 'kc-progress__track', bar)
-    track.setAttribute('role', 'progressbar')
-    track.setAttribute('aria-label', this.attr('label'))
+    track.role = 'progressbar'
+    track.ariaLabel = this.attr('label')
     track.setAttribute('aria-valuenow', String(this.value))
     this.root.replaceChildren(
       el('div', 'kc-progress kc-tone--' + this.attr('tone', 'brand'), label, track),
@@ -74,23 +74,18 @@ export class KcProgress extends KcElement {
 
 export class KcAlert extends KcElement {
   static observedAttributes = ['tone', 'title', 'dismissible', 'urgent', 'dismiss-label']
-  private readonly heading = el('strong')
-  private readonly closeButton = iconButton(
+  readonly #heading = el('strong')
+  readonly #closeButton = iconButton(
     'close',
     'Dismiss',
     'kc-alert__close kc-button kc-icon-button kc-button--ghost kc-button--sm',
   )
-  private readonly alert = el(
-    'div',
-    '',
-    el('div', '', this.heading, el('slot')),
-    this.closeButton,
-  )
+  readonly #alert = el('div', '', el('div', '', this.#heading, el('slot')), this.#closeButton)
 
   constructor() {
     super()
-    this.closeButton.onclick = () => this.emit('kc-dismiss')
-    this.root.append(this.alert)
+    this.#closeButton.onclick = () => this.emit('kc-dismiss')
+    this.root.append(this.#alert)
   }
 
   protected render() {
@@ -102,16 +97,16 @@ export class KcAlert extends KcElement {
       caution: 'alert',
       danger: 'alert',
     }[tone]
-    this.alert.className = 'kc-alert kc-tone--' + tone
-    this.alert.setAttribute('role', this.hasAttribute('urgent') ? 'alert' : 'status')
-    this.alert.querySelector(':scope > svg')?.remove()
-    this.alert.prepend(icon(symbol, 20))
-    this.heading.hidden = !this.title
-    this.heading.textContent = this.title
+    this.#alert.className = 'kc-alert kc-tone--' + tone
+    this.#alert.role = this.hasAttribute('urgent') ? 'alert' : 'status'
+    this.#alert.querySelector(':scope > svg')?.remove()
+    this.#alert.prepend(icon(symbol, 20))
+    this.#heading.hidden = !this.title
+    this.#heading.textContent = this.title
     const label = this.attr('dismiss-label').trim() || 'Dismiss'
-    this.closeButton.hidden = !this.hasAttribute('dismissible')
-    this.closeButton.title = label
-    this.closeButton.setAttribute('aria-label', label)
+    this.#closeButton.hidden = !this.hasAttribute('dismissible')
+    this.#closeButton.title = label
+    this.#closeButton.ariaLabel = label
   }
 }
 
@@ -146,35 +141,35 @@ export class KcCard extends KcElement {
 export class KcDialog extends KcElement {
   static observedAttributes = ['open', 'title']
   static upgradeProperties = ['open']
-  private readonly dialog = el('dialog', 'kc-dialog')
-  private readonly heading = el('h2', 'kc-dialog__title')
+  readonly #dialog = el('dialog', 'kc-dialog')
+  readonly #heading = el('h2', 'kc-dialog__title')
 
   constructor() {
     super()
     const close = iconButton('close', 'Close dialog', 'kc-dialog__close')
     close.onclick = () => this.close()
-    this.heading.id = 'heading'
-    this.dialog.setAttribute('aria-labelledby', 'heading')
-    this.dialog.append(
-      el('div', 'kc-dialog__header', this.heading, close),
+    this.#heading.id = 'heading'
+    this.#dialog.setAttribute('aria-labelledby', 'heading')
+    this.#dialog.append(
+      el('div', 'kc-dialog__header', this.#heading, close),
       el('div', 'kc-dialog__body', el('slot')),
       optionalSlot('footer', 'kc-dialog__footer'),
     )
     // The native close event can arrive after the next keyboard activation.
     // Sync controlled hosts as soon as the native dialog loses its open attribute.
     new MutationObserver(() => {
-      if (this.dialog.open) return
+      if (this.#dialog.open) return
       this.open = false
       this.emit('kc-close')
-    }).observe(this.dialog, { attributes: true, attributeFilter: ['open'] })
-    this.root.append(this.dialog)
+    }).observe(this.#dialog, { attributes: true, attributeFilter: ['open'] })
+    this.root.append(this.#dialog)
   }
   get open() {
     return this.hasAttribute('open')
   }
   set open(value: boolean) {
     // Also handle a synchronous reopen before the observer runs.
-    if (value && this.open && !this.dialog.open) this.refresh()
+    if (value && this.open && !this.#dialog.open) this.refresh()
     this.toggleAttribute('open', value)
   }
   showModal() {
@@ -184,12 +179,12 @@ export class KcDialog extends KcElement {
     this.open = false
   }
   disconnectedCallback() {
-    if (this.dialog.open) this.dialog.close()
+    if (this.#dialog.open) this.#dialog.close()
   }
   protected render() {
-    this.heading.textContent = this.title
-    if (this.dialog.open === this.open) return
-    if (this.open) this.dialog.showModal()
-    else this.dialog.close()
+    this.#heading.textContent = this.title
+    if (this.#dialog.open === this.open) return
+    if (this.open) this.#dialog.showModal()
+    else this.#dialog.close()
   }
 }

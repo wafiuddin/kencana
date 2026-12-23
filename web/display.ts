@@ -1,3 +1,4 @@
+import titleStyles from '../assets/css/title.css?inline'
 import styles from '../assets/css/display.css?inline'
 import type { BarChartItem, ListItem, TimelineItem, TreeItem } from '../types/display.js'
 import { el, glyph, icon, KcElement } from './base.js'
@@ -44,7 +45,9 @@ export class KcChip extends KcElement {
 }
 
 export class KcTypography extends KcElement {
-  static styles = styles
+  static get styles() {
+    return titleStyles + styles
+  }
   static observedAttributes = ['variant', 'heading-level']
 
   protected render() {

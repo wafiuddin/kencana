@@ -34,19 +34,21 @@ type Panel = (
 
 /** Keep typing and dialog selections on the same native validation and form path. */
 export class Picker {
-  private readonly trigger: HTMLButtonElement
-  private readonly dialog = el('dialog', 'kc-dialog kc-calendar')
+  readonly #trigger: HTMLButtonElement
+  readonly #dialog = el('dialog', 'kc-dialog kc-calendar')
   readonly box: HTMLElement
 
-  constructor(
-    private readonly input: HTMLInputElement,
-    type: 'date' | 'time',
-    panel: Panel,
-  ) {
+  readonly #input: HTMLInputElement
+  constructor(input: HTMLInputElement, type: 'date' | 'time', panel: Panel) {
+    this.#input = input
     input.type = type
     input.className = 'kc-control kc-control--date'
-    const dialog = this.dialog
-    const trigger = (this.trigger = iconButton(type === 'date' ? 'calendar' : 'clock', '', arrow))
+    const dialog = this.#dialog
+    const trigger = (this.#trigger = iconButton(
+      type === 'date' ? 'calendar' : 'clock',
+      '',
+      arrow,
+    ))
     this.box = el('div', 'kc-field__box', input, trigger, dialog)
     trigger.setAttribute('aria-haspopup', 'dialog')
 
@@ -67,7 +69,7 @@ export class Picker {
       clear.disabled = !input.value && !input.validity.badInput
       const content = panel(input, choose, clear, action('Cancel', dismiss))
       if (!content.length) return
-      dialog.setAttribute('aria-label', trigger.title)
+      dialog.ariaLabel = trigger.title
       dialog.replaceChildren(...content)
       dialog.onkeydown = (event) => {
         if (event.key === 'Escape') {
@@ -102,14 +104,14 @@ export class Picker {
   }
 
   update(label: string) {
-    this.trigger.title = 'Choose ' + this.input.type + (label ? ' for ' + label : '')
-    this.trigger.setAttribute('aria-label', this.trigger.title)
-    this.trigger.disabled = this.input.disabled || this.input.readOnly
+    this.#trigger.title = 'Choose ' + this.#input.type + (label ? ' for ' + label : '')
+    this.#trigger.ariaLabel = this.#trigger.title
+    this.#trigger.disabled = this.#input.disabled || this.#input.readOnly
     this.close()
   }
 
   close() {
-    if (this.dialog.open) this.dialog.close()
-    this.trigger.setAttribute('aria-expanded', 'false')
+    if (this.#dialog.open) this.#dialog.close()
+    this.#trigger.setAttribute('aria-expanded', 'false')
   }
 }

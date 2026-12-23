@@ -5,7 +5,7 @@ import { themeNames, type Mode, type ThemeName } from '../composables/generated/
 export class KcTheme extends KcElement {
   static observedAttributes = ['theme', 'mode']
   static upgradeProperties = ['theme', 'mode']
-  private readonly observer = new MutationObserver(() => this.refresh())
+  readonly #observer = new MutationObserver(() => this.refresh())
 
   get theme(): ThemeName {
     return (this.dataset.kcTheme || 'zamrud') as ThemeName
@@ -21,18 +21,18 @@ export class KcTheme extends KcElement {
   }
 
   disconnectedCallback() {
-    this.observer.disconnect()
+    this.#observer.disconnect()
   }
 
   protected render() {
     if (!this.root.querySelector('slot')) this.root.append(el('slot'))
-    this.observer.disconnect()
+    this.#observer.disconnect()
     let theme = this.attr('theme')
     let mode = this.getAttribute('mode')
     // An intermediate app wrapper can gain or lose its theme after mount.
     let parent = this.parentElement
     while (parent && (!theme || mode === null)) {
-      this.observer.observe(parent, {
+      this.#observer.observe(parent, {
         attributes: true,
         attributeFilter: ['data-kc-theme', 'data-kc-mode'],
       })

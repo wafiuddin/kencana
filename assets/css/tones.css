@@ -1,0 +1,20 @@
+.kc-tone--brand {
+  --kc-tone: var(--kc-brand);
+  --kc-tone-soft: var(--kc-tint);
+}
+.kc-tone--neutral {
+  --kc-tone: var(--kc-muted);
+  --kc-tone-soft: var(--kc-soft);
+}
+.kc-tone--good {
+  --kc-tone: var(--kc-good);
+  --kc-tone-soft: var(--kc-good-soft);
+}
+.kc-tone--caution {
+  --kc-tone: var(--kc-caution);
+  --kc-tone-soft: var(--kc-caution-soft);
+}
+.kc-tone--danger {
+  --kc-tone: var(--kc-danger);
+  --kc-tone-soft: var(--kc-danger-soft);
+}

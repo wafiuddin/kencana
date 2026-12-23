@@ -22,18 +22,14 @@ export abstract class KcElement extends Host {
 
   // During upgrade the browser can deliver attribute callbacks while the host
   // still has unvalidated own properties. Render once the setters have run.
-  private ready = false
-  private readonly extra = (this.constructor as typeof KcElement).styles
-  private readonly adopted =
-    typeof CSSStyleSheet !== 'undefined' &&
-    typeof CSSStyleSheet.prototype.replaceSync === 'function'
+  #ready = false
+  readonly #extra = (this.constructor as typeof KcElement).styles
+  readonly #adopted = !!globalThis.CSSStyleSheet?.prototype.replaceSync
 
   constructor() {
     super()
-    if (this.adopted)
-      this.root.adoptedStyleSheets = this.extra
-        ? [sheet(styles), sheet(this.extra)]
-        : [sheet(styles)]
+    if (this.#adopted)
+      this.root.adoptedStyleSheets = [styles, this.#extra].filter(Boolean).map(sheet)
   }
 
   connectedCallback() {
@@ -44,7 +40,7 @@ export abstract class KcElement extends Host {
       Reflect.deleteProperty(this, key)
       Reflect.set(this, key, value)
     }
-    this.ready = true
+    this.#ready = true
     this.refresh()
   }
 
@@ -61,10 +57,10 @@ export abstract class KcElement extends Host {
   }
 
   protected refresh() {
-    if (!this.ready || !this.isConnected) return
+    if (!this.#ready || !this.isConnected) return
     this.render()
-    if (!this.adopted && !this.root.querySelector('style'))
-      this.root.prepend(el('style', '', styles + this.extra))
+    if (!this.#adopted && !this.root.querySelector('style'))
+      this.root.prepend(el('style', '', styles + this.#extra))
   }
 
   protected abstract render(): void
@@ -81,12 +77,16 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node
 }
 
+export function svgNode<K extends 'svg' | 'path'>(tag: K) {
+  return document.createElementNS('http://www.w3.org/2000/svg', tag)
+}
+
 export function glyph(size: number) {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  const svg = svgNode('svg')
   svg.setAttribute('viewBox', '0 0 24 24')
   svg.setAttribute('width', String(size))
   svg.setAttribute('height', String(size))
-  svg.setAttribute('aria-hidden', 'true')
+  svg.ariaHidden = 'true'
   svg.setAttribute('focusable', 'false')
   svg.setAttribute('fill', 'none')
   svg.setAttribute('stroke', 'currentColor')
@@ -102,7 +102,7 @@ export function icon(name: string, size = 18) {
   svg.setAttribute('stroke-width', '1.8')
   svg.setAttribute('stroke-linecap', 'round')
   svg.setAttribute('stroke-linejoin', 'round')
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+  const path = svgNode('path')
   if (Object.hasOwn(iconPaths, name)) path.setAttribute('d', iconPaths[name])
   svg.append(path)
   return svg

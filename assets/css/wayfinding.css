@@ -175,3 +175,11 @@
     text-decoration: underline;
   }
 }
+
+:host(kc-link),
+:host(kc-fab),
+:host(kc-speed-dial),
+:host(kc-popover) {
+  display: inline-block;
+  vertical-align: middle;
+}

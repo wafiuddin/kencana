@@ -6,19 +6,19 @@ import type { BreadcrumbItem, NavigationItem } from '../types/navigation.js'
 export class KcBreadcrumb extends KcElement {
   static observedAttributes = ['label']
   static upgradeProperties = ['items']
-  private entries: readonly BreadcrumbItem[] = []
+  #entries: readonly BreadcrumbItem[] = []
   get items() {
-    return this.entries
+    return this.#entries
   }
   set items(items: readonly BreadcrumbItem[]) {
-    this.entries = items ?? []
+    this.#entries = items ?? []
     this.refresh()
   }
   protected render() {
     const focused = this.root.activeElement
     const list = el('ol', 'kc-trail')
     const nav = el('nav', '', list)
-    nav.setAttribute('aria-label', this.attr('label') || 'Breadcrumb')
+    nav.ariaLabel = this.attr('label') || 'Breadcrumb'
     this.items.forEach(({ label, href }, i) => {
       const item = el('li')
       if (i) item.append(icon('chevron-right', 16))
@@ -103,8 +103,8 @@ abstract class Popup extends KcElement {
 
 export class KcTooltip extends Popup {
   static observedAttributes = ['label']
-  private pending?: number
-  private readonly escape = (event: KeyboardEvent) => {
+  #pending?: number
+  readonly #escape = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
       event.preventDefault()
       this.dismiss()
@@ -114,27 +114,27 @@ export class KcTooltip extends Popup {
     super()
     this.trigger.append(el('slot'))
     this.trigger.setAttribute('aria-describedby', this.panel.id)
-    this.panel.setAttribute('role', 'tooltip')
+    this.panel.role = 'tooltip'
     this.panel.classList.add('kc-tip')
     const reveal = () => {
-      window.clearTimeout(this.pending)
+      window.clearTimeout(this.#pending)
       this.show()
-      document.addEventListener('keydown', this.escape)
+      document.addEventListener('keydown', this.#escape)
     }
     this.trigger.onfocus = this.trigger.onclick = reveal
     this.trigger.addEventListener('pointerenter', reveal)
     this.trigger.onblur = () => this.dismiss()
-    this.panel.addEventListener('pointerenter', () => window.clearTimeout(this.pending))
+    this.panel.addEventListener('pointerenter', () => window.clearTimeout(this.#pending))
     const leave = () => {
       if (this.root.activeElement !== this.trigger)
-        this.pending = window.setTimeout(() => this.dismiss(), 180)
+        this.#pending = window.setTimeout(() => this.dismiss(), 180)
     }
     this.trigger.addEventListener('pointerleave', leave)
     this.panel.addEventListener('pointerleave', leave)
   }
   protected dismiss() {
-    window.clearTimeout(this.pending)
-    document.removeEventListener('keydown', this.escape)
+    window.clearTimeout(this.#pending)
+    document.removeEventListener('keydown', this.#escape)
     super.dismiss()
   }
   protected render() {
@@ -147,7 +147,7 @@ export class KcTooltip extends Popup {
 export abstract class Disclosure extends Popup {
   static observedAttributes = ['label', 'disabled']
   static upgradeProperties = ['disabled']
-  private readonly outside = (event: Event) => {
+  readonly #outside = (event: Event) => {
     if (!event.composedPath().includes(this)) this.dismiss()
   }
   get disabled() {
@@ -164,40 +164,40 @@ export abstract class Disclosure extends Popup {
   protected show() {
     super.show()
     this.trigger.setAttribute('aria-expanded', 'true')
-    document.addEventListener('pointerdown', this.outside, true)
-    document.addEventListener('focusin', this.outside, true)
+    document.addEventListener('pointerdown', this.#outside, true)
+    document.addEventListener('focusin', this.#outside, true)
   }
   protected dismiss() {
     super.dismiss()
     this.trigger.setAttribute('aria-expanded', 'false')
-    document.removeEventListener('pointerdown', this.outside, true)
-    document.removeEventListener('focusin', this.outside, true)
+    document.removeEventListener('pointerdown', this.#outside, true)
+    document.removeEventListener('focusin', this.#outside, true)
   }
 }
 
 export class KcDropdown extends Disclosure {
   static upgradeProperties = ['items', 'disabled']
-  private entries: readonly NavigationItem[] = []
+  #entries: readonly NavigationItem[] = []
   get items() {
-    return this.entries
+    return this.#entries
   }
   set items(items: readonly NavigationItem[]) {
-    this.entries = items ?? []
+    this.#entries = items ?? []
     this.refresh()
   }
   constructor() {
     super()
-    this.panel.setAttribute('role', 'menu')
+    this.panel.role = 'menu'
     this.trigger.setAttribute('aria-haspopup', 'menu')
-    this.trigger.onclick = () => (this.panel.hidden ? this.openMenu() : this.dismiss())
+    this.trigger.onclick = () => (this.panel.hidden ? this.#openMenu() : this.dismiss())
     this.trigger.onkeydown = (event) => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault()
-        this.openMenu(event.key === 'ArrowUp')
+        this.#openMenu(event.key === 'ArrowUp')
       }
     }
     this.panel.onkeydown = (event) => {
-      const items = this.enabled()
+      const items = this.#enabled()
       const index = items.indexOf(this.root.activeElement as HTMLButtonElement)
       let target
       switch (event.key) {
@@ -224,13 +224,13 @@ export class KcDropdown extends Disclosure {
       items[target]?.focus()
     }
   }
-  private enabled() {
+  #enabled() {
     return Array.from(this.panel.querySelectorAll<HTMLButtonElement>('button:enabled'))
   }
-  private openMenu(last = false) {
+  #openMenu(last = false) {
     if (this.trigger.disabled) return
     this.show()
-    this.enabled()
+    this.#enabled()
       .at(last ? -1 : 0)
       ?.focus()
   }
@@ -246,12 +246,12 @@ export class KcDropdown extends Disclosure {
     const label = this.attr('label') || 'Actions'
     this.renderTrigger(label)
     this.trigger.disabled = this.disabled || !this.items.some((item) => !item.disabled)
-    this.panel.setAttribute('aria-label', label)
+    this.panel.ariaLabel = label
     this.panel.replaceChildren(
       ...this.items.map((item) => {
         const action = this.itemButton(item)
         action.type = 'button'
-        action.setAttribute('role', 'menuitem')
+        action.role = 'menuitem'
         action.tabIndex = -1
         action.disabled = !!item.disabled
         action.onclick = () => {
@@ -279,14 +279,14 @@ export class KcDrawer extends KcDialog {
 export class KcToast extends KcElement {
   static observedAttributes = ['open', 'dismiss-label']
   static upgradeProperties = ['open']
-  private readonly message = el('div', '', el('slot'))
-  private readonly closeButton = iconButton('close', 'Dismiss', 'kc-dialog__close')
-  private readonly notice = el(
+  readonly #message = el('div', '', el('slot'))
+  readonly #closeButton = iconButton('close', 'Dismiss', 'kc-dialog__close')
+  readonly #notice = el(
     'div',
     'kc-toast',
     icon('check-circle', 22),
-    this.message,
-    this.closeButton,
+    this.#message,
+    this.#closeButton,
   )
   get open() {
     return this.hasAttribute('open')
@@ -296,18 +296,18 @@ export class KcToast extends KcElement {
   }
   constructor() {
     super()
-    this.message.setAttribute('role', 'status')
-    this.closeButton.onclick = () => {
+    this.#message.role = 'status'
+    this.#closeButton.onclick = () => {
       this.open = false
       this.emit('kc-dismiss')
     }
-    this.root.append(this.notice)
+    this.root.append(this.#notice)
   }
   protected render() {
-    this.notice.hidden = !this.open
+    this.#notice.hidden = !this.open
     const label = this.attr('dismiss-label') || 'Dismiss'
-    this.closeButton.setAttribute('aria-label', label)
-    this.closeButton.title = label
+    this.#closeButton.ariaLabel = label
+    this.#closeButton.title = label
   }
 }
 
@@ -317,9 +317,9 @@ export class KcSkeleton extends KcElement {
     const box = el('div', 'kc-skeleton')
     const label = this.attr('label').trim()
     if (label) {
-      box.setAttribute('role', 'status')
-      box.setAttribute('aria-label', label)
-    } else box.setAttribute('aria-hidden', 'true')
+      box.role = 'status'
+      box.ariaLabel = label
+    } else box.ariaHidden = 'true'
     const lines = Math.min(12, Math.max(1, Math.trunc(Number(this.attr('lines', '3'))) || 1))
     for (let i = 0; i < lines; i++) box.append(el('span'))
     this.root.replaceChildren(box)

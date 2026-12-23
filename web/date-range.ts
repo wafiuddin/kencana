@@ -22,67 +22,67 @@ export class KcDateRange extends KcElement {
     ]
   }
 
-  private readonly internals = this.attachInternals()
-  private readonly caption = el('span')
-  private readonly mark = el('span', 'kc-field__required', ' *')
-  private readonly hintBox = el('div', 'kc-field__hint')
-  private readonly errorBox = el('div', 'kc-field__error')
-  private readonly inputs = { start: el('input'), end: el('input') }
-  private readonly calendars = {
-    start: new Picker(this.inputs.start, 'date', calendar),
-    end: new Picker(this.inputs.end, 'date', calendar),
+  readonly #internals = this.attachInternals()
+  readonly #caption = el('span')
+  readonly #mark = el('span', 'kc-field__required', ' *')
+  readonly #hintBox = el('div', 'kc-field__hint')
+  readonly #errorBox = el('div', 'kc-field__error')
+  readonly #inputs = { start: el('input'), end: el('input') }
+  readonly #calendars = {
+    start: new Picker(this.#inputs.start, 'date', calendar),
+    end: new Picker(this.#inputs.end, 'date', calendar),
   }
-  private readonly edited = new Set<DateKey>()
-  private disabledByForm = false
-  private state = ''
+  readonly #edited = new Set<DateKey>()
+  #disabledByForm = false
+  #state = ''
 
   constructor() {
     super()
     const row = el('div', 'kc-date-range__dates')
     for (const key of dates) {
-      const input = this.inputs[key]
+      const input = this.#inputs[key]
       const label = el('label', 'kc-field__hint')
       label.htmlFor = input.id = key
-      row.append(el('div', 'kc-field', label, this.calendars[key].box))
+      row.append(el('div', 'kc-field', label, this.#calendars[key].box))
       const change = () => {
-        const previous = this.state
-        this.edited.add(key)
+        const previous = this.#state
+        this.#edited.add(key)
         this.refresh()
-        if (this.state !== previous) this.emit('kc-change', { start: this.start, end: this.end })
+        if (this.#state !== previous) this.emit('kc-change', { start: this.start, end: this.end })
       }
       input.addEventListener('input', change)
       input.addEventListener('change', change)
     }
-    this.mark.setAttribute('aria-hidden', 'true')
-    this.hintBox.id = 'hint'
-    this.errorBox.id = 'error'
-    this.errorBox.setAttribute('role', 'alert')
+    this.#mark.ariaHidden = 'true'
+    this.#hintBox.id = 'hint'
+    this.#errorBox.id = 'error'
+    this.#errorBox.role = 'alert'
     this.root.append(
       el(
         'fieldset',
         'kc-field kc-date-range',
-        el('legend', 'kc-field__label', this.caption, this.mark),
+        el('legend', 'kc-field__label', this.#caption, this.#mark),
         row,
-        this.hintBox,
-        this.errorBox,
+        this.#hintBox,
+        this.#errorBox,
       ),
     )
   }
 
   get form() {
-    return this.internals.form
+    return this.#internals.form
   }
   get validity() {
-    return this.internals.validity
+    return this.#internals.validity
   }
   get validationMessage() {
-    return this.internals.validationMessage
+    return this.#internals.validationMessage
   }
   checkValidity() {
-    return this.internals.checkValidity()
+    return this.#internals.checkValidity()
   }
   reportValidity() {
-    return this.internals.reportValidity()
+    return this.#internals.reportValidity()
   }
   get disabled() {
     return this.hasAttribute('disabled')
@@ -109,35 +109,37 @@ export class KcDateRange extends KcElement {
     this.setAttribute('max', value)
   }
   get start() {
-    return this.inputs.start.value
+    return this.#inputs.start.value
   }
   set start(value: string) {
-    this.edited.add('start')
-    this.inputs.start.value = value ?? ''
+    this.#edited.add('start')
+    this.#inputs.start.value = value ?? ''
     this.refresh()
   }
   get end() {
-    return this.inputs.end.value
+    return this.#inputs.end.value
   }
   set end(value: string) {
-    this.edited.add('end')
-    this.inputs.end.value = value ?? ''
+    this.#edited.add('end')
+    this.#inputs.end.value = value ?? ''
     this.refresh()
   }
 
-  private get invalid() {
-    return Object.values(this.inputs).find((input) => input.willValidate && !input.validity.valid)
+  get #invalid() {
+    return Object.values(this.#inputs).find(
+      (input) => input.willValidate && !input.validity.valid,
+    )
   }
   focus(options?: FocusOptions) {
-    const target = this.invalid ?? this.inputs.start
+    const target = this.#invalid ?? this.#inputs.start
     target.focus(options)
   }
   formDisabledCallback(disabled: boolean) {
-    this.disabledByForm = disabled
+    this.#disabledByForm = disabled
     this.refresh()
   }
   formResetCallback() {
-    this.edited.clear()
+    this.#edited.clear()
     this.refresh()
   }
   formStateRestoreCallback(state: string) {
@@ -146,53 +148,52 @@ export class KcDateRange extends KcElement {
     this.end = end
   }
   disconnectedCallback() {
-    for (const key of dates) this.calendars[key].close()
+    for (const key of dates) this.#calendars[key].close()
   }
 
   protected render() {
-    const disabled = this.disabled || this.disabledByForm
+    const disabled = this.disabled || this.#disabledByForm
     const data = new FormData()
-    this.caption.textContent = this.attr('label')
-    this.mark.hidden = !this.required
-    this.hintBox.textContent = this.attr('hint')
-    this.hintBox.hidden = !this.hintBox.textContent
+    this.#caption.textContent = this.attr('label')
+    this.#mark.hidden = !this.required
+    this.#hintBox.textContent = this.attr('hint')
+    this.#hintBox.hidden = !this.#hintBox.textContent
     for (const key of dates) {
-      const input = this.inputs[key]
+      const input = this.#inputs[key]
       const label = this.attr(key + '-label', key === 'start' ? 'Start date' : 'End date')
       input.labels![0].textContent = label
       input.disabled = disabled
       input.required = this.required
       input.name = this.attr(key + '-name')
-      if (!this.edited.has(key)) input.value = this.attr(key)
+      if (!this.#edited.has(key)) input.value = this.attr(key)
       input.max = this.max
       // Moving the start forward must not silently discard an existing end date.
       input.min =
-        key === 'end' && this.start && this.inputs.start.validity.valid ? this.start : this.min
-      this.calendars[key].update(label)
+        key === 'end' && this.start && this.#inputs.start.validity.valid ? this.start : this.min
+      this.#calendars[key].update(label)
       if (input.name) data.append(input.name, input.value)
     }
-    this.state = this.start + '/' + this.end
-    this.internals.setFormValue?.(disabled ? null : data, this.state)
-    const invalid = this.invalid
+    this.#state = this.start + '/' + this.end
+    this.#internals.setFormValue?.(disabled ? null : data, this.#state)
+    const invalid = this.#invalid
     const message = disabled ? '' : this.attr('error')
     if (message)
-      this.internals.setValidity?.({ customError: true }, message, invalid ?? this.inputs.start)
+      this.#internals.setValidity?.({ customError: true }, message, invalid ?? this.#inputs.start)
     else if (invalid)
-      this.internals.setValidity?.(invalid.validity, invalid.validationMessage, invalid)
-    else this.internals.setValidity?.({})
+      this.#internals.setValidity?.(invalid.validity, invalid.validationMessage, invalid)
+    else this.#internals.setValidity?.({})
 
     // Leave required fields quiet until validation. Explain impossible ranges immediately.
-    const outOfRange = Object.values(this.inputs).find(
+    const outOfRange = Object.values(this.#inputs).find(
       (input) => input.willValidate && input.value && !input.validity.valid,
     )
     const error = message || outOfRange?.validationMessage || ''
-    this.errorBox.hidden = !error
-    if (this.errorBox.textContent !== error) this.errorBox.textContent = error
-    for (const input of Object.values(this.inputs)) {
+    this.#errorBox.hidden = !error
+    if (this.#errorBox.textContent !== error) this.#errorBox.textContent = error
+    for (const input of Object.values(this.#inputs)) {
       const failed = !!message || input === outOfRange
-      if (failed) input.setAttribute('aria-invalid', 'true')
-      else input.removeAttribute('aria-invalid')
-      const ids = [this.hintBox.hidden ? '' : 'hint', failed ? 'error' : ''].join(' ').trim()
+      input.ariaInvalid = failed ? 'true' : null
+      const ids = [this.#hintBox.hidden ? '' : 'hint', failed ? 'error' : ''].join(' ').trim()
       if (ids) input.setAttribute('aria-describedby', ids)
       else input.removeAttribute('aria-describedby')
     }

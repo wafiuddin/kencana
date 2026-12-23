@@ -38,7 +38,7 @@ export function calendar(
   const previous = iconButton('chevron-left', 'Previous month', arrow)
   const next = iconButton('chevron-right', 'Next month', arrow)
   const grid = el('table')
-  grid.setAttribute('role', 'grid')
+  grid.role = 'grid'
   const head = grid.createTHead()
   const header = head.insertRow()
   for (let i = 0; i < 7; i++) {
@@ -78,14 +78,14 @@ export function calendar(
       [next, 'Next'],
     ] as const) {
       button.title = direction + (years ? ' years' : ' month')
-      button.setAttribute('aria-label', button.title)
+      button.ariaLabel = button.title
     }
     previous.disabled = first <= low
     next.disabled = last >= high
     title.replaceChildren(caption, icon(years ? 'chevron-up' : 'chevron-down', 16))
-    title.setAttribute('aria-label', (years ? 'Back to days, ' : 'Choose year, ') + caption)
+    title.ariaLabel = (years ? 'Back to days, ' : 'Choose year, ') + caption
     title.disabled = year(min) === year(max)
-    grid.setAttribute('aria-label', caption)
+    grid.ariaLabel = caption
     head.hidden = years
     body.replaceChildren()
     let row = body.insertRow()
@@ -101,7 +101,7 @@ export function calendar(
         display(shiftMonth(active, 12 * (time - year(active))))
       })
       button.disabled = time < low || time > high
-      if (!years) button.setAttribute('aria-label', full.format(time))
+      if (!years) button.ariaLabel = full.format(time)
       cell.setAttribute('aria-selected', String(time === (years ? year(selected) : selected)))
       if (time === (years ? year(today) : today)) button.setAttribute('aria-current', 'date')
       button.tabIndex = -1

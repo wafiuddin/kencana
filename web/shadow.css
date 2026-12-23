@@ -1,5 +1,5 @@
 /* The document stylesheet supplies the font faces and the inherited design tokens. */
-@import '../assets/css/shared.css';
+@import '../assets/css/tones.css';
 @import '../assets/css/icon.css';
 @import '../assets/css/actions.css';
 @import '../assets/css/content.css';
@@ -13,14 +13,6 @@
   display: block;
   min-width: 0;
 }
-:host(kc-toggle-button),
-:host(kc-link),
-:host(kc-fab),
-:host(kc-speed-dial),
-:host(kc-popover),
-:host(kc-chip),
-:host(kc-avatar-group),
-:host(kc-circular-progress),
 :host(kc-button),
 :host(kc-icon-button),
 :host(kc-badge),
