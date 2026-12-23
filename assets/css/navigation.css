@@ -25,7 +25,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--kc-radius-sm);
+  border-radius: var(--kc-radius-lg) var(--kc-radius-sm);
   background: transparent;
   color: var(--kc-ink);
   cursor: pointer;
@@ -55,13 +55,13 @@
   display: flex;
   gap: var(--kc-space-1);
   padding: var(--kc-space-1);
-  border-radius: var(--kc-radius);
+  border-block-end: 1px solid var(--kc-line);
   overflow-x: auto;
   scrollbar-width: thin;
-  background: var(--kc-soft);
 }
 
 .kc-tabs__tab {
+  position: relative;
   flex: 1 0 auto;
   padding: var(--kc-space-2) var(--kc-space-4);
   min-height: 2.375rem;
@@ -70,8 +70,17 @@
 
 .kc-tabs__tab[aria-selected='true'] {
   color: var(--kc-brand);
-  background: var(--kc-paper);
-  box-shadow: 0 1px 4px rgb(10 20 45 / 12%);
+  background: var(--kc-tint);
+}
+
+.kc-tabs__tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset-block-end: -0.1875rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  transform: rotate(45deg);
+  background: currentColor;
 }
 
 .kc-tabs__tab:enabled:hover {
@@ -86,7 +95,7 @@
 .kc-accordion {
   background: var(--kc-paper);
   border: 1px solid var(--kc-line);
-  border-radius: var(--kc-radius);
+  border-radius: var(--kc-space-5) var(--kc-radius);
 }
 
 .kc-accordion__item + .kc-accordion__item {
@@ -109,6 +118,16 @@
 
 .kc-accordion__trigger svg {
   flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0.25rem;
+  background: var(--kc-soft);
+  border-radius: 50% 22%;
+}
+
+.kc-accordion__trigger[aria-expanded='true'] svg {
+  background: var(--kc-brand);
+  color: var(--kc-on-brand);
 }
 
 .kc-accordion__trigger[aria-expanded='true'],
@@ -127,7 +146,7 @@
   margin: auto;
   padding: 0;
   border: 1px solid var(--kc-line);
-  border-radius: var(--kc-radius-lg);
+  border-radius: var(--kc-space-6) var(--kc-radius);
   box-shadow: var(--kc-shadow);
   background: var(--kc-paper);
   overflow-wrap: anywhere;
@@ -166,7 +185,7 @@
 }
 
 .kc-dialog__body {
-  padding: var(--kc-space-3) var(--kc-space-6) var(--kc-space-6);
+  padding: var(--kc-space-5) var(--kc-space-6) var(--kc-space-6);
 }
 
 .kc-dialog__footer {
@@ -185,6 +204,7 @@
 }
 
 .kc-pagination__button {
+  border-radius: 50% 22%;
   min-width: 2.25rem;
   min-height: 2.5rem;
   padding: var(--kc-space-1);
@@ -242,10 +262,10 @@
   min-height: 2.75rem;
   padding: var(--kc-space-2);
   font: 600 1rem/1.45 var(--kc-font);
-  background: var(--kc-paper);
+  background: transparent;
   color: var(--kc-ink);
   border: 0;
-  border-radius: var(--kc-radius-sm);
+  border-radius: 1.5rem var(--kc-radius-sm);
   cursor: pointer;
 }
 .kc-stepper__button[aria-current] {
@@ -267,9 +287,13 @@
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 50% 22%;
   width: 1.625rem;
   height: 1.625rem;
   font-size: 0.875rem;
   border: 1px solid;
+}
+.kc-stepper__button[aria-current] .kc-stepper__number {
+  color: var(--kc-brand);
+  background: var(--kc-on-brand);
 }

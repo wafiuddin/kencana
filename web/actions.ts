@@ -15,16 +15,14 @@ function labelGlyph(svg: SVGSVGElement, label: string, role: string) {
 function spinner(size: number) {
   const svg = glyph(size)
   svg.setAttribute('class', 'kc-spinner')
-  svg.setAttribute('stroke-width', '2.6')
-  const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
-  ring.setAttribute('cx', '12')
-  ring.setAttribute('cy', '12')
-  ring.setAttribute('r', '9')
-  ring.setAttribute('opacity', '.22')
-  const arc = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-  arc.setAttribute('d', 'M12 3a9 9 0 0 1 9 9')
-  arc.setAttribute('stroke-linecap', 'round')
-  svg.append(ring, arc)
+  svg.setAttribute('stroke', 'none')
+  svg.setAttribute('fill', 'currentColor')
+  for (let i = 1; i <= 8; i++) {
+    const petal = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    petal.setAttribute('d', 'M12 0Q7 5 12 9Q17 5 12 0Z')
+    petal.setAttribute('transform', `rotate(${i * 45} 12 12)`)
+    svg.append(petal)
+  }
   return svg
 }
 

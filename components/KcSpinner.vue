@@ -10,11 +10,13 @@ withDefaults(defineProps<{ size?: number; label?: string }>(), { size: 24 })
     :aria-label="label"
     :width="size"
     :height="size"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2.6"
+    fill="currentColor"
   >
-    <circle cx="12" cy="12" r="9" opacity=".22" />
-    <path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round" />
+    <path
+      v-for="i in 8"
+      :key="i"
+      :transform="`rotate(${i * 45} 12 12)`"
+      d="M12 0Q7 5 12 9Q17 5 12 0Z"
+    />
   </svg>
 </template>

@@ -4,6 +4,12 @@ A **theme** sets the colors. A **mode** sets the balance between light and dark.
 
 Start with **Zamrud** in **Suria** (light), the original Kencana look. Switch to **Purnama** (dark) and the emerald brightens against a deep green canvas. Switch to **Samudera** and the same controls take on the blues of the coast.
 
+## Shape and pattern
+
+The curves of the petals on Kencana’s wau appear on opposite corners of buttons, avatars and selection controls. A small diamond marks the active tab. The spinner uses eight petals, and fine crossing threads show how much of a progress bar is filled.
+
+Keep the surrounding layout simple. A short gold detail already sits beneath card, dialog and table headings. Save a larger motif for a break between sections. In Storybook, open **Components → Guides → Workshop → Weaving Kit** and try packing the supplies in both modes. The basket divider separates the summary from the checklist, and the labels stay readable when the pattern disappears in forced colors.
+
 ## Browse the collections
 
 Each collection groups palettes by what inspired their colors. In the [playground gallery](https://wafiuddin.github.io/kencana/#themes), choose a **Collection**, then a **Theme**. Switching collections keeps your current mode. If the current theme belongs to another collection, the first card in the new collection becomes the preview. Choose **All** to see every theme without changing your selection.

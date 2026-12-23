@@ -7,6 +7,15 @@ const message =
 
 const cases: { story: string; args?: string; prepare: (page: Page) => Promise<void> }[] = [
   {
+    story: 'components-guides-workshop--weaving-kit',
+    async prepare(page) {
+      const item = page.getByRole('checkbox', { name: 'Bamboo ruler' })
+      await item.press('Space')
+      await expect(item).toBeChecked()
+      await expect(page.getByRole('progressbar', { name: '2 of 3 packed' })).toBeVisible()
+    },
+  },
+  {
     story: 'components-actions-button--variant-matrix',
     async prepare(page) {
       await expect(page.getByRole('button')).toHaveCount(20)

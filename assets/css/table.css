@@ -4,7 +4,7 @@
   max-width: 100%;
   overflow-x: auto;
   border: 1px solid var(--kc-line);
-  border-radius: var(--kc-radius);
+  border-radius: var(--kc-space-5) var(--kc-radius);
   background: var(--kc-paper);
   color: var(--kc-ink);
   font: 400 0.9375rem/1.5 var(--kc-font);
@@ -20,10 +20,16 @@
 
 .kc-table__caption {
   padding: var(--kc-space-4);
+  padding-block-end: var(--kc-space-6);
   text-align: start;
   font: 700 var(--kc-text-lg) / 1.25 var(--kc-display);
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
+}
+
+.kc-table__caption::after {
+  inset-inline-start: var(--kc-space-4);
+  inset-block-end: var(--kc-space-2);
 }
 
 .kc-table__heading,
@@ -79,6 +85,12 @@
 .kc-table__heading[aria-sort],
 .kc-table__order:hover {
   color: var(--kc-brand);
+}
+.kc-table__heading[aria-sort] {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: bottom;
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
 }
 
 .kc-table:focus-visible,
@@ -138,4 +150,14 @@
 
 .kc-table__row:has(.kc-table__checkbox:checked) {
   background: var(--kc-tint);
+}
+.kc-table__select:has(.kc-table__checkbox:checked) {
+  position: relative;
+}
+.kc-table__select:has(.kc-table__checkbox:checked)::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: 4px double var(--kc-brand);
 }

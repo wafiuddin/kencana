@@ -12,16 +12,17 @@ The first run may download the Playwright image. Chromium runs in a Linux x64 co
 
 ## Coverage
 
-The suite compares 24 full-page screenshots. Each story runs in Zamrud with both Suria and Purnama at 390 and 1280 CSS pixels wide. The viewport height is 600 CSS pixels. It uses a scale factor of one, reduced motion, hidden carets and the fonts bundled by Storybook.
+The suite compares 28 full-page screenshots. Each story runs in Zamrud with both Suria and Purnama at 390 and 1280 CSS pixels wide. The viewport height is 600 CSS pixels. It uses a scale factor of one, reduced motion, hidden carets and the fonts bundled by Storybook.
 
-| Story      | State captured                                                                                                                               |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Button     | The variant matrix with three sizes, loading and disabled examples                                                                           |
-| Text field | An invalid email with a long message at 150% text size                                                                                       |
-| Dialog     | A modal opened with Enter, with focus on the close button                                                                                    |
-| Data table | Launch sites sorted by wind speed. At narrow width the test checks that the sorted cell scrolls into view, then returns to the first column. |
-| Icons      | A search for the wau motif, with its HTML markup visible                                                                                     |
-| Dropdown   | A menu opened with ArrowUp, with the last item focused                                                                                       |
+| Story       | State captured                                                                                                                               |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Weaving kit | The second item checked with Space, a woven progress bar, an avatar, a motif divider, a badge and an action                                  |
+| Button      | The variant matrix with three sizes, loading and disabled examples                                                                           |
+| Text field  | An invalid email with a long message at 150% text size                                                                                       |
+| Dialog      | A modal opened with Enter, with focus on the close button                                                                                    |
+| Data table  | Launch sites sorted by wind speed. At narrow width the test checks that the sorted cell scrolls into view, then returns to the first column. |
+| Icons       | A search for the wau motif, with its HTML markup visible                                                                                     |
+| Dropdown    | A menu opened with ArrowUp, with the last item focused                                                                                       |
 
 Each case checks the intended state, waits for fonts and images, runs axe on the preview, and checks for page errors and horizontal overflow. The comparison permits up to 20 differing pixels with a per-pixel threshold of 0.1. The [accessibility checks](accessibility.md) separately exercise installed Web Components in three browser engines.
 

@@ -69,9 +69,9 @@ export const VariantMatrix: Story = {
       <div style="max-width: 64rem; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem">
         <KcCard v-for="action in actions" :key="action.variant">
           <template #header>
-            <span style="margin: auto; text-transform: capitalize">{{ action.variant }}</span>
+            <span style="text-transform: capitalize">{{ action.variant }}</span>
           </template>
-          <div class="kc-story-stack" style="justify-items: center">
+          <div class="kc-story-stack" style="justify-items: start">
             <KcButton v-for="size in ['sm', 'md', 'lg']" :key="size"
               :size="size" :variant="action.variant" :icon="action.icon">
               {{ action.label }}

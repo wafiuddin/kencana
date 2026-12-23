@@ -128,6 +128,27 @@ for (const mode of ['suria', 'purnama']) {
     ).toEqual([])
   })
 }
+test('the weaving kit works without background patterns in forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.setViewportSize({ width: 320, height: 844 })
+  await visit(page, 'components-guides-workshop--weaving-kit')
+  const progress = page.getByRole('progressbar')
+  await expect(progress).toHaveAccessibleName('1 of 3 packed')
+  const divider = page.locator('kc-divider .kc-divider')
+  for (const side of ['::before', '::after']) {
+    expect(
+      await divider.evaluate((el, pseudo) => getComputedStyle(el, pseudo).borderTopWidth, side),
+    ).toBe('1px')
+  }
+  await page.getByRole('button', { name: 'Pack all' }).press('Enter')
+  await expect(progress).toHaveAttribute('aria-valuenow', '100')
+  await expect(page.getByText('Ready to weave')).toBeVisible()
+  await page.getByRole('button', { name: 'Start over' }).press('Space')
+  await expect(progress).toHaveAttribute('aria-valuenow', '0')
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0)
+  await checkPageWidth(page)
+})
+
 test('the wau follows the motion preference and can be paused and played', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await visit(page, 'overview-welcome--explore')
