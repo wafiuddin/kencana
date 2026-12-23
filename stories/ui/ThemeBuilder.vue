@@ -204,9 +204,7 @@ const saved = ref(false)
       </p>
       <p v-if="invalidModes.length">
         Correct the hex colors in
-        {{
-          invalidModes.map((name) => (name === 'suria' ? 'Suria' : 'Purnama')).join(' and ')
-        }}
+        {{ invalidModes.map((name) => (name === 'suria' ? 'Suria' : 'Purnama')).join(' and ') }}
         to download both modes.
       </p>
       <div v-else class="actions">

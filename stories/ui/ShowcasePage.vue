@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   computed,
+  defineAsyncComponent,
   ref,
   watch,
   onMounted,
@@ -32,6 +33,15 @@ import ThemeGallery from './ThemeGallery.vue'
 import { collectionGuide, themeGuide } from './themeGuide'
 import { resolveCollection, themeInCollection, type CollectionFilter } from './collection'
 import { resolveMode } from '../../composables/mode'
+import { exampleFromHash, type Example } from './examples'
+
+const ExampleGallery = defineAsyncComponent(() => import('./ExampleGallery.vue'))
+const example = ref<Example>('booking')
+function openExample(key: Example) {
+  example.value = key
+  const hash = '#examples/' + key
+  if (props.standalone && window.location.hash !== hash) window.history.pushState(null, '', hash)
+}
 
 const props = defineProps<{
   standalone?: boolean
@@ -49,6 +59,7 @@ const items = {
   themes: 'Themes',
   foundations: 'Foundations',
   components: 'Components',
+  examples: 'Examples',
   icons: 'Icons',
   start: 'Get started',
 }
@@ -155,6 +166,12 @@ function fromLocation() {
     page.value = 'components'
     return
   }
+  const demo = exampleFromHash(hash)
+  if (demo || hash === '#examples') {
+    example.value = demo ?? 'booking'
+    page.value = 'examples'
+    return
+  }
   const slug = hash.slice(1)
   if (slug === 'typography' || slug === 'colors') {
     page.value = 'foundations'
@@ -181,6 +198,7 @@ onUnmounted(() => {
 async function go(dest: Page, section?: 'colors' | 'typography') {
   menuOpen.value = false
   selected.value = undefined
+  if (dest === 'examples') example.value = 'booking'
   page.value = dest
   const hash = '#' + (section ?? dest)
   if (props.standalone && window.location.hash !== hash) window.history.pushState(null, '', hash)
@@ -354,6 +372,12 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
         </button>
       </ThemeGallery>
       <FoundationsPanel v-else-if="page === 'foundations'" :theme="theme" :mode="mode" />
+      <ExampleGallery
+        v-else-if="page === 'examples'"
+        :example="example"
+        :mode="mode"
+        @select="openExample"
+      />
       <IconGallery v-else-if="page === 'icons'" />
       <StartGuide v-else-if="page === 'start'" :theme="theme" :mode="mode" />
       <ComponentLab v-else :selected="selected" @open="openGuide" />
@@ -427,7 +451,7 @@ button:not(.kc-button):focus-visible {
   display: none;
 }
 nav {
-  gap: clamp(1.125rem, 1.9vw, 2rem);
+  gap: clamp(1rem, 1.35vw, 1.35rem);
 }
 nav button:not(.kc-button) {
   position: relative;
@@ -739,7 +763,7 @@ footer code {
     gap: 1.1rem;
   }
 }
-@container showcase (max-width: 72rem) {
+@container showcase (max-width: 76rem) {
   .top {
     width: 89%;
     flex-wrap: wrap;
@@ -749,7 +773,7 @@ footer code {
   nav {
     order: 3;
     width: 100%;
-    gap: 4vw;
+    gap: 2.5vw;
     margin-top: 0.35rem;
   }
   .mode span {
