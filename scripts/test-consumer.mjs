@@ -139,6 +139,7 @@ async function checkFonts(page, embedded) {
     ['#letters', /^Noto Naskh Arabic/i, '500'],
     ['#specimen-heading', /^Cormorant Garamond/i, '700'],
     ['#body-copy', /^DM Sans/i, '400'],
+    ...(embedded ? [['#signature', /^Dancing Script/i, '600']] : []),
   ]) {
     await expect(page.locator(selector)).toHaveCSS('font-weight', weight)
     const { nodeId } = await client.send('DOM.querySelector', { nodeId: root.nodeId, selector })
@@ -180,6 +181,7 @@ function buildApp() {
     <script type="module" src="/main.js"></script>
     <main><kc-theme theme="selat">
       ${specimen}
+      <p id="signature" class="kc-cursive">Terima kasih</p>
       <kc-card><strong slot="header">Workshop</strong>
         <kc-icon name="wau" label="Wau"></kc-icon><kc-avatar name="Aina Ali"></kc-avatar>
         <kc-badge dot>Open</kc-badge><kc-spinner label="Loading"></kc-spinner>
@@ -251,6 +253,7 @@ function buildApp() {
     'main.js',
     `
     import '@kaikid/kencana/css'
+    import '@kaikid/kencana/css/cursive.css'
     import {defineKencana, icons, tagNames, palettes, themeNames} from '@kaikid/kencana'
     const get = name => document.querySelector('kc-' + name)
     const options = [{value:'wau',label:'Kite'},{value:'boat',label:'Boat'}]

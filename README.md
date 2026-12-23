@@ -72,7 +72,7 @@ Open **Get started** for installation instructions. The theme gallery and icon b
 
 ## Typography
 
-Try your own Rumi and Jawi titles in the [interactive type samples](https://wafiuddin.github.io/kencana/#typography). Cormorant Garamond sets section headings, while DM Sans keeps labels, controls and paragraphs easy to read. The full stylesheet includes all four typefaces. See [titles in Rumi and Jawi](docs/themes.md#titles-in-rumi-and-jawi) for the CSS tokens and markup.
+Try your own Rumi and Jawi titles in the [interactive type samples](https://wafiuddin.github.io/kencana/#typography). Cormorant Garamond sets section headings, while DM Sans keeps labels, controls and paragraphs easy to read. The full stylesheet includes these four typefaces. For a handwritten signature, import `@kaikid/kencana/css/cursive.css` separately and use `<span class="kc-cursive">Terima kasih</span>`. The optional `--kc-cursive` family uses Dancing Script. See [titles in Rumi and Jawi](docs/themes.md#titles-in-rumi-and-jawi) for the CSS tokens and markup.
 
 ## Six collections, 40 themes, two modes
 

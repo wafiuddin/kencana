@@ -54,6 +54,7 @@
       "require": "./dist/icons.cjs"
     },
     "./css": "./dist/kencana.css",
+    "./css/cursive.css": "./dist/cursive.css",
     "./css/body.css": "./dist/body.css",
     "./css/*.css": "./assets/css/*.css",
     "./tokens/*.json": "./design-tokens/*.json",
@@ -103,6 +104,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
+    "@fontsource-variable/dancing-script": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.2.0",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/cormorant-upright": "^5.3.1",

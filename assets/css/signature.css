@@ -1,0 +1,9 @@
+:root {
+  --kc-cursive: 'Dancing Script Variable', cursive;
+}
+.kc-cursive {
+  font-family: var(--kc-cursive);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: normal;
+}

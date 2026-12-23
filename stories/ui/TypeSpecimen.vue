@@ -2,10 +2,15 @@
 import { ref } from 'vue'
 import { KcButton, KcIcon } from '../../components'
 
+import '@fontsource-variable/dancing-script/wght.css'
+import '../../assets/css/signature.css'
+
+const signature = ref('Terima kasih')
 const rumi = ref('Kencana')
 const jawi = ref('کنچان')
 
 function reset() {
+  signature.value = 'Terima kasih'
   rumi.value = 'Kencana'
   jawi.value = 'کنچان'
 }
@@ -18,7 +23,7 @@ function reset() {
   </p>
   <div class="specimen">
     <div class="head">
-      <span>Type in either script to try a title.</span>
+      <span>Try a title or a signature.</span>
       <KcButton size="sm" variant="ghost" @click="reset">Reset samples</KcButton>
     </div>
     <div class="titles">
@@ -34,8 +39,24 @@ function reset() {
         <strong>Noto Naskh Arabic</strong>
         <code>--kc-jawi</code>
       </label>
+      <label>
+        <span>Signature <KcIcon name="edit" :size="15" /></span>
+        <input
+          v-model="signature"
+          class="kc-cursive"
+          lang="ms-Latn"
+          dir="ltr"
+          spellcheck="false"
+        />
+        <strong>Dancing Script</strong>
+        <code>--kc-cursive</code>
+      </label>
     </div>
   </div>
+  <p>
+    For short dedications, import <code>@kaikid/kencana/css/cursive.css</code> and apply
+    <code>class="kc-cursive"</code>.
+  </p>
   <div class="roles">
     <div>
       <span>Heading · Cormorant Garamond</span>
@@ -112,7 +133,8 @@ label span {
   font-weight: 600;
   color: var(--kc-muted);
 }
-input.kc-title {
+input.kc-title,
+input.kc-cursive {
   width: 100%;
   box-sizing: border-box;
   min-width: 0;
@@ -126,6 +148,9 @@ input.kc-title {
   color: var(--kc-brand);
   font-size: clamp(2.75rem, 19cqi, 5.25rem);
   text-align: center;
+}
+input.kc-cursive {
+  font-size: clamp(1.75rem, 15cqi, 4rem);
 }
 input:lang(ms-Arab) {
   color: var(--kc-gold-ink);

@@ -356,6 +356,9 @@ test('Rumi and Jawi type samples can be tried and reset independently of the act
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await visit(page, 'design-system-foundations--tokens', 'purnama')
+  const signature = page.getByRole('textbox', { name: /Signature/ })
+  await expect(signature).toHaveCSS('font-family', /Dancing Script/)
+  await signature.fill('Salam')
   const rumi = page.getByRole('textbox', { name: /Rumi/ })
   const jawi = page.getByRole('textbox', { name: /Jawi/ })
   await expect(rumi).toHaveCSS('font-family', /Cormorant Upright/)
@@ -366,6 +369,7 @@ test('Rumi and Jawi type samples can be tried and reset independently of the act
   await jawi.fill('چ ڠ ڤ ڽ ݢ ۏ')
   await expect(rumi).toHaveValue('Bunga Kenanga')
   await page.getByRole('button', { name: 'Reset samples' }).click()
+  await expect(signature).toHaveValue('Terima kasih')
   await expect(rumi).toHaveValue('Kencana')
   await expect(jawi).toHaveValue('کنچان')
   await expect(page.locator('.kc-story').first()).toHaveAttribute('data-kc-mode', 'purnama')

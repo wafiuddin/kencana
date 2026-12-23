@@ -103,6 +103,7 @@
     "./css": "asset",
     "./css/*.css": "asset",
     "./css/body.css": "asset",
+    "./css/cursive.css": "asset",
     "./icons": { "values": { "icons": "map" }, "types": ["IconName"] },
     "./package.json": "asset",
     "./react": "same exports as .",
