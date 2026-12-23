@@ -148,6 +148,31 @@ const cases: { story: string; args?: string; prepare: (page: Page) => Promise<vo
     },
   },
   {
+    story: 'components-charts-line-chart--kc-line-chart',
+    async prepare(page) {
+      const chart = page.locator('kc-line-chart')
+      await chart.locator('summary').press('Enter')
+      await expect(chart.locator('details')).toContainText('24 visitors')
+    },
+  },
+  {
+    story: 'components-charts-graph--kc-graph',
+    async prepare(page) {
+      const market = page.getByRole('button', { name: 'Market' })
+      await market.press('Space')
+      await expect(market).toHaveAttribute('aria-pressed', 'true')
+    },
+  },
+  {
+    story: 'components-chat-chat--kc-chat',
+    async prepare(page) {
+      const reply = page.getByRole('textbox', { name: 'Reply to Ayu' })
+      await reply.fill('I’ll bring two metres of cotton.')
+      await reply.press('Enter')
+      await expect(page.getByRole('log')).toContainText('two metres of cotton')
+    },
+  },
+  {
     story: 'design-system-icons--gallery',
     async prepare(page) {
       await page.getByRole('searchbox', { name: 'Find an icon' }).fill('wau')

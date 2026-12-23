@@ -12,7 +12,7 @@ The first run may download the Playwright image. Chromium runs in a Linux x64 co
 
 ## Coverage
 
-The suite compares 64 full-page screenshots. Each story runs in Zamrud with both Suria and Purnama at 390 and 1280 CSS pixels wide. The viewport height is 600 CSS pixels. It uses a scale factor of one, reduced motion, hidden carets and the fonts bundled by Storybook.
+The suite compares 76 full-page screenshots. Each story runs in Zamrud with both Suria and Purnama at 390 and 1280 CSS pixels wide. The viewport height is 600 CSS pixels. It uses a scale factor of one, reduced motion, hidden carets and the fonts bundled by Storybook.
 
 | Story         | State captured                                                                                                                               |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -20,6 +20,9 @@ The suite compares 64 full-page screenshots. Each story runs in Zamrud with both
 | Transfer list | A brush checked for transfer with a second tool already selected                                                                             |
 | Speed dial    | The last command focused after opening with ArrowUp                                                                                          |
 | Bar chart     | Positive and negative seat changes on one scale                                                                                              |
+| Line chart    | Workshop attendance with all seven readings revealed                                                                                         |
+| Graph         | The Market node selected using Space with its connections highlighted                                                                        |
+| Chat          | A reply sent with Enter while the typing indicator is visible                                                                                |
 | Image list    | Three illustrated textile motifs in a responsive grid                                                                                        |
 | Date picker   | June 2027 with the clock fixed on the 8th, the 17th selected and the 18th focused                                                            |
 | Year grid     | The end calendar with 2027 selected, 2028 focused and 2029 marked as the current year                                                        |
