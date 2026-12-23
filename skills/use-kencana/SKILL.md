@@ -6,9 +6,9 @@ license: MIT
 
 # Use Kencana
 
-Work in the consuming app. Follow its existing framework, package manager, styling and state conventions. Check its installed version before choosing APIs. If Kencana is missing and the task needs it, install `@kaikid/kencana` as an application dependency.
+Work in the consuming app. Follow its existing framework, package manager, styling and state conventions. Before choosing APIs, check the installed version with `npm ls @kaikid/kencana` or the package manager’s equivalent. If Kencana is missing and the task needs it, install `@kaikid/kencana` as an application dependency.
 
-For upgrades, check the target package’s `docs/releases/vX.Y.Z.md` files when available. Apply migration steps for the versions crossed. If the project copied this skill, compare it with the target package’s `skills/use-kencana/SKILL.md` and preserve local customizations.
+For upgrades, check the target package’s `docs/releases/vX.Y.Z.md` files when available. Apply migration steps for the versions crossed. For 1.1.0, read `docs/releases/v1.1.0.md`. If the project copied this skill, compare it with the target package’s `skills/use-kencana/SKILL.md` and preserve local customizations.
 
 For a move to 1.x, read the installed `docs/migration.md` first. Keep existing imports and user data intact. Check exhaustive theme, icon and tag mappings for additions. Load one package version per document and test a full page reload after upgrading. Use the documented slots, properties, events and tokens. Shadow markup and demo components are internal.
 
@@ -20,7 +20,13 @@ The installed package includes `docs/usage.md` (examples, events and slots), `do
 node --input-type=module -e "import { tagNames, themeNames, icons } from '@kaikid/kencana'; console.log(tagNames, themeNames, Object.keys(icons))"
 ```
 
-For a build that exports `./plus`, also inspect `docs/plus.md`, `dist/web/plus.d.ts` and the additional inventory. Check `package.json` first. Version 1.0.0 predates this entry.
+Version 1.0.0 includes 32 elements and 27 themes. Version 1.1.0 provides 64 core elements, 18 optional elements and 51 themes. Check the installed package’s exports before using `./plus` or `./css/cursive.css`. Both were introduced in 1.1.0. Use the installed version’s API when a newer feature is unavailable.
+
+```sh
+node -p "Object.keys(require('@kaikid/kencana/package.json').exports)"
+```
+
+If the package exports `./plus`, also inspect `docs/plus.md`, `dist/web/plus.d.ts` and the additional inventory.
 
 ```sh
 node --input-type=module -e "import { plusTagNames, extraIcons, extraMotifs } from '@kaikid/kencana/plus'; console.log(plusTagNames, Object.keys(extraIcons), extraMotifs)"
@@ -45,12 +51,12 @@ defineKencana()
 </kc-theme>
 ```
 
-- **Optional elements** — when available, import individual functions such as `defineGraph`, `defineLineChart` and `defineChat` from `@kaikid/kencana/plus`. Call each before mounting. For everything, call `defineKencanaPlus()` before `defineKencana()`. Keep the React JSX opt-in even when using the optional elements.
-- **Charts and graphs** — assign `.items` with labelled numeric values in display order. Scatter points also need `x`. Use unique string values for graph nodes and reference those values in `links`. Handle the selected ID from `kc-change`. Provide a meaningful label and keep the data disclosure usable.
+- **Optional elements** — from 1.1.0, import individual functions such as `defineGraph`, `defineLineChart` and `defineChat` from `@kaikid/kencana/plus`. Call each before mounting. For all 82 elements, call `defineKencanaPlus()` before `defineKencana()`. The core function registers only the core tags.
+- **Charts and graphs** — assign `.items` with labelled numeric values in display order. Scatter points also need `x`. Pie and donut charts take nonnegative values. A gauge takes numeric `value`, `min` and `max`. Use unique string values for graph nodes and reference those values in `links`. Handle the selected ID or empty string from `kc-change`. Provide a meaningful label and keep the data disclosure usable.
 - **Chat** — bind `.messages` to a history of objects with `author`, `text`, optional `time` and `own`. The application owns delivery and persistence. Handle the trimmed text in `kc-send` and update the history. Call `preventDefault()` synchronously to preserve the draft when needed. Test Enter, Shift+Enter, focus and scrolling.
-- **Extra icons and type** — call `defineExtraIcons()` from the optional entry before registering icon-bearing controls when only the additional paths are needed. `defineKencanaPlus()` includes these paths. If the installed build exports `./css/cursive.css`, import `@kaikid/kencana/css/cursive.css` for a short Latin-script signature with `class="kc-cursive"`. Keep body and Jawi typography unchanged.
+- **Extra icons and type** — 1.1.0 adds 119 optional paths to the 61 core icons. Call `defineExtraIcons()` from the optional entry before registering controls that use these paths. `defineKencanaPlus()` includes this step. Import the type `KencanaIconName` from `@kaikid/kencana/plus` for all 180 names. For a short Latin-script signature, import `@kaikid/kencana/css/cursive.css` separately and apply `class="kc-cursive"`. Keep body and Jawi typography unchanged.
 - **Individual elements** — if the installed version provides named registrations and the app only needs a few tags, import and call functions such as `defineTheme()` and `defineButton()` instead of `defineKencana()`. Include any custom elements in slots.
-- **React 19 with TypeScript** — import `defineKencana` from `@kaikid/kencana/react` to enable JSX types. Use `onkc-change={(event) => setChoice(event.detail)}` and pass arrays as props.
+- **React 19 with TypeScript** — import `defineKencana` or an individual core registration from `@kaikid/kencana/react` to enable JSX types. In 1.1.0 the declarations cover both sets of elements. Import optional registrations from `@kaikid/kencana/plus`. Use `onkc-change={(event) => setChoice(event.detail)}` and pass arrays as props.
 - **Vue** — configure the template compiler to recognize `kc-` tags as custom elements. Bind arrays with `:options.prop="choices"` and handle `@kc-change="choice = $event.detail"`.
 - **Angular** — add `CUSTOM_ELEMENTS_SCHEMA` to the relevant component or module. Use `[options]="choices"` and `(kc-change)="choose($event)"`. Import the CSS in the global styles file. Native forms work directly. For Angular forms, check the installed `docs/angular.md` for the optional standalone value accessor.
 - **Svelte 5** — register before mount and use `onkc-change` with a typed `CustomEvent`. For other renderers, set properties on element refs and clean up listeners on unmount.
@@ -78,7 +84,7 @@ From 0.4, the installed `templates/` directory supplies dashboard, sign-in, sett
 - Give fields visible labels and submitted controls a `name`. Use a native form with `<kc-button type="submit">`. Read `FormData` on submit. The `value` and `checked` attributes are reset defaults. Their properties are live state.
 - Supply `.options` on `kc-select` and `kc-radio-group` as objects with a unique string `value` and a `label`. Read `kc-change` from the host via `event.detail`. File upload sends an array of files, text and choice fields send strings, switches and checkboxes send booleans, pagination sends a one-based page number.
 - From 0.3, use ISO calendar dates for `kc-date-picker`, and read `.files` or call `.clear()` on `kc-file-upload`. Never set a nonempty file value. Autocomplete accepts free text and submits a chosen option’s value. For `kc-stepper`, pair items with named slots and disable steps until prerequisites are met.
-- Check the installed `tagNames` for booking fields added after 1.0.0. For `kc-multi-select`, supply `.options`, set `.value` and `.defaultValue` to arrays of IDs, and read the selected IDs from `kc-change` or `FormData.getAll(name)`. Keep `kc-number-field` values as strings until you distinguish `''` from `'0'`. Bind `.start` and `.end` on `kc-date-range`, provide distinct `start-name` and `end-name` attributes and handle `{ start, end }` together.
+- The booking fields below are core components from 1.1.0. For `kc-multi-select`, supply `.options`, set `.value` and `.defaultValue` to arrays of IDs, and read the selected IDs from `kc-change` or `FormData.getAll(name)`. Keep `kc-number-field` values as strings until you distinguish `''` from `'0'`. Bind `.start` and `.end` on `kc-date-range`, provide distinct `start-name` and `end-name` attributes and handle `{ start, end }` together.
 - Pair `kc-time-picker` with a date field when needed. Use local `HH:mm` strings for `value`, `min` and `max`. Set `minute-step` in minutes. Preserve midnight as `00:00` and an empty field as an empty string.
 - Give `kc-data-table` a caption, `.columns` and `.rows` with stable IDs. Use `row-key` for an alternate ID. Sort events carry `{ key, direction }` or `null`. When paginating, sort the entire dataset before slicing. From 0.3, `selectable` enables multi-selection. Track string IDs via `.selected` and `kc-selection`, including off-page IDs. Use `.filter` for local substring search and `sticky` for fixed headers.
 - From 0.2, use breadcrumb links for location, a dropdown for actions, and a titled drawer for a modal side panel. Keep tooltip text supplementary. Replace skeletons with loaded content. Set `.open` on a toast and synchronize on `kc-dismiss`.
@@ -86,7 +92,7 @@ From 0.4, the installed `templates/` directory supplies dashboard, sign-in, sett
 
 ## Compose larger views
 
-Check `tagNames` before using later additions. Open the corresponding guide under Components in the playground, or read `docs/usage.md` from the installed package. Use the installed types for version-specific attributes, properties and events.
+The following controls joined the core in 1.1.0. Check `tagNames` before using them. Open the corresponding guide under [Components](https://wafiuddin.github.io/kencana/#components), or read `docs/usage.md` from the installed package. Use the installed types for version-specific attributes, properties and events.
 
 - Compose a page with `kc-app-bar`, `kc-container`, `kc-paper`, `kc-stack` and `kc-grid`. Grid `columns` caps the count and `min-width` is a number of pixels. Use `kc-masonry` for top-to-bottom column order, `kc-image-list` for image crops and `kc-box` for a simple inset. Keep heading levels meaningful in `kc-typography`.
 - Group actions in `kc-button-group`. Give `kc-fab` an accessible label. Bind `kc-toggle-button` to a boolean via `.checked`. For `kc-slider` and `kc-rating` use string values. For `kc-transfer-list`, set `.options` and `.defaultValue`, then read committed IDs from `kc-change` or `FormData.getAll(name)`.
@@ -95,6 +101,6 @@ Check `tagNames` before using later additions. Open the corresponding guide unde
 
 ## Check the result
 
-For builds with the Kencana calendar, verify both typed dates and calendar selection. Use Alt+Down to open, the heading to browse years, arrows to move, Enter to select and Escape to cancel. Check that Escape leaves a surrounding drawer open. Keep skeletons static when testing reduced motion.
+From 1.1.0, verify both typed dates and calendar selection. Use Alt+Down to open, the heading to browse years, arrows to move, Enter to select and Escape to cancel. Check that Escape leaves a surrounding drawer open. Keep skeletons static when testing reduced motion.
 
 Run the app’s relevant build or type checks. Exercise the actual interaction in a browser, including keyboard use, the requested palette and narrow screens. For forms verify validation, submitted values and reset. Wait for the resulting state after submit or reset. Test Enter inside a text field separately from activating the submit button. If tags render as plain text or inert hosts, check the client registration, stylesheet import and `customElements.get('kc-button')` first. Report what you could verify.

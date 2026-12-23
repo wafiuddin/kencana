@@ -1,10 +1,10 @@
 # Using Kencana
 
-This build of `@kaikid/kencana` provides 82 custom elements, [51 Malaysian-inspired themes](themes.md), Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+Kencana 1.1.0 provides 64 core custom elements and [18 optional elements](plus.md), for a total of 82. The package also includes [51 Malaysian-inspired themes](themes.md), Rumi and Jawi typefaces, 180 icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
-Upgrading an existing application? See the [1.0 migration guide](migration.md) for compatibility, public entry points and checks to run against your app.
+Upgrading an existing application? Read the [1.1.0 release notes](releases/v1.1.0.md) for the additions and upgrade steps. If you are moving from 0.x, start with the [1.0 migration guide](migration.md) for compatibility, public entry points and checks to run against your app.
 
 ## Explore the playground
 
@@ -12,20 +12,20 @@ Open [Components](https://wafiuddin.github.io/kencana/#components) and search by
 
 There are 46 guides with two live examples each. Compare the expanded and collapsed tree, or switch the [bar chart](https://wafiuddin.github.io/kencana/#components/kc-bar-chart) from total bookings to gains and losses. Change the theme and switch between Suria and Purnama to check the result.
 
-The playground and npm package can update separately. Check `tagNames` and `themeNames` in your installed version before adopting a new element or palette. To try this checkout, run `npm run dev` from the repository and visit [local Components](http://localhost:3000/#components).
+The playground and npm package can update separately. Run `npm ls @kaikid/kencana` in the app to check the installed version. Read `tagNames` and `themeNames` from `@kaikid/kencana` for the core tags and palettes. Version 1.0.0 includes 32 elements and 27 themes.
 
-### Optional elements in this checkout
+### Optional elements in 1.1.0
 
-The core entry registers 64 elements. The [optional component guide](plus.md) covers 18 more. Try the [chart data](http://localhost:3000/#components/kc-line-chart), [relationship graph](http://localhost:3000/#components/kc-graph) and [chat composer](http://localhost:3000/#components/kc-chat) locally. Each guide includes a registration you can copy. Chat replies stay on the page until reset. Connect `kc-send` to your app for delivery.
+Try the [line chart](https://wafiuddin.github.io/kencana/?theme=kopi&mode=purnama#components/kc-line-chart), [relationship graph](https://wafiuddin.github.io/kencana/#components/kc-graph) and [chat](https://wafiuddin.github.io/kencana/?theme=pelita#components/kc-chat). Each guide includes a registration you can copy. Chat replies stay on the page until reset. Connect `kc-send` to your app for delivery.
 
-For the whole catalogue, import `defineKencanaPlus` from `@kaikid/kencana/plus` and call it before `defineKencana()`. Read the additional tags from `plusTagNames`. The published 1.0.0 package predates this entry.
+Version 1.1.0 introduces `@kaikid/kencana/plus`. Read its `plusTagNames` for the optional tags. To use the whole catalogue, call `defineKencanaPlus()` before `defineKencana()`. The [optional component guide](plus.md) shows how to register individual additions and install extra icons.
 
 ## Start with HTML
 
-Install Kencana in your application.
+Install the version used in this guide.
 
 ```sh
-npm install @kaikid/kencana
+npm install @kaikid/kencana@1.1.0
 ```
 
 In a browser entry file processed by a bundler such as Vite, load the CSS once and register the elements before mounting your application.
@@ -88,7 +88,7 @@ workshop.addEventListener('kc-change', (event) => {
 
 ## Plan a visit
 
-The following example uses four additions since 1.0.0. In a build that includes them, call `defineKencana()` or register `defineMultiSelect()`, `defineNumberField()`, `defineDateRange()` and `defineTimePicker()` alongside `defineButton()`.
+The following example uses four core controls introduced in 1.1.0. Call `defineKencana()` or register `defineMultiSelect()`, `defineNumberField()`, `defineDateRange()` and `defineTimePicker()` alongside `defineButton()`.
 
 ```html
 <form id="visit">
@@ -232,7 +232,7 @@ defineTheme()
 defineButton()
 ```
 
-Use the tag in PascalCase without the `kc-` prefix, for example `defineTextField()`, `defineTransferList()`, `defineFab()` or `defineTreeView()`. Register any tags you place in slots too. The React entry exports the same functions. You can still call `defineKencana()` later to register everything else.
+Use the tag in PascalCase without the `kc-` prefix, for example `defineTextField()`, `defineTransferList()`, `defineFab()` or `defineTreeView()`. Register any tags you place in slots too. The React entry exports the same core functions. You can still call `defineKencana()` later to register the remaining core tags.
 
 The savings depend on the bundler removing unused ES module exports. Elements share base shadow styles and load additional styles by component family. The full document stylesheet still embeds fonts. Use `@kaikid/kencana/css/index.css` if the application supplies its own fonts.
 
@@ -240,7 +240,7 @@ The savings depend on the bundler removing unused ES module exports. Elements sh
 
 For apps using only Web Components, import `@kaikid/kencana/css/core.css` once in place of the full CSS entry. This supplies theme tokens and base styles. Controls keep their shadow styles. To load DM Sans on demand, add `import '@kaikid/kencana/css/body.css'` and serve the adjacent WOFF2 files your bundler emits. The browser chooses subsets by script. Display and Jawi text use fallbacks unless your app supplies the fonts. Keep the full CSS entry for the four embedded typefaces.
 
-For a signature or a short dedication in Latin script, import `@kaikid/kencana/css/cursive.css` separately. Use `<span class="kc-cursive">Terima kasih</span>` or apply `font-family: var(--kc-cursive)` at weights from 400 to 700. Serve the emitted Dancing Script files beside the stylesheet. Keep Jawi text in `--kc-jawi`.
+From 1.1.0, import `@kaikid/kencana/css/cursive.css` separately for a signature or a short dedication in Latin script. Use `<span class="kc-cursive">Terima kasih</span>` or apply `font-family: var(--kc-cursive)` at weights from 400 to 700. Serve the emitted Dancing Script files beside the stylesheet. Keep Jawi text in `--kc-jawi`.
 
 ## Framework examples
 
@@ -250,7 +250,7 @@ These examples use the browser entry above. Import the CSS once. Register before
 
 ### React 19
 
-For TypeScript, import the same registration function from `@kaikid/kencana/react` to enable React JSX declarations. The runtime is the same. The app provides React and its types.
+For TypeScript, import a core registration function from `@kaikid/kencana/react` to enable React JSX declarations. In 1.1.0 these declarations cover all 82 tags. Import optional registration functions such as `defineChat` from `@kaikid/kencana/plus`. The app provides React and its types.
 
 ```tsx
 import { useState } from 'react'
@@ -403,7 +403,7 @@ Use tabs to switch between views of a subject. Use an accordion to expand a shor
 
 Icons inherit the text color. Unlabelled icons are decorative. Use the `label` attribute for meaningful standalone symbols. The 61 core icons include nine Malaysian motifs called `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi`, `pelita` and `anyaman`. The interlaced strips of a woven basket inspired the `anyaman` icon.
 
-For all 180 glyphs in this checkout, register the extra paths first. The additional 119 cover common actions, formatting, commerce, media and ten more Kencana motifs, including `tanjak`, `kebaya` and `bunga-raya`. The gallery lets you filter to the 19 Malaysian motifs. Use `KencanaIconName` for the combined names and `extraIcons` for the optional paths.
+For all 180 glyphs in 1.1.0, register the extra paths first. The additional 119 cover common actions, formatting, commerce, media and ten more Kencana motifs, including `tanjak`, `kebaya` and `bunga-raya`. The [icon gallery](https://wafiuddin.github.io/kencana/#icons) lets you filter to the 19 Malaysian motifs. Import the type `KencanaIconName` for the combined names and `extraIcons` for the optional paths from `@kaikid/kencana/plus`.
 
 ```js
 import { defineKencana } from '@kaikid/kencana'

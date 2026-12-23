@@ -1,8 +1,16 @@
 import CollectionSample from './CollectionSample.vue'
-import { collectionExamples, specimen, type CollectionTag } from './collectionExamples'
+import {
+  collectionExamples,
+  isOptionalTag,
+  specimen,
+  type CollectionTag,
+} from './collectionExamples'
 
 export function sampleMeta(tag: CollectionTag) {
   const { purpose, guide } = collectionExamples[tag]
+  const setup = isOptionalTag(tag)
+    ? ' Import `@kaikid/kencana/css` once in your app. The example registers this element from `@kaikid/kencana/plus` (Kencana 1.1.0 or later).'
+    : ''
   return {
     component: CollectionSample,
     args: { tag, alternate: false },
@@ -10,7 +18,7 @@ export function sampleMeta(tag: CollectionTag) {
     parameters: {
       docs: {
         source: { code: specimen(tag).code, language: 'html' },
-        description: { component: purpose + ' ' + guide },
+        description: { component: purpose + ' ' + guide + setup },
       },
     },
   }

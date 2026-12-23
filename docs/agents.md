@@ -1,13 +1,15 @@
 # Use Kencana with an AI coding agent
 
-The [use-kencana skill](https://github.com/wafiuddin/kencana/blob/main/skills/use-kencana/SKILL.md) teaches a coding agent how to use Kencana in your existing app. It covers full and individual registration, framework bindings, scoped theme overrides, layout, form events, overlays, charts, graphs, chat, optional icons and type, trees, tables, starter templates and browser checks. For 1.0 upgrades, use the [migration guide](migration.md) together with the skill from the target package. The [compatibility matrix](compatibility.md) lists the client and server examples tested with the package. The same Markdown file works across tools that support [Agent Skills](https://agentskills.io/). It contains instructions only.
+The [use-kencana skill](https://github.com/wafiuddin/kencana/blob/main/skills/use-kencana/SKILL.md) teaches a coding agent how to use Kencana in your existing app. It covers registration, framework bindings, themes, layout, forms, overlays, trees, tables, starter templates and browser checks. The 1.1.0 guide also covers [optional charts, graphs, chat and icons](plus.md) and [Dancing Script](usage.md#choose-a-font-strategy).
+
+For upgrades, review the [1.1.0 release notes](releases/v1.1.0.md) and use the skill from the target package. If you are moving from 0.x, start with the [1.0 migration guide](migration.md). The [compatibility matrix](compatibility.md) lists the client and server examples tested with the package. The same Markdown file works across tools that support [Agent Skills](https://agentskills.io/). It contains instructions only.
 
 ## Install in your app
 
-Run these commands from the project root. The first adds Kencana to the app. The second opens the [Skills CLI](https://github.com/vercel-labs/skills) to install the guide for the agents you choose.
+Run these commands from the project root. The first installs Kencana 1.1.0. If the app already uses Kencana, check `npm ls @kaikid/kencana` first and keep the existing version unless you plan to upgrade. The second command opens the [Skills CLI](https://github.com/vercel-labs/skills) to install the guide for the agents you choose.
 
 ```sh
-npm install @kaikid/kencana
+npm install @kaikid/kencana@1.1.0
 npx skills add wafiuddin/kencana --skill use-kencana
 ```
 
@@ -43,11 +45,12 @@ In Claude Code you can start with `/use-kencana`. In Codex use `$use-kencana`. W
 ## Check the result
 
 - Confirm the agent used the [public Web Components](usage.md) and your installed version. Run `npm ls @kaikid/kencana` from the app to see the version.
-- Check that the elements are registered once in the browser and the CSS loads. The full stylesheet includes the fonts.
+- Check that the elements are registered once in the browser and the CSS loads. The full stylesheet includes four typefaces. Dancing Script requires a separate `@kaikid/kencana/css/cursive.css` import in 1.1.0.
 - For [new palettes](themes.md), check the installed `themeNames` from `@kaikid/kencana/tokens`. If Suar is available, switch from Suria to Purnama. The primary button should change from blue to yellow, with dark text on the yellow background.
 - Try the form with a keyboard. Check what is submitted and whether the dialog returns focus when it closes. Compare the palette in the [playground](https://wafiuddin.github.io/kencana/?theme=selat&mode=purnama#themes).
-- For a [visit form](usage.md#plan-a-visit), check that the installed package includes the four new controls. Read all selected IDs with `FormData.getAll()`, distinguish a blank quantity from zero and check both dates and the local time after reset.
+- For the [1.1.0 visit form](usage.md#plan-a-visit), read all selected IDs with `FormData.getAll()`, distinguish a blank quantity from zero and check both dates and the local time after reset.
 - Try the [year grid](usage.md#choose-a-date), typed dates and [time selection](usage.md#choose-a-time). Check that Escape closes just the calendar in a drawer and that skeletons stay still with reduced motion.
 - When building with the [expanded catalogue](usage.md#explore-the-playground), verify the installed `tagNames` first. Try the [kit example](usage.md#assemble-a-workshop-kit) with an empty selection, move supplies by keyboard, then check the submitted IDs and reset.
-- For an app that needs charts or chat, check the installed package for `./plus` and [the optional component guide](plus.md). Provide sample data and specify how the app should deliver messages. The gallery’s extra icons and Dancing Script also need opt-in setup.
+- From 1.1.0, check `plusTagNames` in `@kaikid/kencana/plus` for [optional elements](plus.md). Try selecting a node in the [graph](https://wafiuddin.github.io/kencana/#components/kc-graph) or sending a [chat reply](https://wafiuddin.github.io/kencana/?theme=pelita#components/kc-chat). The example keeps replies on the page. Tell the agent how your app should deliver and store messages.
+- To use the [extra icons](plus.md#add-more-icons), call `defineExtraIcons()` before registering controls that use them. Full registration with `defineKencanaPlus()` already includes those icons.
 - If your agent cannot find the skill, check the folder name, exact filename `SKILL.md`, and the folder your agent opened. The package installation alone does not configure the agent.

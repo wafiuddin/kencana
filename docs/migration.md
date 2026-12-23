@@ -1,11 +1,17 @@
-# Moving to Kencana 1.0
+# Moving to Kencana 1.1
 
-The published 0.1.1 entry points and component names carry forward. Version 1.0.0 registers 32 custom elements and includes 27 themes and 61 icons. Existing apps can adopt the additional components, font choices and tools individually.
+Kencana 1.1.0 preserves the 1.0 entry points and adds 32 core components and 24 themes. The [optional entry](plus.md) exposes 18 more components and 119 additional icons. With both entries you can use 82 elements, 51 themes and 180 icons.
+
+## From 1.0.0
+
+Keep your existing CSS imports and registration calls. If you use `defineKencana()`, check your own custom elements for collisions with the [expanded core catalogue](usage.md#api-guide). The new calendar keeps date-only values in `YYYY-MM-DD` format. If your users relied on a translated browser picker, check the English navigation and action labels in the custom calendar. Review custom styles in Suria and Purnama and retest keyboard navigation and form reset.
+
+For all optional elements, call `defineKencanaPlus()` from `@kaikid/kencana/plus` before `defineKencana()`. Use `defineExtraIcons()` in its place if you only need the icons. Core tag and icon inventories stay separate from `plusTagNames` and `extraIcons`. Import `@kaikid/kencana/css/cursive.css` only where you want Dancing Script. The [release notes](releases/v1.1.0.md) include individual registrations.
 
 ## Upgrade an application
 
 1. Check the installed version with `npm ls @kaikid/kencana`. Record which entry points, custom tags, CSS and framework adapters the app uses.
-2. Install the new version with `npm install @kaikid/kencana@1.0.0` and commit the updated application lockfile. For local evaluation use `npm install /absolute/path/to/kaikid-kencana-1.0.0.tgz` with the archive prepared by the maintainer.
+2. Install the new version with `npm install @kaikid/kencana@1.1.0` and commit the updated application lockfile. For local evaluation use `npm install /absolute/path/to/kaikid-kencana-1.1.0.tgz` with the archive prepared by the maintainer.
 3. Keep existing imports. Import the document styles once and register in the browser before assigning objects and arrays. Use one Kencana version per document. A browser keeps the first registered definition for a tag, so reload the page when switching builds.
 
 ```js
@@ -30,6 +36,7 @@ Read the rows after your current version. You can upgrade directly.
 | [0.4.0](releases/v0.4.0.md) | The editable studio pages use local sample data. Connect your own authentication, storage and booking services for production.                                                                                                                                   |
 | [0.5.0](releases/v0.5.0.md) | The [builder](themes.md#theme-builder) exports CSS scoped to one theme and mode. Check specificity when combining it with existing app styles.                                                                                                                   |
 | [1.0.0](releases/v1.0.0.md) | Check autocomplete results arriving after typing, tooltip dismissal with Escape and keyboard focus when replacing disabled steps. The same component APIs apply.                                                                                                 |
+| [1.1.0](releases/v1.1.0.md) | Review local tag names, the updated calendar, optional registrations and the copied Angular value accessor for array selections.                                                                                                                                 |
 
 ## Verify before deploying
 
@@ -49,4 +56,4 @@ The supported surface is the package export map, the public TypeScript exports a
 | Add an optional feature, new tag, icon, theme, token, property or event                                    | Minor          |
 | Remove or rename a supported API, require a new argument or change a documented event payload incompatibly | Major          |
 
-Prefer the root package or the `/react`, `/tokens` and `/icons` entry points. See [style options](usage.md#styles-tokens-and-server-rendering) for CSS and token JSON. Internal Vue demos, shadow DOM structure, CSS class names inside controls, generated filenames, exact color values, screenshot pixels and story IDs may change. Starter pages and copied integrations are editable examples. Check release notes when updating them.
+Prefer the root package or the `/react`, `/plus`, `/tokens` and `/icons` entry points. See [style options](usage.md#styles-tokens-and-server-rendering) for CSS and token JSON. Internal Vue demos, shadow DOM structure, CSS class names inside controls, generated filenames, exact color values, screenshot pixels and story IDs may change. Starter pages and copied integrations are editable examples. Check release notes when updating them.

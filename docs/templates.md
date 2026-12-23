@@ -11,7 +11,7 @@ Rumah Seni is a fictional craft studio. Its four example pages share a navigatio
 
 ## Copy and run
 
-Use Node 24 and a package version containing the templates. The multi-select onboarding example requires a build newer than 1.0.0. Run these commands from the parent directory for a new project.
+Use Node 24 and a package version containing the templates. The multi-select onboarding example requires Kencana 1.1.0 or later. Run these commands from the parent directory for a new project.
 
 ```sh
 mkdir rumah-seni

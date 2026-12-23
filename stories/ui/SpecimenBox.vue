@@ -106,8 +106,8 @@ watch(() => props.detail, loadAttributes)
       </dl>
       <h2>Example code</h2>
       <p v-if="isOptionalTag(tag)">
-        This example uses <code>@kaikid/kencana/plus</code> from the current checkout. Import
-        <code>@kaikid/kencana/css</code> once in your app and use the registration below.
+        Import <code>@kaikid/kencana/css</code> once in your app. The example registers this
+        component from <code>@kaikid/kencana/plus</code>, available in Kencana 1.1.0 and later.
       </p>
       <p v-else>
         Import the styles once and call <code>defineKencana()</code> before using these elements.

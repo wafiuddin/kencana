@@ -26,7 +26,7 @@ In Storybook, use **Collection**, **Theme** and **Mode** on any story. The **The
 
 ## Where the colors come from
 
-The theme links open each palette in Suria. Both columns show the value of `--kc-brand`. This checkout has 51 palettes, including 24 added since version 1.0.0. Use `themeNames` from `@kaikid/kencana/tokens` to check which palettes your installed version includes.
+The theme links open each palette in Suria. Both columns show the value of `--kc-brand`. Kencana 1.1 includes 51 palettes, with 24 new choices since 1.0. Use `themeNames` from `@kaikid/kencana/tokens` to check which palettes your installed version includes.
 
 ### Warisan · Textile traditions
 

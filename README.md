@@ -8,9 +8,9 @@ In the [Bunga Emas logo](https://github.com/wafiuddin/kencana/blob/main/assets/b
 
 [![Kencana playground in Suria with a wau bulan flying above a riverside village](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
 
-## Upgrading to 1.0
+## Upgrading to 1.1
 
-Read the [migration guide](docs/migration.md) for the supported package surface, the upgrade from 0.1.1 and the 1.x compatibility policy. The [release notes](docs/releases/v1.0.0.md) summarize changes. Check [browser and assistive technology results](docs/accessibility.md) for the combinations tested.
+Read the [1.1.0 release notes](docs/releases/v1.1.0.md) for new components, opt-in imports and upgrade steps. The [migration guide](docs/migration.md) covers earlier versions and the 1.x compatibility policy. Check [browser and assistive technology results](docs/accessibility.md) for the combinations tested.
 
 ## Install in a web application
 
@@ -76,7 +76,7 @@ Try your own Rumi and Jawi titles in the [interactive type samples](https://wafi
 
 ## Six collections, 51 themes, two modes
 
-This checkout adds 24 palettes to the 27 in version 1.0.0. Run `npm run dev` and search the [local gallery](http://localhost:3000/#themes) for `silk scarf`, `reef` or `hornbill` to find **Sutera**, **Karang** and **Enggang**.
+Kencana 1.1 adds 24 palettes to the 27 in version 1.0. Search the [theme gallery](https://wafiuddin.github.io/kencana/#themes) for `silk scarf`, `reef` or `hornbill` to find **Sutera**, **Karang** and **Enggang**.
 
 Kencana starts with **Zamrud** in **Suria** (light). Choose a collection in the [illustrated gallery](https://wafiuddin.github.io/kencana/#themes), pick a theme and switch to **Purnama** (dark) to see it by moonlight. Try searching for `batik`, `straw gold` or a brand color like `#075449`.
 
@@ -113,9 +113,9 @@ Open [Foundations](https://wafiuddin.github.io/kencana/#foundations) or the [The
 
 ## Components
 
-This checkout contains **82 custom elements** across nine families. The core entry registers 64. The [optional entry](docs/plus.md) adds 18 elements for charts, graphs, chat and content, plus 119 icons. Browse all 180 icons or filter the gallery to the 19 Malaysian motifs. [Explore the playground](docs/usage.md#explore-the-playground) to search by name, tag or purpose. Every guide has a working example, registration details and copyable code. Try [assembling a workshop kit](docs/usage.md#assemble-a-workshop-kit) or [planning a visit](docs/usage.md#plan-a-visit).
+Kencana 1.1 includes **82 custom elements** across nine families. The core entry registers 64. The [optional entry](docs/plus.md) adds 18 elements for charts, graphs, chat and content, plus 119 icons. Browse all 180 icons or filter the gallery to the 19 Malaysian motifs. [Explore the playground](docs/usage.md#explore-the-playground) to search by name, tag or purpose. Every guide has a working example, registration details and copyable code. Try [assembling a workshop kit](docs/usage.md#assemble-a-workshop-kit) or [planning a visit](docs/usage.md#plan-a-visit).
 
-The published 1.0.0 package contains 32 elements. Check the installed `tagNames` before adopting additions from this checkout. For a local build with `@kaikid/kencana/plus`, import individual registrations in your browser entry.
+Find core tags in `tagNames` and optional tags in `plusTagNames` from `@kaikid/kencana/plus`. Import individual registrations in your browser entry to load only the components you use.
 
 ```js
 import '@kaikid/kencana/css'

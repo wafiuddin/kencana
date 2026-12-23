@@ -1,6 +1,8 @@
 # Charts, graphs and conversations
 
-This checkout adds 18 optional elements and 119 icons under `@kaikid/kencana/plus` after the 1.0.0 release. To try the examples, use a build from this checkout. The published 1.0.0 package predates this entry point.
+[Kencana 1.1.0](releases/v1.1.0.md) adds 18 optional elements and 119 icons through `@kaikid/kencana/plus`. They ship in the same npm package as the core elements. Run `npm ls @kaikid/kencana` in your app before using this entry point. To upgrade from 1.0.0, run `npm install @kaikid/kencana@1.1.0`. For 0.x, review the [migration guide](migration.md) first.
+
+Try the [chart](https://wafiuddin.github.io/kencana/?theme=kopi&mode=purnama#components/kc-line-chart), [graph](https://wafiuddin.github.io/kencana/#components/kc-graph) or [conversation](https://wafiuddin.github.io/kencana/?theme=pelita#components/kc-chat) in the playground.
 
 ## Register what you use
 
@@ -28,6 +30,8 @@ defineKencana()
 ```
 
 Importing a module alone leaves the browser registry unchanged. Inspect `plusTagNames` for the optional tags. TypeScript consumers can import `KencanaPlusTag`, `KencanaPlusElements` and the data types below from the same entry point.
+
+For [React 19 with TypeScript](usage.md#react-19), import `@kaikid/kencana/react` to enable JSX declarations for both sets of elements. Keep optional registrations such as `defineGraph` in `@kaikid/kencana/plus`.
 
 ## Show a trend
 
@@ -152,7 +156,7 @@ reactions.addEventListener('kc-change', (event) => {
 
 ## Add more icons
 
-The 61 core icons and 119 entries in `extraIcons` give you 180 icons in total. The `extraMotifs` list names 10 of the 119 additions, including `teratai`, `enggang` and `kelarai`. Use the `ExtraIconName` type for extra keys.
+The 61 core icons and 119 entries in `extraIcons` give you [180 icons](https://wafiuddin.github.io/kencana/#icons) in total. The `extraMotifs` list names 10 of the 119 additions, including `teratai`, `enggang` and `kelarai`. Use the `ExtraIconName` type for extra keys or `KencanaIconName` for the complete set.
 
 When registering individual components, call `defineExtraIcons()` **before** defining components that render those icons. `defineKencanaPlus()` already performs this step. You can also use the extra paths with a single core element.
 
