@@ -1,30 +1,37 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { palettes, type ThemeName, type Mode } from '../../composables/generated/tokens'
 import { KcButton, KcIcon } from '../../components'
 import { contrast, controlPairs, textPairs } from '../../utils/contrast'
 import { themeGuide } from './themeGuide'
+import {
+  cssRule,
+  fields,
+  modes,
+  parseProject,
+  projectFor,
+  tokens,
+  valid,
+  type Draft,
+  type Token,
+} from './themeProject'
 import CodeBlock from './CodeBlock.vue'
 
 const props = defineProps<{ theme: ThemeName; mode: Mode }>()
-const fields = {
-  brand: 'Brand',
-  'on-brand': 'Button text',
-  'brand-hover': 'Button hover',
-  ink: 'Body text',
-  paper: 'Paper',
-  focus: 'Focus ring',
-} as const
-type Token = keyof typeof fields
-type Draft = Partial<Record<Token, string>>
 const drafts = ref<Record<string, Draft>>({})
-const scope = computed(() => props.theme + '-' + props.mode)
-const draft = computed(() => drafts.value[scope.value] ?? {})
-const original = computed(() => palettes[props.theme][props.mode])
-const valid = (color: string) => /^#[a-f0-9]{6}$/i.test(color)
-const tokens = Object.keys(fields) as Token[]
-const invalid = computed(() =>
-  tokens.filter((key) => !valid(draft.value[key] ?? original.value[key])),
+const editing = ref(props.mode)
+const scope = computed(() => props.theme + '-' + editing.value)
+const project = computed(() =>
+  projectFor(
+    props.theme,
+    drafts.value[props.theme + '-suria'],
+    drafts.value[props.theme + '-purnama'],
+  ),
+)
+const draft = computed(() => project.value[editing.value])
+const invalid = computed(() => tokens.filter((key) => !valid(draft.value[key])))
+const invalidModes = computed(() =>
+  modes.filter((mode) => tokens.some((key) => !valid(project.value[mode][key]))),
 )
 const colors = computed(() => {
   const overrides: Draft = {}
@@ -32,12 +39,60 @@ const colors = computed(() => {
     const value = draft.value[key]
     if (value && valid(value)) overrides[key] = value.toLowerCase()
   }
-  return { ...original.value, ...overrides }
+  return { ...palettes[props.theme][editing.value], ...overrides }
 })
+const message = ref('')
+// An older read must not overwrite later edits, resets, theme changes or another import.
+let revision = 0
+function changed() {
+  revision++
+  message.value = ''
+}
+watch(
+  () => [props.theme, props.mode],
+  () => {
+    editing.value = props.mode
+    changed()
+  },
+)
 function edit(key: Token, event: Event) {
+  changed()
   drafts.value[scope.value] = {
-    ...draft.value,
+    ...drafts.value[scope.value],
     [key]: (event.target as HTMLInputElement).value.trim(),
+  }
+}
+function reset() {
+  changed()
+  delete drafts.value[scope.value]
+}
+async function load(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  input.value = ''
+  const current = ++revision
+  if (file.size > 16384) {
+    message.value = 'Choose a project file up to 16 KiB. Your drafts are unchanged.'
+    return
+  }
+  message.value = 'Reading project…'
+  try {
+    const text = await file.text()
+    if (current !== revision) return
+    const imported = parseProject(text, props.theme)
+    drafts.value = {
+      ...drafts.value,
+      [props.theme + '-suria']: imported.suria,
+      [props.theme + '-purnama']: imported.purnama,
+    }
+    message.value = 'Imported Suria and Purnama for ' + themeGuide[props.theme].name + '.'
+  } catch {
+    if (current === revision)
+      message.value =
+        'Choose a valid ' +
+        themeGuide[props.theme].name +
+        ' project with both modes. Your drafts are unchanged.'
   }
 }
 const checks = computed(() =>
@@ -50,22 +105,29 @@ const failures = computed(() => checks.value.filter((pair) => pair.ratio < pair.
 const variables = computed(() =>
   Object.fromEntries(tokens.map((key) => ['--kc-' + key, colors.value[key]])),
 )
-const css = computed(() =>
-  [
-    '.studio[data-kc-theme="' + props.theme + '"][data-kc-mode="' + props.mode + '"] {',
-    ...Object.entries(variables.value).map(([key, color]) => '  ' + key + ': ' + color + ';'),
-    '}',
-  ].join('\n'),
-)
+const css = computed(() => cssRule(project.value, editing.value))
+const both = computed(() => modes.map((mode) => cssRule(project.value, mode)).join('\n\n'))
 const saved = ref(false)
 </script>
 <template>
   <section class="builder" aria-label="Theme builder">
     <h2>Theme builder</h2>
     <p>
-      Adjust {{ themeGuide[theme].name }} in {{ mode === 'suria' ? 'Suria' : 'Purnama' }}. Each
+      Adjust {{ themeGuide[theme].name }} in {{ editing === 'suria' ? 'Suria' : 'Purnama' }}. Each
       theme and mode keeps its own draft while this panel is open.
     </p>
+    <div class="modes" role="group" aria-label="Edit mode">
+      <KcButton
+        v-for="name in modes"
+        :key="name"
+        size="sm"
+        :variant="editing === name ? 'primary' : 'secondary'"
+        :aria-pressed="editing === name"
+        :icon="name === 'suria' ? 'sun' : 'moon'"
+        @click="editing = name"
+        >{{ name === 'suria' ? 'Suria' : 'Purnama' }}</KcButton
+      >
+    </div>
     <div class="workbench">
       <div class="fields">
         <div v-for="(label, key) in fields" :key="key" class="field">
@@ -79,7 +141,7 @@ const saved = ref(false)
             >{{ label }}
             <input
               type="text"
-              :value="draft[key] ?? colors[key]"
+              :value="draft[key]"
               maxlength="7"
               spellcheck="false"
               :aria-invalid="invalid.includes(key)"
@@ -88,7 +150,7 @@ const saved = ref(false)
           </label>
         </div>
       </div>
-      <div class="sample" :style="variables">
+      <div class="sample" :data-kc-theme="theme" :data-kc-mode="editing" :style="variables">
         <KcIcon name="anyaman" :size="42" />
         <strong>Weaving with pandan</strong>
         <span>Saturday · 10 am · Kota Bharu</span>
@@ -98,9 +160,7 @@ const saved = ref(false)
       </div>
     </div>
     <div class="actions">
-      <KcButton variant="secondary" size="sm" @click="delete drafts[scope]"
-        >Reset colors</KcButton
-      >
+      <KcButton variant="secondary" size="sm" @click="reset">Reset colors</KcButton>
       <a
         v-if="!invalid.length"
         :href="'data:text/css;charset=utf-8,' + encodeURIComponent(css)"
@@ -136,6 +196,40 @@ const saved = ref(false)
       </p>
       <CodeBlock :key="css" :code="css" />
     </template>
+    <div class="project">
+      <h3>Both modes</h3>
+      <p>
+        Save an editable {{ themeGuide[theme].name }} project or download both CSS rules.
+        Importing a project replaces both drafts for this theme.
+      </p>
+      <p v-if="invalidModes.length">
+        Correct the hex colors in
+        {{
+          invalidModes.map((name) => (name === 'suria' ? 'Suria' : 'Purnama')).join(' and ')
+        }}
+        to download both modes.
+      </p>
+      <div v-else class="actions">
+        <a
+          :href="
+            'data:application/json;charset=utf-8,' +
+            encodeURIComponent(JSON.stringify(project, null, 2))
+          "
+          :download="'kencana-' + theme + '.json'"
+          >Download project JSON</a
+        >
+        <a
+          :href="'data:text/css;charset=utf-8,' + encodeURIComponent(both)"
+          :download="'kencana-' + theme + '.css'"
+          >Download both modes as CSS</a
+        >
+      </div>
+      <label
+        >Import project JSON
+        <input type="file" accept=".json,application/json" @change="load" />
+      </label>
+      <div role="status">{{ message }}</div>
+    </div>
   </section>
 </template>
 <style scoped>
@@ -168,14 +262,30 @@ const saved = ref(false)
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 }
 .field,
+.modes,
 .actions {
   display: flex;
   gap: 0.75rem;
   align-items: center;
   flex-wrap: wrap;
 }
-.actions {
+.actions,
+.modes {
   margin: 1rem 0;
+}
+.project {
+  margin-block-start: 1.5rem;
+  border-block-start: 1px solid var(--kc-line);
+}
+.project h3 {
+  font: 700 1.5rem/1.2 var(--kc-display);
+  margin: 1rem 0 0;
+}
+input[type='file'] {
+  font: inherit;
+  width: min(100%, 22rem);
+  margin: 0.375rem 0;
+  padding: 0.5rem;
 }
 a {
   color: var(--kc-brand);

@@ -272,6 +272,8 @@ function brandColor(theme: ThemeName, mode: Mode) {
 
 ## Theme builder
 
+In the local preview you can [save and resume a project](theme-projects.md) for both Suria and Purnama, or export both modes as scoped CSS.
+
 In [Foundations](https://wafiuddin.github.io/kencana/#foundations), choose a palette and mode. Edit a color with the swatch picker or enter a six-digit hex value. Preview focus, hover and button text. The builder tests 27 text pairs against a minimum contrast ratio of 4.5 to 1 and 10 control pairs against 3 to 1. The checks use full precision. Review any warnings and test your own layouts, imagery, states and text sizes.
 
 Use **Download CSS** or copy the rule. Import it after Kencana’s stylesheet, then mark the matching theme boundary with the class `studio`. For example, a rule exported for Nila in Purnama applies here.
