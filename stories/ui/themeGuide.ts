@@ -295,4 +295,14 @@ export const themeGuide: Record<ThemeName, { name: string; inspiration: string }
     inspiration:
       'High above the hills, white clouds drift across a cornflower sky. The last light of day turns their edges peach.',
   },
+  pasir: {
+    name: 'Pasir',
+    inspiration:
+      'A conch shell rests on warm sand. A curl of sea foam leaves a thin green band where the waves meet the beach.',
+  },
+  durian: {
+    name: 'Durian',
+    inspiration:
+      'An open durian shows the soft golden flesh inside its spiky green husk. Leaves cast shifting shadows on the orchard floor.',
+  },
 }

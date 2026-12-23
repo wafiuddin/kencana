@@ -16,17 +16,17 @@ Each collection groups palettes by what inspired their colors. In the [playgroun
 
 Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Copy the HTML example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
 
-Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 49 scenes.
+Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 51 scenes.
 
 Pause or play the illustration with the round button beside it. A pause carries over when you change themes. With reduced motion enabled, each scene opens as a still illustration.
 
-[![Selat in Purnama with all eight illustrated Nusantara palettes](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
+[![Selat in Purnama with all nine illustrated Nusantara palettes](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
 
 In Storybook, use **Collection**, **Theme** and **Mode** on any story. The **Theme** menu lists every palette with its collection so you can jump between groups. Open [Foundations → Themes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--theme) to browse, or [Compare modes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--modes&globals=theme:bendang) to see one theme in both modes.
 
 ## Where the colors come from
 
-The theme links open each palette in Suria. Both columns show the value of `--kc-brand`. This checkout has 49 palettes, including 22 added since version 1.0.0. Use `themeNames` from `@kaikid/kencana/tokens` to check which palettes your installed version includes.
+The theme links open each palette in Suria. Both columns show the value of `--kc-brand`. This checkout has 51 palettes, including 24 added since version 1.0.0. Use `themeNames` from `@kaikid/kencana/tokens` to check which palettes your installed version includes.
 
 ### Warisan · Textile traditions
 
@@ -57,6 +57,7 @@ Picture a port where ships, goods and ideas meet. Selat follows a trading vessel
 | [Tanglung](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=tanglung&mode=suria#themes) | As daylight fades, red lanterns light the quay. The folds of paper glow gold against the midnight blue of the harbor.                                                              | `#B2182C` | `#FF827E` |
 | [Kopi](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=kopi&mode=suria#themes)         | The first pour of coffee turns a porcelain cup dark brown. A little cream brings out the caramel tones along the rim.                                                              | `#4B2B1D` | `#F0CD91` |
 | [Lada](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=lada&mode=suria#themes)         | Glossy leaves frame a cluster of ripening peppercorns. Their red skin adds a bright accent against the deep green.                                                                 | `#213E2A` | `#B3DFAB` |
+| [Durian](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=durian&mode=suria#themes)     | Inside a spiked green husk, the ripe flesh glows butter yellow. Deeper gold follows the folds of each lobe.                                                                        | `#715000` | `#FFDC52` |
 
 ### Alam · Fields and gardens
 
@@ -88,6 +89,7 @@ These colors come from a day spent at the water’s edge. Look below the surface
 | [Karang](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=karang&mode=suria#themes)     | Sunlight through turquoise water catches orange branches of coral. A flash of blue marks a passing reef fish.                                                                                                     | `#B13809` | `#FF9968` |
 | [Suar](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=suar&mode=suria#themes)         | A white tower stands against the deep blue sea. In Purnama the warm yellow beam lights up buttons and links.                                                                                                      | `#17377D` | `#FFDA59` |
 | [Penyu](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=penyu&mode=suria#themes)       | Blue water washes over an olive shell. Golden lines trace the plates on a sea turtle’s back.                                                                                                                      | `#0A517D` | `#67D9FF` |
+| [Pasir](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=pasir&mode=suria#themes)       | A conch lies in the sand just beyond the tide. Its warm brown spiral contrasts with a green curl of foam.                                                                                                         | `#7A501D` | `#FBC47E` |
 
 ### Rimba · Forests from ridge to root
 
@@ -184,7 +186,7 @@ import {
 
 const groups = collectionNames.map((name) => ({ name, themes: collections[name] }))
 const current: CollectionName = themeCollections.mahsuri // 'pesisir'
-const choices = collections[current] // ['samudera', 'lepa', 'mahsuri', 'bayu', 'senja', 'karang', 'suar', 'penyu']
+const choices = collections[current] // ['samudera', 'lepa', 'mahsuri', 'bayu', 'senja', 'karang', 'suar', 'penyu', 'pasir']
 ```
 
 The flat `themeNames` array begins with `zamrud`. Changing collection order leaves that default in place.

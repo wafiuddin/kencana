@@ -2675,6 +2675,114 @@ export const palettes = {
       "clay": "#a9c6fb",
       "shadow": "0 2px 4px #0002, 0 12px 36px -12px #0005"
     }
+  },
+  "pasir": {
+    "suria": {
+      "canvas": "#fbf8ef",
+      "paper": "#fffef9",
+      "soft": "#f3eee3",
+      "line": "#dcd5c4",
+      "edge": "#817771",
+      "ink": "#45332a",
+      "muted": "#635953",
+      "brand": "#7a501d",
+      "brand-hover": "#5c3813",
+      "on-brand": "#fffff8",
+      "tint": "#efdcc8",
+      "focus": "#8d5916",
+      "good": "#266023",
+      "good-soft": "#e1f3dc",
+      "danger": "#a03529",
+      "danger-hover": "#82281e",
+      "on-danger": "#ffffff",
+      "danger-soft": "#ffe9e0",
+      "caution": "#754300",
+      "caution-soft": "#fff0c6",
+      "gold": "#69bcae",
+      "gold-ink": "#285f54",
+      "clay": "#924124",
+      "shadow": "0 2px 4px #45332a08, 0 12px 36px -12px #45332a22"
+    },
+    "purnama": {
+      "canvas": "#201c17",
+      "paper": "#2e291f",
+      "soft": "#3f3829",
+      "line": "#554a37",
+      "edge": "#b3aa91",
+      "ink": "#fff9e8",
+      "muted": "#e0d5bf",
+      "brand": "#fbc47e",
+      "brand-hover": "#ffdea7",
+      "on-brand": "#382912",
+      "tint": "#51402c",
+      "focus": "#f5cc82",
+      "good": "#ade59a",
+      "good-soft": "#1d4127",
+      "danger": "#ffa991",
+      "danger-hover": "#ffccb9",
+      "on-danger": "#51160d",
+      "danger-soft": "#4b2b26",
+      "caution": "#ffd27c",
+      "caution-soft": "#493817",
+      "gold": "#99d6c1",
+      "gold-ink": "#b5eacc",
+      "clay": "#f5ad9b",
+      "shadow": "0 2px 4px #0002, 0 12px 36px -12px #0005"
+    }
+  },
+  "durian": {
+    "suria": {
+      "canvas": "#fff9e6",
+      "paper": "#fffff9",
+      "soft": "#f4efd9",
+      "line": "#dbd6b4",
+      "edge": "#83794b",
+      "ink": "#302d11",
+      "muted": "#635c3e",
+      "brand": "#715000",
+      "brand-hover": "#533700",
+      "on-brand": "#fffeec",
+      "tint": "#f9e6a9",
+      "focus": "#785303",
+      "good": "#266023",
+      "good-soft": "#e1f3dc",
+      "danger": "#a03529",
+      "danger-hover": "#82281e",
+      "on-danger": "#ffffff",
+      "danger-soft": "#ffe9e0",
+      "caution": "#754300",
+      "caution-soft": "#fff0c6",
+      "gold": "#8fa23a",
+      "gold-ink": "#455814",
+      "clay": "#96491a",
+      "shadow": "0 2px 4px #302d1108, 0 12px 36px -12px #302d1122"
+    },
+    "purnama": {
+      "canvas": "#1b1f0c",
+      "paper": "#282b14",
+      "soft": "#393d1c",
+      "line": "#505327",
+      "edge": "#acb576",
+      "ink": "#fff9db",
+      "muted": "#dbd8b3",
+      "brand": "#ffdc52",
+      "brand-hover": "#ffe997",
+      "on-brand": "#392500",
+      "tint": "#504516",
+      "focus": "#ffe872",
+      "good": "#ade59a",
+      "good-soft": "#1d4127",
+      "danger": "#ffa991",
+      "danger-hover": "#ffccb9",
+      "on-danger": "#51160d",
+      "danger-soft": "#4b2b26",
+      "caution": "#ffd27c",
+      "caution-soft": "#493817",
+      "gold": "#b4d247",
+      "gold-ink": "#c8e77a",
+      "clay": "#ffb36c",
+      "shadow": "0 2px 4px #0002, 0 12px 36px -12px #0005"
+    }
   }
 } as const
 export const themeNames = [
@@ -2726,7 +2834,9 @@ export const themeNames = [
   "penyu",
   "buluh",
   "pelita",
-  "awan"
+  "awan",
+  "pasir",
+  "durian"
 ] as const
 export type ThemeName = keyof typeof palettes
 export type Mode = keyof typeof palettes.zamrud
@@ -2750,7 +2860,8 @@ export const collections = {
     "manggis",
     "tanglung",
     "kopi",
-    "lada"
+    "lada",
+    "durian"
   ],
   "alam": [
     "bendang",
@@ -2771,7 +2882,8 @@ export const collections = {
     "senja",
     "karang",
     "suar",
-    "penyu"
+    "penyu",
+    "pasir"
   ],
   "rimba": [
     "gunung",
@@ -2820,6 +2932,7 @@ export const themeCollections = {
   "tanglung": "nusantara",
   "kopi": "nusantara",
   "lada": "nusantara",
+  "durian": "nusantara",
   "bendang": "alam",
   "padi": "alam",
   "delima": "alam",
@@ -2837,6 +2950,7 @@ export const themeCollections = {
   "karang": "pesisir",
   "suar": "pesisir",
   "penyu": "pesisir",
+  "pasir": "pesisir",
   "gunung": "rimba",
   "belian": "rimba",
   "cengal": "rimba",

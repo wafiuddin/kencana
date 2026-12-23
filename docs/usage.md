@@ -1,6 +1,6 @@
 # Using Kencana
 
-This build of `@kaikid/kencana` provides 64 custom elements, [49 Malaysian-inspired themes](themes.md), Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+This build of `@kaikid/kencana` provides 64 custom elements, [51 Malaysian-inspired themes](themes.md), Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 

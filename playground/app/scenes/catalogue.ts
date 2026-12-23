@@ -205,4 +205,12 @@ export const scenes = {
     description: 'Clouds drift past a diamond kite above the hills.',
     load: () => import('./art/Awan.vue'),
   },
+  pasir: {
+    description: 'A line of sea foam runs up the sand toward a conch shell, then recedes.',
+    load: () => import('./art/Pasir.vue'),
+  },
+  durian: {
+    description: 'Orchard leaves sway over an open durian with golden flesh.',
+    load: () => import('./art/Durian.vue'),
+  },
 } satisfies Record<IllustratedTheme, { description: string; load: AsyncComponentLoader }>
