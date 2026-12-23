@@ -1,0 +1,195 @@
+.kc-chart {
+  margin: 0;
+  color: var(--kc-ink);
+  font: 450 0.9375rem/1.5 var(--kc-font);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.kc-chart figcaption {
+  margin-block-end: 0.625rem;
+  font: 700 1.375rem/1.2 var(--kc-display);
+}
+.kc-chart svg {
+  display: block;
+  width: 100%;
+  color: var(--kc-tone);
+}
+.kc-chart p,
+.kc-chart summary,
+.kc-chart__axis,
+.kc-chart__ends,
+.kc-chart__reading {
+  color: var(--kc-muted);
+  font-size: 0.8125rem;
+}
+.kc-chart summary {
+  width: fit-content;
+  padding-block: 0.5rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.kc-chart summary::marker {
+  color: var(--kc-tone);
+}
+.kc-chart :is(summary, button):focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 2px;
+}
+.kc-chart dl,
+.kc-chart dd {
+  margin: 0;
+}
+.kc-chart dl > div,
+.kc-chart__axis,
+.kc-chart__ends,
+.kc-chart__reading {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+.kc-chart dl > div {
+  padding-block: 0.375rem;
+  border-block-end: 1px solid var(--kc-line);
+  flex-wrap: wrap;
+}
+.kc-chart dd {
+  font-weight: 650;
+}
+.kc-chart__plot {
+  display: grid;
+  grid-template-columns: fit-content(30%) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.5rem;
+}
+.kc-chart__axis {
+  flex-direction: column;
+  text-align: end;
+  align-self: stretch;
+}
+.kc-chart__ends {
+  grid-column: 2;
+}
+.kc-chart__axis span:only-child,
+.kc-chart__ends span:only-child {
+  margin: auto;
+}
+.kc-chart__ends span:last-child {
+  text-align: end;
+}
+.kc-chart__plot svg:dir(rtl),
+.kc-chart__gauge svg:dir(rtl),
+.kc-chart__network svg:dir(rtl) {
+  transform: scaleX(-1);
+}
+.kc-chart__grid {
+  stroke: var(--kc-line);
+  stroke-dasharray: 3 4;
+}
+.kc-chart__line,
+.kc-chart__point {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linejoin: round;
+}
+.kc-chart__point {
+  fill: var(--kc-paper);
+}
+.kc-chart__point:hover {
+  fill: var(--kc-gold);
+}
+.kc-chart__parts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.kc-chart__parts svg {
+  max-width: 12rem;
+  font: 700 14px var(--kc-font);
+}
+.kc-chart__parts dl {
+  flex: 1 1 9rem;
+}
+.kc-chart__parts dt span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  margin-inline-end: 0.5rem;
+  border: 3px solid;
+  border-radius: 50% 50% 2px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.kc-chart__gauge {
+  margin-inline: auto;
+  max-width: 16rem;
+}
+.kc-chart__reading {
+  align-items: baseline;
+}
+.kc-chart__reading strong,
+.kc-chart__last {
+  color: var(--kc-ink);
+  font-size: 1.375rem;
+}
+.kc-chart__network {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 3.5rem;
+  column-gap: 28%;
+  align-items: center;
+}
+.kc-chart__network svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--kc-edge);
+  stroke-width: 1.5;
+}
+.kc-chart__network path.connected {
+  stroke: var(--kc-gold-ink);
+  stroke-width: 3;
+}
+.kc-chart__network button {
+  position: relative;
+  padding: 0 0.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  border: 1px solid var(--kc-edge);
+  border-radius: var(--kc-radius) var(--kc-radius) 3px;
+  background: var(--kc-paper);
+  color: var(--kc-ink);
+  font: inherit;
+  font-weight: 650;
+}
+.kc-chart__network button:only-of-type {
+  grid-column: 1/-1;
+  justify-self: center;
+  max-width: 100%;
+}
+.kc-chart__network button:is(:hover, .connected) {
+  background: var(--kc-tint);
+  border-color: var(--kc-brand);
+}
+.kc-chart__network button[aria-pressed='true'] {
+  color: var(--kc-on-brand);
+  border-color: var(--kc-brand);
+  background: var(--kc-brand);
+}
+@media (forced-colors: active) {
+  .kc-chart__network button[aria-pressed='true'] {
+    border: 3px solid Highlight;
+  }
+  .kc-chart__network button.connected {
+    border-style: dashed;
+  }
+}
