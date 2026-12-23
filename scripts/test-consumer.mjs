@@ -1,33 +1,55 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join } from 'node:path'
 import { chromium, expect } from '@playwright/test'
 import { preview } from 'vite'
+import { consumerArchive } from './consumer-archive.mjs'
 
 const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
-const dir = mkdtempSync(join(tmpdir(), 'kencana-consumer-'))
+const temp = mkdtempSync(join(tmpdir(), 'kencana-consumer-'))
+const dir = join(temp, 'web')
+const adapter = 'integrations/angular/kc-select-value-accessor.ts'
 const write = (name, text) => writeFileSync(join(dir, name), text)
-const run = (command, ...args) => execFileSync(command, args, { cwd: dir, stdio: 'inherit' })
+const run = (cwd, command, ...args) => execFileSync(command, args, { cwd, stdio: 'inherit' })
 
-function install() {
-  // Inspect an existing release archive without rebuilding it, or pack the working build.
-  const archive = process.argv[2] && resolve(process.argv[2])
-  if (archive) assert.ok(archive.endsWith('.tgz') && existsSync(archive), 'Expected a .tgz file')
-  const source = archive ? [archive, '--dry-run'] : ['--pack-destination', dir]
-  const [packed] = JSON.parse(
-    execFileSync('npm', ['pack', '--ignore-scripts', '--json', ...source], {
-      encoding: 'utf8',
-    }),
+function install(name, archive) {
+  const cwd = join(temp, name)
+  cpSync(join('scripts/consumers', name), cwd, {
+    recursive: true,
+    filter: (path) => !['node_modules', 'dist', '.angular'].includes(basename(path)),
+  })
+  if (name === 'web') {
+    const dependencies = {}
+    for (const dep of ['vite', 'typescript', 'react', 'react-dom', '@types/react'])
+      dependencies[dep] = lock.packages['node_modules/' + dep].version
+    write('package.json', JSON.stringify({ private: true, type: 'module', dependencies }))
+  }
+  // Vite preview sets NODE_ENV=production, but every fixture needs its build tools.
+  run(
+    cwd,
+    'npm',
+    'install',
+    '--include=dev',
+    '--ignore-scripts',
+    '--prefer-offline',
+    '--no-audit',
+    '--no-fund',
+    archive,
   )
-  assert.equal(packed.name, '@kaikid/kencana')
+  assert.ok(!existsSync(join(cwd, 'node_modules/vue')))
+  return cwd
+}
+
+function checkArchive(packed) {
   assert.equal(packed.version, lock.version)
   const files = packed.files.map(({ path }) => path)
   for (const path of [
     'dist/index.js',
     'dist/web/index.d.ts',
     'integrations/react.d.ts',
+    adapter,
     'LICENSE',
     'assets/css/index.css',
     'design-tokens/collections.json',
@@ -39,11 +61,6 @@ function install() {
       path,
       /\.vue(\.d\.ts)?$|^(assets\/brand|docs\/images|components|stories|playground|tests|scripts)\/|AI_CONTEXT/,
     )
-  const dependencies = { [packed.name]: 'file:' + (archive || packed.filename) }
-  for (const name of ['vite', 'typescript', 'react', 'react-dom', '@types/react'])
-    dependencies[name] = lock.packages['node_modules/' + name].version
-  write('package.json', JSON.stringify({ private: true, type: 'module', dependencies }))
-  run('npm', 'install', '--ignore-scripts', '--prefer-offline', '--no-audit', '--no-fund')
   const installed = join(dir, 'node_modules', packed.name)
   const manifest = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'))
   assert.equal(manifest.name, packed.name)
@@ -54,10 +71,11 @@ function install() {
     'LICENSE',
     'THIRD-PARTY-NOTICES.md',
     'docs/agents.md',
+    'docs/angular.md',
+    adapter,
     'skills/use-kencana/SKILL.md',
   ])
     assert.equal(readFileSync(join(installed, file), 'utf8'), readFileSync(file, 'utf8'))
-  assert.ok(!existsSync(join(dir, 'node_modules/vue')))
 }
 
 function checkModules() {
@@ -79,32 +97,9 @@ function checkModules() {
     assert.match(renderToString(createElement('kc-button', {icon:'wau'}, 'Fly')), /<kc-button icon="wau">Fly<\\/kc-button>/)
   `,
   )
-  run(process.execPath, 'server.mjs')
-  write(
-    'app.tsx',
-    `
-    import { useState } from 'react'
-    import { defineKencana, type KencanaElements } from '@kaikid/kencana/react'
-    import type { Mode } from '@kaikid/kencana/tokens'
-    import type { IconName } from '@kaikid/kencana/icons'
-    const field: KencanaElements['kc-select'] = document.createElement('kc-select')
-    const icon: IconName = 'wau'
-    const options = [{label:'Kite',value:'wau'}, {label:'Boat',value:'perahu'}]
-    field.options = options
-    defineKencana()
-    export function App() {
-      const [mode, setMode] = useState<Mode>('suria')
-      const [motif, setMotif] = useState('wau')
-      return <kc-theme theme="nila" mode={mode}>
-        <kc-button icon={icon} onClick={() => setMode('purnama')}>Night</kc-button>
-        <kc-select label="Motif" options={options} value={motif}
-          onkc-change={event => setMotif(event.detail)} />
-        <output>{mode} {motif}</output>
-      </kc-theme>
-    }
-  `,
-  )
+  run(dir, process.execPath, 'server.mjs')
   run(
+    dir,
     'node_modules/.bin/tsc',
     '--strict',
     '--noEmit',
@@ -154,7 +149,7 @@ async function checkFonts(page, embedded) {
 function buildApp() {
   write(
     'vite.config.mjs',
-    "export default {build:{rolldownOptions:{input:['index.html','partial.html']}}}",
+    "export default {build:{rolldownOptions:{input:['index.html','partial.html','workshop.html','react.html']}}}",
   )
   const specimen = `<h1 class="kc-title">
     <span id="rumi">Kencana</span>
@@ -203,52 +198,107 @@ function buildApp() {
     'main.js',
     `
     import '@kaikid/kencana/css'
-    import {defineKencana, tagNames, palettes, themeNames} from '@kaikid/kencana'
+    import {defineKencana, icons, tagNames, palettes, themeNames} from '@kaikid/kencana'
     const get = name => document.querySelector('kc-' + name)
     const options = [{value:'wau',label:'Kite'},{value:'boat',label:'Boat'}]
     get('select').options = options
     defineKencana()
     defineKencana()
-    if(location.search === '?react'){
-      document.querySelector('main').replaceChildren()
-      const {createRoot} = await import('react-dom/client')
-      const {createElement} = await import('react')
-      const {App} = await import('./app.tsx')
-      createRoot(document.querySelector('main')).render(createElement(App))
-    }else{
-      get('radio-group').options = get('tabs').items = get('accordion').items = options
-      get('data-table').columns = [{key:'seats', label:'Seats',sortable:true}]
-      get('data-table').rows = [{id:1,seats:20},{id:2,seats:8}]
-      window.changes = []
-      document.addEventListener('kc-change', e => changes.push(e.detail))
-      document.addEventListener('kc-dismiss', e => e.target.remove())
-      document.addEventListener('kc-close', () => window.closedDialog = true)
-      get('text-field').addEventListener('invalid', () => window.invalidField = true)
-      document.querySelector('form').onsubmit = e => {
-        e.preventDefault()
-        window.submission = Object.fromEntries(new FormData(e.target))
-        get('dialog').showModal()
-      }
-      window.missing = tagNames.filter(tag => !document.querySelector(tag)?.shadowRoot?.childElementCount)
-      window.mismatches = []
-      const theme = get('theme')
-      const button = get('button').shadowRoot.querySelector('button')
-      for (const name of themeNames) for (const mode of ['suria','purnama']){
-        theme.theme = name
-        theme.mode = mode
-        const style = getComputedStyle(button)
-        if (style.getPropertyValue('--kc-brand').trim() !== palettes[name][mode].brand ||
-          style.display !== 'inline-flex') mismatches.push([name,mode])
-      }
+    get('radio-group').options = get('tabs').items = get('accordion').items = options
+    get('data-table').columns = [{key:'seats', label:'Seats',sortable:true}]
+    get('data-table').rows = [{id:1,seats:20},{id:2,seats:8}]
+    window.dividerPath = icons.anyaman
+    window.changes = []
+    document.addEventListener('kc-change', e => changes.push(e.detail))
+    document.addEventListener('kc-dismiss', e => e.target.remove())
+    document.addEventListener('kc-close', () => window.closedDialog = true)
+    get('text-field').addEventListener('invalid', () => window.invalidField = true)
+    document.querySelector('form').onsubmit = e => {
+      e.preventDefault()
+      window.submission = Object.fromEntries(new FormData(e.target))
+      get('dialog').showModal()
+    }
+    window.missing = tagNames.filter(tag => !document.querySelector(tag)?.shadowRoot?.childElementCount)
+    window.mismatches = []
+    const theme = get('theme')
+    const button = get('button').shadowRoot.querySelector('button')
+    for (const name of themeNames) for (const mode of ['suria','purnama']){
+      theme.theme = name
+      theme.mode = mode
+      const style = getComputedStyle(button)
+      if (style.getPropertyValue('--kc-brand').trim() !== palettes[name][mode].brand ||
+        style.display !== 'inline-flex') mismatches.push([name,mode])
     }
   `,
   )
-  run('node_modules/.bin/vite', 'build')
+  run(dir, 'node_modules/.bin/vite', 'build')
 }
 
-async function checkBrowser() {
+async function checkWorkshop(page, url) {
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  const field = page.getByRole('combobox', { name: 'Motif' })
+  const selection = page.locator('#selection')
+  const brand = () =>
+    field.evaluate((node) => getComputedStyle(node).getPropertyValue('--kc-brand').trim())
+  await page.goto(url)
+  const header = page.getByText('Workshop', { exact: true })
+  await expect(header).toBeVisible()
+  assert.equal(await header.evaluate((node) => node.assignedSlot?.name), 'header')
+  await expect(field.locator('option')).toHaveText(['Choose', 'Kite'])
+  await expect(selection).toHaveText('suria')
+  const day = await brand()
+  assert.ok(day, 'Missing Suria theme styles')
+  await button('Night').press('Enter')
+  await expect(page.locator('kc-theme')).toHaveAttribute('data-kc-mode', 'purnama')
+  const night = await brand()
+  assert.ok(night && night !== day, 'Missing Purnama theme styles')
+  await expect(field.locator('option')).toHaveText(['Choose', 'Kite', 'Boat'])
+  await field.focus()
+  await field.selectOption('perahu')
+  await expect(selection).toHaveText('purnama perahu')
+  await button('Join').click()
+  await expect(page.locator('#result')).toHaveText('perahu')
+  await button('Reset').click()
+  await expect(field).toHaveValue('')
+  await expect(selection).toHaveText('purnama')
+}
+
+async function checkAngularForms(page) {
+  const field = page.getByRole('combobox', { name: 'Motif' })
+  const touched = page.locator('#touched')
+  const toggle = page.getByRole('button', { name: 'Toggle field' })
+  await expect(touched).toHaveText('false')
+  await page.getByRole('button', { name: 'Choose kite' }).click()
+  await expect(field).toHaveValue('wau')
+  await expect(touched).toHaveText('false')
+  await field.press('Tab')
+  await expect(touched).toHaveText('true')
+  await toggle.click()
+  await expect(field).toBeDisabled()
+  assert.equal(
+    await page.locator('form').evaluate((form) => new FormData(form).has('motif')),
+    false,
+  )
+  await toggle.click()
+  await expect(field).toBeEnabled()
+  await expect(field).toHaveValue('wau')
+
+  const sample = page.getByRole('combobox', { name: 'Sample' })
+  const pattern = page.getByRole('combobox', { name: 'Pattern' })
+  await expect(sample).toHaveValue('wau')
+  await expect(pattern).toHaveValue('wau')
+  await sample.selectOption('perahu')
+  await expect(page.locator('#alternate')).toHaveText('perahu / wau')
+  await pattern.selectOption('perahu')
+  await expect(page.locator('#alternate')).toHaveText('perahu / perahu')
+  await page.getByRole('button', { name: 'Clear sample' }).click()
+  await expect(sample).toHaveValue('')
+  await expect(pattern).toHaveValue('perahu')
+}
+
+async function checkBrowser(root, check) {
   const server = await preview({
-    root: dir,
+    root,
     configFile: false,
     preview: { port: 0, host: '127.0.0.1' },
   })
@@ -258,79 +308,106 @@ async function checkBrowser() {
     const page = await browser.newPage()
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
-    const url = server.resolvedUrls.local[0]
-    const button = (name) => page.getByRole('button', { name, exact: true })
-    await page.goto(url + 'partial.html')
-    await checkFonts(page, false)
-    await page.goto(url)
-    await checkFonts(page, true)
-    assert.deepEqual(errors, [])
-    assert.deepEqual(await page.evaluate(() => window.missing), [])
-    assert.deepEqual(await page.evaluate(() => window.mismatches), [])
-    await expect(page.getByText('Workshop')).toBeVisible()
-    await button('Join').click()
-    await page.waitForFunction(() => window.invalidField)
-    assert.equal(await page.evaluate(() => window.submission), undefined)
-    await page.locator('kc-text-field input').fill('Aina')
-    await page.locator('textarea').fill('Hello')
-    await page.locator('select').selectOption('boat')
-    await page.getByRole('radio', { name: 'Boat' }).check()
-    await page.getByText('Paid').click()
-    // The click travels from a native shadow button through the host to the app.
-    await page.locator('form').evaluate((form) => {
-      form.addEventListener('click', (event) => event.preventDefault(), { once: true })
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text())
     })
-    await button('Join').click()
-    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 0)))
-    assert.equal(await page.evaluate(() => window.submission), undefined)
-    await button('Join').click()
-    await expect(page.getByRole('dialog', { name: 'Details' })).toBeVisible()
-    assert.deepEqual(await page.evaluate(() => window.submission), {
-      name: 'Aina',
-      message: 'Hello',
-      craft: 'boat',
-      kit: 'boat',
-      paid: 'on',
-      alerts: 'on',
-    })
-    await page.keyboard.press('Escape')
-    await page.waitForFunction(() => window.closedDialog)
-    await expect(button('Join')).toBeFocused()
-    await button('Reset').click()
-    await expect(page.locator('select')).toHaveValue('wau')
-    await button('Dismiss').click()
-    await expect(page.locator('kc-alert')).toHaveCount(0)
-    await page.getByRole('tab', { name: 'Kite' }).press('ArrowRight')
-    await expect(page.getByText('Boat trip')).toBeVisible()
-    await button('Kite').click()
-    await expect(page.getByText('Kite making')).toBeVisible()
-    await button('Next page').click()
-    await button('Seats').click()
-    await expect(page.getByRole('cell').first()).toHaveAccessibleName('8')
-    assert.deepEqual(await page.evaluate(() => window.changes.slice(-4)), [
-      'boat',
-      'wau',
-      2,
-      { key: 'seats', direction: 'asc' },
-    ])
-    await page.goto(url + '?react')
-    await button('Night').click()
-    await page.getByRole('combobox', { name: 'Motif' }).selectOption('perahu')
-    await expect(page.locator('output')).toHaveText('purnama perahu')
-    await expect(page.locator('kc-theme')).toHaveAttribute('data-kc-mode', 'purnama')
+    page.setDefaultTimeout(10000)
+    await check(page, server.resolvedUrls.local[0])
     assert.deepEqual(errors, [])
   } finally {
     await Promise.all([browser?.close(), server.close()])
   }
 }
+
+async function checkWeb(page, url) {
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  await page.goto(url + 'partial.html')
+  await checkFonts(page, false)
+  await page.goto(url)
+  await checkFonts(page, true)
+  assert.deepEqual(await page.evaluate(() => window.missing), [])
+  assert.deepEqual(await page.evaluate(() => window.mismatches), [])
+  await expect(page.getByText('Workshop')).toBeVisible()
+  const divider = page.locator('kc-divider').getByRole('separator')
+  await expect(divider).toBeVisible()
+  await expect(divider.locator('path')).toHaveAttribute(
+    'd',
+    await page.evaluate(() => window.dividerPath),
+  )
+  await button('Join').click()
+  await page.waitForFunction(() => window.invalidField)
+  assert.equal(await page.evaluate(() => window.submission), undefined)
+  await page.locator('kc-text-field input').fill('Aina')
+  await page.locator('textarea').fill('Hello')
+  await page.locator('select').selectOption('boat')
+  await page.getByRole('radio', { name: 'Boat' }).check()
+  await page.getByText('Paid').click()
+  // The click travels from a native shadow button through the host to the app.
+  await page.locator('form').evaluate((form) => {
+    form.addEventListener('click', (event) => event.preventDefault(), { once: true })
+  })
+  await button('Join').click()
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 0)))
+  assert.equal(await page.evaluate(() => window.submission), undefined)
+  await button('Join').click()
+  await expect(page.getByRole('dialog', { name: 'Details' })).toBeVisible()
+  assert.deepEqual(await page.evaluate(() => window.submission), {
+    name: 'Aina',
+    message: 'Hello',
+    craft: 'boat',
+    kit: 'boat',
+    paid: 'on',
+    alerts: 'on',
+  })
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(() => window.closedDialog)
+  await expect(button('Join')).toBeFocused()
+  await button('Reset').click()
+  await expect(page.locator('select')).toHaveValue('wau')
+  await button('Dismiss').click()
+  await expect(page.locator('kc-alert')).toHaveCount(0)
+  await page.getByRole('tab', { name: 'Kite' }).press('ArrowRight')
+  await expect(page.getByText('Boat trip')).toBeVisible()
+  await button('Kite').click()
+  await expect(page.getByText('Kite making')).toBeVisible()
+  await button('Next page').click()
+  await button('Seats').click()
+  await expect(page.getByRole('cell').first()).toHaveAccessibleName('8')
+  assert.deepEqual(await page.evaluate(() => window.changes.slice(-4)), [
+    'boat',
+    'wau',
+    2,
+    { key: 'seats', direction: 'asc' },
+  ])
+  await checkWorkshop(page, url + 'workshop.html')
+  await checkWorkshop(page, url + 'react.html')
+}
+
 try {
-  install()
+  const { archive, packed } = consumerArchive(temp)
+  console.log('Testing HTML and React against', archive)
+  install('web', archive)
+  checkArchive(packed)
   checkModules()
   buildApp()
-  await checkBrowser()
+  await checkBrowser(dir, checkWeb)
+  for (const name of ['angular', 'svelte']) {
+    console.log('Testing', name, 'against', archive)
+    const cwd = install(name, archive)
+    if (name === 'angular')
+      cpSync(
+        join(cwd, 'node_modules', packed.name, adapter),
+        join(cwd, 'kc-select-value-accessor.ts'),
+      )
+    run(cwd, 'npm', 'run', 'build')
+    await checkBrowser(cwd, async (page, url) => {
+      await checkWorkshop(page, url)
+      if (name === 'angular') await checkAngularForms(page)
+    })
+  }
   console.log(
-    'Packed web consumer passed without Vue. Verified files, modules, strict TSX, HTML, React, fonts, themes, forms, dialog and widgets in Chromium.',
+    'Packed consumers passed without Vue. Verified files, modules, strict TSX, HTML, React, Angular forms, Svelte, fonts, themes, slots, forms, dialog and widgets in Chromium.',
   )
 } finally {
-  rmSync(dir, { recursive: true, force: true })
+  rmSync(temp, { recursive: true, force: true })
 }

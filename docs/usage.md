@@ -119,7 +119,7 @@ export function Workshop() {
 
 ### Angular 21
 
-Call `defineKencana()` before `bootstrapApplication`. Allow custom elements on the standalone component. Bind arrays as properties and read the custom event.
+In an Angular CLI app, put `@import '@kaikid/kencana/css';` in the global `src/styles.css`. Call `defineKencana()` before `bootstrapApplication`. Allow custom elements on the standalone component. Bind arrays as properties and read the custom event.
 
 ```ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
@@ -148,7 +148,7 @@ export class Workshop {
 }
 ```
 
-This uses DOM bindings. Angular form directives such as `ngModel` would need a value accessor.
+This example uses DOM bindings. For `formControlName`, `[formControl]` or `[(ngModel)]`, use the optional [Angular select value accessor](angular.md).
 
 ### Svelte 5
 

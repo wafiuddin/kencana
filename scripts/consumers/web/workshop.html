@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kencana in HTML</title>
+  </head>
+  <body>
+    <kc-theme theme="nila" mode="suria">
+      <kc-card>
+        <strong slot="header">Workshop</strong>
+        <kc-button icon="wau" id="night">Night</kc-button>
+        <form>
+          <kc-select label="Motif" name="motif" placeholder="Choose"></kc-select>
+          <kc-button type="submit">Join</kc-button>
+          <kc-button type="reset">Reset</kc-button>
+        </form>
+        <output id="selection">suria</output>
+        <output id="result"></output>
+      </kc-card>
+    </kc-theme>
+    <script type="module">
+      import '@kaikid/kencana/css'
+      import { defineKencana } from '@kaikid/kencana'
+
+      defineKencana()
+      const theme = document.querySelector('kc-theme')
+      const field = document.querySelector('kc-select')
+      const selection = document.querySelector('#selection')
+      const form = document.querySelector('form')
+      field.options = [{ label: 'Kite', value: 'wau' }]
+      document.querySelector('#night').onclick = () => {
+        theme.mode = 'purnama'
+        field.options = [...field.options, { label: 'Boat', value: 'perahu' }]
+        selection.value = theme.mode + ' ' + field.value
+      }
+      field.addEventListener('kc-change', (event) => {
+        selection.value = theme.mode + ' ' + event.detail
+      })
+      form.onsubmit = (event) => {
+        event.preventDefault()
+        document.querySelector('#result').value = new FormData(form).get('motif')
+      }
+      form.onreset = () => (selection.value = theme.mode)
+    </script>
+  </body>
+</html>
