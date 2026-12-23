@@ -1,6 +1,8 @@
 import '@kaikid/kencana/css'
 import { defineKencana, tagNames, themeNames } from '@kaikid/kencana'
+import { defineKencanaPlus, plusTagNames } from '@kaikid/kencana/plus'
 
+defineKencanaPlus()
 defineKencana()
 const params = new URLSearchParams(location.search)
 const theme = document.querySelector('kc-theme')
@@ -147,5 +149,27 @@ if (params.has('catalogue')) {
     { label: 'Printing', value: 8 },
     { label: 'Weaving', value: 12 },
   ]
-  window.tags = tagNames
+  for (const tag of [
+    'line-chart',
+    'area-chart',
+    'sparkline',
+    'donut-chart',
+    'pie-chart',
+    'scatter-chart',
+  ])
+    get(tag).items = [
+      { label: 'Printing', value: 8, x: 1 },
+      { label: 'Weaving', value: 12, x: 3 },
+    ]
+  get('graph').items = [
+    { label: 'Workshop hall', value: 'hall', links: ['jetty'] },
+    { label: 'South jetty', value: 'jetty' },
+  ]
+  const chat = get('chat')
+  chat.messages = [{ author: 'Ayu', text: 'When do we meet?' }]
+  chat.addEventListener('kc-send', (event) => {
+    chat.messages = [...chat.messages, { author: 'You', text: event.detail, own: true }]
+  })
+  get('reactions').items = [{ value: 'like', emoji: '👍', label: 'Like', count: 2 }]
+  window.tags = [...tagNames, ...plusTagNames]
 }

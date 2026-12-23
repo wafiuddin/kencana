@@ -31,6 +31,21 @@ export function Review(props: {
           onkc-change={(e) => props.select(e.detail)}
         />
       </kc-stack>
+      <kc-icon name="bunga-raya" />
+      <kc-line-chart label="Orders" items={[{ label: 'Mon', value: 14 }]} />
+      <kc-scatter-chart label="Orders" items={[{ label: 'Mon', value: 14, x: 1 }]} />
+      <kc-graph label="Stops" items={steps} onkc-change={(event) => props.choose(event.detail)} />
+      <kc-chat
+        messages={[{ author: 'Ayu', text: 'Hello!' }]}
+        onkc-send={(event) => props.choose(event.detail)}
+      />
+      <kc-reactions items={[]} onkc-change={(event) => props.choose(event.detail.value)} />
+      <kc-code-block
+        code="const x = 2"
+        ref={(el) => {
+          if (el) el.code = 'const y = 2'
+        }}
+      />
       <kc-tree-view
         label="Folders"
         items={steps}

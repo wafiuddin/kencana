@@ -48,6 +48,10 @@ function checkArchive(packed) {
   for (const path of [
     'dist/index.js',
     'dist/web/index.d.ts',
+    'dist/web/plus.d.ts',
+    'dist/plus.js',
+    'dist/plus.cjs',
+    'dist/cursive.css',
     'integrations/react.d.ts',
     adapter,
     'LICENSE',
@@ -78,6 +82,7 @@ function checkArchive(packed) {
     'docs/maintenance.md',
     'docs/migration.md',
     'docs/usage.md',
+    'docs/plus.md',
     'docs/accessibility.md',
     'docs/templates.md',
     'docs/releases/v' + manifest.version + '.md',
@@ -96,10 +101,13 @@ function checkModules() {
     import { createElement } from 'react'
     import { renderToString } from 'react-dom/server'
     import { defineKencana, tagNames } from '@kaikid/kencana'
+    import { defineKencanaPlus, plusTagNames } from '@kaikid/kencana/plus'
     import { icons } from '@kaikid/kencana/icons'
     import { palettes } from '@kaikid/kencana/tokens'
     const require = createRequire(import.meta.url)
+    defineKencanaPlus()
     defineKencana()
+    assert.deepEqual(require('@kaikid/kencana/plus').plusTagNames, plusTagNames)
     assert.deepEqual(require('@kaikid/kencana').tagNames, tagNames)
     assert.deepEqual(require('@kaikid/kencana/icons').icons, icons)
     assert.deepEqual(require('@kaikid/kencana/tokens').palettes, palettes)
