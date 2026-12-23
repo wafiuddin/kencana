@@ -1,5 +1,5 @@
 import styles from './shadow.css?inline'
-import { icons, type IconName } from '../utils/icons.js'
+import { icons } from '../utils/icons.js'
 
 // Importing the module in a server process must not touch the DOM.
 const Host: typeof HTMLElement = globalThis.HTMLElement ?? class {}
@@ -93,6 +93,9 @@ export function glyph(size: number) {
   return svg
 }
 
+// The optional glyph set is installed separately. Keep the public core map stable.
+export const iconPaths: Record<string, string> = { ...icons }
+
 export function icon(name: string, size = 18) {
   const svg = glyph(size)
   svg.setAttribute('class', 'kc-icon')
@@ -100,7 +103,7 @@ export function icon(name: string, size = 18) {
   svg.setAttribute('stroke-linecap', 'round')
   svg.setAttribute('stroke-linejoin', 'round')
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-  if (Object.hasOwn(icons, name)) path.setAttribute('d', icons[name as IconName])
+  if (Object.hasOwn(iconPaths, name)) path.setAttribute('d', iconPaths[name])
   svg.append(path)
   return svg
 }

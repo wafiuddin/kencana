@@ -1,8 +1,11 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import KcIcon from '../components/KcIcon.vue'
+import KcIcon, { type GalleryIconName } from '../components/KcIcon.vue'
 import IconGallery from '../stories/ui/IconGallery.vue'
-import { icons, type IconName } from '../utils/icons'
+import { extraIcons, extraMotifs } from '../utils/extra-icons'
+import { icons } from '../utils/icons'
+
+const catalog = { ...icons, ...extraIcons }
 
 describe('KcIcon', () => {
   it('inherits text color and hides decorative icons from assistive technology', () => {
@@ -36,11 +39,12 @@ describe('KcIcon', () => {
 
   it('renders each distinct glyph via its bound path', async () => {
     const icon = mount(KcIcon, { props: { name: 'wind' } })
-    const names = Object.keys(icons) as IconName[]
-    expect(new Set(Object.values(icons)).size).toBe(names.length)
+    const names = Object.keys(catalog) as GalleryIconName[]
+    expect(names).toHaveLength(Object.keys(icons).length + Object.keys(extraIcons).length)
+    expect(new Set(Object.values(catalog)).size).toBe(names.length)
     for (const name of names) {
       await icon.setProps({ name })
-      expect(icon.get('path').attributes('d')).toBe(icons[name])
+      expect(icon.get('path').attributes('d')).toBe(catalog[name])
     }
   })
 })
@@ -53,7 +57,7 @@ describe('Icon gallery', () => {
   it('opens with the Malaysian motifs and includes the full catalog once', () => {
     const gallery = mount(IconGallery)
     const names = gallery.findAll('.kc-gallery__grid button').map((button) => button.text())
-    expect(names.slice(0, 9)).toEqual([
+    expect(names.slice(0, 9 + extraMotifs.length)).toEqual([
       'wau',
       'bunga',
       'songket',
@@ -63,23 +67,51 @@ describe('Icon gallery', () => {
       'padi',
       'pelita',
       'anyaman',
+      ...extraMotifs,
     ])
-    expect(names.sort()).toEqual(Object.keys(icons).sort())
+    expect(names.sort()).toEqual(Object.keys(catalog).sort())
     expect(gallery.get<HTMLInputElement>('input[readonly]').element.value).toBe(
       '<kc-icon name="wau"></kc-icon>',
     )
   })
 
-  it('filters icon names and copies the selected custom element', async () => {
+  it('combines the motif filter with the current search across both icon sets', async () => {
+    const gallery = mount(IconGallery)
+    const filter = gallery.get('input[type="checkbox"]')
+    const search = gallery.get('input[type="search"]')
+    const results = () =>
+      gallery.findAll('.kc-gallery__grid button').map((button) => button.text())
+    await filter.setValue(true)
+    expect(results()).toHaveLength(9 + extraMotifs.length)
+    await search.setValue(' Bunga ')
+    expect(results()).toEqual(['bunga', 'bunga-raya'])
+    await search.setValue('chat')
+    expect(results()).toEqual([])
+    expect(gallery.text()).toContain('No motifs match')
+    await filter.setValue(false)
+    expect(results()).toEqual(['chat', 'chat-dots'])
+  })
+
+  it('shows the required setup separately from the copied HTML for each icon set', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('navigator', { clipboard: { writeText } })
     const gallery = mount(IconGallery)
     await gallery.get('input[type="search"]').setValue('Arrow Up')
-    expect(gallery.findAll('.kc-gallery__grid button')).toHaveLength(1)
-    await gallery.get('.kc-gallery__grid button').trigger('click')
+    expect(gallery.findAll('.kc-gallery__grid button')).toHaveLength(3)
+    await gallery.get('button[aria-label="Copy arrow-up icon markup"]').trigger('click')
     await flushPromises()
-    expect(writeText).toHaveBeenCalledWith('<kc-icon name="arrow-up-right"></kc-icon>')
+    expect(writeText).toHaveBeenCalledWith('<kc-icon name="arrow-up"></kc-icon>')
+    expect(gallery.text()).toContain('Copied arrow-up')
+    const description = gallery.get('input[readonly]').attributes('aria-describedby')
+    const setup = gallery.get(`[id="${description}"]`)
+    expect(setup.text()).toContain("import { defineExtraIcons } from '@kaikid/kencana/plus'")
+    expect(setup.text()).toContain('Call defineExtraIcons() before defineKencana().')
+    await gallery.get('button[aria-label="Copy arrow-up-right icon markup"]').trigger('click')
+    await flushPromises()
+    expect(writeText).toHaveBeenLastCalledWith('<kc-icon name="arrow-up-right"></kc-icon>')
     expect(gallery.text()).toContain('Copied arrow-up-right')
+    expect(setup.text()).not.toContain('defineExtraIcons')
+    expect(setup.text()).toContain("import { defineKencana } from '@kaikid/kencana'")
   })
 
   it('ignores a clipboard failure for a previously selected icon', async () => {

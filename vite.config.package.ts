@@ -7,6 +7,7 @@ export default defineConfig({
       cssFileName: 'kencana',
       entry: {
         index: 'web/bundle.ts',
+        plus: 'web/plus.ts',
         tokens: 'composables/generated/tokens.ts',
         icons: 'utils/icons.ts',
       },

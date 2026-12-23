@@ -38,6 +38,11 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./plus": {
+      "types": "./dist/web/plus.d.ts",
+      "import": "./dist/plus.js",
+      "require": "./dist/plus.cjs"
+    },
     "./react": {
       "types": "./integrations/react.d.ts",
       "import": "./dist/index.js",

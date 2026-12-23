@@ -1,9 +1,9 @@
-import type { IconName } from '../utils/icons.js'
+import type { KencanaIconName } from '../utils/extra-icons.js'
 
 export interface ListItem {
   label: string
   detail?: string
-  icon?: IconName
+  icon?: KencanaIconName
   meta?: string
 }
 

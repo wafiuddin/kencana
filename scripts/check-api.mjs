@@ -84,6 +84,7 @@ function checkData(value, type, name) {
   }
 }
 
+const plus = await import(manifest.name + '/plus')
 const api = await import(manifest.name)
 const elements = registrations(api)
 assert.deepEqual(registrations(require(manifest.name)), elements)
@@ -213,6 +214,8 @@ for (const name of keys(shared)) {
 assert.deepEqual(types.KencanaTag, tags)
 delete types.KencanaTag
 assert.deepEqual(types.IconName, keys(api.icons))
+assert.deepEqual(types.ExtraIconName, keys(plus.extraIcons))
+assert.deepEqual(types.KencanaIconName, [...types.IconName, ...types.ExtraIconName].sort())
 assert.deepEqual(types.CollectionName, keys(api.collections))
 assert.deepEqual(types.ThemeName, keys(api.palettes))
 assert.deepEqual(types.ThemeName, [...api.themeNames].sort())

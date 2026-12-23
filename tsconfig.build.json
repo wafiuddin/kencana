@@ -7,5 +7,5 @@
     "rootDir": ".",
     "noEmit": false
   },
-  "include": ["web/index.ts"]
+  "include": ["web/index.ts", "web/plus.ts"]
 }

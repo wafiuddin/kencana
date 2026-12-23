@@ -1,5 +1,4 @@
-import { el, icon, KcElement } from './base.js'
-import { icons } from '../utils/icons.js'
+import { el, icon, iconPaths, KcElement } from './base.js'
 
 export class KcDivider extends KcElement {
   static observedAttributes = ['motif', 'decorative']
@@ -9,7 +8,7 @@ export class KcDivider extends KcElement {
     if (this.hasAttribute('decorative')) line.setAttribute('aria-hidden', 'true')
     else line.setAttribute('role', 'separator')
     const motif = this.attr('motif')
-    if (Object.hasOwn(icons, motif)) line.append(icon(motif, 24))
+    if (Object.hasOwn(iconPaths, motif)) line.append(icon(motif, 24))
     this.root.replaceChildren(line)
   }
 }

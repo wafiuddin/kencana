@@ -391,7 +391,17 @@ Use a badge for a state and include its text. Use a progress bar for a known per
 
 Use tabs to switch between views of a subject. Use an accordion to expand a short answer. Each item’s unique `value` names its panel slot. Tabs support the arrow keys, Home and End. The accordion allows one expanded item and uses an empty string to collapse all.
 
-Icons inherit the text color. Unlabelled icons are decorative. Use the `label` attribute for meaningful standalone symbols. The library includes nine Malaysian motifs called `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi`, `pelita` and `anyaman`. The interlaced strips of a woven basket inspired the `anyaman` icon.
+Icons inherit the text color. Unlabelled icons are decorative. Use the `label` attribute for meaningful standalone symbols. The 61 core icons include nine Malaysian motifs called `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi`, `pelita` and `anyaman`. The interlaced strips of a woven basket inspired the `anyaman` icon.
+
+For all 180 glyphs in this checkout, register the extra paths first. The additional 119 cover common actions, formatting, commerce, media and ten more Kencana motifs, including `tanjak`, `kebaya` and `bunga-raya`. The gallery lets you filter to the 19 Malaysian motifs. Use `KencanaIconName` for the combined names and `extraIcons` for the optional paths.
+
+```js
+import { defineKencana } from '@kaikid/kencana'
+import { defineExtraIcons } from '@kaikid/kencana/plus'
+
+defineExtraIcons()
+defineKencana()
+```
 
 ### Content and collections
 

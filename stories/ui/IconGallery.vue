@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
-import KcIcon from '../../components/KcIcon.vue'
+import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
+import KcCheckbox from '../../components/KcCheckbox.vue'
+import KcIcon, { galleryIcons, type GalleryIconName } from '../../components/KcIcon.vue'
 import KcTextField from '../../components/KcTextField.vue'
-import { icons, type IconName } from '../../utils/icons'
+import { extraIcons, extraMotifs } from '../../utils/extra-icons'
 
-const motifs: IconName[] = [
+const motifs: GalleryIconName[] = [
   'wau',
   'bunga',
   'songket',
@@ -14,21 +15,27 @@ const motifs: IconName[] = [
   'padi',
   'pelita',
   'anyaman',
+  ...extraMotifs,
 ]
-const others = (Object.keys(icons) as IconName[]).filter((name) => !motifs.includes(name)).sort()
+const others = (Object.keys(galleryIcons) as GalleryIconName[])
+  .filter((name) => !motifs.includes(name))
+  .sort()
 const names = [...motifs, ...others]
 const query = ref('')
+const motifsOnly = ref(false)
 const matches = computed(() => {
   const search = query.value.trim().toLowerCase().replace(/\s+/g, '-')
-  return names.filter((name) => name.includes(search))
+  return (motifsOnly.value ? motifs : names).filter((name) => name.includes(search))
 })
-const selected = ref<IconName>('wau')
+const selected = ref<GalleryIconName>('wau')
+const isExtra = computed(() => Object.hasOwn(extraIcons, selected.value))
+const setupId = useId()
 const snippet = computed(() => `<kc-icon name="${selected.value}"></kc-icon>`)
 const codeInput = useTemplateRef<HTMLInputElement>('codeInput')
 const copied = ref(false)
 const manual = ref(false)
 
-async function copyIcon(name: IconName) {
+async function copyIcon(name: GalleryIconName) {
   selected.value = name
   copied.value = false
   manual.value = false
@@ -50,8 +57,8 @@ async function copyIcon(name: IconName) {
   <section class="kc-gallery">
     <h1 class="kc-title">Icons</h1>
     <p>
-      Explore nine Malaysian motifs and the everyday icons below. Choose an icon to copy its
-      markup.
+      Explore {{ motifs.length }} Malaysian motifs and {{ others.length }} everyday icons. Choose
+      an icon to copy its HTML.
     </p>
     <div class="kc-gallery__tools">
       <KcTextField
@@ -70,15 +77,30 @@ async function copyIcon(name: IconName) {
         <input
           ref="codeInput"
           aria-label="HTML markup"
+          :aria-describedby="setupId"
           readonly
           :value="snippet"
           @focus="codeInput?.select()"
         />
       </label>
     </div>
-    <p class="kc-gallery__count" role="status">
-      {{ matches.length }} of {{ names.length }} icons
-    </p>
+    <div class="kc-gallery__filter">
+      <KcCheckbox v-model="motifsOnly" label="Malaysian motifs only" />
+      <span class="kc-gallery__count" role="status">
+        {{ matches.length }} of {{ names.length }} icons
+      </span>
+    </div>
+    <div :id="setupId" class="kc-gallery__setup">
+      <strong>{{ selected }} · {{ isExtra ? 'Extra icons' : 'Core icons' }}</strong>
+      <template v-if="isExtra">
+        <code>import { defineExtraIcons } from '@kaikid/kencana/plus'</code>
+        <span>Call <code>defineExtraIcons()</code> before <code>defineKencana()</code>.</span>
+      </template>
+      <template v-else>
+        <code>import { defineKencana } from '@kaikid/kencana'</code>
+        <span>Call <code>defineKencana()</code> once in your app.</span>
+      </template>
+    </div>
     <div v-if="matches.length" class="kc-gallery__grid">
       <button
         v-for="name in matches"
@@ -98,6 +120,9 @@ async function copyIcon(name: IconName) {
         />
       </button>
     </div>
+    <p v-else-if="motifsOnly">
+      No motifs match your search. Clear the filter to search all icons.
+    </p>
     <p v-else>No icons match your search. Try a shorter name.</p>
   </section>
 </template>
@@ -140,9 +165,43 @@ p {
   color: var(--kc-ink);
   font: 0.8125rem var(--kc-mono);
 }
+.kc-gallery__filter,
+.kc-gallery__setup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0;
+}
 .kc-gallery__count {
-  margin: 1.5rem 0 0.75rem;
   font: 0.8125rem var(--kc-mono);
+  color: var(--kc-muted);
+}
+.kc-gallery__setup {
+  padding: 0.875rem 1rem;
+  background: var(--kc-soft);
+  border-radius: var(--kc-radius);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.kc-gallery__setup strong {
+  color: var(--kc-brand);
+}
+.kc-gallery__setup code {
+  font: 0.8125rem var(--kc-mono);
+}
+@media (min-height: 36rem) {
+  .kc-gallery__setup {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 1;
+    box-shadow: var(--kc-shadow);
+  }
+  .kc-gallery__grid button {
+    scroll-margin-top: 9rem;
+  }
 }
 .kc-gallery__grid {
   display: grid;

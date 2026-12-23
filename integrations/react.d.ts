@@ -8,7 +8,6 @@ import type {
   WayfindingItem,
   BreadcrumbItem,
   ButtonVariant,
-  IconName,
   KcColumn,
   KcOption,
   KcRow,
@@ -22,6 +21,8 @@ import type {
   Tone,
 } from '../dist/web/index.js'
 export * from '../dist/web/index.js'
+
+import type { KencanaIconName as IconName } from '../dist/web/plus.js'
 
 type Change<T> = { 'onkc-change'?: (event: CustomEvent<T>) => void }
 type Action = {

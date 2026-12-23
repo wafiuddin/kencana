@@ -1,10 +1,17 @@
+<script lang="ts">
+import { extraIcons } from '../utils/extra-icons'
+import { icons } from '../utils/icons'
+
+export const galleryIcons = { ...icons, ...extraIcons }
+export type GalleryIconName = keyof typeof galleryIcons
+</script>
+
 <script setup lang="ts">
 import { computed } from 'vue'
-import { icons, type IconName } from '../utils/icons'
 
 const props = withDefaults(
   defineProps<{
-    name: IconName
+    name: GalleryIconName
     /** Width and height in CSS pixels. */
     size?: number
     /** Supply text only when the icon conveys information on its own. */
@@ -32,6 +39,6 @@ const accessibleLabel = computed(() => props.label?.trim() || undefined)
     :aria-label="accessibleLabel"
     :aria-hidden="accessibleLabel ? undefined : 'true'"
   >
-    <path :d="icons[name]" />
+    <path :d="galleryIcons[name]" />
   </svg>
 </template>
