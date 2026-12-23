@@ -12,8 +12,9 @@ Every row exercises the same workshop. A named header slot displays the title. S
 | React 19    | Vite 8                                     | Strict TypeScript and JSX, property assignment and event handling after re-render                                                            |
 | Angular 21  | Angular CLI with ahead-of-time compilation | Strict templates and the optional [forms value accessor](angular.md) for Angular forms                                                       |
 | Svelte 5    | Svelte compiler and Vite 7                 | Type checking with `svelte-check` and reactive event updates                                                                                 |
+| Vue 3       | Vite 8 and the Vue compiler                | Strict `vue-tsc`, custom element configuration, property binding and native `kc-change` events                                               |
 
-These projects use the browser package without Vue. The four [starter pages](templates.md) also run from the installed package at 320 and 1280 CSS pixels in Chromium. The [usage guide](usage.md#framework-examples) shows the corresponding bindings.
+Only the [standalone Vue client](https://github.com/wafiuddin/kencana/tree/main/scripts/consumers/vue) installs Vue. All five clients use the public package. The four [starter pages](templates.md) also run from the installed package at 320 and 1280 CSS pixels in Chromium. The [usage guide](usage.md#framework-examples) shows the corresponding bindings.
 
 ## Standalone React application
 

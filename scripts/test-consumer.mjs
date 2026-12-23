@@ -38,7 +38,7 @@ function install(name, archive) {
     '--no-fund',
     archive,
   )
-  assert.ok(!existsSync(join(cwd, 'node_modules/vue')))
+  assert.equal(existsSync(join(cwd, 'node_modules/vue')), name === 'vue')
   return cwd
 }
 
@@ -740,7 +740,7 @@ try {
   checkModules()
   buildApp()
   await checkBrowser(dir, checkWeb)
-  for (const name of ['angular', 'svelte']) {
+  for (const name of ['angular', 'svelte', 'vue']) {
     console.log('Testing', name, 'against', archive)
     const cwd = install(name, archive)
     if (name === 'angular')
@@ -755,7 +755,7 @@ try {
     })
   }
   console.log(
-    'Packed consumers passed without Vue. Verified files, modules, strict TSX, HTML, React, Angular forms, Svelte, fonts, themes, slots, forms, dialog and widgets in Chromium.',
+    'Packed consumers passed. Verified files, modules, strict TSX, HTML, React, Angular forms, Svelte, Vue 3, fonts, themes, slots, forms, dialog and widgets in Chromium.',
   )
 } finally {
   rmSync(temp, { recursive: true, force: true })
