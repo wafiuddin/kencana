@@ -1,6 +1,6 @@
 # Save a theme project
 
-A project keeps the six editable colors for Suria and Purnama together. Run `npm run dev` and open [Foundations](http://localhost:3000/#foundations) to try the new builder in this checkout. For the Storybook example run `npm run storybook` and open [Theme builder](http://localhost:6006/?path=/story/design-system-foundations--builder).
+A project keeps the six editable colors for Suria and Purnama together. Open [Foundations](https://wafiuddin.github.io/kencana/#foundations) in the playground or the [theme builder in Storybook](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--builder). Save a JSON file to keep editing or export CSS to use the colors in your app.
 
 ## Edit and save
 

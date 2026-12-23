@@ -1,6 +1,6 @@
 # Charts, graphs and conversations
 
-[Kencana 1.1.0](releases/v1.1.0.md) adds 18 optional elements and 119 icons through `@kaikid/kencana/plus`. They ship in the same npm package as the core elements. Run `npm ls @kaikid/kencana` in your app before using this entry point. To upgrade from 1.0.0, run `npm install @kaikid/kencana@1.1.0`. For 0.x, review the [migration guide](migration.md) first.
+[Kencana 1.1.0](releases/v1.1.0.md) introduced 18 optional elements and 119 icons through `@kaikid/kencana/plus`. They ship in the same npm package as the core elements. [Version 1.2.0](releases/v1.2.0.md) adds line comparisons and chat delivery states. Run `npm ls @kaikid/kencana` to check your version and `npm install @kaikid/kencana@1.2.0` to use all the examples below. For 0.x, review the [migration guide](migration.md) first.
 
 Try the [chart](https://wafiuddin.github.io/kencana/?theme=kopi&mode=purnama#components/kc-line-chart), [graph](https://wafiuddin.github.io/kencana/#components/kc-graph) or [conversation](https://wafiuddin.github.io/kencana/?theme=pelita#components/kc-chat) in the playground.
 
@@ -66,7 +66,7 @@ Assign arrays as JavaScript properties. Replace the array to refresh a chart. Ea
 
 ## Compare live readings
 
-This preview uses the package built from this checkout. In Storybook, open **Components → Guides → Live → Comparison**. Start the updates, hide a workshop and add Wednesday’s missing count.
+In the [live comparison](https://wafiuddin.github.io/kencana/#examples/chart), start the updates, hide a workshop and add Wednesday’s missing count. Comparing multiple series requires Kencana 1.2.0 or later.
 
 Use `defineLineChart()` for both single and comparison charts. Set `.series` to an array of `ChartSeries` with distinct labels. The following example compares two workshops on the same scale. A negative value means cancellations exceeded new bookings.
 
@@ -165,7 +165,7 @@ Enter sends a nonempty message. Shift+Enter inserts a line break. The composer w
 
 ## Retry a failed message
 
-This preview uses the package built from this checkout. In Storybook, open **Components → Guides → Live → Conversation**. Send a reply, try **Retry** and edit the draft while delivery is pending. Select **Schedule a reply** and scroll to an earlier message to see how the log handles delayed arrivals.
+Try [chat delivery](https://wafiuddin.github.io/kencana/#examples/chat) with Kencana 1.2.0 or later. The example simulates a failed first send in your browser. Send a reply, try **Retry** and edit the draft while delivery is pending. Select **Schedule a reply** and scroll to an earlier message to see how the log handles delayed arrivals.
 
 Use `defineChat()` for the conversation. The app supplies a stable `ChatMessage.id` and sets `delivery` to `'pending'`, `'failed'` or `'sent'`. An outgoing message with `own: true`, a nonempty ID and failed delivery shows a **Retry** button. Its `kc-retry` event carries the ID in `event.detail`. Messages without delivery metadata keep their original appearance.
 

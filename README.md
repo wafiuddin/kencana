@@ -1,6 +1,6 @@
 # Kencana
 
-Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its Web Components in plain HTML or a frontend framework that supports custom elements. The same 51 themes, typography and icons are also available as CSS and data.
+Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its Web Components in plain HTML or a frontend framework that supports custom elements. The system includes 51 core themes, three optional palettes and 180 icons.
 
 [Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Compatibility matrix](docs/compatibility.md) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) · [Roadmap](ROADMAP.md)
 
@@ -8,13 +8,11 @@ In the [Bunga Emas logo](https://github.com/wafiuddin/kencana/blob/main/assets/b
 
 [![Kencana playground in Suria with a wau bulan flying above a riverside village](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
 
-## Preview the next update
+## New in 1.2
 
-Run `npm run dev` in this checkout and open [Workshop examples](http://localhost:3000/#examples) to try a [bilingual booking](docs/languages.md), [server-driven table](docs/usage.md#present-data), [live chart and chat retries](docs/plus.md#compare-live-readings) and the [Kebun palettes](docs/themes.md#optional-kebun-collection). Open Foundations to [save both modes as one theme project](docs/theme-projects.md). The [roadmap](ROADMAP.md) tracks these additions separately from the published 1.1.0 package.
+Try the [bilingual booking form](https://wafiuddin.github.io/kencana/#examples/booking), [server-driven dashboard](https://wafiuddin.github.io/kencana/#examples/dashboard), [live chart](https://wafiuddin.github.io/kencana/#examples/chart) and [chat retries](https://wafiuddin.github.io/kencana/#examples/chat). The [workshop examples](https://wafiuddin.github.io/kencana/#examples) include code you can adapt for your own data and services.
 
-## Upgrading to 1.1
-
-Read the [1.1.0 release notes](docs/releases/v1.1.0.md) for new components, opt-in imports and upgrade steps. The [migration guide](docs/migration.md) covers earlier versions and the 1.x compatibility policy. Check [browser and assistive technology results](docs/accessibility.md) for the combinations tested.
+Existing 1.1 apps can keep their imports and registration calls. Read the [1.2.0 release notes](docs/releases/v1.2.0.md) for upgrade steps, [migration guide](docs/migration.md) for earlier versions and [accessibility results](docs/accessibility.md) for the combinations tested.
 
 ## Install in a web application
 
@@ -76,11 +74,11 @@ Open **Get started** for installation instructions. The theme gallery and icon b
 
 ## Typography
 
-Try your own Rumi and Jawi titles in the [interactive type samples](https://wafiuddin.github.io/kencana/#typography). Cormorant Garamond sets section headings, while DM Sans keeps labels, controls and paragraphs easy to read. The full stylesheet includes these four typefaces. For a handwritten signature, import `@kaikid/kencana/css/cursive.css` separately and use `<span class="kc-cursive">Terima kasih</span>`. The optional `--kc-cursive` family uses Dancing Script. See [titles in Rumi and Jawi](docs/themes.md#titles-in-rumi-and-jawi) for the CSS tokens and markup.
+Try your own Rumi and Jawi titles in the [interactive type samples](https://wafiuddin.github.io/kencana/#typography). Cormorant Garamond sets section headings, while DM Sans keeps labels, controls and paragraphs easy to read. The full stylesheet includes these four typefaces. With core CSS, [load Rumi and Jawi titles separately](docs/themes.md#load-title-fonts-separately). For a handwritten signature, import `@kaikid/kencana/css/cursive.css` separately and use `<span class="kc-cursive">Terima kasih</span>`. The optional `--kc-cursive` family uses Dancing Script. See [titles in Rumi and Jawi](docs/themes.md#titles-in-rumi-and-jawi) for the CSS tokens and markup.
 
-## Six collections, 51 themes, two modes
+## 51 core themes and three optional palettes
 
-Kencana 1.1 adds 24 palettes to the 27 in version 1.0. Search the [theme gallery](https://wafiuddin.github.io/kencana/#themes) for `silk scarf`, `reef` or `hornbill` to find **Sutera**, **Karang** and **Enggang**.
+Six collections make up the core theme gallery. Search the [theme gallery](https://wafiuddin.github.io/kencana/#themes) for `silk scarf`, `reef` or `hornbill` to find **Sutera**, **Karang** and **Enggang**.
 
 Kencana starts with **Zamrud** in **Suria** (light). Choose a collection in the [illustrated gallery](https://wafiuddin.github.io/kencana/#themes), pick a theme and switch to **Purnama** (dark) to see it by moonlight. Try searching for `batik`, `straw gold` or a brand color like `#075449`.
 
@@ -92,6 +90,8 @@ Kencana starts with **Zamrud** in **Suria** (light). Choose a collection in the 
 | [Pesisir](https://wafiuddin.github.io/kencana/?collection=pesisir#themes)     | Life by the sea                        | Samudera, Lepa, Mahsuri, Bayu, Senja, Karang, Suar, Penyu, Pasir      |
 | [Rimba](https://wafiuddin.github.io/kencana/?collection=rimba#themes)         | Mountain forests, timber and mangroves | Gunung, Belian, Cengal, Bakau, Kelip, Enggang, Embun, Buluh           |
 | [Pusaka](https://wafiuddin.github.io/kencana/?collection=pusaka#themes)       | The family home and its heirlooms      | Serambi, Mutiara, Timah, Tanah, Sayong, Ketupat, Congkak, Pelita      |
+
+For three more palettes, try [Ros, Melur and Pudina](https://wafiuddin.github.io/kencana/#examples/kebun). Import the [Kebun stylesheet](docs/themes.md#optional-kebun-collection) after Kencana CSS and apply its theme and mode to a plain wrapper.
 
 The [theme guide](docs/themes.md) explains the inspiration and brand colors for each palette. Collections help you browse. Set the two choices independently, for example `<kc-theme theme="selat" mode="purnama">`.
 
@@ -105,7 +105,7 @@ Run `npm run storybook` for [Storybook](http://localhost:6006). Use the toolbar 
 
 ## Theme builder
 
-Open [Foundations](https://wafiuddin.github.io/kencana/#foundations) or the [Theme builder story](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--builder). Edit six colors, preview a workshop card, review contrast warnings and download [scoped CSS](docs/themes.md#theme-builder). The base palette stays intact.
+Open [Foundations](https://wafiuddin.github.io/kencana/#foundations) or the [Theme builder story](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--builder). Edit six colors, preview a workshop card, review contrast warnings and download [scoped CSS](docs/themes.md#theme-builder). Save both modes in one [theme project](docs/theme-projects.md) and reopen it later. The base palette stays intact.
 
 ## Try a complete React application
 
@@ -117,7 +117,7 @@ Open [Foundations](https://wafiuddin.github.io/kencana/#foundations) or the [The
 
 ## Components
 
-Kencana 1.1 includes **82 custom elements** across nine families. The core entry registers 64. The [optional entry](docs/plus.md) adds 18 elements for charts, graphs, chat and content, plus 119 icons. Browse all 180 icons or filter the gallery to the 19 Malaysian motifs. [Explore the playground](docs/usage.md#explore-the-playground) to search by name, tag or purpose. Every guide has a working example, registration details and copyable code. Try [assembling a workshop kit](docs/usage.md#assemble-a-workshop-kit) or [planning a visit](docs/usage.md#plan-a-visit).
+Kencana includes **82 custom elements** across nine families. The core entry registers 64. The [optional entry](docs/plus.md) adds 18 elements for charts, graphs, chat and content, plus 119 icons. Browse all 180 icons or filter the gallery to the 19 Malaysian motifs. [Explore the playground](docs/usage.md#explore-the-playground) to search by name, tag or purpose. Every guide has a working example, registration details and copyable code. Try [assembling a workshop kit](docs/usage.md#assemble-a-workshop-kit) or [planning a visit](docs/usage.md#plan-a-visit).
 
 Find core tags in `tagNames` and optional tags in `plusTagNames` from `@kaikid/kencana/plus`. Import individual registrations in your browser entry to load only the components you use.
 

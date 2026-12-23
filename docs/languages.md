@@ -1,8 +1,8 @@
 # English and Bahasa Melayu
 
-Run `npm run storybook` from the repository and open the [local booking example](http://localhost:6006/?path=/story/components-guides-booking--languages). Enter a name, choose a date and time, and select workshops on two pages. Switch from English to Bahasa Melayu, then choose **Semak tempahan** to review the same booking. The example reads the form locally.
+Try the [bilingual booking form](https://wafiuddin.github.io/kencana/#examples/booking). Enter a name, choose a date and time, and select workshops on two pages. Switch from English to Bahasa Melayu, then choose **Semak tempahan** to review the same booking. The example reads the form locally.
 
-These labels are part of the [bilingual controls milestone](../ROADMAP.md) in this checkout. The published 1.1.0 package predates these additions. Use a build from this repository to try the code below. Existing apps can keep their English defaults. Supply translations on each element, so two languages can appear side by side. The native date and time fields and browser validation messages follow the browser's own settings.
+[Kencana 1.2.0](releases/v1.2.0.md) adds optional action labels to pickers, tables, pagination, dialogs and drawers. Existing apps keep the English defaults. Supply translations on each element so two languages can appear side by side. The native date and time fields and browser validation messages follow the browser's own settings.
 
 ## Translate a calendar and clock
 
@@ -105,7 +105,7 @@ pages.addEventListener('kc-change', (event) => {
 | Sortable columns            | `sort-label` and `restore-label` customize button tooltips. Use `{column}` for the column heading. The visible heading remains the accessible name.                                                                                   |
 | `kc-dialog` and `kc-drawer` | `title` names the panel. `close-label` supplies the close button's accessible name and tooltip.                                                                                                                                       |
 
-A data table retains selected IDs across pages. To submit them with a native form, listen for `kc-selection` and render one hidden input per selected ID with the same name. Read the full set with `new FormData(form).getAll('workshop')`. The [booking example source](../stories/ui/BilingualBooking.vue) demonstrates this pattern.
+A data table retains selected IDs across pages. To submit them with a native form, listen for `kc-selection` and render one hidden input per selected ID with the same name. Read the full set with `new FormData(form).getAll('workshop')`. The [booking example source](https://github.com/wafiuddin/kencana/blob/v1.2.0/stories/ui/BilingualBooking.vue) demonstrates this pattern.
 
 ## Compare Rumi and Jawi
 

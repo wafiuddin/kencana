@@ -1,8 +1,8 @@
 # Kencana roadmap
 
-**Current release · [Kencana 1.1.0](docs/releases/v1.1.0.md)**
+**Current release · [Kencana 1.2.0](docs/releases/v1.2.0.md)**
 
-The [component catalogue](https://wafiuddin.github.io/kencana/#components) includes 64 core elements and [18 optional elements](docs/plus.md). The [previous four milestones](#implemented-in-this-checkout) are ready to try in the [workshop examples](https://wafiuddin.github.io/kencana/#examples). The published package remains at 1.1.0.
+The [component catalogue](https://wafiuddin.github.io/kencana/#components) includes 64 core elements and [18 optional elements](docs/plus.md). Try the [1.2.0 updates](#completed-in-120) in the [workshop examples](https://wafiuddin.github.io/kencana/#examples).
 
 ## Next milestones
 
@@ -13,12 +13,12 @@ These are proposed priorities. The numbers indicate the order of work. We’ll c
 The [current measurements](#capacity-and-expansion) leave just 13 compressed bytes for the original 36 components and 41 for core CSS. Start here so a small shared change can fit without raising either limit.
 
 - [ ] Compare shared styles and JavaScript across the original controls. Target at most 24,500 gzip bytes for those 36 registrations and 9,800 for core CSS. Retain all 51 core themes.
-- [ ] Show the size and remaining allowance for each build in the [bundle checks](scripts/test-bundle.mjs). Check that a button-only app loads no chart, chat or optional palette code.
+- [ ] Show the size and remaining allowance for each build in the [bundle checks](https://github.com/wafiuddin/kencana/blob/main/scripts/test-bundle.mjs). Check that a button-only app loads no chart, chat or optional palette code.
 - [ ] Compare the installed archive with the existing API and visual baselines. Keep the current public imports and run the [framework checks](docs/compatibility.md#run-the-matrix).
 
 ### 2 · Book an available session
 
-Extend the [bilingual booking form](stories/ui/BilingualBooking.vue) so a visitor can choose a workshop, date and available time in one flow.
+Extend the [bilingual booking form](https://github.com/wafiuddin/kencana/blob/main/stories/ui/BilingualBooking.vue) so a visitor can choose a workshop, date and available time in one flow.
 
 - [ ] Add an optional session picker showing local start times, places left and sold-out sessions. Submit a stable session ID. Use labels alongside color to distinguish availability.
 - [ ] Simulate a slow lookup and a last seat taken before submission. Ignore results for earlier dates, preserve the visitor’s other answers and offer another session.
@@ -26,7 +26,7 @@ Extend the [bilingual booking form](stories/ui/BilingualBooking.vue) so a visito
 
 ### 3 · Edit bookings across pages
 
-Give staff a way to correct individual bookings and move a group to another session from the [booking dashboard](stories/ui/ServerBookings.vue).
+Give staff a way to correct individual bookings and move a group to another session from the [booking dashboard](https://github.com/wafiuddin/kencana/blob/main/stories/ui/ServerBookings.vue).
 
 - [ ] Edit a seat count in a drawer. Cancel without changing the record and return focus to the originating row, or to the table if that row has moved off the page.
 - [ ] Preview a bulk change with the number of selected bookings across all pages and the remaining capacity at the destination.
@@ -34,7 +34,7 @@ Give staff a way to correct individual bookings and move a group to another sess
 
 ### 4 · Send attachments in chat
 
-Combine the file picker and progress controls with the [chat delivery example](stories/ui/LiveConversation.vue) so a visitor can send a design reference to an instructor.
+Combine the file picker and progress controls with the [chat delivery example](https://github.com/wafiuddin/kencana/blob/main/stories/ui/LiveConversation.vue) so a visitor can send a design reference to an instructor.
 
 - [ ] Show each file’s name, size, progress and status. Give each attachment its own ID so files with identical names can be cancelled or retried independently.
 - [ ] Keep file transfer in the application. Use simulated uploads in the playground and show how to handle a rejected file without losing the message draft.
@@ -58,6 +58,40 @@ Let a designer inspect a [two-mode project](docs/theme-projects.md) on real cont
 
 For each new control, document individual imports, include a keyboard example and measure its cost in an installed app. Keep larger additions optional. The dashboard and reporting examples can reuse existing components.
 
+## Completed in 1.2.0
+
+The four features below shipped together in one minor release. See the [upgrade guide](docs/migration.md#from-110). The sample booking service and chat transport run in memory.
+
+### English and Bahasa Melayu
+
+- [x] Add [translated labels](docs/languages.md) for calendar and time picker actions, dialogs, drawers, pagination, sorting and row selection. Existing controls keep English defaults.
+- [x] Switch languages in the [booking form](https://wafiuddin.github.io/kencana/#examples/booking) while keeping focus, edited values, selected workshops and form data.
+- [x] Display Jawi alongside Rumi. Check calendar arrow keys, directional icons and mixed-script labels at phone width in Suria and Purnama.
+
+### Server-driven tables
+
+- [x] Let `kc-data-table` report sort changes and preserve the order of an incoming page with `server`. Keep [local sorting and filtering](docs/usage.md#present-data) as the default.
+- [x] Connect the [booking dashboard](https://wafiuddin.github.io/kencana/#examples/dashboard) to a delayed sample service. Show loading, empty and retry states and ignore late responses.
+- [x] Select rows on two pages, retry a failed request and clear visible rows while preserving other selections and keyboard focus.
+
+### Optional type and theme packs
+
+- [x] Provide [Rumi and Jawi title styles](docs/themes.md#load-title-fonts-separately) with licensed WOFF2 files and deployment guidance.
+- [x] Verify actual font use in a packed booking page. The Rumi example requests 34,624 font bytes, with no Jawi file. Adding Jawi brings the two requests to 91,160 bytes.
+- [x] Add the optional [Kebun collection](docs/themes.md#optional-kebun-collection). Try [Ros, Melur and Pudina](https://wafiuddin.github.io/kencana/#examples/kebun) in both modes. Check nested themes, brand overrides, contrast and the existing 51-theme core budget.
+
+### Live charts and conversations
+
+- [x] Compare two labelled series in a [live chart](https://wafiuddin.github.io/kencana/#examples/chart) with keyboard-accessible controls and a data table. Exercise missing samples, negative values, changing data and narrow layouts.
+- [x] Show [pending, failed and retried messages](https://wafiuddin.github.io/kencana/#examples/chat). Preserve drafts, prevent duplicate replies and keep the reading position stable on delayed arrivals.
+- [x] Measure [optional imports](docs/plus.md) and check single-component builds for unrelated code.
+
+### Release checks, integrations and tooling
+
+- [x] **Release verification** — Add a clean public install, lockfile integrity comparison and signed provenance checks to the [release workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/publish.yml).
+- [x] **Vue 3 and Vite** — Run strict `vue-tsc` against the [standalone client](https://github.com/wafiuddin/kencana/tree/main/scripts/consumers/vue) and test property changes, events, submission and reset in Chromium.
+- [x] **Theme builder** — [Save both modes in one JSON project](docs/theme-projects.md), restore both drafts, reject invalid imports and verify the exported CSS leaves sibling themes unchanged.
+
 ## Completed in 1.1.0
 
 - [x] **Forms and booking** — Choose several workshops, enter a quantity, book a date range and pick a local arrival time. The [visit form](docs/usage.md#plan-a-visit) exercises the calendar, year selection, validation, form submission and reset.
@@ -65,44 +99,6 @@ For each new control, document individual imports, include a keyboard example an
 - [x] **Charts and conversations** — Ship eight chart and graph components, six chat components and four content and feedback controls through `@kaikid/kencana/plus`. Demonstrate keyboard navigation, data disclosures and sending a local reply.
 - [x] **Themes, icons and type** — Offer [51 illustrated themes](docs/themes.md) across six collections, 180 icons including 19 Malaysian motifs, and optional Dancing Script for signatures. Each theme includes Suria and Purnama.
 - [x] **Documentation and testing** — Publish a searchable [playground](https://wafiuddin.github.io/kencana/) and [Storybook](https://wafiuddin.github.io/kencana/storybook/) with copyable examples. Verify both the static export and the server build in three browser engines, including enlarged text, keyboard focus and shared links.
-
-## Implemented in this checkout
-
-The numbers below identify the original roadmap milestones. They remain release proposals. Run `npm run dev` and visit [Examples](http://localhost:3000/#examples) to try the changes locally. The sample service and chat transport run in memory.
-
-### 1.2.0 · English and Bahasa Melayu
-
-- [x] Add [translated labels](docs/languages.md) for calendar and time picker actions, dialogs, drawers, pagination, sorting and row selection. Existing controls keep English defaults.
-- [x] Switch languages in the [booking form](http://localhost:3000/#examples/booking) while keeping focus, edited values, selected workshops and form data.
-- [x] Display Jawi alongside Rumi. Check calendar arrow keys, directional icons and mixed-script labels at phone width in Suria and Purnama.
-
-### 1.3.0 · Server-driven tables
-
-- [x] Let `kc-data-table` report sort changes and preserve the order of an incoming page with `server`. Keep [local sorting and filtering](docs/usage.md#present-data) as the default.
-- [x] Connect the [booking dashboard](http://localhost:3000/#examples/dashboard) to a delayed sample service. Show loading, empty and retry states and ignore late responses.
-- [x] Select rows on two pages, retry a failed request and clear visible rows while preserving other selections and keyboard focus.
-
-### 1.4.0 · Optional type and theme packs
-
-- [x] Provide [Rumi and Jawi title styles](docs/themes.md#load-title-fonts-separately) with licensed WOFF2 files and deployment guidance.
-- [x] Verify actual font use in a packed booking page. The Rumi example requests 34,624 font bytes, with no Jawi file. Adding Jawi brings the two requests to 91,160 bytes.
-- [x] Add the optional [Kebun collection](docs/themes.md#optional-kebun-collection). Try [Ros, Melur and Pudina](http://localhost:3000/#examples/kebun) in both modes. Check nested themes, brand overrides, contrast and the existing 51-theme core budget.
-
-### 1.5.0 · Live charts and conversations
-
-- [x] Compare two labelled series in a [live chart](http://localhost:3000/#examples/chart) with keyboard-accessible controls and a data table. Exercise missing samples, negative values, changing data and narrow layouts.
-- [x] Show [pending, failed and retried messages](http://localhost:3000/#examples/chat). Preserve drafts, prevent duplicate replies and keep the reading position stable on delayed arrivals.
-- [x] Measure [optional imports](docs/plus.md) and check single-component builds for unrelated code.
-
-## Independent work
-
-- [x] **Release verification** — Add a clean public install, lockfile integrity comparison and signed provenance checks to the [release workflow](.github/workflows/publish.yml). The script was tested locally against 1.1.0. Its first hosted run will be on the next release.
-- [x] **Vue 3 and Vite** — Run strict `vue-tsc` against the [standalone client](scripts/consumers/vue) and test property changes, events, submission and reset in Chromium.
-- [x] **Theme builder** — [Save both modes in one JSON project](docs/theme-projects.md), restore both drafts, reject invalid imports and verify the exported CSS leaves sibling themes unchanged.
-
-## Before the next release
-
-Review the combined API changes and choose the release version. Update the [migration guide](docs/migration.md) and write upgrade steps for users on 1.1.0. Check the examples against the final archive, then follow the [release checklist](docs/maintenance.md#publish-a-stable-release).
 
 ## Capacity and expansion
 
@@ -138,11 +134,12 @@ For each npm release, review the public API diff, run all six [archive suites](d
 
 Versions 0.2.0 through 0.5.0 describe development milestones. Their features first reached npm in 1.0.0.
 
-| Version                          | Scope                                                                                                                 |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [0.2.0](docs/releases/v0.2.0.md) | Compatibility checks, optional styles, Angular forms, breadcrumbs, dropdowns, drawers, skeletons, toasts and tooltips |
-| [0.3.0](docs/releases/v0.3.0.md) | Date and file inputs, autocomplete, stepper and advanced data tables                                                  |
-| [0.4.0](docs/releases/v0.4.0.md) | Application templates for a dashboard, sign-in, settings and onboarding                                               |
-| [0.5.0](docs/releases/v0.5.0.md) | Theme builder and visual regression tests                                                                             |
-| [1.0.0](docs/releases/v1.0.0.md) | Stable public API, migration guide and accessibility validation                                                       |
-| [1.1.0](docs/releases/v1.1.0.md) | Booking controls, component guides, optional charts and chat, 51 themes, 180 icons and cursive type                   |
+| Version                          | Scope                                                                                                                            |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [0.2.0](docs/releases/v0.2.0.md) | Compatibility checks, optional styles, Angular forms, breadcrumbs, dropdowns, drawers, skeletons, toasts and tooltips            |
+| [0.3.0](docs/releases/v0.3.0.md) | Date and file inputs, autocomplete, stepper and advanced data tables                                                             |
+| [0.4.0](docs/releases/v0.4.0.md) | Application templates for a dashboard, sign-in, settings and onboarding                                                          |
+| [0.5.0](docs/releases/v0.5.0.md) | Theme builder and visual regression tests                                                                                        |
+| [1.0.0](docs/releases/v1.0.0.md) | Stable public API, migration guide and accessibility validation                                                                  |
+| [1.1.0](docs/releases/v1.1.0.md) | Booking controls, component guides, optional charts and chat, 51 themes, 180 icons and cursive type                              |
+| [1.2.0](docs/releases/v1.2.0.md) | Bilingual controls, server-driven tables, live charts and chat, separate title fonts, Kebun palettes and two-mode theme projects |

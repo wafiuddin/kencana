@@ -1,10 +1,10 @@
 # Using Kencana
 
-Kencana 1.1.0 provides 64 core custom elements and [18 optional elements](plus.md), for a total of 82. The package also includes [51 Malaysian-inspired themes](themes.md), Rumi and Jawi typefaces, 180 icons and design tokens. It has no runtime dependencies or framework peers.
+Kencana 1.2.0 provides 64 core custom elements and [18 optional elements](plus.md), for a total of 82. The package includes [51 core themes](themes.md), [three optional Kebun palettes](themes.md#optional-kebun-collection), Rumi and Jawi typefaces, 180 icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
-Upgrading an existing application? Read the [1.1.0 release notes](releases/v1.1.0.md) for the additions and upgrade steps. If you are moving from 0.x, start with the [1.0 migration guide](migration.md) for compatibility, public entry points and checks to run against your app.
+Upgrading an existing application? Read the [1.2.0 release notes](releases/v1.2.0.md) for the additions and upgrade steps. If you are moving from 0.x, start with the [1.0 migration guide](migration.md) for compatibility, public entry points and checks to run against your app.
 
 ## Explore the playground
 
@@ -18,14 +18,18 @@ The playground and npm package can update separately. Run `npm ls @kaikid/kencan
 
 Try the [line chart](https://wafiuddin.github.io/kencana/?theme=kopi&mode=purnama#components/kc-line-chart), [relationship graph](https://wafiuddin.github.io/kencana/#components/kc-graph) and [chat](https://wafiuddin.github.io/kencana/?theme=pelita#components/kc-chat). Each guide includes a registration you can copy. Chat replies stay on the page until reset. Connect `kc-send` to your app for delivery.
 
-Version 1.1.0 introduces `@kaikid/kencana/plus`. Read its `plusTagNames` for the optional tags. To use the whole catalogue, call `defineKencanaPlus()` before `defineKencana()`. The [optional component guide](plus.md) shows how to register individual additions and install extra icons.
+Version 1.1.0 introduced `@kaikid/kencana/plus`. Read its `plusTagNames` for the optional tags. To use the whole catalogue, call `defineKencanaPlus()` before `defineKencana()`. The [optional component guide](plus.md) shows how to register individual additions and install extra icons.
+
+### Workshop examples in 1.2.0
+
+Open [Examples](https://wafiuddin.github.io/kencana/#examples) to switch languages during a booking, sort and filter a dashboard, compare two chart series, retry a failed message or preview the Kebun palettes. The dashboard and chat simulate requests in your browser. Each example has a shareable link and sample code.
 
 ## Start with HTML
 
 Install the version used in this guide.
 
 ```sh
-npm install @kaikid/kencana@1.1.0
+npm install @kaikid/kencana@1.2.0
 ```
 
 In a browser entry file processed by a bundler such as Vite, load the CSS once and register the elements before mounting your application.
@@ -238,7 +242,9 @@ The savings depend on the bundler removing unused ES module exports. Elements sh
 
 ### Choose a font strategy
 
-For apps using only Web Components, import `@kaikid/kencana/css/core.css` once in place of the full CSS entry. This supplies theme tokens and base styles. Controls keep their shadow styles. To load DM Sans on demand, add `import '@kaikid/kencana/css/body.css'` and serve the adjacent WOFF2 files your bundler emits. The browser chooses subsets by script. Display and Jawi text use fallbacks unless your app supplies the fonts. Keep the full CSS entry for the four embedded typefaces.
+For apps using only Web Components, import `@kaikid/kencana/css/core.css` once in place of the full CSS entry. This supplies theme tokens and base styles. Controls keep their shadow styles. To load DM Sans on demand, add `import '@kaikid/kencana/css/body.css'` and serve the adjacent WOFF2 files your bundler emits. The browser chooses subsets by script. Keep the full CSS entry for the four embedded typefaces.
+
+From 1.2.0, load [title fonts separately](themes.md#load-title-fonts-separately) after core CSS with `@kaikid/kencana/css/rumi.css` for Cormorant Upright and `@kaikid/kencana/css/jawi.css` for Noto Naskh Arabic. Omit either import to use a fallback or a font supplied by your app.
 
 From 1.1.0, import `@kaikid/kencana/css/cursive.css` separately for a signature or a short dedication in Latin script. Use `<span class="kc-cursive">Terima kasih</span>` or apply `font-family: var(--kc-cursive)` at weights from 400 to 700. Serve the emitted Dancing Script files beside the stylesheet. Keep Jawi text in `--kc-jawi`.
 
@@ -250,7 +256,7 @@ These examples use the browser entry above. Import the CSS once. Register before
 
 ### React 19
 
-For TypeScript, import a core registration function from `@kaikid/kencana/react` to enable React JSX declarations. In 1.1.0 these declarations cover all 82 tags. Import optional registration functions such as `defineChat` from `@kaikid/kencana/plus`. The app provides React and its types.
+For TypeScript, import a core registration function from `@kaikid/kencana/react` to enable React JSX declarations. These declarations cover all 82 tags. Import optional registration functions such as `defineChat` from `@kaikid/kencana/plus`. The app provides React and its types.
 
 ```tsx
 import { useState } from 'react'
@@ -323,6 +329,28 @@ Register before `mount`. Bind data as properties and listen with the lowercase e
   onkc-change={(event: CustomEvent<number>) => (page = event.detail)}
 ></kc-pagination>
 <p>Page {page}</p>
+```
+
+### Vue 3
+
+In the [Vite configuration](https://github.com/wafiuddin/kencana/blob/v1.2.0/scripts/consumers/vue/vite.config.mjs), tell the Vue compiler to treat tags starting with `kc-` as custom elements. Call `defineKencana()` before mounting your app. Assign arrays with `.prop` and read the native event’s `detail` as in the [standalone workshop form](https://github.com/wafiuddin/kencana/blob/v1.2.0/scripts/consumers/vue/WorkshopForm.vue).
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { KcOption } from '@kaikid/kencana'
+
+const options = ref<KcOption[]>([{ value: 'wau', label: 'Kite' }])
+const motif = ref('')
+function select(event: Event) {
+  motif.value = (event as CustomEvent<string>).detail
+}
+</script>
+
+<template>
+  <kc-select label="Motif" name="motif" :options.prop="options" @kc-change="select" />
+  <output>{{ motif }}</output>
+</template>
 ```
 
 ## API guide
@@ -482,17 +510,19 @@ Place elements directly inside each layout. For `padding`, `gutter` and `gap`, c
 
 ### English and Bahasa Melayu
 
-The [language guide](languages.md) shows how to translate picker actions, dialog and drawer controls, pagination and row selection. The [booking example](../stories/ui/BilingualBooking.vue) keeps the controls mounted while switching languages and demonstrates directional navigation with Jawi.
+From 1.2.0, use the [language guide](languages.md) to translate picker actions, dialog and drawer controls, pagination and row selection. The [booking example](https://wafiuddin.github.io/kencana/#examples/booking) keeps the controls mounted while switching languages and demonstrates directional navigation with Jawi.
 
 ### Present data
 
-Set `sortable: true` on each sortable column. Selecting the same heading cycles through ascending, descending and original order. Missing values remain last. Sorting applies to the supplied rows. For paginated data, sort the full collection before slicing it, or request sorted pages from the server. For the server-driven example in this checkout, keep sortable headings and set `table.server = true` or add the `server` attribute. The table updates `aria-sort` and emits `kc-change` with the same sort object or `null`, but displays incoming rows in the supplied order and ignores local `.filter`. Remove the attribute to resume local sorting and filtering.
+Set `sortable: true` on each sortable column. Selecting the same heading cycles through ascending, descending and original order. Local sorting applies to the supplied rows and places missing values last. For paginated data, sort the full collection before slicing it, or request sorted pages from the server.
 
-The [booking dashboard](../stories/ui/ServerBookings.vue) sends the search query, page and sort together. Reset to page one when the query or sort changes. Give each request a sequence number and apply a result or error only if it belongs to the latest request. Keep selected IDs across retries and use the header checkbox to clear only visible rows.
+From 1.2.0, keep sortable headings and set `table.server = true` or add the `server` attribute to let the server control row order. The table updates `aria-sort` and emits `kc-change` with the same sort object or `null`. It displays incoming rows in the supplied order and ignores local `.filter`. Remove the attribute to resume local sorting and filtering.
+
+The [booking dashboard](https://wafiuddin.github.io/kencana/#examples/dashboard) sends the search query, page and sort together to a [simulated service](https://github.com/wafiuddin/kencana/blob/v1.2.0/stories/ui/ServerBookings.vue). Reset to page one when the query or sort changes. Give each request a sequence number and apply a result or error only if it belongs to the latest request. Keep selected IDs across retries and use the header checkbox to clear only visible rows.
 
 Use `selectable` to reveal a checkbox column. Give every row a stable, unique string or numeric ID. A missing or duplicate ID disables that row’s checkbox. Assign `.selected` an array of string IDs. User actions emit `kc-selection` with all selected IDs, including rows on other pages. The header selects or clears visible rows. Trim the selection in your application when records are deleted.
 
-Set `.filter` to search the supplied rows by case-insensitive substring across raw column values. Slotted content is presentation only. Add `sticky` to keep headers visible within the scroll area. Set `--kc-table-max-height` on the table to change its default 24rem limit.
+In local mode, set `.filter` to search the supplied rows by case-insensitive substring across raw column values. Slotted content is presentation only. Add `sticky` to keep headers visible within the scroll area. Set `--kc-table-max-height` on the table to change its default 24rem limit.
 
 ```js
 const table = document.querySelector('kc-data-table')

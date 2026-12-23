@@ -32,11 +32,13 @@ Chromium checks the first response before registration, then verifies hydration,
 
 ## Browsers and bundle size
 
-The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It checks all 82 custom elements and runs axe in fourteen states per mode. It compares package colors and typography with the Storybook gallery for every theme in both modes. The five workshop clients run in Chromium. The print studio runs in all three engines.
+The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It checks all 82 custom elements and runs axe in fourteen states per mode. It compares package colors and typography with the Storybook gallery for all 51 core themes in both modes. The five workshop clients run in Chromium. The print studio runs in all three engines.
 
 The bundle test builds the same one-button page with `defineKencana()`, a fixed set of 36 individual registrations and `defineButton()`. It reports raw and gzipped JavaScript bytes and gzipped CSS bytes, and loads the smaller build in Chromium. The JavaScript gzip limits are 35,000 bytes for the 64 core elements, 25,000 for the earlier set of 36 and 15,000 for the button. The additional families load their own shadow styles so an individual button can omit them. CSS limits are 240,000 bytes with the full fonts, 10,000 for core and 11,000 for core plus body. The optional DM Sans subsets have a combined limit of 75,000 bytes. Chromium verifies the Latin example requests just one subset. See [individual registration](usage.md#register-individual-elements).
 
 The same test measures [optional registrations](plus.md) over the core build and checks for code from unused families, additional icons or cursive styles in the wrong bundles. See [capacity and expansion](../ROADMAP.md#capacity-and-expansion) for measured costs. The optional cursive stylesheet adds three self-hosted WOFF2 subsets. The clean HTML consumer checks actual rendered glyphs for Dancing Script through Chromium.
+
+The HTML consumer also compares [Rumi and Jawi title fonts](themes.md#load-title-fonts-separately) with the browser cache disabled. It verifies the rendered glyphs and checks that a Rumi-only page skips the Jawi download. It tests the [three Kebun palettes](themes.md#optional-kebun-collection) in both modes, including nested themes and local brand overrides.
 
 The [visual regression suite](visual.md) checks Storybook separately in pinned Linux Chromium with Docker.
 
@@ -45,6 +47,8 @@ The [visual regression suite](visual.md) checks Storybook separately in pinned L
 The Storybook smoke suite checks each story at 390px and each component Docs page at 320px before and after opening its code example. The overview checks cover keyboard navigation to Color palette and Typography, enlarged text, spacing samples and editable hex values.
 
 The standalone playground runs at `/kencana/` on loopback. At 320px in Chromium, Firefox and WebKit, the test opens a Typography link in Purnama, tabs into the samples, increases the text size to 150% and changes scenes. Back and Forward must restore the section and selected theme. A delayed load also checks that a late heading receives focus only if the visitor has not already moved it.
+
+The [workshop examples](https://wafiuddin.github.io/kencana/#examples) test opens all five examples, checks Jawi navigation and palette switching, and restores the selected example after a reload.
 
 These checks run against both the Nuxt server and the [assembled Pages export](maintenance.md#test-the-pages-export). Before uploading the static site, the Pages workflow also opens the Icons code example and filters the Rumah Seni dashboard by studio. Uncaught errors and HTTP error responses fail the tests.
 

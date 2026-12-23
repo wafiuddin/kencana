@@ -153,7 +153,7 @@ The full CSS entry `@kaikid/kencana/css` embeds the four core typefaces. Import 
 
 ### Load title fonts separately
 
-The separate title styles and Kebun palettes below require a build from this checkout. They are absent from npm version 1.1.0.
+[Kencana 1.2.0](releases/v1.2.0.md) adds separate stylesheets for Rumi and Jawi titles. The full CSS entry continues to include both fonts.
 
 For a booking page with system body text and a Rumi title, load the core styles and the Latin title faces. Add the Jawi import for a bilingual title.
 
@@ -176,7 +176,7 @@ The packed consumer checks the rendered glyphs for `کنچان` and `چ ڠ ڤ ڽ
 
 ## Optional Kebun collection
 
-Import `@kaikid/kencana/css/kebun.css` after the core or full stylesheet to add three garden palettes. Both modes supply a complete set of colour roles.
+From Kencana 1.2.0, import `@kaikid/kencana/css/kebun.css` after the core or full stylesheet to add three garden palettes. Try the [Kebun invitation](https://wafiuddin.github.io/kencana/#examples/kebun) in Suria and Purnama. Both modes supply a complete set of colour roles.
 
 | Theme    | Inspiration                      | Suria brand | Purnama brand |
 | -------- | -------------------------------- | ----------- | ------------- |
@@ -274,7 +274,7 @@ function brandColor(theme: ThemeName, mode: Mode) {
 
 ## Theme builder
 
-In the local preview you can [save and resume a project](theme-projects.md) for both Suria and Purnama, or export both modes as scoped CSS.
+The theme builder lets you [save and resume a project](theme-projects.md) for both Suria and Purnama, or export both modes as scoped CSS.
 
 In [Foundations](https://wafiuddin.github.io/kencana/#foundations), choose a palette and mode. Edit a color with the swatch picker or enter a six-digit hex value. Preview focus, hover and button text. The builder tests 27 text pairs against a minimum contrast ratio of 4.5 to 1 and 10 control pairs against 3 to 1. The checks use full precision. Review any warnings and test your own layouts, imagery, states and text sizes.
 
@@ -286,4 +286,4 @@ Use **Download CSS** or copy the rule. Import it after Kencana’s stylesheet, t
 </kc-theme>
 ```
 
-The selector uses the rendered `data-kc-theme` and `data-kc-mode` attributes. The same class works on a plain wrapper carrying those attributes. Export separate rules for each mode. Drafts stay in memory while the builder is mounted. Reset colors affects only the active palette and mode.
+The selector uses the rendered `data-kc-theme` and `data-kc-mode` attributes. The same class works on a plain wrapper carrying those attributes. Choose **Download both modes as CSS** to save both rules in one file. Drafts stay in memory while the builder is mounted. Reset colors affects only the active palette and mode.
