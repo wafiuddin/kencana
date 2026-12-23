@@ -112,9 +112,9 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
     return this.value
   }
 
-  protected commit(value: string) {
+  protected commit(value: string, previous = this.value) {
     // Multiline paste can deliver several input events with the same final value.
-    if (this.value === value) return
+    if (previous === value) return
     this.editedValue = value
     this.syncForm()
     this.emit('kc-change', value)
@@ -126,7 +126,8 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
     this.internals.setFormValue?.(submitted, this.restoreState)
     const message = this.attr('error')
     if (message) this.internals.setValidity?.({ customError: true }, message, input ?? undefined)
-    else if (input && !input.validity.valid)
+    // Disabled and read-only controls may retain flags with an empty validation message.
+    else if (input?.willValidate && !input.validity.valid)
       this.internals.setValidity?.(input.validity, input.validationMessage, input)
     else if (this.required && submitted === null && !this.control.disabled)
       this.internals.setValidity?.(
@@ -203,8 +204,15 @@ const attributes = [
 ]
 abstract class TextField<T extends HTMLInputElement | HTMLTextAreaElement> extends Field<T> {
   static observedAttributes = [...Field.observedAttributes, ...attributes]
+  get value() {
+    // Native inputs sanitize line breaks and trim email and URL values before submission.
+    return this.isConnected ? this.control.value : super.value
+  }
+  set value(value: string) {
+    super.value = value
+  }
   protected build(caption: HTMLElement, container: HTMLElement = this.control) {
-    this.control.addEventListener('input', () => this.commit(this.control.value))
+    this.control.addEventListener('input', () => this.commit(this.control.value, super.value))
     return [label(caption), container]
   }
   protected update() {
@@ -212,7 +220,7 @@ abstract class TextField<T extends HTMLInputElement | HTMLTextAreaElement> exten
       if (this.hasAttribute(attr)) this.control.setAttribute(attr, this.attr(attr))
       else this.control.removeAttribute(attr)
     }
-    if (this.control.value !== this.value) this.control.value = this.value
+    if (this.control.value !== super.value) this.control.value = super.value
   }
 }
 
@@ -508,7 +516,7 @@ export class KcFileUpload extends Field<HTMLInputElement> {
 
   clear() {
     this.control.value = ''
-    this.syncForm()
+    this.refresh()
   }
   formResetCallback() {
     this.clear()
@@ -597,13 +605,17 @@ export class KcAutocomplete extends Field<HTMLInputElement> {
     input.setAttribute('aria-autocomplete', 'list')
     input.setAttribute('aria-controls', this.list.id)
     input.setAttribute('aria-expanded', 'false')
+    // A change listener can move focus or remove the field before composition ends.
+    const suggestWhileFocused = () => {
+      if (this.root.activeElement === input) this.suggest()
+    }
     input.addEventListener('input', (event) => {
       this.query = input.value
       this.commit(input.value)
-      if (!(event instanceof InputEvent && event.isComposing)) this.suggest()
+      if (!(event instanceof InputEvent && event.isComposing)) suggestWhileFocused()
     })
     input.addEventListener('compositionstart', () => this.close())
-    input.addEventListener('compositionend', () => this.suggest())
+    input.addEventListener('compositionend', suggestWhileFocused)
     input.addEventListener('click', () => this.suggest())
     input.addEventListener('blur', () => this.close())
     input.addEventListener('keydown', (event) => this.keydown(event))

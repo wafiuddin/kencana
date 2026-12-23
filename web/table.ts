@@ -99,10 +99,14 @@ export class KcDataTable extends KcElement {
     this.fields = columns ?? []
     this.headings.replaceChildren(...this.columns.map((column) => this.heading(column)))
     this.refresh()
-    if (focused === this.selectAll) this.selectAll.focus({ preventScroll: true })
+    if (focused === this.selectAll) {
+      const target = this.selectAll.disabled ? this.region : this.selectAll
+      target.focus()
+    }
     if (focused instanceof HTMLButtonElement) {
       const buttons = Array.from(this.headings.querySelectorAll('button'))
-      buttons.find((button) => button.value === focused.value)?.focus({ preventScroll: true })
+      const target = buttons.find((button) => button.value === focused.value) ?? this.region
+      target.focus()
     }
   }
   get rows() {
@@ -244,7 +248,7 @@ export class KcDataTable extends KcElement {
     if (focused instanceof HTMLInputElement) {
       const box = focused === this.selectAll ? this.selectAll : this.visible.get(focused.value)
       const target = this.selectable && box && !box.disabled ? box : this.region
-      target.focus({ preventScroll: true })
+      target.focus()
     }
   }
 

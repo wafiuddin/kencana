@@ -27,18 +27,20 @@ export class KcTheme extends KcElement {
   protected render() {
     if (!this.root.querySelector('slot')) this.root.append(el('slot'))
     this.observer.disconnect()
-    const name = this.attr('theme')
-    const parent = this.parentElement?.closest<HTMLElement>(
-      'kc-theme,[data-kc-theme],[data-kc-mode]',
-    )
-    if (parent && (!name || !this.hasAttribute('mode'))) {
+    let theme = this.attr('theme')
+    let mode = this.getAttribute('mode')
+    // An intermediate app wrapper can gain or lose its theme after mount.
+    let parent = this.parentElement
+    while (parent && (!theme || mode === null)) {
       this.observer.observe(parent, {
         attributes: true,
         attributeFilter: ['data-kc-theme', 'data-kc-mode'],
       })
+      theme ||= parent.dataset.kcTheme ?? ''
+      mode ??= parent.dataset.kcMode ?? null
+      parent = parent.parentElement
     }
-    const theme = name || parent?.dataset.kcTheme
     this.dataset.kcTheme = themeNames.find((t) => t === theme) ?? 'zamrud'
-    this.dataset.kcMode = resolveMode(this.getAttribute('mode') ?? parent?.dataset.kcMode)
+    this.dataset.kcMode = resolveMode(mode)
   }
 }

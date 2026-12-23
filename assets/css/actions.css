@@ -6,6 +6,10 @@
   justify-content: center;
   gap: var(--kc-space-2);
   box-sizing: border-box;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  /* WebKit needs this when a slotted label spans adjacent text nodes. */
+  word-break: break-word;
   padding: 0.5rem 1.125rem;
   min-block-size: var(--kc-control-size);
   font: 650 0.9375rem/1.25 var(--kc-font);

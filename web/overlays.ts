@@ -15,6 +15,7 @@ export class KcBreadcrumb extends KcElement {
     this.refresh()
   }
   protected render() {
+    const focused = this.root.activeElement
     const list = el('ol', 'kc-trail')
     const nav = el('nav', '', list)
     nav.setAttribute('aria-label', this.attr('label') || 'Breadcrumb')
@@ -29,6 +30,10 @@ export class KcBreadcrumb extends KcElement {
       list.append(item)
     })
     this.root.replaceChildren(nav)
+    if (focused instanceof HTMLAnchorElement) {
+      const links = Array.from(list.querySelectorAll('a'))
+      links.find((link) => link.href === focused.href)?.focus()
+    }
   }
 }
 
@@ -36,17 +41,23 @@ export class KcBreadcrumb extends KcElement {
 abstract class Popup extends KcElement {
   protected readonly trigger = el('button', 'kc-button kc-button--secondary')
   protected readonly panel = el('div', 'kc-popup')
-  private readonly reposition = () => {
+  protected readonly reposition = () => {
     const rect = this.trigger.getBoundingClientRect()
     const panel = this.panel
+    // DOM rectangles include CSS zoom. Position offsets and panel dimensions do not.
+    const zoom = panel.currentCSSZoom || 1
+    const width = innerWidth / zoom
+    const top = rect.top / zoom
+    const bottom = rect.bottom / zoom
     const margin = 8
-    const above = rect.top - margin
-    const below = innerHeight - rect.bottom - margin
+    const above = top - margin
+    const below = innerHeight / zoom - bottom - margin
+    panel.style.setProperty('--kc-popup-width', Math.max(0, width - 2 * margin) + 'px')
     const up = below < panel.scrollHeight + margin && above > below
     panel.style.maxHeight = Math.max(0, (up ? above : below) - margin) + 'px'
     panel.style.left =
-      Math.max(margin, Math.min(rect.left, innerWidth - panel.offsetWidth - margin)) + 'px'
-    panel.style.top = (up ? rect.top - panel.offsetHeight - margin : rect.bottom + margin) + 'px'
+      Math.max(margin, Math.min(rect.left / zoom, width - panel.offsetWidth - margin)) + 'px'
+    panel.style.top = (up ? top - panel.offsetHeight - margin : bottom + margin) + 'px'
   }
 
   constructor() {
@@ -125,6 +136,7 @@ export class KcTooltip extends Popup {
   }
   protected render() {
     this.panel.textContent = this.attr('label')
+    if (!this.panel.hidden) this.reposition()
   }
 }
 

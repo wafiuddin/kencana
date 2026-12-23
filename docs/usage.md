@@ -209,9 +209,13 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 
 The `kc-change` event bubbles and crosses shadow boundaries. Read `event.detail` for the string value, array of files, boolean checked state or page number. For tables the detail matches `.sort`, either `{ key, direction: 'asc' | 'desc' }` or `null` to restore the supplied order. Handle user changes in your state and assign new values back to the element.
 
+Read a mounted text control’s `.value` for the string that goes into the form. The underlying input normalizes values such as email addresses with surrounding spaces and textarea line endings. A disabled field is omitted from `FormData`.
+
 For forms that focus a field when reporting a validation error, try `error-live="polite"`. This separates the error from the persistent hint. By default a new error is an alert. Test the submission flow with your target screen reader. [Recorded checks](accessibility.md) include a repeated announcement in Chrome with Orca.
 
 ### Feedback and navigation
+
+When a dialog or drawer edits a record, update your open state on `kc-close` and clear the discarded draft before reopening the same record. A close notification can precede browser focus restoration. If saving removes the original trigger, wait until the next frame and move focus to a stable heading only if the page has no focused control.
 
 Use a badge for a state and include its text. Use a progress bar for a known percentage. During indeterminate work, provide a spinner with a label or a nearby status message. Place an alert beside the affected task. Reserve `urgent` for interruptions that require immediate attention. A dismissible alert emits `kc-dismiss`. The parent controls its visibility.
 

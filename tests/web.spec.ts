@@ -47,6 +47,28 @@ it('updates inherited theme and mode independently, including after moving the s
   expect(inner.theme).toBe('zamrud')
 })
 
+it('reacts when a wrapper gains or loses theme settings after mount', async () => {
+  const outer = document.createElement('kc-theme')
+  const wrapper = document.createElement('section')
+  const inner = document.createElement('kc-theme')
+  outer.theme = 'nila'
+  outer.mode = 'purnama'
+  outer.append(wrapper)
+  wrapper.append(inner)
+  document.body.append(outer)
+  expect(inner.dataset).toMatchObject({ kcTheme: 'nila', kcMode: 'purnama' })
+  wrapper.dataset.kcTheme = 'tekat'
+  wrapper.dataset.kcMode = 'suria'
+  await vi.waitFor(() =>
+    expect(inner.dataset).toMatchObject({ kcTheme: 'tekat', kcMode: 'suria' }),
+  )
+  delete wrapper.dataset.kcTheme
+  await vi.waitFor(() => expect(inner.theme).toBe('nila'))
+  expect(inner.mode).toBe('suria')
+  delete wrapper.dataset.kcMode
+  await vi.waitFor(() => expect(inner.mode).toBe('purnama'))
+})
+
 it('preserves slotted text and native button focus through icon and loading changes', () => {
   const action = document.createElement('kc-button')
   const click = vi.fn()
@@ -86,6 +108,18 @@ it('names actionable and standalone icons and hides purely decorative glyphs', (
   expect(spinner.shadowRoot!.querySelector('[role=status]')!.getAttribute('aria-label')).toBe(
     'Loading',
   )
+})
+
+it.each(['kc-icon', 'kc-spinner'])('keeps valid SVG dimensions for %s', (tag) => {
+  const host = document.createElement(tag)
+  document.body.append(host)
+  for (const size of ['', 'NaN', 'Infinity', '-1', '20px', '0', '18.5']) {
+    host.setAttribute('size', size)
+    const svg = host.shadowRoot!.querySelector('svg')!
+    const expected = size === '0' || size === '18.5' ? size : '24'
+    expect(svg.getAttribute('width')).toBe(expected)
+    expect(svg.getAttribute('height')).toBe(expected)
+  }
 })
 
 it('shows card regions only while populated and keeps optional badge and avatar details', async () => {
@@ -130,7 +164,16 @@ it('bounds progress and leaves alert dismissal to the application', () => {
   const root = alert.shadowRoot!
   expect(root.querySelector('strong')!.textContent).toBe(alert.title)
   expect(root.querySelector('b')).toBeNull()
-  root.querySelector('button')!.click()
+  const close = root.querySelector('button')!
+  close.focus()
+  alert.title = 'Check your changes'
+  alert.setAttribute('urgent', '')
+  alert.setAttribute('tone', 'caution')
+  alert.setAttribute('dismiss-label', 'Clear warning')
+  expect(root.querySelector('[role=alert] strong')!.textContent).toBe(alert.title)
+  expect(root.activeElement).toBe(close)
+  expect(close.getAttribute('aria-label')).toBe('Clear warning')
+  close.click()
   expect(dismiss).toHaveBeenCalledOnce()
   expect(alert.isConnected).toBe(true)
 })

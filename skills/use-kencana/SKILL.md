@@ -68,7 +68,7 @@ From 0.4, the installed `templates/` directory supplies dashboard, sign-in, sett
 - From 0.3, use ISO calendar dates for `kc-date-picker`, and read `.files` or call `.clear()` on `kc-file-upload`. Never set a nonempty file value. Autocomplete accepts free text and submits a chosen option’s value. For `kc-stepper`, pair items with named slots and disable steps until prerequisites are met.
 - Give `kc-data-table` a caption, `.columns` and `.rows` with stable IDs. Use `row-key` for an alternate ID. Sort events carry `{ key, direction }` or `null`. When paginating, sort the entire dataset before slicing. From 0.3, `selectable` enables multi-selection. Track string IDs via `.selected` and `kc-selection`, including off-page IDs. Use `.filter` for local substring search and `sticky` for fixed headers.
 - From 0.2, use breadcrumb links for location, a dropdown for actions, and a titled drawer for a modal side panel. Keep tooltip text supplementary. Replace skeletons with loaded content. Set `.open` on a toast and synchronize on `kc-dismiss`.
-- On `kc-tabs` and `kc-accordion`, match each item's unique `value` to a child’s `slot`. Give `kc-icon-button` a `label`. For `kc-dialog`, set `title`, call `.showModal()` on the element and synchronize on `kc-close`.
+- On `kc-tabs` and `kc-accordion`, match each item's unique `value` to a child’s `slot`. Give `kc-icon-button` a `label`. For dialogs and drawers, set `title`, call `.showModal()` on the element and synchronize on `kc-close`. Test Escape followed by immediate reopening of the same item. Discard unsaved edits and check focus restoration, especially when the opener disappears.
 
 ## Check the result
 

@@ -41,13 +41,13 @@
   border: 1px solid var(--kc-line);
   border-radius: var(--kc-radius);
   box-shadow: var(--kc-shadow);
-  max-width: calc(100vw - 1rem);
   margin: 0;
   padding: var(--kc-space-2);
 }
 .kc-popup {
   inset: auto;
-  min-width: min(12rem, 100vw - 1rem);
+  min-width: min(12rem, var(--kc-popup-width));
+  max-width: var(--kc-popup-width);
   width: max-content;
   overflow: auto;
   color: var(--kc-ink);
@@ -56,7 +56,7 @@
   font: 500 0.875rem/1.5 var(--kc-font);
   color: var(--kc-on-brand);
   background: var(--kc-brand);
-  max-width: min(21rem, 100vw - 1rem);
+  max-width: min(21rem, var(--kc-popup-width));
   min-width: 0;
   padding-inline: var(--kc-space-3);
   overflow-wrap: anywhere;
@@ -83,27 +83,34 @@
   background: var(--kc-tint);
 }
 .kc-toast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: max-content;
   inset-block-end: 1rem;
   inset-inline-end: 1rem;
-  max-width: min(28rem, 100vw - 2rem);
+  max-width: min(28rem, 100% - 2rem);
+  max-height: min(100% - 2rem, 100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
   padding-inline-start: var(--kc-space-4);
   border-inline-start: 4px solid var(--kc-brand);
 }
 .kc-toast > svg {
   color: var(--kc-brand);
 }
-.kc-toast > div {
-  min-width: 0;
-}
 .kc-toast .kc-dialog__close {
-  margin-inline-start: auto;
+  position: sticky;
+  inset-block-start: 0;
+  inset-block-end: 0;
+  width: 2.5rem;
 }
 .kc-dialog.kc-drawer {
   margin: 0;
   margin-inline-start: auto;
   width: min(27rem, 100%);
+  max-width: 100%;
   height: 100dvh;
-  max-height: 100dvh;
+  max-height: 100%;
   border-radius: 0;
 }
 .kc-dialog.kc-drawer--start {

@@ -1,5 +1,10 @@
 import { el, glyph, icon, KcElement } from './base.js'
 
+function glyphSize(value: string) {
+  const size = Number(value)
+  return value.trim() && Number.isFinite(size) && size >= 0 ? size : 24
+}
+
 function labelGlyph(svg: SVGSVGElement, label: string, role: string) {
   if (!label.trim()) return
   svg.removeAttribute('aria-hidden')
@@ -26,7 +31,7 @@ function spinner(size: number) {
 export class KcIcon extends KcElement {
   static observedAttributes = ['name', 'size', 'label']
   protected render() {
-    const svg = icon(this.attr('name'), Number(this.attr('size', '24')))
+    const svg = icon(this.attr('name'), glyphSize(this.attr('size')))
     labelGlyph(svg, this.attr('label'), 'img')
     this.root.replaceChildren(svg)
   }
@@ -35,7 +40,7 @@ export class KcIcon extends KcElement {
 export class KcSpinner extends KcElement {
   static observedAttributes = ['size', 'label']
   protected render() {
-    const svg = spinner(Number(this.attr('size', '24')))
+    const svg = spinner(glyphSize(this.attr('size')))
     labelGlyph(svg, this.attr('label'), 'status')
     this.root.replaceChildren(svg)
   }
@@ -92,8 +97,9 @@ export class KcButton extends KcElement {
       // and framework handlers to finish bubbling so preventDefault() wins.
       setTimeout(() => {
         if (event.defaultPrevented || !this.isConnected || this.internals.form !== form) return
-        if (type === 'submit') form.requestSubmit()
-        else form.reset()
+        // A form control's name or id (e.g. "reset") can shadow either method.
+        if (type === 'submit') HTMLFormElement.prototype.requestSubmit.call(form)
+        else HTMLFormElement.prototype.reset.call(form)
       }, 0)
     })
     this.root.append(this.button)

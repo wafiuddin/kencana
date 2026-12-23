@@ -248,6 +248,60 @@ async function checkCatalogue(page, tab) {
   console.log('Checked all ' + tags.length + ' custom elements')
 }
 
+async function checkContent(page) {
+  await page.evaluate(() => {
+    const region = document.createElement('div')
+    region.id = 'content-check'
+    region.style.width = '320px'
+    region.innerHTML = `
+      <form style="display:block">
+        <input aria-label="Booking code" value="ABC">
+        <kc-button id="requestSubmit" type="submit" icon="wau">Submit</kc-button>
+        <kc-icon-button id="reset" type="reset" label="Reset" icon="close"></kc-icon-button>
+      </form>
+      <kc-badge dot>Code</kc-badge>
+      <kc-button id="open-details">Open details</kc-button>
+      <kc-dialog title="Booking details">Your booking</kc-dialog>
+    `
+    const code = 'Kencana'.repeat(14)
+    region.querySelector('kc-badge').append(code)
+    region.querySelector('#requestSubmit').append(code)
+    region.querySelector('form').onsubmit = (event) => {
+      event.preventDefault()
+      region.dataset.submitted = 'true'
+    }
+    region.querySelector('#open-details').onclick = () =>
+      region.querySelector('kc-dialog').showModal()
+    document.querySelector('kc-theme').append(region)
+  })
+  const region = page.locator('#content-check')
+  try {
+    assert.ok(
+      await region.evaluate((node) => node.scrollWidth <= node.clientWidth),
+      'Long button and badge labels must fit a 320px container',
+    )
+    const code = region.getByRole('textbox', { name: 'Booking code' })
+    await code.fill('DEF')
+    await region.getByRole('button', { name: /^Submit/ }).press('Enter')
+    await expect(region).toHaveAttribute('data-submitted', 'true')
+    await region.getByRole('button', { name: 'Reset' }).press('Space')
+    await expect(code).toHaveValue('ABC')
+
+    const open = region.getByRole('button', { name: 'Open details' })
+    const dialog = region.getByRole('dialog', { name: 'Booking details' })
+    await open.press('Enter')
+    await expect(dialog).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(open).toBeFocused()
+    await page.keyboard.press('Space')
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole('button', { name: 'Close dialog' }).press('Enter')
+    await expect(open).toBeFocused()
+  } finally {
+    await region.evaluate((node) => node.remove())
+  }
+}
+
 async function checkMotionAndZoom(page) {
   const spinner = page.locator('kc-spinner svg')
   await expect(spinner).toHaveCSS('animation-name', 'kc-spin')
@@ -334,6 +388,7 @@ async function checkBrowser(engine, url, storybook) {
       await checkControls(page, tab)
       await checkCatalogue(page, tab)
       await checkInteractions(page)
+      await checkContent(page)
       await checkMotionAndZoom(page)
       await checkGallery(page, storybook, mode)
       assert.deepEqual(errors, [])

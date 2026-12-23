@@ -110,6 +110,13 @@ it('keeps keyboard focus on the same selection after edits and on the region if 
   expect(root.activeElement).toBe(root.querySelector('[role=region]'))
 })
 
+it('keeps keyboard focus in the table when a sortable column disappears', () => {
+  const { table, root } = setup()
+  root.querySelector('button')!.focus()
+  table.columns = table.columns.slice(0, 1)
+  expect(root.activeElement).toBe(root.querySelector('[role=region]'))
+})
+
 it('filters by column values and keeps custom row keys, cell slots and the empty slot', () => {
   const { table, root, boxes, all } = setup()
   table.setAttribute('row-key', 'label')

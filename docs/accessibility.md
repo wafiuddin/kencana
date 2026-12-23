@@ -30,6 +30,8 @@ Chromium, Firefox and WebKit run the following checks in Suria and Purnama. The 
 
 The suite also checks late autocomplete results near the viewport edge, tooltip dismissal while focus is elsewhere and stepper focus after the active step becomes disabled. The interaction tests use Zamrud. The gallery comparison covers computed styles across all themes. It does not measure every contrast pair or compare screenshots.
 
+The browser suite also exercises long button and badge labels in a 320px container, immediate keyboard reopening of a dialog, and form actions when a field shadows a native form method. At twice the default CSS zoom it checks menu, tooltip, drawer and long toast placement. The table test follows a focused checkbox after sorting a scrollable list.
+
 ## Field validation
 
 Use the default `error-live="assertive"` when an error needs immediate attention without moving focus, such as a server rejection. The field announces the message through an alert and includes it in the description.

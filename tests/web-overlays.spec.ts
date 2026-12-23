@@ -16,6 +16,20 @@ it('kc-breadcrumb keeps the final page unlinked and treats unsafe URLs as plain 
   expect(trail.shadowRoot!.querySelector('[aria-current]')?.textContent).toBe('Page')
 })
 
+it('retains the focused destination when the breadcrumb labels or order change', () => {
+  const trail = document.createElement('kc-breadcrumb')
+  trail.items = [{ label: 'Workshops', href: '/classes' }, { label: 'Kites' }]
+  document.body.append(trail)
+  const root = trail.shadowRoot!
+  root.querySelector('a')!.focus()
+  trail.items = [
+    { label: 'Home', href: '/' },
+    { label: 'Classes', href: '/classes' },
+    { label: 'Kites' },
+  ]
+  expect(root.activeElement?.textContent).toBe('Classes')
+})
+
 it('kc-dropdown skips disabled actions and dismisses outside without emitting', () => {
   const menu = document.createElement('kc-dropdown')
   menu.items = [
