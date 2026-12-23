@@ -76,9 +76,15 @@ async function check(page, url) {
   await button('Sign in').press('Enter')
   await expect(email).toBeFocused()
   await expect(email).toHaveAttribute('aria-invalid', 'true')
+  await expect(email).toHaveAccessibleErrorMessage('Use the sample email shown above.')
+  await expect(page.getByText('Use the sample email shown above.')).toHaveAttribute(
+    'aria-live',
+    'polite',
+  )
   await email.fill('guest@example.test')
   await email.press('Enter')
   await expect(code).toBeFocused()
+  await expect(code).toHaveAccessibleErrorMessage('Check the four sample digits.')
   await scan(page, 'invalid code')
   await button('Fill sample').press('Enter')
   await page.keyboard.press('Enter')
@@ -111,6 +117,10 @@ async function check(page, url) {
   const visitor = role('textbox', 'Display name')
   await button('Continue').press('Enter')
   await expect(visitor).toBeFocused()
+  await expect(visitor).toHaveAccessibleErrorMessage('Enter a display name.')
+  await visitor.fill(' ')
+  await visitor.press('Enter')
+  await expect(page.getByText('Enter a display name.')).toHaveAttribute('aria-live', 'polite')
   await scan(page, 'onboarding validation')
   await visitor.fill('Aina')
   await role('combobox', 'Studio').selectOption('Kuching')

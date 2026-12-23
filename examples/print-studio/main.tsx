@@ -63,9 +63,17 @@ function Editor({
     ]
     for (const [name, message] of errors) {
       if (!message) continue
-      const field = form.elements.namedItem(name) as HTMLElement
-      field.setAttribute('error', message)
+      const field = form.elements.namedItem(name) as
+        | KencanaElements['kc-text-field']
+        | KencanaElements['kc-date-picker']
+      const value = field.value
+      const show = () => field.setAttribute('error', message)
+      if (field.matches(':focus-within')) return show()
+      // Separate the live update from focus and ignore edits or a closed drawer.
       field.focus()
+      setTimeout(() => {
+        if (field.isConnected && field.value === value) show()
+      }, 120)
       return
     }
     save({

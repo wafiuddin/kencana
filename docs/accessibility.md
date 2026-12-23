@@ -20,7 +20,7 @@ Chromium, Firefox and WebKit run the following checks in Suria and Purnama. The 
 | Area            | What the test exercises                                                                                                                                                                                                                                         |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Keyboard        | Tab to the required field, toggle the switch with Space and submit with Enter. Follow focus through the modal and back to the opener. Move between tabs with ArrowRight and Home, skipping a disabled tab.                                                      |
-| Errors          | Submit an empty name. The example handles the native invalid event, sets the field's error and focuses it. Check the accessible hint, separate error relation and invalid state. Correct the name and verify the hint remains.                                  |
+| Errors          | Submit from Review and from the empty Name field. Check focus, the persistent hint, the live error and form validity. Correct the value before a pending message appears and verify it stays cleared.                                                           |
 | Shadow DOM      | Run axe on seven page states covering validation, dialog, autocomplete suggestions, tooltip, dropdown menu, drawer and toast. Chromium also checks its accessibility tree for the required and invalid field, checked switch, both modals and inert background. |
 | Pickers         | Tab to the date input and check its range. Open the file chooser with Enter and select an in-memory file. Use arrow keys to skip a disabled suggestion, verify active descendant and confirm the choice.                                                        |
 | Navigation      | Check the expanded accordion and active step. Verify keyboard movement across disabled steps, arrow key selection in a radio group, table row selection, sort state and pagination focus.                                                                       |
@@ -36,22 +36,40 @@ The browser suite also exercises long button and badge labels in a 320px contain
 
 Use the default `error-live="assertive"` when an error needs immediate attention without moving focus, such as a server rejection. The field announces the message through an alert and includes it in the description.
 
-For a form that moves focus to the first invalid field, set `error-live="polite"` before validation. Keep the hint in `aria-describedby` and the error in `aria-errormessage`. A polite live region carries the visible message. This avoids an assertive alert competing with the change in focus. Both settings keep the native control mounted, mark it invalid and update its form validity. Clear the error when corrected.
+For a form that focuses the first invalid field, set `error-live="polite"` before validation. Kencana keeps an empty live region available for its first update. The control keeps its hint in `aria-describedby` and links a visible error through `aria-errormessage`. Clearing the error removes the invalid state and error relation. Native constraints such as `required` still apply.
 
 ```html
 <kc-text-field name="name" label="Name" required error-live="polite"></kc-text-field>
 ```
 
+The workshop handles the native `invalid` event. When focus moves, it lets the screen reader announce the field before adding the message. A quick correction prevents a stale error.
+
+```js
+const field = document.querySelector('kc-text-field[name="name"]')
+field.addEventListener('invalid', (event) => {
+  event.preventDefault()
+  const show = () => field.setAttribute('error', 'Enter your name.')
+  if (field.matches(':focus-within')) return show()
+  field.focus()
+  setTimeout(() => {
+    if (field.isConnected && !field.value) show()
+  }, 120)
+})
+field.addEventListener('kc-change', () => field.removeAttribute('error'))
+```
+
+The 120 ms interval is a choice in the examples. The component applies `error` synchronously. For other constraints, check that the submitted value is still invalid before showing a pending message. Keep the feedback immediate if the field already has focus.
+
 ## Screen reader findings
 
-We checked the packed workshop in Nila and Purnama with Orca 46.1 on Ubuntu 24.04. We sent keyboard input to a virtual display and inspected Orca’s speech logs. In both browsers the log included the required field, switch state changes, error and hint, dialog title and buttons, focus returning to Review after Escape, and the When and Where tabs and location text.
+We inspected Orca 46.1 speech logs on Ubuntu 24.04 using keyboard input on a virtual display. The packed 1.0.0 workshop used the Nila theme in Purnama mode. We checked the required field, badge hint, switch state, dialog title, return to Review after Escape and selection of the When and Where tabs.
 
-| Browser                | Empty submission with `error-live="polite"`                                                                                                     |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Firefox 155            | Orca logged “invalid entry: Enter your name” once, followed by the badge hint. With the previous alert and description it repeated the message. |
-| Chrome for Testing 153 | Orca logged the error on focus, then repeated “Enter your name” as the live update.                                                             |
+| Browser                | Activate Review with an empty name              | Press Enter inside the empty field |
+| ---------------------- | ----------------------------------------------- | ---------------------------------- |
+| Chrome for Testing 153 | One “Enter your name.” after the field and hint | One “Enter your name.”             |
+| Firefox 155            | One “Enter your name.” after the field and hint | One “Enter your name.”             |
 
-Exact repetition depends on the browser and screen reader. The form gives immediate feedback and returns focus without delaying either action. Test the combination used by your audience.
+With the earlier example, setting the error and moving focus together produced two messages in Chrome. Firefox could miss an update to a previously hidden polite region while focus stayed in the field. Timing and speech can vary across systems. Audible verification with VoiceOver and NVDA remains open.
 
 ## Hands-on checks
 
@@ -66,7 +84,7 @@ The printed URL serves the original workshop. Append `?catalogue&mode=purnama` t
 Open the printed URL in Safari with VoiceOver and in Firefox or Chrome with NVDA. Repeat with `?theme=nila&mode=purnama`. In Safari, use Option-Tab if Tab skips buttons. Use the screen reader's interaction mode when testing control keys.
 
 1. Move to **Name**. Listen for the label, required state and badge hint. Toggle **Workshop reminders** and confirm its state is announced.
-2. Activate **Review** with an empty name. Confirm focus returns to the field and the error is understandable in context. Enter a name and check that the stale error disappears.
+2. Activate **Review** with an empty name. Confirm focus returns immediately and “Enter your name” is spoken once. Type a letter, delete it and press Enter inside the empty field. Listen for the same message once. Enter a name and check that the stale error disappears.
 3. Activate **Review** again. Check the dialog title, submitted name, close control and footer action. Confirm the background form is unavailable. Dismiss with Escape and verify focus returns to **Review**. Repeat using **Edit registration**.
 4. Navigate **Workshop details**. Check selection and panel announcements when moving from **When** to **Where** and back. Confirm the disabled tab is skipped.
 5. Repeat with the browser's own zoom at 200% and 400% and with reduced motion enabled in the operating system. Check visible focus, text wrapping, clipping and whether each action remains reachable.

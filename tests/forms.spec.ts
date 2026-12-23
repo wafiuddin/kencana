@@ -22,7 +22,10 @@ describe('KcTextField', () => {
       attrs: { 'aria-describedby': 'instructions', 'error-live': 'polite' },
     })
     const input = field.get('input')
+    const live = field.get('#name-error').element
+    expect(live.textContent).toBe('')
     await field.setProps({ error: 'Enter your name.' })
+    expect(field.get('#name-error').element).toBe(live)
     expect(input.attributes('aria-describedby')).toBe('instructions name-hint')
     expect(input.attributes('aria-errormessage')).toBe('name-error')
     expect(input.attributes('aria-invalid')).toBe('true')

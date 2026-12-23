@@ -56,6 +56,16 @@ export function connectForm(form, submit) {
 }
 
 export function invalid(field, message) {
+  if (field.matches('[error-live="polite"]:not(:focus-within)')) {
+    // Separate the live update from focus without reporting a stale value.
+    const value = field.value
+    field.focus()
+    setTimeout(() => {
+      if (field.isConnected && field.value === value && !field.closest('[hidden]'))
+        field.setAttribute('error', message)
+    }, 120)
+    return
+  }
   field.setAttribute('error', message)
   field.focus()
 }

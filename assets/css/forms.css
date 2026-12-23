@@ -29,6 +29,11 @@
   font-weight: 600;
 }
 
+/* Keep the live region available without adding an empty row to the grid. */
+.kc-field__error:empty {
+  position: absolute;
+}
+
 .kc-field__box {
   position: relative;
   display: flex;

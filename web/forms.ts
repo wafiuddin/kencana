@@ -156,8 +156,7 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
       mark.setAttribute('aria-hidden', 'true')
       this.caption.append(mark)
     }
-    // Focus-driven validation needs one error relation, without an additional live alert
-    // or an accessible-description change during the same focus announcement.
+    // A polite message has its own error relation so the hint stays stable.
     const polite = this.attr('error-live') === 'polite'
     if (polite) {
       this.errorBox.removeAttribute('role')
@@ -170,14 +169,16 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
     for (const node of [this.hintBox, this.errorBox]) {
       const text = this.attr(node.id)
       if (node.textContent !== text) node.textContent = text
-      node.hidden = !text
+      // Keep the empty live region mounted so Firefox announces its first update.
+      node.hidden = !text && !(polite && node === this.errorBox)
       if (text && (node === this.hintBox || !polite)) ids.push(node.id)
     }
-    if (polite && !this.errorBox.hidden) this.control.setAttribute('aria-errormessage', 'error')
+    if (polite && this.errorBox.textContent)
+      this.control.setAttribute('aria-errormessage', 'error')
     else this.control.removeAttribute('aria-errormessage')
     if (ids.length) this.control.setAttribute('aria-describedby', ids.join(' '))
     else this.control.removeAttribute('aria-describedby')
-    if (this.errorBox.hidden) this.control.removeAttribute('aria-invalid')
+    if (!this.errorBox.textContent) this.control.removeAttribute('aria-invalid')
     else this.control.setAttribute('aria-invalid', 'true')
     if (!(this.control instanceof HTMLFieldSetElement)) {
       this.control.required = this.required

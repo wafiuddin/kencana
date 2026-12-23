@@ -61,10 +61,15 @@ async function checkControls(page, tab) {
   const review = page.getByRole('button', { name: 'Review' })
   const dialog = page.getByRole('dialog', { name: 'Review your registration' })
   const hint = 'As it should appear on your badge.'
+  const error = page.locator('kc-text-field[name=name] #error')
   await page.keyboard.press(tab)
   await expect(input).toBeFocused()
   await expect(input).toHaveAccessibleDescription(hint)
   await expect(input).toHaveJSProperty('required', true)
+  await expect(error).toHaveAttribute('aria-live', 'polite')
+  await expect(error).not.toHaveAttribute('hidden')
+  await expect(error).toHaveCSS('position', 'absolute')
+  await expect(input).not.toHaveAttribute('aria-invalid')
   await page.keyboard.press(tab)
   await expect(reminder).toBeFocused()
   await page.keyboard.press('Space')
@@ -77,11 +82,29 @@ async function checkControls(page, tab) {
   await expect(input).toHaveAttribute('aria-invalid', 'true')
   await expect(input).toHaveAccessibleDescription(hint)
   await expect(input).toHaveAccessibleErrorMessage('Enter your name.')
+  await expect(error).toHaveAttribute('aria-live', 'polite')
+  await expect(error).not.toHaveAttribute('role')
+  assert.equal(
+    await page.locator('kc-text-field[name=name]').evaluate((field) => field.validationMessage),
+    'Enter your name.',
+  )
   await expect(page.getByText('Enter your name.', { exact: true })).toBeVisible()
   await expect(page.getByRole('alert')).toHaveCount(0)
   await expect(dialog).toBeHidden()
   await scan(page, 'validation')
 
+  // A subsequent submit from inside the field has no focus change to speak the error.
+  await input.fill('A')
+  await input.fill('')
+  await expect(error).toHaveAttribute('aria-live', 'polite')
+  await expect(error).not.toHaveAttribute('hidden')
+  await input.press('Enter')
+  await expect(input).toBeFocused()
+  await expect(input).toHaveAccessibleErrorMessage('Enter your name.')
+  await expect(input).toHaveAccessibleDescription(hint)
+  await expect(error).toHaveAttribute('aria-live', 'polite')
+  await expect(error).toBeVisible()
+  await expect(error).not.toHaveAttribute('role')
   await input.fill('Aina')
   await expect(input).not.toHaveAttribute('aria-invalid', 'true')
   await expect(input).not.toHaveAttribute('aria-errormessage')
@@ -109,6 +132,40 @@ async function checkControls(page, tab) {
   await expect(page.getByText('Teluk Bahang, by the entrance.')).toBeVisible()
   await page.keyboard.press('Home')
   await expect(when).toBeFocused()
+}
+
+async function checkQuickCorrection(page, url) {
+  await page.clock.install()
+  await page.goto(url)
+  const input = page.getByRole('textbox', { name: 'Name' })
+  await input.focus()
+  await input.dispatchEvent('keydown', {
+    key: 'Enter',
+    isComposing: true,
+    bubbles: true,
+    composed: true,
+  })
+  await expect(input).not.toHaveAttribute('aria-invalid')
+
+  // Submit and correct the value within the same turn, before the polite message is due.
+  await page.getByRole('button', { name: 'Review' }).focus()
+  const initial = await input.evaluate((control) => {
+    document.querySelector('form').requestSubmit()
+    const focused = control.matches(':focus')
+    const invalid = control.hasAttribute('aria-invalid')
+    control.value = 'Mira'
+    control.dispatchEvent(new Event('input', { bubbles: true, composed: true }))
+    return { focused, invalid }
+  })
+  assert.deepEqual(initial, { focused: true, invalid: false })
+  await page.clock.fastForward(500)
+  await expect(input).toHaveValue('Mira')
+  await expect(input).not.toHaveAttribute('aria-invalid')
+  await expect(input).not.toHaveAttribute('aria-errormessage')
+  await expect(page.getByText('Enter your name.', { exact: true })).toHaveCount(0)
+  await input.press('Enter')
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page.getByText('Mira', { exact: true })).toBeVisible()
 }
 
 async function checkCatalogue(page, tab) {
@@ -394,6 +451,7 @@ async function checkBrowser(engine, url, storybook) {
       assert.deepEqual(errors, [])
       await page.close()
     }
+    await checkQuickCorrection(await context.newPage(), url)
   } finally {
     await browser.close()
   }

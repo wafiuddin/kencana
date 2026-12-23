@@ -7,10 +7,20 @@ const theme = document.querySelector('kc-theme')
 theme.theme = params.get('theme') ?? 'zamrud'
 theme.mode = params.get('mode') ?? 'suria'
 const field = document.querySelector('kc-text-field')
+field.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || event.isComposing) return
+  event.preventDefault()
+  field.form.requestSubmit()
+})
 field.addEventListener('invalid', (event) => {
   event.preventDefault()
-  field.setAttribute('error', 'Enter your name.')
+  const show = () => field.setAttribute('error', 'Enter your name.')
+  if (field.matches(':focus-within')) return show()
+  // Let the screen reader announce focus before updating the polite region.
   field.focus()
+  setTimeout(() => {
+    if (field.isConnected && !field.value) show()
+  }, 120)
 })
 field.addEventListener('kc-change', () => field.removeAttribute('error'))
 const dialog = document.querySelector('kc-dialog')

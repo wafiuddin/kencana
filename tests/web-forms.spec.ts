@@ -19,6 +19,9 @@ describe('Kencana form elements', () => {
     'kc-checkbox',
     'kc-switch',
     'kc-radio-group',
+    'kc-date-picker',
+    'kc-file-upload',
+    'kc-autocomplete',
   ] as const)(
     '%s separates a focus-driven error from the hint and restores live alerts',
     (tag) => {
@@ -32,6 +35,9 @@ describe('Kencana form elements', () => {
       const control = root.getElementById('control')!
       const error = root.getElementById('error')!
       expect(control.hasAttribute('aria-errormessage')).toBe(false)
+      expect(control.hasAttribute('aria-invalid')).toBe(false)
+      expect(error.hidden).toBe(false)
+      expect(error.getAttribute('aria-live')).toBe('polite')
       field.setAttribute('error', 'Not available.')
       field.focus()
       const focused = root.activeElement
@@ -41,6 +47,11 @@ describe('Kencana form elements', () => {
       expect(control.getAttribute('aria-invalid')).toBe('true')
       expect(control.getAttribute('aria-describedby')).toBe('hint')
       expect(control.getAttribute('aria-errormessage')).toBe(error.id)
+      field.removeAttribute('error')
+      expect(error.hidden).toBe(false)
+      expect(error.textContent).toBe('')
+      expect(control.hasAttribute('aria-errormessage')).toBe(false)
+      expect(control.hasAttribute('aria-invalid')).toBe(false)
       field.setAttribute('error', 'Try again.')
       expect(error.textContent).toBe('Try again.')
       field.removeAttribute('hint')

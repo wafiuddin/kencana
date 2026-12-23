@@ -55,7 +55,7 @@ function controlAttrs() {
     <slot v-if="mode !== 'choice'" :control="controlAttrs()" />
     <div v-if="field.hint" :id="`${id}-hint`" class="kc-field__hint">{{ field.hint }}</div>
     <div
-      v-if="field.error"
+      v-if="field.error || errorLive === 'polite'"
       :id="`${id}-error`"
       class="kc-field__error"
       :role="errorLive === 'polite' ? undefined : 'alert'"

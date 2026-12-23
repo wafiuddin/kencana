@@ -36,7 +36,7 @@ Read the rows after your current version. You can upgrade directly.
 - Run strict type checks and the production build. In React 19 import registration from `@kaikid/kencana/react` when using JSX types. Configure Vue to recognize the `kc-` prefix. Test SSR with registration delayed and navigate away and back. [Framework checks](compatibility.md) describe the tested versions.
 - Compare both modes on wide and narrow screens. Test loading fonts and any app overrides. Use [public CSS variables](themes.md), element properties and documented slots for customization.
 - Submit an empty form, correct it, inspect `FormData` and reset. Use actual files to check uploads. File selection is user-controlled. For date-only values keep strings in YYYY-MM-DD format. Check that the app handles Enter inside a text field separately from clicking Submit.
-- Operate menus, dialogs and multi-step forms using the keyboard. Repeat with your browser and screen reader. Review the [recorded validation announcements](accessibility.md#screen-reader-findings). Chrome with Orca can repeat a focused error message.
+- Operate menus, dialogs and multi-step forms using the keyboard. Repeat with your browser and screen reader. Review the [recorded validation announcements](accessibility.md#screen-reader-findings). If your form sets an error and moves focus together, review the [example for separating the two announcements](accessibility.md#field-validation).
 - Deploy the application assets together. To revert, restore the previous dependency manifest, lockfile, adapters and stylesheet imports and redeploy that complete build.
 
 ## Compatibility in 1.x

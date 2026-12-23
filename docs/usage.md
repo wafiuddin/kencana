@@ -211,7 +211,7 @@ The `kc-change` event bubbles and crosses shadow boundaries. Read `event.detail`
 
 Read a mounted text control’s `.value` for the string that goes into the form. The underlying input normalizes values such as email addresses with surrounding spaces and textarea line endings. A disabled field is omitted from `FormData`.
 
-For forms that focus a field when reporting a validation error, try `error-live="polite"`. This separates the error from the persistent hint. By default a new error is an alert. Test the submission flow with your target screen reader. [Recorded checks](accessibility.md) include a repeated announcement in Chrome with Orca.
+For validation that moves focus, set `error-live="polite"` before submitting. Focus the first invalid field, then show its error separately. If the field already has focus, show the message immediately. Clear it on correction. The default remains an alert. See the [workshop example and screen reader checks](accessibility.md#field-validation).
 
 ### Feedback and navigation
 
