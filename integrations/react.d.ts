@@ -66,6 +66,20 @@ type Text = Field &
     inputmode?: string
   }
 type Options = Field & Change<string> & { options: readonly KcOption[] }
+type PickerLabels = {
+  'trigger-label'?: string
+  'clear-label'?: string
+  'cancel-label'?: string
+}
+type CalendarLabels = PickerLabels & {
+  'previous-month-label'?: string
+  'next-month-label'?: string
+  'previous-years-label'?: string
+  'next-years-label'?: string
+  'choose-year-label'?: string
+  'back-to-days-label'?: string
+  'today-label'?: string
+}
 type Picker = Field & Change<string> & { min?: string; max?: string; readonly?: boolean }
 type Panels = Change<string> & { items: readonly NavigationItem[]; value?: string }
 
@@ -221,7 +235,8 @@ interface Attributes {
       'increment-label'?: string
       'decrement-label'?: string
     }
-  'kc-date-range': Omit<Field, 'name' | 'value' | 'error-live'> &
+  'kc-date-range': CalendarLabels &
+    Omit<Field, 'name' | 'value' | 'error-live'> &
     Change<{ start: string; end: string }> & {
       start?: string
       end?: string
@@ -234,14 +249,24 @@ interface Attributes {
     }
   'kc-file-upload': Omit<Field, 'value'> &
     Change<readonly File[]> & { multiple?: boolean; accept?: string }
-  'kc-date-picker': Picker
-  'kc-time-picker': Picker & { 'minute-step'?: number }
+  'kc-date-picker': Picker & CalendarLabels
+  'kc-time-picker': Picker &
+    PickerLabels & {
+      'minute-step'?: number
+      'hour-label'?: string
+      'minute-label'?: string
+      'increase-label'?: string
+      'decrease-label'?: string
+      'choose-time-label'?: string
+      'set-time-label'?: string
+    }
   'kc-toast': {
     open?: boolean
     'dismiss-label'?: string
     'onkc-dismiss'?: (event: CustomEvent) => void
   }
   'kc-drawer': {
+    'close-label'?: string
     title: string
     side?: 'start' | 'end'
     open?: boolean
@@ -272,7 +297,12 @@ interface Attributes {
     urgent?: boolean
     'onkc-dismiss'?: (event: CustomEvent) => void
   }
-  'kc-dialog': { title: string; open?: boolean; 'onkc-close'?: (event: CustomEvent) => void }
+  'kc-dialog': {
+    title: string
+    'close-label'?: string
+    open?: boolean
+    'onkc-close'?: (event: CustomEvent) => void
+  }
   'kc-text-field': Text & { type?: string; icon?: IconName; pattern?: string }
   'kc-textarea': Text & { rows?: number }
   'kc-select': Options & { placeholder?: string }
@@ -282,12 +312,20 @@ interface Attributes {
   'kc-tabs': Panels & { label: string }
   'kc-accordion': Panels & { 'heading-level'?: number }
   'kc-pagination': Change<number> & {
+    'previous-label'?: string
+    'next-label'?: string
+    'page-label'?: string
     value?: number
     pages: number
     label?: string
     disabled?: boolean
   }
   'kc-data-table': Change<KcSort> & {
+    'row-label-key'?: string
+    'select-row-label'?: string
+    'select-all-label'?: string
+    'sort-label'?: string
+    'restore-label'?: string
     server?: boolean
     selectable?: boolean
     sticky?: boolean

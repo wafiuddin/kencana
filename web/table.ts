@@ -1,6 +1,7 @@
 import type { KcColumn, KcRow, KcSort } from '../types/table.js'
 import { activeSort, direction, nextSort, orderedRows } from '../utils/table.js'
-import { KcElement, el, icon } from './base.js'
+import { el, icon } from './base.js'
+import { LabelledElement, wording } from './labels.js'
 
 // Index fallbacks work for column slots but cannot identify records across page changes.
 function selectionId(value: KcRow[string]) {
@@ -17,11 +18,16 @@ function countIds(rows: readonly KcRow[], key: string) {
   return counts
 }
 
-export class KcDataTable extends KcElement {
+export class KcDataTable extends LabelledElement {
   static observedAttributes = [
     'server',
     'caption',
     'row-key',
+    'row-label-key',
+    'select-row-label',
+    'select-all-label',
+    'sort-label',
+    'restore-label',
     'empty-text',
     'filter',
     'selectable',
@@ -46,7 +52,7 @@ export class KcDataTable extends KcElement {
   readonly #body = el('tbody')
 
   readonly #region = el('div', 'kc-table')
-  readonly #selectAll = this.#checkbox('Select all visible rows')
+  readonly #selectAll = this.#checkbox()
   readonly #selectionHeading = el('th', 'kc-table__heading kc-table__select', this.#selectAll)
   readonly #visible = new Map<string, HTMLInputElement>()
   #selection = new Set<string>()
@@ -129,10 +135,9 @@ export class KcDataTable extends KcElement {
     this.refresh()
   }
 
-  #checkbox(label: string) {
+  #checkbox() {
     const box = el('input', 'kc-table__checkbox')
     box.type = 'checkbox'
-    box.ariaLabel = label
     return box
   }
 
@@ -154,7 +159,7 @@ export class KcDataTable extends KcElement {
   }
 
   #selectionCell(id: string, enabled: boolean) {
-    const box = this.#checkbox('Select row ' + id)
+    const box = this.#checkbox()
     box.disabled = !enabled
     if (enabled) {
       this.#visible.set(id, box)
@@ -207,9 +212,7 @@ export class KcDataTable extends KcElement {
     if (this.selectable) {
       if (!this.#selectionHeading.parentNode) this.#headings.prepend(this.#selectionHeading)
     } else this.#selectionHeading.remove()
-    this.#captionNode.textContent = this.attr('caption')
     const sort = activeSort(this.columns, this.sort)
-    this.#updateHeadings(sort)
 
     const rowKey = this.attr('row-key', 'id')
     const ordered = orderedRows(this.rows, rowKey, this.server ? null : sort)
@@ -249,6 +252,25 @@ export class KcDataTable extends KcElement {
       fragment.append(tr)
     }
     this.#body.replaceChildren(fragment)
+    this.relabel = () => {
+      this.#captionNode.textContent = this.attr('caption')
+      this.#updateHeadings(sort)
+      if (!counts) return
+      this.#selectAll.setAttribute(
+        'aria-label',
+        wording(this, 'select-all', 'Select all visible rows'),
+      )
+      const key = this.attr('row-label-key')
+      this.#body.querySelectorAll('input').forEach((box, i) => {
+        const { row, id } = rows[i]
+        const name = key && selectionId(row[key])
+        box.setAttribute(
+          'aria-label',
+          wording(this, 'select-row', 'Select row {row}', { row: name || id, id }),
+        )
+      })
+    }
+    this.relabel()
     this.#syncSelection()
     if (focused instanceof HTMLInputElement) {
       const box = focused === this.#selectAll ? this.#selectAll : this.#visible.get(focused.value)
@@ -265,8 +287,11 @@ export class KcDataTable extends KcElement {
       const state = direction(sort, button.value)
       if (state) cell.setAttribute('aria-sort', state)
       else cell.removeAttribute('aria-sort')
+      const column = button.textContent || ''
       button.title =
-        state === 'descending' ? 'Restore original order' : 'Sort by ' + button.textContent
+        state === 'descending'
+          ? wording(this, 'restore', 'Restore original order', { column })
+          : wording(this, 'sort', 'Sort by {column}', { column })
       const arrows = el('span', 'kc-table__arrows')
       arrows.ariaHidden = 'true'
       if (state !== 'descending') arrows.append(icon('chevron-up', 16))

@@ -1,5 +1,5 @@
 import { el, KcElement } from './base.js'
-import { calendar } from './calendar.js'
+import { calendar, calendarLabels } from './calendar.js'
 import { Picker } from './picker.js'
 
 const dates = ['start', 'end'] as const
@@ -12,6 +12,7 @@ export class KcDateRange extends KcElement {
   static get observedAttributes() {
     return [
       ...KcDateRange.upgradeProperties,
+      ...calendarLabels(),
       'label',
       'start-label',
       'end-label',
@@ -29,8 +30,8 @@ export class KcDateRange extends KcElement {
   readonly #errorBox = el('div', 'kc-field__error')
   readonly #inputs = { start: el('input'), end: el('input') }
   readonly #calendars = {
-    start: new Picker(this.#inputs.start, 'date', calendar),
-    end: new Picker(this.#inputs.end, 'date', calendar),
+    start: new Picker(this, this.#inputs.start, 'date', calendar),
+    end: new Picker(this, this.#inputs.end, 'date', calendar),
   }
   readonly #edited = new Set<DateKey>()
   #disabledByForm = false
@@ -139,6 +140,7 @@ export class KcDateRange extends KcElement {
     this.refresh()
   }
   formResetCallback() {
+    for (const key of dates) this.#calendars[key].close()
     this.#edited.clear()
     this.refresh()
   }

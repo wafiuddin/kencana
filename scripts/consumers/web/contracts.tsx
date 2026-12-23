@@ -92,6 +92,7 @@ export function Review(props: {
         onkc-change={(e) => props.choose(e.detail)}
       />
       <kc-date-range
+        today-label="Hari ini"
         label="Stay"
         start-name="arrival"
         end-name="departure"
@@ -109,12 +110,17 @@ export function Review(props: {
       {/* @ts-expect-error Numeric inputs use strings so an empty value stays distinct from zero. */}
       <kc-number-field label="Copies" value={0} />
       <kc-date-picker
+        lang="ms"
+        cancel-label="Batal"
+        previous-month-label="Bulan sebelumnya"
         label="Visit"
         min="2027-02-01"
         error-live="polite"
         onkc-change={(e) => props.choose(e.detail)}
       />
       <kc-time-picker
+        hour-label="Jam"
+        set-time-label="Tetapkan masa"
         label="Start time"
         name="startTime"
         value="09:15"
@@ -133,7 +139,10 @@ export function Review(props: {
       <kc-dropdown label="Actions" items={steps} onkc-change={(e) => props.choose(e.detail)} />
       <kc-tooltip label="Workshop kit">Materials</kc-tooltip>
       <kc-skeleton lines={2} />
+      <kc-dialog title="Semakan" close-label="Tutup" />
+      <kc-pagination pages={2} page-label="Halaman {page}" />
       <kc-drawer
+        close-label="Tutup"
         title="Kit"
         side="start"
         ref={(el) => {
@@ -146,6 +155,8 @@ export function Review(props: {
       <kc-stepper label="Book" items={steps} onkc-change={(e) => props.choose(e.detail)} />
       <kc-data-table
         caption="Visits"
+        row-label-key="name"
+        select-row-label="Pilih {row}"
         server
         columns={[]}
         rows={[]}

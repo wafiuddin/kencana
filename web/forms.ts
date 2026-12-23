@@ -1,8 +1,8 @@
 import type { KcOption } from '../types/forms.js'
 import { KcElement, el, icon } from './base.js'
-import { calendar } from './calendar.js'
+import { calendar, calendarLabels } from './calendar.js'
 import { clock } from './clock.js'
-import { Picker } from './picker.js'
+import { Picker, pickerLabels } from './picker.js'
 import { Suggestions } from './suggestions.js'
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement
@@ -516,6 +516,11 @@ abstract class BoundedField extends Field<HTMLInputElement> {
 abstract class PickerField extends BoundedField {
   protected abstract readonly picker: Picker
 
+  formResetCallback() {
+    this.picker.close()
+    super.formResetCallback()
+  }
+
   protected build(caption: HTMLElement) {
     const [title] = super.build(caption)
     return [title, this.picker.box]
@@ -530,17 +535,30 @@ abstract class PickerField extends BoundedField {
 }
 
 export class KcDatePicker extends PickerField {
-  protected readonly picker = new Picker(this.control, 'date', calendar)
+  static get observedAttributes() {
+    return [...PickerField.observedAttributes, ...calendarLabels()]
+  }
+  protected readonly picker = new Picker(this, this.control, 'date', calendar)
 }
 
 export class KcTimePicker extends PickerField {
   static get observedAttributes() {
-    return [...PickerField.observedAttributes, 'minute-step']
+    return [
+      ...PickerField.observedAttributes,
+      'minute-step',
+      ...pickerLabels,
+      'choose-time-label',
+      'hour-label',
+      'minute-label',
+      'increase-label',
+      'decrease-label',
+      'set-time-label',
+    ]
   }
   static get upgradeProperties() {
     return [...PickerField.upgradeProperties, 'minuteStep']
   }
-  protected readonly picker = new Picker(this.control, 'time', clock)
+  protected readonly picker = new Picker(this, this.control, 'time', clock)
   get minuteStep() {
     const step = Number(this.attr('minute-step'))
     return Number.isInteger(step) && step > 0 && step <= 60 ? step : 1

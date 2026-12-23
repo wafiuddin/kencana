@@ -1,6 +1,7 @@
 import type { NavigationItem } from '../types/navigation.js'
 import { pagination } from '../utils/pagination.js'
 import { KcElement, el, icon } from './base.js'
+import { LabelledElement, wording } from './labels.js'
 
 abstract class Panels extends KcElement {
   static upgradeProperties = ['items', 'value']
@@ -165,8 +166,16 @@ export class KcAccordion extends Panels {
   }
 }
 
-export class KcPagination extends KcElement {
-  static observedAttributes = ['pages', 'value', 'label', 'disabled']
+export class KcPagination extends LabelledElement {
+  static observedAttributes = [
+    'pages',
+    'value',
+    'label',
+    'disabled',
+    'previous-label',
+    'next-label',
+    'page-label',
+  ]
   static upgradeProperties = ['pages', 'value', 'disabled']
 
   get pages() {
@@ -194,12 +203,19 @@ export class KcPagination extends KcElement {
   protected render() {
     const { current, total, links } = this.#state
     const nav = el('nav', 'kc-pagination')
-    nav.ariaLabel = this.attr('label', 'Pagination')
-    const addButton = (page: number, label: string, child: string | SVGSVGElement) => {
+
+    const labels: (() => void)[] = []
+    const addButton = (
+      page: number,
+      key: string,
+      fallback: string,
+      child: string | SVGSVGElement,
+    ) => {
       const button = el('button', 'kc-pagination__button', child)
       button.type = 'button'
       button.disabled = this.disabled || page < 1 || page > total
-      button.ariaLabel = label
+      button.value = key === 'page' ? String(page) : key
+      labels.push(() => (button.ariaLabel = wording(this, key, fallback, { page })))
       if (page === current) button.setAttribute('aria-current', 'page')
       button.onclick = () => {
         if (page === current) return
@@ -208,21 +224,26 @@ export class KcPagination extends KcElement {
       }
       nav.append(button)
     }
-    addButton(current - 1, 'Previous page', icon('chevron-left'))
+    addButton(current - 1, 'previous', 'Previous page', icon('chevron-left'))
     for (const page of links) {
       if (page === null) {
         const gap = el('span', 'kc-pagination__gap', '…')
         gap.ariaHidden = 'true'
         nav.append(gap)
-      } else addButton(page, 'Page ' + page, String(page))
+      } else addButton(page, 'page', 'Page {page}', String(page))
     }
-    addButton(current + 1, 'Next page', icon('chevron-right'))
-    const focus = this.root.activeElement?.getAttribute('aria-label')
+    addButton(current + 1, 'next', 'Next page', icon('chevron-right'))
+    const focus = (this.root.activeElement as HTMLButtonElement | null)?.value
+    this.relabel = () => {
+      nav.ariaLabel = this.attr('label').trim() || 'Pagination'
+      for (const update of labels) update()
+    }
+    this.relabel()
     this.root.replaceChildren(nav)
     if (focus && !this.disabled) {
       const buttons = Array.from(nav.querySelectorAll<HTMLButtonElement>('button:enabled'))
       const target =
-        buttons.find((button) => button.getAttribute('aria-label') === focus) ??
+        buttons.find((button) => button.value === focus) ??
         buttons.find((button) => button.hasAttribute('aria-current'))
       target?.focus()
     }

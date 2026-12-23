@@ -480,6 +480,10 @@ Place elements directly inside each layout. For `padding`, `gutter` and `gap`, c
 | `kc-masonry`    | Use the grid settings for tiles of different heights. Reading order runs down each column. Choose a grid when items belong in rows.                                                                     |
 | `kc-image-list` | Give the gallery a `label` and each image a text alternative. Grid settings apply. Direct `img` and `svg` children support `ratio` values of `square` (default), `landscape`, `portrait` and `natural`. |
 
+### English and Bahasa Melayu
+
+The [language guide](languages.md) shows how to translate picker actions, dialog and drawer controls, pagination and row selection. The [booking example](../stories/ui/BilingualBooking.vue) keeps the controls mounted while switching languages and demonstrates directional navigation with Jawi.
+
 ### Present data
 
 Set `sortable: true` on each sortable column. Selecting the same heading cycles through ascending, descending and original order. Missing values remain last. Sorting applies to the supplied rows. For paginated data, sort the full collection before slicing it, or request sorted pages from the server. For the server-driven example in this checkout, keep sortable headings and set `table.server = true` or add the `server` attribute. The table updates `aria-sort` and emits `kc-change` with the same sort object or `null`, but displays incoming rows in the supplied order and ignores local `.filter`. Remove the attribute to resume local sorting and filtering.

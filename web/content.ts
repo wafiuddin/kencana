@@ -1,5 +1,6 @@
 import { el, icon, KcElement } from './base.js'
 import { iconButton } from './actions.js'
+import { nameButton, wording } from './labels.js'
 import type { Tone } from '../types/appearance.js'
 
 export class KcBadge extends KcElement {
@@ -103,10 +104,8 @@ export class KcAlert extends KcElement {
     this.#alert.prepend(icon(symbol, 20))
     this.#heading.hidden = !this.title
     this.#heading.textContent = this.title
-    const label = this.attr('dismiss-label').trim() || 'Dismiss'
     this.#closeButton.hidden = !this.hasAttribute('dismissible')
-    this.#closeButton.title = label
-    this.#closeButton.ariaLabel = label
+    nameButton(this.#closeButton, wording(this, 'dismiss', 'Dismiss'))
   }
 }
 
@@ -139,14 +138,15 @@ export class KcCard extends KcElement {
 }
 
 export class KcDialog extends KcElement {
-  static observedAttributes = ['open', 'title']
+  static observedAttributes = ['open', 'title', 'close-label']
   static upgradeProperties = ['open']
   readonly #dialog = el('dialog', 'kc-dialog')
   readonly #heading = el('h2', 'kc-dialog__title')
+  readonly #closeButton = iconButton('close', '', 'kc-dialog__close')
 
   constructor() {
     super()
-    const close = iconButton('close', 'Close dialog', 'kc-dialog__close')
+    const close = this.#closeButton
     close.onclick = () => this.close()
     this.#heading.id = 'heading'
     this.#dialog.setAttribute('aria-labelledby', 'heading')
@@ -183,6 +183,7 @@ export class KcDialog extends KcElement {
   }
   protected render() {
     this.#heading.textContent = this.title
+    nameButton(this.#closeButton, wording(this, 'close', 'Close dialog'))
     if (this.#dialog.open === this.open) return
     if (this.open) this.#dialog.showModal()
     else this.#dialog.close()

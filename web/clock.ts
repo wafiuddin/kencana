@@ -1,11 +1,13 @@
 import { iconButton } from './actions.js'
 import { el } from './base.js'
 import { action, arrow, bounds, type Choose } from './picker.js'
+import { nameButton, wording } from './labels.js'
 
 const minute = 60000
 
 /** Offer only times accepted by the editable field, including overnight intervals. */
 export function clock(
+  host: HTMLElement,
   input: HTMLInputElement,
   choose: Choose,
   clear: HTMLElement,
@@ -24,13 +26,10 @@ export function clock(
 
   const hour = el('select')
   const minutes = el('select')
+  const columns: (() => void)[] = []
   const column = (select: HTMLSelectElement, label: string) => {
     const step = (offset: number) => {
-      const button = iconButton(
-        offset > 0 ? 'chevron-up' : 'chevron-down',
-        (offset > 0 ? 'Increase ' : 'Decrease ') + label,
-        arrow,
-      )
+      const button = iconButton(offset > 0 ? 'chevron-up' : 'chevron-down', '', arrow)
       button.onclick = () => {
         const count = select.length
         select.selectedIndex = (select.selectedIndex + offset + count) % count
@@ -38,9 +37,16 @@ export function clock(
       }
       return button
     }
-    const caption = el('label', 'kc-field__hint', label)
+    const caption = el('label', 'kc-field__hint')
     caption.htmlFor = select.id = label
-    return el('div', '', caption, step(1), select, step(-1))
+    const more = step(1)
+    const less = step(-1)
+    columns.push(() => {
+      const text = (caption.textContent = wording(host, label.toLowerCase(), label))
+      nameButton(more, wording(host, 'increase', 'Increase {label}', { label: text }))
+      nameButton(less, wording(host, 'decrease', 'Decrease {label}', { label: text }))
+    })
+    return el('div', '', caption, more, select, less)
   }
   const fill = (select: HTMLSelectElement, values: string[], value: string) => {
     select.replaceChildren(...values.map((item) => new Option(item, item, false, item === value)))
@@ -55,14 +61,22 @@ export function clock(
   hour.onchange = refresh
   refresh()
   hour.autofocus = true
-  const apply = action('Set time', () =>
+  const apply = action('', () =>
     choose((Number(hour.value) * 60 + Number(minutes.value)) * minute),
   )
   apply.classList.remove('kc-button--ghost')
   apply.disabled = !times.size
-  return [
-    el('div', 'kc-dialog__header', el('h2', 'kc-dialog__title', 'Choose time')),
-    dial,
-    el('div', 'kc-dialog__footer', clear, cancel, apply),
-  ]
+  const heading = el('h2', 'kc-dialog__title')
+  return {
+    content: [
+      el('div', 'kc-dialog__header', heading),
+      dial,
+      el('div', 'kc-dialog__footer', clear, cancel, apply),
+    ],
+    relabel() {
+      heading.textContent = wording(host, 'choose-time', 'Choose time')
+      apply.textContent = wording(host, 'set-time', 'Set time')
+      for (const update of columns) update()
+    },
+  }
 }

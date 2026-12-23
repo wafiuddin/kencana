@@ -962,7 +962,7 @@
       "react": { "gutter?": "Spacing", "size?": "Size" }
     },
     "kc-data-table": {
-      "attributes": "caption empty-text filter row-key selectable server sticky",
+      "attributes": "caption empty-text filter restore-label row-key row-label-key select-all-label select-row-label selectable server sort-label sticky",
       "members": {
         "columns": "readonly KcColumn[]",
         "filter": "string",
@@ -980,17 +980,22 @@
         "filter?": "string",
         "onkc-change?": "(event: CustomEvent<KcSort>) => void",
         "onkc-selection?": "(event: CustomEvent<readonly string[]>) => void",
+        "restore-label?": "string",
         "row-key?": "string",
+        "row-label-key?": "string",
         "rows": "readonly KcRow[]",
+        "select-all-label?": "string",
+        "select-row-label?": "string",
         "selectable?": "boolean",
         "selected?": "readonly string[]",
         "server?": "boolean",
+        "sort-label?": "string",
         "sort?": "KcSort",
         "sticky?": "boolean"
       }
     },
     "kc-date-picker": {
-      "attributes": "disabled error error-live hint label max min name readonly required value",
+      "attributes": "back-to-days-label cancel-label choose-year-label clear-label disabled error error-live hint label lang max min name next-month-label next-years-label previous-month-label previous-years-label readonly required today-label trigger-label value",
       "formAssociated": true,
       "members": {
         "checkValidity": "() => boolean",
@@ -1008,6 +1013,10 @@
         "value": "string"
       },
       "react": {
+        "back-to-days-label?": "string",
+        "cancel-label?": "string",
+        "choose-year-label?": "string",
+        "clear-label?": "string",
         "disabled?": "boolean",
         "error-live?": "'assertive' | 'polite'",
         "error?": "string",
@@ -1016,14 +1025,20 @@
         "max?": "string",
         "min?": "string",
         "name?": "string",
+        "next-month-label?": "string",
+        "next-years-label?": "string",
         "onkc-change?": "(event: CustomEvent<string>) => void",
+        "previous-month-label?": "string",
+        "previous-years-label?": "string",
         "readonly?": "boolean",
         "required?": "boolean",
+        "today-label?": "string",
+        "trigger-label?": "string",
         "value?": "string"
       }
     },
     "kc-date-range": {
-      "attributes": "disabled end end-label end-name error hint label max min required start start-label start-name",
+      "attributes": "back-to-days-label cancel-label choose-year-label clear-label disabled end end-label end-name error hint label lang max min next-month-label next-years-label previous-month-label previous-years-label required start start-label start-name today-label trigger-label",
       "formAssociated": true,
       "members": {
         "checkValidity": "() => boolean",
@@ -1040,6 +1055,10 @@
         "start": "string"
       },
       "react": {
+        "back-to-days-label?": "string",
+        "cancel-label?": "string",
+        "choose-year-label?": "string",
+        "clear-label?": "string",
         "disabled?": "boolean",
         "end-label?": "string",
         "end-name?": "string",
@@ -1049,17 +1068,24 @@
         "label": "string",
         "max?": "string",
         "min?": "string",
+        "next-month-label?": "string",
+        "next-years-label?": "string",
         "onkc-change?": "(event: CustomEvent<{ start: string; end: string; }>) => void",
+        "previous-month-label?": "string",
+        "previous-years-label?": "string",
         "required?": "boolean",
         "start-label?": "string",
         "start-name?": "string",
-        "start?": "string"
+        "start?": "string",
+        "today-label?": "string",
+        "trigger-label?": "string"
       }
     },
     "kc-dialog": {
-      "attributes": "open title",
+      "attributes": "close-label open title",
       "members": { "close": "() => void", "open": "boolean", "showModal": "() => void" },
       "react": {
+        "close-label?": "string",
         "onkc-close?": "(event: CustomEvent) => void",
         "open?": "boolean",
         "title": "string"
@@ -1081,9 +1107,10 @@
       }
     },
     "kc-drawer": {
-      "attributes": "open side title",
+      "attributes": "close-label open side title",
       "members": { "close": "() => void", "open": "boolean", "showModal": "() => void" },
       "react": {
+        "close-label?": "string",
         "onkc-close?": "(event: CustomEvent) => void",
         "open?": "boolean",
         "side?": "'end' | 'start'",
@@ -1321,13 +1348,16 @@
       }
     },
     "kc-pagination": {
-      "attributes": "disabled label pages value",
+      "attributes": "disabled label next-label page-label pages previous-label value",
       "members": { "disabled": "boolean", "pages": "number", "value": "number" },
       "react": {
         "disabled?": "boolean",
         "label?": "string",
+        "next-label?": "string",
         "onkc-change?": "(event: CustomEvent<number>) => void",
+        "page-label?": "string",
         "pages": "number",
+        "previous-label?": "string",
         "value?": "number"
       }
     },
@@ -1681,7 +1711,7 @@
       "react": { "mode?": "Mode", "theme?": "ThemeName" }
     },
     "kc-time-picker": {
-      "attributes": "disabled error error-live hint label max min minute-step name readonly required value",
+      "attributes": "cancel-label choose-time-label clear-label decrease-label disabled error error-live hint hour-label increase-label label max min minute-label minute-step name readonly required set-time-label trigger-label value",
       "formAssociated": true,
       "members": {
         "checkValidity": "() => boolean",
@@ -1700,18 +1730,27 @@
         "value": "string"
       },
       "react": {
+        "cancel-label?": "string",
+        "choose-time-label?": "string",
+        "clear-label?": "string",
+        "decrease-label?": "string",
         "disabled?": "boolean",
         "error-live?": "'assertive' | 'polite'",
         "error?": "string",
         "hint?": "string",
+        "hour-label?": "string",
+        "increase-label?": "string",
         "label": "string",
         "max?": "string",
         "min?": "string",
+        "minute-label?": "string",
         "minute-step?": "number",
         "name?": "string",
         "onkc-change?": "(event: CustomEvent<string>) => void",
         "readonly?": "boolean",
         "required?": "boolean",
+        "set-time-label?": "string",
+        "trigger-label?": "string",
         "value?": "string"
       }
     },

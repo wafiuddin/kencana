@@ -1,6 +1,21 @@
 import { iconButton } from './actions.js'
 import { el, icon } from './base.js'
-import { action, arrow, bounds, type Choose } from './picker.js'
+import { action, arrow, bounds, pickerLabels, type Choose } from './picker.js'
+import { nameButton, wording } from './labels.js'
+
+export function calendarLabels() {
+  return [
+    ...pickerLabels,
+    'lang',
+    'previous-month-label',
+    'next-month-label',
+    'previous-years-label',
+    'next-years-label',
+    'choose-year-label',
+    'back-to-days-label',
+    'today-label',
+  ]
+}
 
 const day = 86400000
 const year = (time: number) => new Date(time).getUTCFullYear()
@@ -17,36 +32,26 @@ function shiftMonth(time: number, offset: number) {
   return date.setUTCDate(Math.min(target, date.getUTCDate()))
 }
 
-function format(options: Intl.DateTimeFormatOptions) {
-  return new Intl.DateTimeFormat(undefined, { ...options, calendar: 'gregory', timeZone: 'UTC' })
-}
-
 export function calendar(
+  host: HTMLElement,
   input: HTMLInputElement,
   choose: Choose,
   clear: HTMLElement,
   cancel: HTMLElement,
 ) {
   const [min, max] = bounds(input, '0001-01-01', '9999-12-31')
-  if (min > max) return []
+  if (min > max) return
   const now = new Date()
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
   const selected = input.valueAsNumber
-  const month = format({ month: 'long', year: 'numeric' })
-  const weekday = format({ weekday: 'short' })
-  const full = format({ dateStyle: 'full' })
-  const previous = iconButton('chevron-left', 'Previous month', arrow)
-  const next = iconButton('chevron-right', 'Next month', arrow)
+  const previous = iconButton('chevron-left', '', arrow)
+  const next = iconButton('chevron-right', '', arrow)
   const grid = el('table')
   grid.role = 'grid'
   const head = grid.createTHead()
   const header = head.insertRow()
-  for (let i = 0; i < 7; i++) {
-    // 5 January 1970 is a Monday.
-    header.append(el('th', '', weekday.format((4 + i) * day)))
-  }
   const body = grid.createTBody()
-  const jump = action('Today', () => choose(today))
+  const jump = action('', () => choose(today))
   jump.disabled = today < min || today > max
 
   // Browsing years keeps the original month and day until a year is chosen.
@@ -59,6 +64,7 @@ export function calendar(
   })
   const heading = el('h2', 'kc-dialog__title', title)
   heading.setAttribute('aria-live', 'polite')
+  let relabel: () => void
 
   function display(target: number, navigation?: HTMLButtonElement) {
     const low = years ? year(min) : min
@@ -68,24 +74,44 @@ export function calendar(
     const date = new Date(active)
     const first = years ? cursor - ((cursor - low) % 12) : date.setUTCDate(1)
     const last = years ? Math.min(first + 11, high) : date.setUTCMonth(date.getUTCMonth() + 1, 0)
-    const caption = years
-      ? first === last
-        ? String(first)
-        : first + ' – ' + last
-      : month.format(active)
-    for (const [button, direction] of [
-      [previous, 'Previous'],
-      [next, 'Next'],
-    ] as const) {
-      button.title = direction + (years ? ' years' : ' month')
-      button.ariaLabel = button.title
+    relabel = () => {
+      let locale: string | undefined
+      try {
+        locale = Intl.getCanonicalLocales(host.lang || undefined)[0]
+      } catch {
+        // Invalid language tags use the browser's date format.
+      }
+      const format = (options: Intl.DateTimeFormatOptions) =>
+        new Intl.DateTimeFormat(locale, { ...options, calendar: 'gregory', timeZone: 'UTC' })
+      const caption = years
+        ? first === last
+          ? String(first)
+          : first + ' – ' + last
+        : format({ month: 'long', year: 'numeric' }).format(active)
+      const mode = years ? 'years' : 'month'
+      nameButton(previous, wording(host, 'previous-' + mode, 'Previous ' + mode))
+      nameButton(next, wording(host, 'next-' + mode, 'Next ' + mode))
+      jump.textContent = wording(host, 'today', 'Today')
+      title.replaceChildren(caption, icon(years ? 'chevron-up' : 'chevron-down', 16))
+      const prompt = years
+        ? wording(host, 'back-to-days', 'Back to days')
+        : wording(host, 'choose-year', 'Choose year')
+      title.ariaLabel = prompt + ', ' + caption
+      grid.ariaLabel = caption
+      if (years) return
+      const weekday = format({ weekday: 'short' })
+      // 5 January 1970 is a Monday.
+      header.replaceChildren(
+        ...Array.from({ length: 7 }, (_, i) => el('th', '', weekday.format((4 + i) * day))),
+      )
+      const full = format({ dateStyle: 'full' })
+      body
+        .querySelectorAll('button')
+        .forEach((button, i) => (button.ariaLabel = full.format(first + i * day)))
     }
     previous.disabled = first <= low
     next.disabled = last >= high
-    title.replaceChildren(caption, icon(years ? 'chevron-up' : 'chevron-down', 16))
-    title.ariaLabel = (years ? 'Back to days, ' : 'Choose year, ') + caption
     title.disabled = year(min) === year(max)
-    grid.ariaLabel = caption
     head.hidden = years
     body.replaceChildren()
     let row = body.insertRow()
@@ -101,7 +127,6 @@ export function calendar(
         display(shiftMonth(active, 12 * (time - year(active))))
       })
       button.disabled = time < low || time > high
-      if (!years) button.ariaLabel = full.format(time)
       cell.setAttribute('aria-selected', String(time === (years ? year(selected) : selected)))
       if (time === (years ? year(today) : today)) button.setAttribute('aria-current', 'date')
       button.tabIndex = -1
@@ -112,6 +137,7 @@ export function calendar(
       cell.append(button)
     }
     if (years) while (row.cells.length < 3) row.insertCell()
+    if (grid.isConnected) relabel()
     // The navigation button can become disabled at the edge of the interval.
     if (current && !grid.isConnected) current.autofocus = true
     else if (!navigation || navigation.disabled) current?.focus()
@@ -141,9 +167,12 @@ export function calendar(
     event.stopPropagation()
   }
   display(active)
-  return [
-    el('div', 'kc-dialog__header', heading, previous, next),
-    grid,
-    el('div', 'kc-dialog__footer', jump, clear, cancel),
-  ]
+  return {
+    content: [
+      el('div', 'kc-dialog__header', heading, previous, next),
+      grid,
+      el('div', 'kc-dialog__footer', jump, clear, cancel),
+    ],
+    relabel: () => relabel(),
+  }
 }

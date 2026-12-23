@@ -1,8 +1,10 @@
 import { iconButton } from './actions.js'
 import { el } from './base.js'
+import { nameButton, wording } from './labels.js'
 
 const small = 'kc-button kc-button--ghost kc-button--sm'
 export const arrow = small + ' kc-icon-button'
+export const pickerLabels = ['trigger-label', 'clear-label', 'cancel-label']
 
 export function action(label: string, run: () => void) {
   const button = el('button', small, label)
@@ -26,20 +28,24 @@ export function bounds(input: HTMLInputElement, first: string, last: string) {
 }
 
 type Panel = (
+  host: HTMLElement,
   input: HTMLInputElement,
   choose: Choose,
   clear: HTMLButtonElement,
   cancel: HTMLButtonElement,
-) => Node[]
+) => { content: Node[]; relabel: () => void } | undefined
 
 /** Keep typing and dialog selections on the same native validation and form path. */
 export class Picker {
   readonly #trigger: HTMLButtonElement
   readonly #dialog = el('dialog', 'kc-dialog kc-calendar')
+  #relabel?: () => void
   readonly box: HTMLElement
 
+  readonly #host: HTMLElement
   readonly #input: HTMLInputElement
-  constructor(input: HTMLInputElement, type: 'date' | 'time', panel: Panel) {
+  constructor(host: HTMLElement, input: HTMLInputElement, type: 'date' | 'time', panel: Panel) {
+    this.#host = host
     this.#input = input
     input.type = type
     input.className = 'kc-control kc-control--date'
@@ -65,12 +71,23 @@ export class Picker {
         else input.valueAsNumber = time
         input.dispatchEvent(new Event('input', { bubbles: true, composed: true }))
       }
-      const clear = action('Clear', () => choose())
+      const clear = action('', () => choose())
+      const cancel = action('', dismiss)
       clear.disabled = !input.value && !input.validity.badInput
-      const content = panel(input, choose, clear, action('Cancel', dismiss))
-      if (!content.length) return
-      dialog.ariaLabel = trigger.title
-      dialog.replaceChildren(...content)
+      const view = panel(host, input, choose, clear, cancel)
+      if (!view) return
+      // Label changes keep the focused control and any uncommitted choice.
+      const state = () => [input.value, input.min, input.max, input.step].join()
+      const initial = state()
+      this.#relabel = () => {
+        if (trigger.disabled || initial !== state()) return this.close()
+        dialog.ariaLabel = trigger.title
+        clear.textContent = wording(host, 'clear', 'Clear')
+        cancel.textContent = wording(host, 'cancel', 'Cancel')
+        view.relabel()
+      }
+      this.#relabel()
+      dialog.replaceChildren(...view.content)
       dialog.onkeydown = (event) => {
         if (event.key === 'Escape') {
           event.preventDefault()
@@ -104,13 +121,15 @@ export class Picker {
   }
 
   update(label: string) {
-    this.#trigger.title = 'Choose ' + this.#input.type + (label ? ' for ' + label : '')
-    this.#trigger.ariaLabel = this.#trigger.title
+    const fallback = 'Choose ' + this.#input.type + (label ? ' for {label}' : '')
+    nameButton(this.#trigger, wording(this.#host, 'trigger', fallback, { label }))
     this.#trigger.disabled = this.#input.disabled || this.#input.readOnly
-    this.close()
+    if (this.#dialog.open) this.#relabel?.()
+    else this.close()
   }
 
   close() {
+    this.#relabel = undefined
     if (this.#dialog.open) this.#dialog.close()
     this.#trigger.setAttribute('aria-expanded', 'false')
   }

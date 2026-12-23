@@ -31,3 +31,8 @@
   color: var(--kc-ink);
   font: 400 1rem/1.5 var(--kc-font);
 }
+/* Host direction can change while the same shadow controls stay focused. */
+:host(:dir(rtl)) .kc-pagination__button svg,
+:host(:dir(rtl)) .kc-calendar svg {
+  transform: scaleX(-1);
+}
