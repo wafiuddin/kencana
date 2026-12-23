@@ -70,6 +70,22 @@ workshop.addEventListener('kc-change', (event) => {
 })
 ```
 
+## Register individual elements
+
+For a smaller production JavaScript bundle, import the registration functions your page uses. A function registers one tag and is safe to call repeatedly. For example, this page needs a theme boundary and a button. The icon inside the button is drawn internally.
+
+```js
+import '@kaikid/kencana/css'
+import { defineButton, defineTheme } from '@kaikid/kencana'
+
+defineTheme()
+defineButton()
+```
+
+Use the tag in PascalCase without the `kc-` prefix, for example `defineTextField()` or `defineDataTable()`. Register any tags you place in slots too. The React entry exports the same functions. You can still call `defineKencana()` later to register everything else.
+
+The savings depend on the bundler removing unused ES module exports. All elements share shadow styles. The full document stylesheet still embeds fonts. Use `@kaikid/kencana/css/index.css` if the application supplies its own fonts.
+
 ## Framework examples
 
 These examples use the browser entry above. Import the CSS once. Register before rendering so the framework can assign arrays and objects to element properties. With other frameworks, use element references to assign properties and `addEventListener('kc-change', handler)` to read changes. Remove listeners when the view unmounts.

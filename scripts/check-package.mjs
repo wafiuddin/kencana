@@ -25,6 +25,9 @@ for (const key of ['index', 'tokens', 'icons']) {
 // A Node import or register call during SSR must not need window, document or HTMLElement.
 api.defineKencana()
 for (const [name, entry] of Object.entries(coverage)) {
+  const register = api['define' + name.slice(2)]
+  assert.equal(typeof register, 'function', 'Missing individual registration for ' + name)
+  register()
   for (const path of Object.values(entry))
     assert.ok(existsSync(path), name + ' is missing ' + path)
   assert.ok(

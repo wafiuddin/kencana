@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { chromium, expect } from '@playwright/test'
+import { build, preview } from 'vite'
+import { consumerArchive } from './consumer-archive.mjs'
+
+const root = mkdtempSync(join(tmpdir(), 'kencana-bundle-'))
+
+// Build the same page twice. Count every emitted JS chunk and report CSS separately.
+async function measure(entry) {
+  writeFileSync(
+    join(root, 'index.html'),
+    `<!doctype html>
+    <title>One control</title>
+    <kc-button icon="wau">Fly</kc-button>
+    <script type="module">
+      import '@kaikid/kencana/css'
+      import { ${entry} } from '@kaikid/kencana'
+      ${entry}()
+    </script>`,
+  )
+  const { output } = await build({ root, configFile: false, logLevel: 'warn' })
+  const sizes = { js: 0, jsGzip: 0, cssGzip: 0 }
+  for (const file of output) {
+    if (file.type === 'chunk') {
+      sizes.js += Buffer.byteLength(file.code)
+      sizes.jsGzip += gzipSync(file.code).length
+    } else if (file.fileName.endsWith('.css')) sizes.cssGzip += gzipSync(file.source).length
+  }
+  assert.ok(sizes.js && sizes.cssGzip)
+  return sizes
+}
+
+async function checkButton() {
+  const server = await preview({
+    root,
+    configFile: false,
+    preview: { host: '127.0.0.1', port: 0 },
+  })
+  let browser
+  try {
+    browser = await chromium.launch()
+    const page = await browser.newPage()
+    await page.goto(server.resolvedUrls.local[0])
+    const button = page.getByRole('button', { name: 'Fly' })
+    await expect(button).toHaveCSS('display', 'inline-flex')
+    await expect(button.locator('path')).toHaveAttribute('d', /.+/)
+    await button.click()
+    assert.equal(await page.evaluate(() => !!customElements.get('kc-select')), false)
+  } finally {
+    await Promise.all([browser?.close(), server.close()])
+  }
+}
+
+try {
+  const { archive } = consumerArchive(root)
+  writeFileSync(join(root, 'package.json'), '{"private":true,"type":"module"}')
+  execFileSync(
+    'npm',
+    ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', archive],
+    { cwd: root, stdio: 'inherit' },
+  )
+  const all = await measure('defineKencana')
+  const button = await measure('defineButton')
+  console.table({ defineKencana: all, defineButton: button })
+  assert.equal(button.cssGzip, all.cssGzip)
+  assert.ok(button.jsGzip < all.jsGzip, 'A single control should ship less JavaScript')
+  await checkButton()
+} finally {
+  rmSync(root, { force: true, recursive: true })
+}

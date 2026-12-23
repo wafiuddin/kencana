@@ -37,6 +37,7 @@ defineKencana()
 </kc-theme>
 ```
 
+- **Individual elements** — if the installed version provides named registrations and the app only needs a few tags, import and call functions such as `defineTheme()` and `defineButton()` instead of `defineKencana()`. Include any custom elements in slots.
 - **React 19 with TypeScript** — import `defineKencana` from `@kaikid/kencana/react` to enable JSX types. Use `onkc-change={(event) => setChoice(event.detail)}` and pass arrays as props.
 - **Vue** — configure the template compiler to recognize `kc-` tags as custom elements. Bind arrays with `:options.prop="choices"` and handle `@kc-change="choice = $event.detail"`.
 - **Angular** — add `CUSTOM_ELEMENTS_SCHEMA` to the relevant component or module. Use `[options]="choices"` and `(kc-change)="choose($event)"`. Native form submission works without an Angular value accessor.

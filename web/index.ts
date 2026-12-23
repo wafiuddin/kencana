@@ -44,15 +44,40 @@ declare global {
   interface HTMLElementTagNameMap extends KencanaElements {}
 }
 
-export const tagNames: readonly KencanaTag[] = Object.freeze(
-  Object.keys(definitions) as KencanaTag[],
-)
+function names() {
+  return Object.freeze(Object.keys(definitions) as KencanaTag[])
+}
+export const tagNames: readonly KencanaTag[] = /* @__PURE__ */ names()
+
+function register<T extends KencanaTag>(tag: T, element: (typeof definitions)[T]) {
+  const registry = globalThis.customElements
+  if (registry && !registry.get(tag)) registry.define(tag, element)
+}
 
 /** Call once in a browser entry point. Importing in Node doesn't register elements. */
 export function defineKencana(): void {
-  const registry = globalThis.customElements
-  if (!registry) return
-  for (const tag of tagNames) {
-    if (!registry.get(tag)) registry.define(tag, definitions[tag])
-  }
+  for (const tag of tagNames) register(tag, definitions[tag])
 }
+
+// Direct class references let ESM bundlers discard the rest of the catalogue.
+export const defineTheme = () => register('kc-theme', KcTheme)
+export const defineIcon = () => register('kc-icon', KcIcon)
+export const defineButton = () => register('kc-button', KcButton)
+export const defineIconButton = () => register('kc-icon-button', KcIconButton)
+export const defineSpinner = () => register('kc-spinner', KcSpinner)
+export const defineCard = () => register('kc-card', KcCard)
+export const defineBadge = () => register('kc-badge', KcBadge)
+export const defineAvatar = () => register('kc-avatar', KcAvatar)
+export const defineProgress = () => register('kc-progress', KcProgress)
+export const defineAlert = () => register('kc-alert', KcAlert)
+export const defineDialog = () => register('kc-dialog', KcDialog)
+export const defineTextField = () => register('kc-text-field', KcTextField)
+export const defineTextarea = () => register('kc-textarea', KcTextarea)
+export const defineSelect = () => register('kc-select', KcSelect)
+export const defineRadioGroup = () => register('kc-radio-group', KcRadioGroup)
+export const defineSwitch = () => register('kc-switch', KcSwitch)
+export const defineCheckbox = () => register('kc-checkbox', KcCheckbox)
+export const defineAccordion = () => register('kc-accordion', KcAccordion)
+export const defineTabs = () => register('kc-tabs', KcTabs)
+export const definePagination = () => register('kc-pagination', KcPagination)
+export const defineDataTable = () => register('kc-data-table', KcDataTable)
