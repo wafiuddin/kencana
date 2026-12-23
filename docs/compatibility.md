@@ -15,6 +15,10 @@ Every row exercises the same workshop. A named header slot displays the title. S
 
 These projects use the browser package without Vue. The four [starter pages](templates.md) also run from the installed package at 320 and 1280 CSS pixels in Chromium. The [usage guide](usage.md#framework-examples) shows the corresponding bindings.
 
+## Standalone React application
+
+[Ruang Cetak](https://github.com/wafiuddin/kencana/tree/main/examples/print-studio) is an independent React 19 and TypeScript project built from the same archive. It runs in Chromium, Firefox and WebKit at 1280px in Suria and 320px in Purnama. Each run creates an order, cancels an edit with Escape, immediately reopens the drawer, collects and restores the order, and checks sorting, filters, reload and blocked storage. Axe scans the board, invalid editor and sorted table.
+
 ## Server-rendered applications
 
 | Environment | Entry point                                 | Registration                                         |
@@ -27,7 +31,7 @@ Chromium checks the first response before registration, then verifies hydration,
 
 ## Browsers and bundle size
 
-The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It checks all 32 custom elements and runs axe in seven states per mode. It compares package colors and typography with the Storybook gallery for every theme in both modes. Individual framework apps run in Chromium.
+The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It checks all 32 custom elements and runs axe in seven states per mode. It compares package colors and typography with the Storybook gallery for every theme in both modes. The four workshop integrations run in Chromium. The print studio runs in all three engines.
 
 The bundle test builds the same one-button page with `defineKencana()` and `defineButton()`. It reports raw and gzipped JavaScript bytes and gzipped CSS bytes, and loads the smaller build in Chromium. The gzip limits for this fixture are 25,000 bytes for all registrations and 15,000 for the button. CSS limits are 240,000 bytes with the full fonts, 10,000 for core and 11,000 for core plus body. The optional DM Sans subsets have a combined limit of 75,000 bytes. Chromium verifies the Latin example requests just one subset. See [individual registration](usage.md#register-individual-elements).
 
@@ -44,6 +48,7 @@ npm run build-storybook
 npx --no-install playwright install chromium firefox webkit
 archive=$(npm pack --ignore-scripts --silent)
 npm run test:consumer -- "$archive"
+npm run test:studio -- "$archive"
 npm run test:templates -- "$archive"
 npm run test:bundle -- "$archive"
 npm run test:ssr -- "$archive"
@@ -52,4 +57,4 @@ npm run test:storybook:smoke
 npm run test:visual
 ```
 
-Each test command also accepts no archive argument to pack the current build. Rebuild the package after source changes. The [compatibility workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/compatibility.yml) runs on pull requests and pushes to `main`. Publishing remains a separate version-tag workflow.
+The six installed-package checks can also pack the current build if you omit the archive. The Storybook and visual checks use the existing static site. Rebuild the package after source changes. The [compatibility workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/compatibility.yml) runs on pull requests and pushes to `main`. Publishing remains a separate version-tag workflow.

@@ -76,6 +76,7 @@ npm run test:storybook:smoke
 npm run test:visual
 archive=$(npm pack --ignore-scripts --silent)
 npm run test:consumer -- "$archive"
+npm run test:studio -- "$archive"
 npm run test:templates -- "$archive"
 npm run test:bundle -- "$archive"
 npm run test:accessibility -- "$archive"
@@ -86,12 +87,13 @@ npm run test:ssr -- "$archive"
 - `build` produces the Nuxt server in `playground/.output/`. For a production preview, run `node playground/.output/server/index.mjs`.
 - The browser suite uses the most recent `storybook-static/` build on loopback port 4182. Rebuild it after changing stories. Install the browsers once per Playwright browser revision.
 - `test:consumer` builds HTML, React, Angular and Svelte examples in clean projects and checks them in Chromium. It also checks module formats, server imports, strict TypeScript and JSX, fonts, themes, form submission, a dialog, navigation and sorting.
+- `test:studio` builds [Ruang Cetak](https://github.com/wafiuddin/kencana/tree/main/examples/print-studio) in isolation. It exercises order entry, filtering, focus and local persistence across all three browser engines.
 - `test:templates` builds all four starter pages from the archive and verifies keyboard interaction, layout and axe results at two widths.
 - `test:visual` uses Docker and the production Storybook build to compare the [reference screenshots](visual.md).
 - `test:bundle` measures JavaScript, CSS and optional font files in a Vite production app and compares full registration with `defineButton()`.
 - `test:accessibility` checks the installed package in three browser engines and compares it with the current Storybook gallery. Follow the [screen reader procedure](accessibility.md#hands-on-checks) for spoken feedback.
 - `test:ssr` builds and serves Next.js, Nuxt and SvelteKit apps and tests their [hydration behavior](ssr.md) in Chromium.
-- All five archive checks accept an optional path. Omit it to pack the existing build. The clean installations need npm access or a populated cache. The compatibility workflow uses the same archive for all checks.
+- All six archive checks accept an optional path. Omit it to pack the existing build. The clean installations need npm access or a populated cache. The compatibility workflow uses the same archive for all checks.
 - `npm pack` runs the build and package checks through `prepack`, then writes a local archive. Review the file list and verify the archive in a clean app before sharing.
 
 ## Check a release candidate

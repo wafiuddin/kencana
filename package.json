@@ -85,6 +85,7 @@
     "api:check": "node scripts/check-api.mjs",
     "package:check": "node scripts/check-package.mjs && npm run api:check",
     "build:templates": "vite build templates --outDir ../playground/.output/public/templates",
+    "test:studio": "node scripts/test-studio.mjs",
     "test:templates": "node scripts/test-templates.mjs",
     "test:visual": "node scripts/test-visual.mjs",
     "test:bundle": "node scripts/test-bundle.mjs",
