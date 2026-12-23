@@ -9,14 +9,14 @@ export const collectionGuide: Record<
     name: 'Warisan',
     title: 'Textile traditions',
     introduction:
-      'Follow a length of cloth from the loom to the embroidery frame. Each palette begins with a way of weaving, stitching or dyeing.',
+      'Follow threads through a loom or trace a strip of pandan through a mat. Each palette begins with a way of weaving, stitching or dyeing.',
     icon: 'songket',
   },
   nusantara: {
     name: 'Nusantara',
     title: 'Port to port',
     introduction:
-      'Trace the old trading routes through the colors of a busy port, from the ships at anchor to the spices and painted porcelain on the quay.',
+      'Follow the ships into a busy port. Stalls along the quay sell spices, fruit and painted porcelain under a row of paper lanterns.',
     icon: 'compass',
   },
   alam: {
@@ -30,7 +30,7 @@ export const collectionGuide: Record<
     name: 'Pesisir',
     title: 'Life by the sea',
     introduction:
-      'Stand on the shore and watch the wind lift a sail. Beyond the boats, a quiet island slips into shadow at sunset.',
+      'Look past the reef to the boats on the horizon. As the last sail slips out of sight, a lighthouse shines across the bay.',
     icon: 'perahu',
   },
   rimba: {
@@ -44,7 +44,7 @@ export const collectionGuide: Record<
     name: 'Pusaka',
     title: 'The family home',
     introduction:
-      'Climb the steps of a house passed down through the family. Its colors live on in the polished boards, a string of pearls and the vessels still in use.',
+      'Climb the steps of a house passed down through the family. Its colors live on in a string of pearls, the kitchen pots and a well-loved game.',
     icon: 'home',
   },
 }
@@ -199,5 +199,55 @@ export const themeGuide: Record<ThemeName, { name: string; inspiration: string }
     name: 'Kelip',
     inspiration:
       'Fireflies blink between the ferns. Pinpoints of yellow-green light reflect in the deep teal of a forest stream.',
+  },
+  sutera: {
+    name: 'Sutera',
+    inspiration:
+      'A rose silk scarf catches the light. The ridges of each fold turn pale peach while the hollows deepen to mauve.',
+  },
+  kelarai: {
+    name: 'Kelarai',
+    inspiration:
+      'Dyed pandan strips form plum diamonds across a mat. Dark green and pale straw alternate along its edges.',
+  },
+  manggis: {
+    name: 'Manggis',
+    inspiration:
+      'A fruit seller splits a mangosteen at the quay. A green cap crowns the purple rind, with snowy white segments inside.',
+  },
+  tanglung: {
+    name: 'Tanglung',
+    inspiration:
+      'Paper lanterns sway above the harbor. Their glowing red ribs and gold tassels leave streaks of color in the water.',
+  },
+  teratai: {
+    name: 'Teratai',
+    inspiration:
+      'A pink lotus rises from a ring of jade leaves. The outer petals shade from raspberry at the tips to blush at the base.',
+  },
+  karang: {
+    name: 'Karang',
+    inspiration:
+      'Branching coral glows orange under a turquoise sea. Striped fish slip in and out of the shade of the reef.',
+  },
+  suar: {
+    name: 'Suar',
+    inspiration:
+      'A lighthouse sweeps a golden arc across the deep blue sky. White spray breaks on the rocks below.',
+  },
+  enggang: {
+    name: 'Enggang',
+    inspiration:
+      'A hornbill turns in the canopy. Its curved orange bill stands out against ink-black feathers and an ivory tail band.',
+  },
+  embun: {
+    name: 'Embun',
+    inspiration:
+      'Morning dew gathers along the veins of a green leaf. Each little bead holds a patch of pale blue sky.',
+  },
+  congkak: {
+    name: 'Congkak',
+    inspiration:
+      'Turquoise glass marbles roll into the hollows of a congkak board. Years of play have polished the mahogany rim.',
   },
 }

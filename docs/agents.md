@@ -44,7 +44,7 @@ In Claude Code you can start with `/use-kencana`. In Codex use `$use-kencana`. W
 
 - Confirm the agent used the [public Web Components](usage.md) and your installed version. Run `npm ls @kaikid/kencana` from the app to see the version.
 - Check that the elements are registered once in the browser and the CSS loads. The full stylesheet includes the fonts.
-- For [new palettes](themes.md), check the installed `themeNames` from `@kaikid/kencana/tokens`. Try switching between Telang, Senja and Kelip while keeping Purnama selected if all three are available.
+- For [new palettes](themes.md), check the installed `themeNames` from `@kaikid/kencana/tokens`. If Suar is available, switch from Suria to Purnama. The primary button should change from blue to yellow, with dark text on the yellow background.
 - Try the form with a keyboard. Check what is submitted and whether the dialog returns focus when it closes. Compare the palette in the [playground](https://wafiuddin.github.io/kencana/?theme=selat&mode=purnama#themes).
 - For a [visit form](usage.md#plan-a-visit), check that the installed package includes the four new controls. Read all selected IDs with `FormData.getAll()`, distinguish a blank quantity from zero and check both dates and the local time after reset.
 - Try the [year grid](usage.md#choose-a-date), typed dates and [time selection](usage.md#choose-a-time). Check that Escape closes just the calendar in a drawer and that skeletons stay still with reduced motion.

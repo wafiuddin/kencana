@@ -1,5 +1,5 @@
 import { expect, test } from './site'
-import { palettes } from '../../composables/generated/tokens'
+import { palettes, themeNames } from '../../composables/generated/tokens'
 
 test('find an illustrated theme and keep the scene still when switching palettes', async ({
   page,
@@ -12,7 +12,8 @@ test('find an illustrated theme and keep the scene still when switching palettes
   await expect(picker).toHaveValue('telang')
   await page.getByRole('button', { name: 'Switch to Purnama (dark)' }).click()
 
-  for (const name of ['telang', 'senja', 'kelip'] as const) {
+  for (const name of themeNames) {
+    if (name === 'zamrud') continue // The original wau uses the shared Storybook player.
     await picker.selectOption(name)
     const scene = page.locator(`[data-scene="${name}"]`)
     await expect(scene).toBeVisible()

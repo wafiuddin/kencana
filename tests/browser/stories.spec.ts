@@ -448,7 +448,14 @@ test('collection choices, mode and HTML example stay in sync across the toolbar 
   const theme = preview.getByRole('combobox', { name: 'Theme', exact: true })
   await preview.getByRole('button', { name: 'Themes', exact: true }).click()
   await collection.selectOption('warisan')
-  await expect(theme.locator('option')).toHaveText(['Zamrud', 'Tekat', 'Pua', 'Nila'])
+  await expect(theme.locator('option')).toHaveText([
+    'Zamrud',
+    'Tekat',
+    'Pua',
+    'Nila',
+    'Sutera',
+    'Kelarai',
+  ])
   await expect(page.getByRole('button', { name: 'Theme Zamrud' })).toBeVisible()
   await expect(preview.getByRole('tab', { name: 'Warisan' })).toHaveAttribute(
     'aria-selected',

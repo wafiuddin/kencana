@@ -18,6 +18,16 @@ export const scenes = {
     description: 'A drop of wax falls from a canting as indigo spreads around the batik pattern.',
     load: () => import('./art/Nila.vue'),
   },
+  sutera: {
+    description:
+      'A pearly highlight travels along the folds of a rose silk scarf as its tassels sway.',
+    load: () => import('./art/Sutera.vue'),
+  },
+  kelarai: {
+    description:
+      'A plum strip of pandan slides between green and straw strips at the edge of a woven mat.',
+    load: () => import('./art/Kelarai.vue'),
+  },
   selat: {
     description: 'A sailing ship rocks at anchor, its brass fittings catching the light.',
     load: () => import('./art/Selat.vue'),
@@ -34,6 +44,15 @@ export const scenes = {
   nyonya: {
     description: 'A peony opens on a porcelain plate as light moves across the glaze.',
     load: () => import('./art/Nyonya.vue'),
+  },
+  manggis: {
+    description: 'A butterfly hovers above a bowl of mangosteens at a fruit stall on the quay.',
+    load: () => import('./art/Manggis.vue'),
+  },
+  tanglung: {
+    description:
+      'Red paper lanterns sway over the harbor, their gold tassels trailing in the breeze.',
+    load: () => import('./art/Tanglung.vue'),
   },
   bendang: {
     description:
@@ -60,6 +79,10 @@ export const scenes = {
     description: 'Blue butterfly pea blossoms nod in turn along a swaying vine.',
     load: () => import('./art/Telang.vue'),
   },
+  teratai: {
+    description: 'Pink lotus petals open above jade pads as ripples spread across the pond.',
+    load: () => import('./art/Teratai.vue'),
+  },
   samudera: {
     description: 'The bow of a fishing boat rises and falls as waves wash up on a sandy shore.',
     load: () => import('./art/Samudera.vue'),
@@ -79,6 +102,15 @@ export const scenes = {
   senja: {
     description: 'Terns glide past the setting sun as its reflection shimmers on the sea.',
     load: () => import('./art/Senja.vue'),
+  },
+  karang: {
+    description:
+      'Striped reef fish weave above vermilion coral as bubbles rise toward the surface.',
+    load: () => import('./art/Karang.vue'),
+  },
+  suar: {
+    description: 'A lighthouse sweeps a golden beam over the waves beyond a rocky headland.',
+    load: () => import('./art/Suar.vue'),
   },
   gunung: {
     description: 'Mist rises through layers of mountain ridges above a winding river.',
@@ -100,6 +132,14 @@ export const scenes = {
     description: 'Fireflies drift above a forest stream, their lights pulsing between the ferns.',
     load: () => import('./art/Kelip.vue'),
   },
+  enggang: {
+    description: 'A hornbill tips its curved bill from a branch high in the canopy.',
+    load: () => import('./art/Enggang.vue'),
+  },
+  embun: {
+    description: 'A bead of dew slides along the ridge of a leaf in the dawn light.',
+    load: () => import('./art/Embun.vue'),
+  },
   serambi: {
     description: 'A curtain stirs above the polished wooden steps of a verandah.',
     load: () => import('./art/Serambi.vue'),
@@ -120,6 +160,10 @@ export const scenes = {
     description:
       'Two woven ketupat sway above a serving plate, their palm leaf tails trailing behind.',
     load: () => import('./art/Ketupat.vue'),
+  },
+  congkak: {
+    description: 'Glass marbles drop into a hollow on a carved wooden congkak board.',
+    load: () => import('./art/Congkak.vue'),
   },
   sayong: {
     description: 'A black water jar turns on a wheel, carrying its copper motifs into view.',

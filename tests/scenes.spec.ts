@@ -3,9 +3,21 @@ import { describe, expect, it, vi } from 'vitest'
 import { collectionNames, collections, themeNames } from '../composables/generated/tokens'
 import SceneGuide from '../playground/app/scenes/SceneGuide.vue'
 import ThemeIllustration from '../playground/app/scenes/ThemeIllustration.vue'
+import ThemeArt from '../stories/ui/ThemeArt.vue'
 import { themeGuide } from '../stories/ui/themeGuide'
 
 describe('Playground illustrations', () => {
+  it('provides a distinct gallery drawing for every theme while the scene loads', () => {
+    const drawings = new Set<string>()
+    for (const theme of themeNames) {
+      const art = mount(ThemeArt, { props: { theme } })
+      expect(art.find('path').exists(), theme).toBe(true)
+      drawings.add(art.get('svg').element.innerHTML)
+      art.unmount()
+    }
+    expect(drawings.size).toBe(themeNames.length)
+  })
+
   // Zamrud uses the shared wau, covered by the Storybook browser tests.
   for (const theme of themeNames) {
     if (theme === 'zamrud') continue

@@ -2,7 +2,7 @@
 
 **Current update** — The [component catalogue](docs/usage.md#explore-the-playground) now covers 64 elements in this checkout. The 28 latest additions include [workshop kit controls](docs/usage.md#assemble-a-workshop-kit), navigation, [collections and charts](docs/usage.md#content-and-collections) and [responsive layouts](docs/usage.md#layout-and-surfaces). Open a guide from the playground to compare two examples of each new element. Try the [visit form](docs/usage.md#plan-a-visit) under **Components → Guides → Workshop** in Storybook.
 
-The checkout now includes [30 themes](docs/themes.md). Search for `butterfly pea`, `sunset` or `fireflies` in the gallery to try Telang, Senja and Kelip in both modes.
+The checkout now includes [40 themes](docs/themes.md). The latest ten span all six collections. Try searching for `lotus`, `lighthouse` or `marbles` in the gallery to explore Teratai, Suar and Congkak in both modes.
 
 ## Where we are
 
