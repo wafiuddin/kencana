@@ -286,5 +286,229 @@
     "demoTest": "tests/samples.spec.ts",
     "story": "stories/DateRange.stories.ts",
     "css": "assets/css/date-range.css"
+  },
+  "KcSlider": {
+    "component": "web/choices.ts",
+    "test": "tests/web-choices.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Slider.stories.ts",
+    "css": "assets/css/choices.css"
+  },
+  "KcRating": {
+    "component": "web/choices.ts",
+    "test": "tests/web-choices.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Rating.stories.ts",
+    "css": "assets/css/choices.css"
+  },
+  "KcTransferList": {
+    "component": "web/choices.ts",
+    "test": "tests/web-choices.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/TransferList.stories.ts",
+    "css": "assets/css/choices.css"
+  },
+  "KcToggleButton": {
+    "component": "web/choices.ts",
+    "test": "tests/web-choices.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/ToggleButton.stories.ts",
+    "css": "assets/css/choices.css"
+  },
+  "KcButtonGroup": {
+    "component": "web/choices.ts",
+    "test": "tests/web-choices.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/ButtonGroup.stories.ts",
+    "css": "assets/css/choices.css"
+  },
+  "KcAppBar": {
+    "component": "web/wayfinding.ts",
+    "test": "tests/web-wayfinding.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/AppBar.stories.ts",
+    "css": "assets/css/wayfinding.css"
+  },
+  "KcBottomNavigation": {
+    "component": "web/wayfinding.ts",
+    "test": "tests/web-wayfinding.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/BottomNavigation.stories.ts",
+    "css": "assets/css/wayfinding.css"
+  },
+  "KcLink": {
+    "component": "web/wayfinding.ts",
+    "test": "tests/web-wayfinding.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Link.stories.ts",
+    "css": "assets/css/wayfinding.css"
+  },
+  "KcFab": {
+    "component": "web/wayfinding.ts",
+    "test": "tests/web-wayfinding.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Fab.stories.ts",
+    "css": "assets/css/wayfinding.css"
+  },
+  "KcSpeedDial": {
+    "component": "web/wayfinding.ts",
+    "test": "tests/web-wayfinding.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/SpeedDial.stories.ts",
+    "css": "assets/css/wayfinding.css"
+  },
+  "KcPopover": {
+    "component": "web/wayfinding.ts",
+    "test": "tests/web-wayfinding.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Popover.stories.ts",
+    "css": "assets/css/wayfinding.css"
+  },
+  "KcMenubar": {
+    "component": "web/wayfinding.ts",
+    "test": "tests/web-wayfinding.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Menubar.stories.ts",
+    "css": "assets/css/wayfinding.css"
+  },
+  "KcBackdrop": {
+    "component": "web/wayfinding.ts",
+    "test": "tests/web-wayfinding.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Backdrop.stories.ts",
+    "css": "assets/css/wayfinding.css"
+  },
+  "KcChip": {
+    "component": "web/display.ts",
+    "test": "tests/web-display.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Chip.stories.ts",
+    "css": "assets/css/display.css"
+  },
+  "KcList": {
+    "component": "web/display.ts",
+    "test": "tests/web-display.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/List.stories.ts",
+    "css": "assets/css/display.css"
+  },
+  "KcTypography": {
+    "component": "web/display.ts",
+    "test": "tests/web-display.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Typography.stories.ts",
+    "css": "assets/css/display.css"
+  },
+  "KcTimeline": {
+    "component": "web/display.ts",
+    "test": "tests/web-display.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Timeline.stories.ts",
+    "css": "assets/css/display.css"
+  },
+  "KcTreeView": {
+    "component": "web/display.ts",
+    "test": "tests/web-display.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/TreeView.stories.ts",
+    "css": "assets/css/display.css"
+  },
+  "KcBarChart": {
+    "component": "web/display.ts",
+    "test": "tests/web-display.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/BarChart.stories.ts",
+    "css": "assets/css/display.css"
+  },
+  "KcAvatarGroup": {
+    "component": "web/display.ts",
+    "test": "tests/web-display.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/AvatarGroup.stories.ts",
+    "css": "assets/css/display.css"
+  },
+  "KcCircularProgress": {
+    "component": "web/display.ts",
+    "test": "tests/web-display.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/CircularProgress.stories.ts",
+    "css": "assets/css/display.css"
+  },
+  "KcBox": {
+    "component": "web/layout.ts",
+    "test": "tests/web-layout.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Box.stories.ts",
+    "css": "assets/css/layout.css"
+  },
+  "KcPaper": {
+    "component": "web/layout.ts",
+    "test": "tests/web-layout.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Paper.stories.ts",
+    "css": "assets/css/layout.css"
+  },
+  "KcContainer": {
+    "component": "web/layout.ts",
+    "test": "tests/web-layout.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Container.stories.ts",
+    "css": "assets/css/layout.css"
+  },
+  "KcStack": {
+    "component": "web/layout.ts",
+    "test": "tests/web-layout.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Stack.stories.ts",
+    "css": "assets/css/layout.css"
+  },
+  "KcGrid": {
+    "component": "web/layout.ts",
+    "test": "tests/web-layout.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Grid.stories.ts",
+    "css": "assets/css/layout.css"
+  },
+  "KcMasonry": {
+    "component": "web/layout.ts",
+    "test": "tests/web-layout.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/Masonry.stories.ts",
+    "css": "assets/css/layout.css"
+  },
+  "KcImageList": {
+    "component": "web/layout.ts",
+    "test": "tests/web-layout.spec.ts",
+    "demo": "stories/ui/CollectionSample.vue",
+    "demoTest": "tests/collection.spec.ts",
+    "story": "stories/ImageList.stories.ts",
+    "css": "assets/css/layout.css"
   }
 }

@@ -5,9 +5,9 @@ import { clock } from './clock.js'
 import { Picker } from './picker.js'
 import { Suggestions } from './suggestions.js'
 
-type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement
 
-function choice(input: HTMLInputElement, kind: 'checkbox' | 'switch' | 'radio') {
+export function choice(input: HTMLInputElement, kind: 'checkbox' | 'switch' | 'radio') {
   input.type = kind === 'radio' ? 'radio' : 'checkbox'
   input.className = 'kc-choice__input'
   if (kind === 'switch') input.setAttribute('role', 'switch')
@@ -157,7 +157,7 @@ abstract class FieldFrame<T extends Control | HTMLFieldSetElement> extends KcEle
     if (!this.errorBox.textContent) this.control.removeAttribute('aria-invalid')
     else this.control.setAttribute('aria-invalid', 'true')
     if (!(this.control instanceof HTMLFieldSetElement)) {
-      this.control.required = this.required
+      if ('required' in this.control) this.control.required = this.required
       this.control.name = this.name
     }
     this.update()
@@ -166,7 +166,7 @@ abstract class FieldFrame<T extends Control | HTMLFieldSetElement> extends KcEle
 }
 
 // Defer array spreads so a bundler can drop whole field classes during individual registration.
-abstract class Field<T extends Control | HTMLFieldSetElement> extends FieldFrame<T> {
+export abstract class Field<T extends Control | HTMLFieldSetElement> extends FieldFrame<T> {
   static get observedAttributes() {
     return [...FieldFrame.observedAttributes, 'value']
   }
@@ -204,7 +204,7 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends FieldFrame
   }
 }
 
-function label(caption: HTMLElement) {
+export function label(caption: HTMLElement) {
   const label = el('label', 'kc-field__label', caption)
   label.htmlFor = 'control'
   return label
@@ -280,15 +280,15 @@ export class KcTextarea extends TextField<HTMLTextAreaElement> {
   }
 }
 
-export class KcCheckbox extends Field<HTMLInputElement> {
+export abstract class CheckField<
+  T extends HTMLInputElement | HTMLButtonElement,
+> extends Field<T> {
   static get observedAttributes() {
     return [...Field.observedAttributes, 'checked']
   }
   static get upgradeProperties() {
     return [...Field.upgradeProperties, 'checked']
   }
-  protected readonly control = el('input')
-  protected readonly kind: 'checkbox' | 'switch' = 'checkbox'
   private editedChecked?: boolean
 
   get checked() {
@@ -317,15 +317,20 @@ export class KcCheckbox extends Field<HTMLInputElement> {
   formStateRestoreCallback(state: string) {
     this.checked = state === 'checked'
   }
+  protected commitChecked(checked: boolean) {
+    this.checked = checked
+    this.emit('kc-change', checked)
+  }
+}
+
+export class KcCheckbox extends CheckField<HTMLInputElement> {
+  protected readonly control = el('input')
+  protected readonly kind: 'checkbox' | 'switch' = 'checkbox'
   protected build(caption: HTMLElement) {
     const title = label(caption)
     title.classList.add('kc-field__label--choice')
     title.prepend(choice(this.control, this.kind))
-    this.control.addEventListener('change', () => {
-      this.editedChecked = this.control.checked
-      this.syncForm()
-      this.emit('kc-change', this.checked)
-    })
+    this.control.addEventListener('change', () => this.commitChecked(this.control.checked))
     return [title]
   }
   protected update() {
@@ -759,41 +764,31 @@ function uniqueValues(values: readonly string[]) {
   return Object.freeze(Array.isArray(values) ? [...new Set<string>(values)] : [])
 }
 
-/** Text filters the list. Only enabled choices take part in form submission. */
-export class KcMultiSelect extends FieldFrame<HTMLInputElement> {
-  static get observedAttributes() {
-    return [...FieldFrame.observedAttributes, 'placeholder', 'remove-label', 'empty-text']
-  }
+/** Both multiple choice fields submit one entry per enabled ID in selection order. */
+export abstract class MultiField<
+  T extends HTMLInputElement | HTMLFieldSetElement,
+> extends FieldFrame<T> {
   static get upgradeProperties() {
     return [...FieldFrame.upgradeProperties, 'options', 'defaultValue', 'value']
   }
-  protected readonly control = el('input', 'kc-control kc-control--multi')
-  private readonly chips = el('div', 'kc-multi__chips')
-  private readonly suggestions = new Suggestions(
-    this.control,
-    () => this.control.value,
-    (item) => this.toggle(item.value),
-    (id) => this.value.includes(id),
-  )
-  private readonly enabled = new Map<string, KcOption>()
+  protected readonly enabled = new Map<string, KcOption>()
+  private items: readonly KcOption[] = []
   private defaults: readonly string[] = Object.freeze([])
   private edited?: readonly string[]
   private selection = this.defaults
 
   get options() {
-    return this.suggestions.options
+    return this.items
   }
   set options(options: readonly KcOption[]) {
     this.enabled.clear()
     const seen = new Set<string>()
-    this.suggestions.options = (Array.isArray(options) ? options : []).filter(
-      (item: KcOption) => {
-        if (!item.value || seen.has(item.value)) return false
-        seen.add(item.value)
-        if (!item.disabled) this.enabled.set(item.value, item)
-        return true
-      },
-    )
+    this.items = (Array.isArray(options) ? options : []).filter((item: KcOption) => {
+      if (!item.value || seen.has(item.value)) return false
+      seen.add(item.value)
+      if (!item.disabled) this.enabled.set(item.value, item)
+      return true
+    })
     // A removed or newly disabled default should only return on an explicit reset.
     if (this.selection.some((id) => !this.enabled.has(id)))
       this.edited = this.selection.filter((id) => this.enabled.has(id))
@@ -832,8 +827,6 @@ export class KcMultiSelect extends FieldFrame<HTMLInputElement> {
     return JSON.stringify(this.selection)
   }
   formResetCallback() {
-    this.control.value = ''
-    this.suggestions.close()
     this.edited = undefined
     this.resolve()
   }
@@ -844,6 +837,26 @@ export class KcMultiSelect extends FieldFrame<HTMLInputElement> {
     } catch {
       // Ignore browser autofill text. Free text is never a selection.
     }
+  }
+}
+
+export class KcMultiSelect extends MultiField<HTMLInputElement> {
+  static get observedAttributes() {
+    return [...MultiField.observedAttributes, 'placeholder', 'remove-label', 'empty-text']
+  }
+  protected readonly control = el('input', 'kc-control kc-control--multi')
+  private readonly chips = el('div', 'kc-multi__chips')
+  private readonly suggestions = new Suggestions(
+    this.control,
+    () => this.control.value,
+    (item) => this.toggle(item.value),
+    (id) => this.value.includes(id),
+  )
+
+  formResetCallback() {
+    this.control.value = ''
+    this.suggestions.close()
+    super.formResetCallback()
   }
   disconnectedCallback() {
     this.suggestions.close()
@@ -885,11 +898,12 @@ export class KcMultiSelect extends FieldFrame<HTMLInputElement> {
     this.control.required = false
     this.control.setAttribute('aria-required', String(this.required))
     this.control.placeholder = this.attr('placeholder')
+    this.suggestions.options = this.options
     this.suggestions.emptyText = this.attr('empty-text', 'No matches')
-    this.chips.hidden = !this.selection.length
+    this.chips.hidden = !this.value.length
     const focused = this.root.activeElement
     const previous = focused instanceof HTMLButtonElement ? focused.value : undefined
-    const buttons = this.selection.map((id) => {
+    const buttons = this.value.map((id) => {
       const item = this.enabled.get(id)!
       const chip = el('button', 'kc-multi__chip', el('span', '', item.label), icon('close', 14))
       chip.type = 'button'

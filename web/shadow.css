@@ -13,6 +13,14 @@
   display: block;
   min-width: 0;
 }
+:host(kc-toggle-button),
+:host(kc-link),
+:host(kc-fab),
+:host(kc-speed-dial),
+:host(kc-popover),
+:host(kc-chip),
+:host(kc-avatar-group),
+:host(kc-circular-progress),
 :host(kc-button),
 :host(kc-icon-button),
 :host(kc-badge),

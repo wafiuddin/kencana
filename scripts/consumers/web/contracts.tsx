@@ -9,6 +9,45 @@ export function Review(props: {
 }) {
   return (
     <>
+      <kc-stack direction="row" wrap gap="sm">
+        <kc-toggle-button
+          label="Star"
+          icon="star"
+          onkc-change={(e) => props.choose(String(e.detail))}
+        />
+        <kc-slider
+          label="Density"
+          min={0}
+          max={100}
+          step={5}
+          unit="%"
+          onkc-change={(e) => props.choose(e.detail)}
+        />
+        <kc-rating label="Score" max={5} clear-label="Clear" value="4" />
+        <kc-transfer-list
+          label="Kit"
+          options={steps}
+          defaultValue={[]}
+          onkc-change={(e) => props.select(e.detail)}
+        />
+      </kc-stack>
+      <kc-tree-view
+        label="Folders"
+        items={steps}
+        expanded={[]}
+        onkc-expand={(e) => props.select(e.detail)}
+      />
+      <kc-bottom-navigation
+        label="Views"
+        items={steps}
+        onkc-change={(e) => props.choose(e.detail)}
+      />
+      <kc-bar-chart label="Visitors" items={[{ label: 'Today', value: 4 }]} />
+      <kc-grid columns={3} min-width={120}>
+        <kc-paper raised>Textiles</kc-paper>
+      </kc-grid>
+      {/* @ts-expect-error A chart needs numeric values. */}
+      <kc-bar-chart label="Visitors" items={steps} />
       <kc-autocomplete label="City" options={steps} onkc-change={(e) => props.choose(e.detail)} />
       <kc-multi-select
         label="Workshops"

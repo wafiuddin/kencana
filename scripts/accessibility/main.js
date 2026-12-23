@@ -106,5 +106,46 @@ if (params.has('catalogue')) {
     { id: 1, name: 'Hana', seats: 2 },
     { id: 2, name: 'Mira', seats: 1 },
   ]
+  const commands = [
+    { label: 'Edit', value: 'edit', icon: 'edit' },
+    { label: 'Copy', value: 'copy', icon: 'copy', disabled: true },
+    { label: 'Share', value: 'share', icon: 'send' },
+  ]
+  get('menubar').items = commands
+  get('speed-dial').items = commands
+  get('bottom-navigation').items = [
+    { label: 'Studio', value: 'studio', icon: 'home' },
+    { label: 'Saved', value: 'saved', icon: 'bookmark' },
+  ]
+  get('transfer-list').options = [
+    { label: 'Brush', value: 'brush' },
+    { label: 'Wax', value: 'wax' },
+    { label: 'Cotton', value: 'cotton' },
+    { label: 'Dye', value: 'dye', disabled: true },
+  ]
+  get('transfer-list').defaultValue = ['cotton']
+  get('tree-view').items = [
+    {
+      label: 'Textiles',
+      value: 'cloth',
+      children: [
+        { label: 'Batik', value: 'batik' },
+        { label: 'Songket', value: 'songket' },
+      ],
+    },
+    { label: 'Ceramics', value: 'pots' },
+  ]
+  get('list').items = [
+    { label: 'Pandan', icon: 'anyaman', detail: 'Split and dried', meta: '12 strips' },
+    { label: 'Cotton', icon: 'bunga', meta: '2 m' },
+  ]
+  get('timeline').items = [
+    { label: 'Mix colours', time: '09:00' },
+    { label: 'Stamp cotton', time: '10:00', current: true },
+  ]
+  get('bar-chart').items = [
+    { label: 'Printing', value: 8 },
+    { label: 'Weaving', value: 12 },
+  ]
   window.tags = tagNames
 }

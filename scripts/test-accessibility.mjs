@@ -392,7 +392,101 @@ async function checkCatalogue(page, tab) {
   await button('Next page').press('Enter')
   await expect(button('Page 2')).toHaveAttribute('aria-current', 'page')
   await expect(button('Next page')).toBeFocused()
+  await checkStudio(page, tab)
+  await checkKit(page)
   console.log('Checked all ' + tags.length + ' custom elements')
+}
+
+async function checkStudio(page, tab) {
+  const tools = page.getByRole('menubar', { name: 'Sketch tools' })
+  await page.getByRole('button', { name: 'New sketch' }).press(tab)
+  await expect(tools.getByRole('menuitem', { name: 'Edit' })).toBeFocused()
+  await page.keyboard.press('ArrowRight')
+  await expect(tools.getByRole('menuitem', { name: 'Share' })).toBeFocused()
+  await page.keyboard.press(tab)
+  const dial = page.getByRole('button', { name: 'Quick commands' })
+  await expect(dial).toBeFocused()
+  await dial.press('ArrowUp')
+  const commands = page.getByRole('menu', { name: 'Quick commands' })
+  await expect(commands.getByRole('menuitem', { name: 'Share' })).toBeFocused()
+  await scan(page, 'speed dial')
+  await page.keyboard.press('Escape')
+  await expect(dial).toBeFocused()
+  await expect(commands).toBeHidden()
+
+  const hours = page.getByRole('button', { name: 'Opening hours' })
+  await hours.press('Enter')
+  await expect(hours).toHaveAttribute('aria-expanded', 'true')
+  await page.keyboard.press(tab)
+  await expect(page.getByRole('link', { name: 'Return to the studio desk' })).toBeFocused()
+  await scan(page, 'popover')
+  await page.keyboard.press('Escape')
+  await expect(hours).toBeFocused()
+  const views = page.getByRole('navigation', { name: 'Studio views' })
+  await views.getByRole('button', { name: 'Studio' }).press('ArrowRight')
+  const saved = views.getByRole('button', { name: 'Saved' })
+  await expect(saved).toBeFocused()
+  await saved.press('Enter')
+  await expect(saved).toHaveAttribute('aria-current', 'page')
+  await expect(saved).toBeFocused()
+}
+
+async function checkKit(page) {
+  const kit = page.getByRole('form', { name: 'Prepare your kit' })
+  const grid = kit.getByRole('button', { name: 'Show grid' })
+  await grid.press('Space')
+  await expect(grid).toHaveAttribute('aria-pressed', 'true')
+  const density = kit.getByRole('slider', { name: 'Weave density' })
+  await density.press('ArrowRight')
+  await expect(density).toHaveAttribute('aria-valuetext', '70%')
+  await kit.getByRole('radio', { name: '3 / 5' }).press('ArrowRight')
+  await expect(kit.getByRole('radio', { name: '4 / 5' })).toBeChecked()
+  await expect(kit.getByRole('checkbox', { name: 'Dye' })).toBeDisabled()
+  await kit.getByRole('checkbox', { name: 'Brush' }).press('Space')
+  await kit.getByRole('button', { name: 'Add (1)' }).press('Enter')
+  await expect(kit.getByRole('checkbox', { name: 'Wax' })).toBeFocused()
+  const submission = () => kit.evaluate((form) => Array.from(new FormData(form)))
+  assert.deepEqual(await submission(), [
+    ['grid', 'on'],
+    ['density', '70'],
+    ['score', '4'],
+    ['tools', 'cotton'],
+    ['tools', 'brush'],
+  ])
+
+  const tree = page.getByRole('tree', { name: 'Design archive' })
+  const textiles = tree.getByRole('treeitem', { name: 'Textiles' })
+  await textiles.press('ArrowRight')
+  await expect(textiles).toHaveAttribute('aria-expanded', 'true')
+  await page.keyboard.press('ArrowRight')
+  const leaf = tree.getByRole('treeitem', { name: 'Batik' })
+  await expect(leaf).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(leaf).toHaveAttribute('aria-selected', 'true')
+  await scan(page, 'workshop choices')
+  await page.keyboard.press('ArrowLeft')
+  await expect(textiles).toBeFocused()
+  await page.keyboard.press('ArrowLeft')
+  await expect(leaf).toBeHidden()
+  await kit.evaluate((form) => form.reset())
+  assert.deepEqual(await submission(), [
+    ['density', '65'],
+    ['score', '3'],
+    ['tools', 'cotton'],
+  ])
+
+  const busy = page.locator('kc-backdrop')
+  await expect(busy.getByRole('status')).toHaveText('Preparing proofs')
+  const send = busy.getByRole('button', { name: 'Send proofs', includeHidden: true })
+  await send.evaluate((node) => node.focus())
+  await expect(textiles).toBeFocused()
+  await busy.evaluate((host) => (host.open = false))
+  await send.focus()
+  await expect(send).toBeFocused()
+  await expect(page.getByRole('progressbar', { name: 'Drying' })).toHaveAttribute(
+    'aria-valuenow',
+    '72',
+  )
 }
 
 async function checkContent(page) {

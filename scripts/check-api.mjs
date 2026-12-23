@@ -156,7 +156,13 @@ function members(type) {
       symbol.name +
       (symbol.flags & ts.SymbolFlags.Optional ? '?' : '')
     const read = describeMember(typeOf(symbol))
-    const write = setter && describeMember(checker.getTypeAtLocation(setter.parameters[0]))
+    // Generic accessors are declared on the base class. Compare their declarations
+    // before comparing a concrete read type with an unbound setter type.
+    const getter = declarations.find(ts.isGetAccessor)
+    const declaredRead =
+      getter && checker.getReturnTypeOfSignature(checker.getSignatureFromDeclaration(getter))
+    const declaredWrite = setter && checker.getTypeAtLocation(setter.parameters[0])
+    const write = declaredWrite && declaredWrite !== declaredRead && describeMember(declaredWrite)
     result[key] = write && write !== read ? read + ' (set ' + write + ')' : read
   }
   return sorted(result)

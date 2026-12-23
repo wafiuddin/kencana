@@ -93,7 +93,7 @@ const preview: Preview = {
           'Design System',
           ['Foundations', 'Icons'],
           'Components',
-          ['Guides', 'Actions', 'Forms', 'Content', 'Navigation', 'Feedback'],
+          ['Guides', 'Actions', 'Forms', 'Content', 'Navigation', 'Feedback', 'Layout'],
           'Widgets',
         ],
       },

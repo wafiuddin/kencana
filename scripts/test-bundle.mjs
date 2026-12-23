@@ -10,8 +10,9 @@ import { consumerArchive } from './consumer-archive.mjs'
 
 const root = mkdtempSync(join(tmpdir(), 'kencana-bundle-'))
 
-// Build the same page twice. Count every emitted JS chunk and report CSS separately.
+// Compare registrations on the same page. Count every emitted JS chunk and report CSS separately.
 async function measure(entry, styles = ['css']) {
+  const registrations = Array.isArray(entry) ? entry : [entry]
   writeFileSync(
     join(root, 'index.html'),
     `<!doctype html>
@@ -19,8 +20,8 @@ async function measure(entry, styles = ['css']) {
     <kc-button icon="wau">Fly</kc-button>
     <script type="module">
       ${styles.map((style) => "import '@kaikid/kencana/" + style + "'").join('\n')}
-      import { ${entry} } from '@kaikid/kencana'
-      ${entry}()
+      import { ${registrations.join(', ')} } from '@kaikid/kencana'
+      ${registrations.map((name) => name + '()').join('\n')}
     </script>`,
   )
   const { output } = await build({ root, configFile: false, logLevel: 'warn' })
@@ -75,12 +76,51 @@ try {
     { cwd: root, stdio: 'inherit' },
   )
   const all = await measure('defineKencana')
+  // Keep a fixed benchmark for applications using the first 36 elements.
+  const original = await measure([
+    'defineButton',
+    'defineIconButton',
+    'defineIcon',
+    'defineSpinner',
+    'defineBadge',
+    'defineCard',
+    'defineProgress',
+    'defineAvatar',
+    'defineAlert',
+    'defineDialog',
+    'defineDivider',
+    'defineTheme',
+    'defineDateRange',
+    'defineCheckbox',
+    'defineMultiSelect',
+    'defineNumberField',
+    'defineRadioGroup',
+    'defineSelect',
+    'defineSwitch',
+    'defineTextarea',
+    'defineTextField',
+    'defineDatePicker',
+    'defineTimePicker',
+    'defineFileUpload',
+    'defineAutocomplete',
+    'defineTabs',
+    'defineAccordion',
+    'definePagination',
+    'defineStepper',
+    'defineDataTable',
+    'defineBreadcrumb',
+    'defineDropdown',
+    'defineTooltip',
+    'defineSkeleton',
+    'defineDrawer',
+    'defineToast',
+  ])
   const button = await measure('defineButton')
   const system = await measure('defineButton', ['css/core.css'])
   const body = await measure('defineButton', ['css/core.css', 'css/body.css'])
-  console.table({ defineKencana: all, defineButton: button, system, body })
+  console.table({ defineKencana: all, original, defineButton: button, system, body })
   assert.ok(
-    all.jsGzip <= 25000 && button.jsGzip <= 15000,
+    all.jsGzip <= 35000 && original.jsGzip <= 25000 && button.jsGzip <= 15000,
     'Registration JavaScript budget exceeded',
   )
   assert.ok(

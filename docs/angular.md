@@ -5,16 +5,18 @@ Use the [Angular DOM bindings](usage.md#angular-21) for ordinary properties and 
 | Fields                                                                           | Angular model                               | Host property |
 | -------------------------------------------------------------------------------- | ------------------------------------------- | ------------- |
 | `kc-text-field`, `kc-textarea`, `kc-select`, `kc-radio-group`, `kc-autocomplete` | String                                      | `.value`      |
-| `kc-multi-select`                                                                | `readonly string[]` in selection order      | `.value`      |
+| `kc-multi-select`, `kc-transfer-list`                                            | `readonly string[]` in selection order      | `.value`      |
+| `kc-slider`                                                                      | Numeric string within the range             | `.value`      |
+| `kc-rating`                                                                      | Whole number as a string or `''`            | `.value`      |
 | `kc-number-field`                                                                | Numeric string or `''`                      | `.value`      |
 | `kc-date-picker`                                                                 | Calendar date string in `YYYY-MM-DD` format | `.value`      |
 | `kc-time-picker`                                                                 | Local time string in `HH:mm` format or `''` | `.value`      |
 | `kc-file-upload`                                                                 | `readonly File[]`                           | `.files`      |
-| `kc-checkbox`, `kc-switch`                                                       | Boolean                                     | `.checked`    |
+| `kc-checkbox`, `kc-switch`, `kc-toggle-button`                                   | Boolean                                     | `.checked`    |
 
 An autocomplete reports free text while typing. Choosing a suggestion updates the model to the option value and displays its label.
 
-Use a boolean model for a checkbox or switch. Its `value` attribute controls the string submitted by native `FormData` when checked. An unchecked field contributes no entry.
+Use a boolean model for a checkbox, switch or toggle button. Its `value` attribute controls the string submitted by native `FormData` when checked. An unchecked field contributes no entry.
 
 ## Set up an Angular 21 application
 
@@ -112,6 +114,29 @@ readonly guests = new FormControl('', { nonNullable: true })
 ```
 
 For an initial selection, bind `[defaultValue]` to the same array used to initialize the non-nullable Angular control. The number field preserves the difference between an empty string and `'0'`. Check for a blank value before converting to a number.
+
+When both lists should stay visible, replace `kc-multi-select` with `kc-transfer-list` using the same bindings. Check several options and choose **Add** or **Remove** to update the model in one operation. Pending checks leave the submitted values unchanged.
+
+## Ranges and ratings
+
+Initialize a slider with a valid step in its range. A slider always has a reading, so a blank model can leave the displayed midpoint out of sync with Angular. A rating can start empty. Its clear button writes `''` to Angular and removes the entry from native submission.
+
+```ts
+readonly density = new FormControl('50', { nonNullable: true })
+readonly rating = new FormControl('', { nonNullable: true })
+```
+
+```html
+<kc-slider
+  label="Weave density"
+  name="density"
+  value="50"
+  step="5"
+  unit="%"
+  [formControl]="density"
+></kc-slider>
+<kc-rating label="Workshop rating" name="rating" [formControl]="rating"></kc-rating>
+```
 
 ## Date, time and file fields
 

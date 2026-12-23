@@ -3,24 +3,37 @@ import { icons, type IconName } from '../utils/icons.js'
 
 // Importing the module in a server process must not touch the DOM.
 const Host: typeof HTMLElement = globalThis.HTMLElement ?? class {}
-let sheet: CSSStyleSheet | undefined
+// Build each sheet once, and let bundlers discard families an app never registers.
+const sheets = new Map<string, CSSStyleSheet>()
+function sheet(css: string) {
+  let result = sheets.get(css)
+  if (!result) {
+    result = new CSSStyleSheet()
+    result.replaceSync(css)
+    sheets.set(css, result)
+  }
+  return result
+}
 
 export abstract class KcElement extends Host {
+  static styles = ''
   static upgradeProperties: string[] = []
   protected readonly root = this.attachShadow({ mode: 'open', delegatesFocus: true })
 
+  // During upgrade the browser can deliver attribute callbacks while the host
+  // still has unvalidated own properties. Render once the setters have run.
+  private ready = false
+  private readonly extra = (this.constructor as typeof KcElement).styles
+  private readonly adopted =
+    typeof CSSStyleSheet !== 'undefined' &&
+    typeof CSSStyleSheet.prototype.replaceSync === 'function'
+
   constructor() {
     super()
-    if (
-      typeof CSSStyleSheet !== 'undefined' &&
-      typeof CSSStyleSheet.prototype.replaceSync === 'function'
-    ) {
-      if (!sheet) {
-        sheet = new CSSStyleSheet()
-        sheet.replaceSync(styles)
-      }
-      this.root.adoptedStyleSheets = [sheet]
-    }
+    if (this.adopted)
+      this.root.adoptedStyleSheets = this.extra
+        ? [sheet(styles), sheet(this.extra)]
+        : [sheet(styles)]
   }
 
   connectedCallback() {
@@ -31,6 +44,7 @@ export abstract class KcElement extends Host {
       Reflect.deleteProperty(this, key)
       Reflect.set(this, key, value)
     }
+    this.ready = true
     this.refresh()
   }
 
@@ -47,9 +61,10 @@ export abstract class KcElement extends Host {
   }
 
   protected refresh() {
-    if (!this.isConnected) return
+    if (!this.ready || !this.isConnected) return
     this.render()
-    if (!sheet && !this.root.querySelector('style')) this.root.prepend(el('style', '', styles))
+    if (!this.adopted && !this.root.querySelector('style'))
+      this.root.prepend(el('style', '', styles + this.extra))
   }
 
   protected abstract render(): void

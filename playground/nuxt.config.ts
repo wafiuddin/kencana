@@ -10,7 +10,8 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'description',
-          content: 'Explore Malaysian-inspired themes, icons and components for the web.',
+          content:
+            'Explore Kencana themes and icons, search Web Components and try live examples.',
         },
       ],
     },

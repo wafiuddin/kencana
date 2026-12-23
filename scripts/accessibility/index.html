@@ -25,6 +25,10 @@
         justify-items: start;
         margin-block: 2rem;
       }
+      #kit {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: stretch;
+      }
       kc-text-field {
         width: 100%;
       }
@@ -126,6 +130,79 @@
         <kc-toast dismiss-label="Dismiss confirmation">Changes saved.</kc-toast>
         <kc-data-table caption="Attendees" selectable sticky></kc-data-table>
         <kc-pagination pages="3" label="Attendee pages"></kc-pagination>
+      </section>
+      <section>
+        <h2 id="studio">Studio desk</h2>
+        <kc-app-bar>
+          Rumah Seni
+          <kc-fab slot="actions" icon="plus" label="New sketch"></kc-fab>
+        </kc-app-bar>
+        <kc-menubar label="Sketch tools"></kc-menubar>
+        <kc-speed-dial label="Quick commands"></kc-speed-dial>
+        <kc-popover label="Opening hours">
+          The studio opens at 9 am.
+          <kc-link href="#studio">Return to the studio desk</kc-link>
+        </kc-popover>
+        <kc-bottom-navigation label="Studio views"></kc-bottom-navigation>
+      </section>
+      <section>
+        <h2>Workshop supplies</h2>
+        <form id="kit" aria-label="Prepare your kit">
+          <kc-button-group label="Sketch options">
+            <kc-toggle-button label="Show grid" name="grid" icon="grid"></kc-toggle-button>
+            <kc-toggle-button label="Show layers" icon="layers"></kc-toggle-button>
+          </kc-button-group>
+          <kc-slider
+            label="Weave density"
+            name="density"
+            value="65"
+            step="5"
+            unit="%"
+          ></kc-slider>
+          <kc-rating label="Workshop score" name="score" value="3"></kc-rating>
+          <kc-transfer-list label="Packing list" name="tools"></kc-transfer-list>
+        </form>
+        <kc-tree-view label="Design archive"></kc-tree-view>
+        <kc-chip icon="bunga" removable remove-label="Remove floral filter">Floral</kc-chip>
+        <kc-backdrop label="Preparing proofs" open>
+          <kc-paper><kc-button>Send proofs</kc-button></kc-paper>
+        </kc-backdrop>
+      </section>
+      <section>
+        <h2>Print studio</h2>
+        <kc-container>
+          <kc-stack>
+            <kc-typography heading-level="3">A morning in the studio</kc-typography>
+            <kc-avatar-group label="Makers" max="2">
+              <kc-avatar name="Maya Noor"></kc-avatar>
+              <kc-avatar name="Ravi Kumar"></kc-avatar>
+              <kc-avatar name="Mei Yi"></kc-avatar>
+            </kc-avatar-group>
+            <kc-grid columns="2">
+              <kc-box padding="sm" surface="soft">
+                <kc-list label="Supplies"></kc-list>
+              </kc-box>
+              <kc-timeline label="Studio schedule"></kc-timeline>
+            </kc-grid>
+            <kc-bar-chart label="Places booked" unit="seats"></kc-bar-chart>
+            <kc-circular-progress value="72" label="Drying"></kc-circular-progress>
+            <kc-masonry columns="2">
+              <kc-paper>Block print on cotton.</kc-paper>
+              <kc-paper>Hand-dyed with indigo.</kc-paper>
+            </kc-masonry>
+            <kc-image-list label="Motif studies" columns="2" min-width="64">
+              <svg viewBox="0 0 24 24" role="img" aria-label="Single diamond">
+                <path fill="var(--kc-brand)" d="M12 2 22 12 12 22 2 12Z" />
+              </svg>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Twin diamonds">
+                <path
+                  fill="var(--kc-gold-ink)"
+                  d="M6 6 12 12 6 18 0 12Z M18 6 24 12 18 18 12 12Z"
+                />
+              </svg>
+            </kc-image-list>
+          </kc-stack>
+        </kc-container>
       </section>
     </template>
   </body>

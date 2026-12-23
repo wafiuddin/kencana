@@ -1,0 +1,84 @@
+.kc-box,
+.kc-paper,
+.kc-container,
+.kc-grid,
+.kc-stack,
+.kc-masonry,
+.kc-image-list {
+  min-inline-size: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.kc-box--soft,
+.kc-box--tint {
+  background: var(--kc-soft);
+  color: var(--kc-ink);
+  border-radius: var(--kc-radius-lg) var(--kc-radius-sm);
+}
+.kc-box--tint {
+  background: var(--kc-tint);
+  color: var(--kc-brand);
+}
+.kc-paper {
+  color: var(--kc-ink);
+  background: var(--kc-paper);
+  border: 1px solid var(--kc-line);
+  border-start-start-radius: var(--kc-space-5);
+  border-end-end-radius: var(--kc-space-5);
+  border-start-end-radius: var(--kc-radius-sm);
+  border-end-start-radius: var(--kc-radius-sm);
+}
+.kc-paper--raised {
+  box-shadow: var(--kc-shadow);
+  border-block-end: 3px double var(--kc-gold);
+}
+.kc-container {
+  margin-inline: auto;
+}
+.kc-stack {
+  display: flex;
+}
+.kc-grid,
+.kc-image-list {
+  display: grid;
+  gap: var(--kc-gap);
+  /* Ease down to one column before a tile becomes narrower than its minimum. */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      min(
+        100%,
+        max(var(--kc-cell), calc((100% + var(--kc-gap)) / var(--kc-cols) - var(--kc-gap)))
+      ),
+      1fr
+    )
+  );
+}
+.kc-stack ::slotted(*),
+.kc-grid ::slotted(*) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.kc-masonry {
+  columns: var(--kc-cell) var(--kc-cols);
+  column-gap: var(--kc-gap);
+}
+.kc-masonry ::slotted(*) {
+  display: block;
+  break-inside: avoid;
+  margin: 0 0 var(--kc-gap);
+  max-inline-size: 100%;
+}
+.kc-image-list ::slotted(*) {
+  margin: 0;
+  min-inline-size: 0;
+  inline-size: 100%;
+  border-radius: var(--kc-space-5) var(--kc-radius-sm);
+}
+.kc-image-list ::slotted(img),
+.kc-image-list ::slotted(svg) {
+  display: block;
+  aspect-ratio: var(--kc-ratio);
+  block-size: auto;
+  object-fit: cover;
+}

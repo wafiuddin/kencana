@@ -7,13 +7,23 @@
         "collections": "map",
         "defineAccordion": "() => void",
         "defineAlert": "() => void",
+        "defineAppBar": "() => void",
         "defineAutocomplete": "() => void",
         "defineAvatar": "() => void",
+        "defineAvatarGroup": "() => void",
+        "defineBackdrop": "() => void",
         "defineBadge": "() => void",
+        "defineBarChart": "() => void",
+        "defineBottomNavigation": "() => void",
+        "defineBox": "() => void",
         "defineBreadcrumb": "() => void",
         "defineButton": "() => void",
+        "defineButtonGroup": "() => void",
         "defineCard": "() => void",
         "defineCheckbox": "() => void",
+        "defineChip": "() => void",
+        "defineCircularProgress": "() => void",
+        "defineContainer": "() => void",
         "defineDataTable": "() => void",
         "defineDatePicker": "() => void",
         "defineDateRange": "() => void",
@@ -21,18 +31,31 @@
         "defineDivider": "() => void",
         "defineDrawer": "() => void",
         "defineDropdown": "() => void",
+        "defineFab": "() => void",
         "defineFileUpload": "() => void",
+        "defineGrid": "() => void",
         "defineIcon": "() => void",
         "defineIconButton": "() => void",
+        "defineImageList": "() => void",
         "defineKencana": "() => void",
+        "defineLink": "() => void",
+        "defineList": "() => void",
+        "defineMasonry": "() => void",
+        "defineMenubar": "() => void",
         "defineMultiSelect": "() => void",
         "defineNumberField": "() => void",
         "definePagination": "() => void",
+        "definePaper": "() => void",
+        "definePopover": "() => void",
         "defineProgress": "() => void",
         "defineRadioGroup": "() => void",
+        "defineRating": "() => void",
         "defineSelect": "() => void",
         "defineSkeleton": "() => void",
+        "defineSlider": "() => void",
+        "defineSpeedDial": "() => void",
         "defineSpinner": "() => void",
+        "defineStack": "() => void",
         "defineStepper": "() => void",
         "defineSwitch": "() => void",
         "defineTabs": "() => void",
@@ -40,8 +63,13 @@
         "defineTextarea": "() => void",
         "defineTheme": "() => void",
         "defineTimePicker": "() => void",
+        "defineTimeline": "() => void",
         "defineToast": "() => void",
+        "defineToggleButton": "() => void",
         "defineTooltip": "() => void",
+        "defineTransferList": "() => void",
+        "defineTreeView": "() => void",
+        "defineTypography": "() => void",
         "foundations": "map",
         "icons": "map",
         "palettes": "map",
@@ -50,6 +78,7 @@
         "themeNames": "list"
       },
       "types": [
+        "BarChartItem",
         "BreadcrumbItem",
         "ButtonVariant",
         "CollectionName",
@@ -60,11 +89,15 @@
         "KcSort",
         "KencanaElements",
         "KencanaTag",
+        "ListItem",
         "Mode",
         "NavigationItem",
         "Size",
         "ThemeName",
-        "Tone"
+        "TimelineItem",
+        "Tone",
+        "TreeItem",
+        "WayfindingItem"
       ]
     },
     "./css": "asset",
@@ -87,6 +120,7 @@
     "./tokens/*.json": "asset"
   },
   "types": {
+    "BarChartItem": { "label": "string", "value": "number" },
     "BreadcrumbItem": { "href?": "string", "label": "string" },
     "ButtonVariant": ["danger", "ghost", "primary", "secondary"],
     "CollectionName": ["alam", "nusantara", "pesisir", "pusaka", "rimba", "warisan"],
@@ -162,6 +196,12 @@
     "KcOption": { "disabled?": "boolean", "label": "string", "value": "string" },
     "KcRow": "{ [x: string]: string | number | boolean | null | undefined; }",
     "KcSort": "{ key: string; direction: 'asc' | 'desc'; } | null",
+    "ListItem": {
+      "detail?": "string",
+      "icon?": "IconName",
+      "label": "string",
+      "meta?": "string"
+    },
     "Mode": ["purnama", "suria"],
     "NavigationItem": { "disabled?": "boolean", "label": "string", "value": "string" },
     "Size": ["lg", "md", "sm"],
@@ -194,7 +234,20 @@
       "timah",
       "zamrud"
     ],
-    "Tone": ["brand", "caution", "danger", "good", "neutral"]
+    "TimelineItem": {
+      "current?": "boolean",
+      "detail?": "string",
+      "label": "string",
+      "time?": "string"
+    },
+    "Tone": ["brand", "caution", "danger", "good", "neutral"],
+    "TreeItem": { "children?": "readonly TreeItem[]", "label": "string", "value": "string" },
+    "WayfindingItem": {
+      "disabled?": "boolean",
+      "icon?": "IconName",
+      "label": "string",
+      "value": "string"
+    }
   },
   "foundations": [
     "display",
@@ -274,6 +327,7 @@
         "urgent?": "boolean"
       }
     },
+    "kc-app-bar": { "attributes": "", "members": {}, "react": {} },
     "kc-autocomplete": {
       "attributes": "disabled error error-live hint label name placeholder required value",
       "formAssociated": true,
@@ -315,10 +369,45 @@
         "tone?": "Tone"
       }
     },
+    "kc-avatar-group": {
+      "attributes": "label max",
+      "members": {},
+      "react": { "label": "string", "max?": "number" }
+    },
+    "kc-backdrop": {
+      "attributes": "label open",
+      "members": { "open": "boolean" },
+      "react": { "label": "string", "open?": "boolean" }
+    },
     "kc-badge": {
       "attributes": "dot tone",
       "members": {},
       "react": { "dot?": "boolean", "tone?": "Tone" }
+    },
+    "kc-bar-chart": {
+      "attributes": "label tone unit",
+      "members": { "items": "readonly BarChartItem[]" },
+      "react": {
+        "items": "readonly BarChartItem[]",
+        "label": "string",
+        "tone?": "Tone",
+        "unit?": "string"
+      }
+    },
+    "kc-bottom-navigation": {
+      "attributes": "label value",
+      "members": { "items": "readonly WayfindingItem[]", "value": "string" },
+      "react": {
+        "items": "readonly WayfindingItem[]",
+        "label": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "value?": "string"
+      }
+    },
+    "kc-box": {
+      "attributes": "padding surface",
+      "members": {},
+      "react": { "padding?": "Spacing", "surface?": "'soft' | 'tint'" }
     },
     "kc-breadcrumb": {
       "attributes": "label",
@@ -339,6 +428,11 @@
         "type?": "'button' | 'reset' | 'submit'",
         "variant?": "ButtonVariant"
       }
+    },
+    "kc-button-group": {
+      "attributes": "label vertical",
+      "members": {},
+      "react": { "label": "string", "vertical?": "boolean" }
     },
     "kc-card": { "attributes": "raised", "members": {}, "react": { "raised?": "boolean" } },
     "kc-checkbox": {
@@ -369,6 +463,34 @@
         "required?": "boolean",
         "value?": "string"
       }
+    },
+    "kc-chip": {
+      "attributes": "disabled icon removable remove-label tone",
+      "members": {},
+      "react": {
+        "disabled?": "boolean",
+        "icon?": "IconName",
+        "onkc-remove?": "(event: CustomEvent) => void",
+        "removable?": "boolean",
+        "remove-label?": "string",
+        "tone?": "Tone"
+      }
+    },
+    "kc-circular-progress": {
+      "attributes": "hide-value indeterminate label tone value",
+      "members": { "value": "number" },
+      "react": {
+        "hide-value?": "boolean",
+        "indeterminate?": "boolean",
+        "label": "string",
+        "tone?": "Tone",
+        "value?": "number"
+      }
+    },
+    "kc-container": {
+      "attributes": "gutter size",
+      "members": {},
+      "react": { "gutter?": "Spacing", "size?": "Size" }
     },
     "kc-data-table": {
       "attributes": "caption empty-text filter row-key selectable sticky",
@@ -497,6 +619,20 @@
         "onkc-change?": "(event: CustomEvent<string>) => void"
       }
     },
+    "kc-fab": {
+      "attributes": "aria-label disabled icon label loading size trailing-icon type variant",
+      "formAssociated": true,
+      "members": { "click": "() => void", "disabled": "boolean", "loading": "boolean" },
+      "react": {
+        "disabled?": "boolean",
+        "icon": "IconName",
+        "label": "string",
+        "loading?": "boolean",
+        "size?": "Size",
+        "type?": "'button' | 'reset' | 'submit'",
+        "variant?": "ButtonVariant"
+      }
+    },
     "kc-file-upload": {
       "attributes": "accept disabled error error-live hint label multiple name required value",
       "formAssociated": true,
@@ -529,6 +665,11 @@
         "required?": "boolean"
       }
     },
+    "kc-grid": {
+      "attributes": "columns gap min-width",
+      "members": {},
+      "react": { "columns?": "number", "gap?": "Spacing", "min-width?": "number" }
+    },
     "kc-icon": {
       "attributes": "label name size",
       "members": {},
@@ -546,6 +687,41 @@
         "size?": "Size",
         "type?": "'button' | 'reset' | 'submit'",
         "variant?": "ButtonVariant"
+      }
+    },
+    "kc-image-list": {
+      "attributes": "columns gap label min-width ratio",
+      "members": {},
+      "react": {
+        "columns?": "number",
+        "gap?": "Spacing",
+        "label": "string",
+        "min-width?": "number",
+        "ratio?": "'square' | 'landscape' | 'portrait' | 'natural'"
+      }
+    },
+    "kc-link": {
+      "attributes": "href target",
+      "members": {},
+      "react": { "href": "string", "target?": "'_self' | '_blank'" }
+    },
+    "kc-list": {
+      "attributes": "label",
+      "members": { "items": "readonly ListItem[]" },
+      "react": { "items": "readonly ListItem[]", "label": "string" }
+    },
+    "kc-masonry": {
+      "attributes": "columns gap min-width",
+      "members": {},
+      "react": { "columns?": "number", "gap?": "Spacing", "min-width?": "number" }
+    },
+    "kc-menubar": {
+      "attributes": "label",
+      "members": { "items": "readonly WayfindingItem[]" },
+      "react": {
+        "items": "readonly WayfindingItem[]",
+        "label": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void"
       }
     },
     "kc-multi-select": {
@@ -631,6 +807,16 @@
         "value?": "number"
       }
     },
+    "kc-paper": {
+      "attributes": "padding raised",
+      "members": {},
+      "react": { "padding?": "Spacing", "raised?": "boolean" }
+    },
+    "kc-popover": {
+      "attributes": "disabled label",
+      "members": { "disabled": "boolean" },
+      "react": { "disabled?": "boolean", "label": "string" }
+    },
     "kc-progress": {
       "attributes": "hide-value label tone value",
       "members": { "value": "number" },
@@ -661,6 +847,36 @@
         "name?": "string",
         "onkc-change?": "(event: CustomEvent<string>) => void",
         "options": "readonly KcOption[]",
+        "required?": "boolean",
+        "value?": "string"
+      }
+    },
+    "kc-rating": {
+      "attributes": "clear-label disabled error error-live hint label max name required value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "max": "string",
+        "name": "string",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "clear-label?": "string",
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "max?": "string | number",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
         "required?": "boolean",
         "value?": "string"
       }
@@ -700,10 +916,65 @@
       "members": {},
       "react": { "label?": "string", "lines?": "number" }
     },
+    "kc-slider": {
+      "attributes": "disabled error error-live hint label max min name required step unit value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "max": "string",
+        "min": "string",
+        "name": "string",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "step": "string",
+        "value": "string"
+      },
+      "react": {
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "max?": "string | number",
+        "min?": "string | number",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "required?": "boolean",
+        "step?": "string | number",
+        "unit?": "string",
+        "value?": "string"
+      }
+    },
+    "kc-speed-dial": {
+      "attributes": "disabled icon label",
+      "members": { "disabled": "boolean", "items": "readonly WayfindingItem[]" },
+      "react": {
+        "disabled?": "boolean",
+        "icon?": "IconName",
+        "items": "readonly WayfindingItem[]",
+        "label": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void"
+      }
+    },
     "kc-spinner": {
       "attributes": "label size",
       "members": {},
       "react": { "label?": "string", "size?": "number" }
+    },
+    "kc-stack": {
+      "attributes": "align direction gap wrap",
+      "members": {},
+      "react": {
+        "align?": "'center' | 'end' | 'start' | 'stretch'",
+        "direction?": "'column' | 'row'",
+        "gap?": "Spacing",
+        "wrap?": "boolean"
+      }
     },
     "kc-stepper": {
       "attributes": "label value",
@@ -864,6 +1135,11 @@
         "value?": "string"
       }
     },
+    "kc-timeline": {
+      "attributes": "label",
+      "members": { "items": "readonly TimelineItem[]" },
+      "react": { "items": "readonly TimelineItem[]", "label": "string" }
+    },
     "kc-toast": {
       "attributes": "dismiss-label open",
       "members": { "open": "boolean" },
@@ -873,6 +1149,96 @@
         "open?": "boolean"
       }
     },
-    "kc-tooltip": { "attributes": "label", "members": {}, "react": { "label": "string" } }
+    "kc-toggle-button": {
+      "attributes": "checked disabled error error-live hint icon label name required value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "checked": "boolean",
+        "click": "() => void",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "checked?": "boolean",
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "icon?": "IconName",
+        "label": "string",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<boolean>) => void",
+        "required?": "boolean",
+        "value?": "string"
+      }
+    },
+    "kc-tooltip": { "attributes": "label", "members": {}, "react": { "label": "string" } },
+    "kc-transfer-list": {
+      "attributes": "add-label available-label disabled error error-live hint label name remove-label required selected-label",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "defaultValue": "readonly string[]",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "options": "readonly KcOption[]",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "readonly string[]"
+      },
+      "react": {
+        "add-label?": "string",
+        "available-label?": "string",
+        "defaultValue?": "readonly string[] & (string | number | readonly string[])",
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<readonly string[]>) => void",
+        "options": "readonly KcOption[]",
+        "remove-label?": "string",
+        "required?": "boolean",
+        "selected-label?": "string",
+        "value?": "readonly string[]"
+      }
+    },
+    "kc-tree-view": {
+      "attributes": "label value",
+      "members": {
+        "expanded": "readonly string[]",
+        "items": "readonly TreeItem[]",
+        "value": "string"
+      },
+      "react": {
+        "expanded?": "readonly string[]",
+        "items": "readonly TreeItem[]",
+        "label": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "onkc-expand?": "(event: CustomEvent<readonly string[]>) => void",
+        "value?": "string"
+      }
+    },
+    "kc-typography": {
+      "attributes": "heading-level variant",
+      "members": {},
+      "react": {
+        "heading-level?": "number",
+        "variant?": "'display' | 'body' | 'caption' | 'title' | 'overline'"
+      }
+    }
   }
 }

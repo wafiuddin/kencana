@@ -1,6 +1,11 @@
 // The runtime entry is identical to @kaikid/kencana. Only this subpath opts in to JSX.
 import type { HTMLAttributes, RefAttributes } from 'react'
 import type {
+  BarChartItem,
+  ListItem,
+  TimelineItem,
+  TreeItem,
+  WayfindingItem,
   BreadcrumbItem,
   ButtonVariant,
   IconName,
@@ -51,7 +56,84 @@ type Options = Field & Change<string> & { options: readonly KcOption[] }
 type Picker = Field & Change<string> & { min?: string; max?: string; readonly?: boolean }
 type Panels = Change<string> & { items: readonly NavigationItem[]; value?: string }
 
+type Spacing = 'none' | Size
+type Tiles = { columns?: number; 'min-width'?: number; gap?: Spacing }
+type Collection<T> = { label: string; items: readonly T[] }
+type Commands = Collection<WayfindingItem> & Change<string>
 interface Attributes {
+  'kc-app-bar': object
+  'kc-link': { href: string; target?: '_blank' | '_self' }
+  'kc-menubar': Commands
+  'kc-bottom-navigation': Commands & { value?: string }
+  'kc-speed-dial': Commands & { icon?: IconName; disabled?: boolean }
+  'kc-popover': { label: string; disabled?: boolean }
+  'kc-fab': Action & { label: string; icon: IconName }
+  'kc-backdrop': { label: string; open?: boolean }
+  'kc-button-group': { label: string; vertical?: boolean }
+  'kc-toggle-button': Field & Change<boolean> & { icon?: IconName; checked?: boolean }
+  'kc-rating': Field & Change<string> & { max?: number | string; 'clear-label'?: string }
+  'kc-slider': Field &
+    Change<string> & {
+      min?: number | string
+      max?: number | string
+      step?: number | string
+      unit?: string
+    }
+  'kc-transfer-list': Omit<Field, 'value'> &
+    Change<readonly string[]> & {
+      options: readonly KcOption[]
+      value?: readonly string[]
+      defaultValue?: readonly string[]
+      'available-label'?: string
+      'selected-label'?: string
+      'add-label'?: string
+      'remove-label'?: string
+    }
+  'kc-chip': {
+    tone?: Tone
+    icon?: IconName
+    removable?: boolean
+    disabled?: boolean
+    'remove-label'?: string
+    'onkc-remove'?: (event: CustomEvent) => void
+  }
+  'kc-typography': {
+    variant?: 'display' | 'title' | 'body' | 'caption' | 'overline'
+    'heading-level'?: number
+  }
+  'kc-list': Collection<ListItem>
+  'kc-avatar-group': { label: string; max?: number }
+  'kc-tree-view': Collection<TreeItem> &
+    Change<string> & {
+      value?: string
+      expanded?: readonly string[]
+      'onkc-expand'?: (event: CustomEvent<readonly string[]>) => void
+    }
+  'kc-timeline': Collection<TimelineItem>
+  'kc-bar-chart': Collection<BarChartItem> & { tone?: Tone; unit?: string }
+  'kc-circular-progress': {
+    label: string
+    value?: number
+    'hide-value'?: boolean
+    tone?: Tone
+    indeterminate?: boolean
+  }
+  'kc-box': { padding?: Spacing; surface?: 'soft' | 'tint' }
+  'kc-container': { size?: Size; gutter?: Spacing }
+  'kc-stack': {
+    direction?: 'row' | 'column'
+    wrap?: boolean
+    align?: 'start' | 'center' | 'end' | 'stretch'
+    gap?: Spacing
+  }
+  'kc-paper': { raised?: boolean; padding?: Spacing }
+  'kc-grid': Tiles
+  'kc-masonry': Tiles
+  'kc-image-list': Tiles & {
+    label: string
+    ratio?: 'natural' | 'square' | 'portrait' | 'landscape'
+  }
+
   'kc-stepper': Panels & { label: string }
   'kc-autocomplete': Field &
     Change<string> & { options: readonly KcOption[]; placeholder?: string }

@@ -1,10 +1,18 @@
 # Using Kencana
 
-This build of `@kaikid/kencana` provides 36 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+This build of `@kaikid/kencana` provides 64 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
 Upgrading an existing application? See the [1.0 migration guide](migration.md) for compatibility, public entry points and checks to run against your app.
+
+## Explore the playground
+
+Open [Components](https://wafiuddin.github.io/kencana/#components) and search by name, tag, family or a phrase describing what the control does. Try `Tree view`, `kc-tree-view` or `nested collections`. Open a guide to try the control and inspect its code. Share the standalone link, such as [`#components/kc-tree-view`](https://wafiuddin.github.io/kencana/#components/kc-tree-view).
+
+The 28 additions in this update each have a second example. Compare the expanded and collapsed tree, or switch the [bar chart](https://wafiuddin.github.io/kencana/#components/kc-bar-chart) from total bookings to gains and losses. Change the theme and switch between Suria and Purnama to check the result.
+
+The playground and npm package can update separately. Check `tagNames` in your installed version before adopting a new element. To try this checkout, run `npm run dev` from the repository and visit [local Components](http://localhost:3000/#components).
 
 ## Start with HTML
 
@@ -63,7 +71,7 @@ Without a bundler, serve the contents of `node_modules/@kaikid/kencana/dist/` un
 
 Use a button to run an action and an icon button for a compact action with a clear accessible label. A checkbox records an independent choice. A switch changes a setting immediately. For one choice from a short list, use a radio group. A select accommodates a longer list in a small space.
 
-Listen for `kc-change` to react to an edit before submission. Single selects, autocomplete, single dates, times, radio groups, number fields, text fields and textareas report strings. Multi-select reports an array of IDs and date range reports a pair of dates. File upload reports an array of files. Use a multipart form or send the FormData directly to upload the bytes. Switches and checkboxes report booleans. Assign the corresponding property to update a field from your app.
+Listen for `kc-change` to react to an edit before submission. Single selects, autocomplete, single dates, times, radio groups, number fields, sliders, ratings, text fields and textareas report strings. Multi-select and transfer list report arrays of IDs. Date range reports a pair of dates. File upload reports an array of files. Use a multipart form or send the FormData directly to upload the bytes. Switches, checkboxes and toggle buttons report booleans. Assign the corresponding property to update a field from your app.
 
 ```js
 workshop.addEventListener('kc-change', (event) => {
@@ -156,6 +164,56 @@ Use local 24-hour strings such as `09:15` and `00:00`. The editable field follow
 
 Set `minute-step` or the numeric `.minuteStep` property to a whole number from 1 to 60. The default is one minute. Intervals start at `min` or midnight. For example, `min="09:05" minute-step="15"` offers 09:05, 09:20 and 09:35. A minimum later than the maximum allows times across midnight. The clock offers valid times and the browser validates typed entries.
 
+## Assemble a workshop kit
+
+Use a transfer list when people need to review both the stock and their kit. A checked item moves only after **Add** or **Remove**. The form submits each packed ID under the same name.
+
+```html
+<kc-container size="sm">
+  <kc-paper>
+    <form id="kit">
+      <kc-stack gap="md">
+        <kc-typography variant="overline">Kuala Terengganu</kc-typography>
+        <kc-typography heading-level="2">Batik workshop</kc-typography>
+        <kc-transfer-list name="supply" label="Materials" required></kc-transfer-list>
+        <kc-slider
+          name="clothLength"
+          label="Cloth length"
+          min="1"
+          max="5"
+          value="2"
+          unit=" m"
+        ></kc-slider>
+        <kc-button-group label="Kit actions">
+          <kc-button type="submit">Review kit</kc-button>
+          <kc-button type="reset" variant="ghost">Reset</kc-button>
+        </kc-button-group>
+        <output></output>
+      </kc-stack>
+    </form>
+  </kc-paper>
+</kc-container>
+```
+
+```js
+const kit = document.querySelector('#kit')
+const supplies = kit.querySelector('kc-transfer-list')
+supplies.options = [
+  { label: 'Cotton', value: 'cotton' },
+  { label: 'Wax', value: 'wax' },
+  { label: 'Brush', value: 'brush' },
+]
+supplies.defaultValue = ['cotton']
+kit.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const data = new FormData(kit)
+  kit.querySelector('output').value =
+    `${data.getAll('supply').join(', ')} · ${data.get('clothLength')} m`
+})
+```
+
+Try adding wax and changing the cloth length with the arrow keys. **Reset** clears pending checks and restores cotton and two metres. The slider’s `unit` supplies the visible and spoken suffix. The submitted length stays a string such as `"2"`.
+
 ## Register individual elements
 
 For a smaller production JavaScript bundle, import the registration functions your page uses. A function registers one tag and is safe to call repeatedly. For example, this page needs a theme boundary and a button. The icon inside the button is drawn internally.
@@ -168,9 +226,9 @@ defineTheme()
 defineButton()
 ```
 
-Use the tag in PascalCase without the `kc-` prefix, for example `defineTextField()` or `defineDataTable()`. Register any tags you place in slots too. The React entry exports the same functions. You can still call `defineKencana()` later to register everything else.
+Use the tag in PascalCase without the `kc-` prefix, for example `defineTextField()`, `defineTransferList()`, `defineFab()` or `defineTreeView()`. Register any tags you place in slots too. The React entry exports the same functions. You can still call `defineKencana()` later to register everything else.
 
-The savings depend on the bundler removing unused ES module exports. All elements share shadow styles. The full document stylesheet still embeds fonts. Use `@kaikid/kencana/css/index.css` if the application supplies its own fonts.
+The savings depend on the bundler removing unused ES module exports. Elements share base shadow styles and load additional styles by component family. The full document stylesheet still embeds fonts. Use `@kaikid/kencana/css/index.css` if the application supplies its own fonts.
 
 ### Choose a font strategy
 
@@ -301,7 +359,31 @@ Read a mounted text control’s `.value` for the string that goes into the form.
 
 For validation that moves focus, set `error-live="polite"` before submitting. Focus the first invalid field, then show its error separately. If the field already has focus, show the message immediately. Clear it on correction. The default remains an alert. See the [workshop example and screen reader checks](accessibility.md#field-validation).
 
+### Actions and inputs
+
+| Element            | Inputs, content and events                                                                                                                                                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kc-button-group`  | Give related buttons a group `label`. Use `vertical` to stack them. Each button keeps its own tab stop and action.                                                                                                                        |
+| `kc-toggle-button` | Keep a stable `label` and optional `icon`. Set `.checked` to press it. A pressed button submits its `value` or `on`. `kc-change` carries a boolean.                                                                                       |
+| `kc-fab`           | Place this raised icon button where it keeps the primary action within reach. Provide `label` and `icon`. It accepts button variants, `type`, `disabled` and `loading`. Listen for `click`.                                               |
+| `kc-speed-dial`    | Give the trigger a `label` and optional `icon`. Assign commands to `.items`. Up and Down move through enabled actions. Escape closes the menu. Choosing a command emits its value in `kc-change`.                                         |
+| `kc-slider`        | Set `min`, `max` and `step` for the range. The defaults are 0, 100 and 1. Read the string `.value`. Include any desired spacing in `unit`.                                                                                                |
+| `kc-rating`        | Choose a `max` from 1 to 10. The default is 5. Arrow keys change the score. Clearing emits `''` and omits the field from submission. Use `clear-label` to name that action.                                                               |
+| `kc-transfer-list` | Supply `.options` as for a multi-select and assign ID arrays to `.defaultValue` and `.value`. Localize with `available-label`, `selected-label`, `add-label` and `remove-label`. See [Assemble a workshop kit](#assemble-a-workshop-kit). |
+
 ### Feedback and navigation
+
+Give each speed dial, menubar and bottom navigation a descriptive `label`. Assign `.items` an array of `WayfindingItem` objects with a unique string `value`, a `label` and optional `icon` and `disabled`. Handle `kc-change` in your app to run the command or switch views.
+
+| Element                | Inputs, content and events                                                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `kc-app-bar`           | Put the title in the default slot. Use `slot="start"` to replace the wau and `slot="actions"` for labelled controls. The bar stays in the page flow.                                             |
+| `kc-bottom-navigation` | Use short destination labels. Set `.value` to mark the active page. Keep your view and router in sync when the selection changes.                                                                |
+| `kc-link`              | Supply descriptive text and an `href` with a relative, HTTP(S), `mailto:` or `tel:` destination. Tell readers when `target="_blank"` opens a new tab.                                            |
+| `kc-menubar`           | A single tab stop for commands. Use Left, Right, Home or End to move focus and Enter or Space to run a command.                                                                                  |
+| `kc-popover`           | Set the trigger `label` and put details or controls inside. Tab reaches the controls. Escape closes the panel and returns focus to the trigger.                                                  |
+| `kc-backdrop`          | Wrap the busy region and set `.open = true` during work. Its contents become inert while the `label` announces status. Keep cancellation outside the region. Set `.open = false` when work ends. |
+| `kc-circular-progress` | Supply a `label`, numeric `.value` from 0 to 100 and optional `tone`. Use `hide-value` to hide the percentage or `indeterminate` while completion is unknown.                                    |
 
 When a dialog or drawer edits a record, update your open state on `kc-close` and clear the discarded draft before reopening the same record. A close notification can precede browser focus restoration. If saving removes the original trigger, wait until the next frame and move focus to a stable heading only if the page has no focused control.
 
@@ -310,6 +392,73 @@ Use a badge for a state and include its text. Use a progress bar for a known per
 Use tabs to switch between views of a subject. Use an accordion to expand a short answer. Each item’s unique `value` names its panel slot. Tabs support the arrow keys, Home and End. The accordion allows one expanded item and uses an empty string to collapse all.
 
 Icons inherit the text color. Unlabelled icons are decorative. Use the `label` attribute for meaningful standalone symbols. The library includes nine Malaysian motifs called `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi`, `pelita` and `anyaman`. The interlaced strips of a woven basket inspired the `anyaman` icon.
+
+### Content and collections
+
+| Element           | Inputs, content and events                                                                                                                                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kc-chip`         | Put the tag text inside. Add `tone` or `icon`. For a filter, set `removable` and a specific `remove-label`. Handle `kc-remove` to clear the filter and move focus to a neighbour. Delete also works on the removal button. |
+| `kc-avatar-group` | Supply a group `label` and named `kc-avatar` children. A positive integer `max` limits visible people and shows a count for the rest.                                                                                      |
+| `kc-typography`   | Choose `display`, `title`, `body`, `caption` or `overline` for `variant`. Set `heading-level` from 1 to 6 for heading semantics. For Jawi, add `lang="ms-Arab"` and `dir="rtl"`.                                           |
+| `kc-list`         | Give the list a `label`. Assign `.items` an array of `ListItem` objects with `label` and optional `detail`, `icon` and `meta`.                                                                                             |
+| `kc-timeline`     | Supply a `label` and chronological `.items`. Each `TimelineItem` has a `label` and optional `time` and `detail`. Mark the active stage with `current: true`.                                                               |
+| `kc-tree-view`    | Give the tree a `label`. Each `TreeItem` in `.items` needs a `label` and a unique nonempty `value`. Nest items in `children`. Set `.expanded` to branch IDs and `.value` to the selected ID.                               |
+| `kc-bar-chart`    | Supply a visible `label` and assign `.items` an array of `BarChartItem` objects with `label` and numeric `value`. Positive and negative bars share a zero point. Optional `tone` and `unit` apply to the series.           |
+
+Select a craft in the archive to compare visits across two days. Focus stays on the tree as the chart updates. Each bar includes a text value.
+
+```html
+<kc-grid columns="2" min-width="240">
+  <kc-tree-view label="Craft archive" value="batik"></kc-tree-view>
+  <kc-bar-chart label="Batik visits" unit="visits"></kc-bar-chart>
+</kc-grid>
+```
+
+```js
+const tree = document.querySelector('kc-tree-view')
+const chart = document.querySelector('kc-bar-chart')
+tree.items = [
+  {
+    label: 'Textiles',
+    value: 'textiles',
+    children: [
+      { label: 'Batik', value: 'batik' },
+      { label: 'Songket', value: 'songket' },
+    ],
+  },
+]
+const visits = {
+  textiles: ['Textiles', 30, 25],
+  batik: ['Batik', 18, 15],
+  songket: ['Songket', 12, 10],
+}
+function showVisits(id) {
+  const [craft, friday, saturday] = visits[id]
+  chart.setAttribute('label', craft + ' visits')
+  chart.items = [
+    { label: 'Friday', value: friday },
+    { label: 'Saturday', value: saturday },
+  ]
+}
+showVisits(tree.value)
+tree.addEventListener('kc-change', (event) => showVisits(event.detail))
+```
+
+The tree opens the path to Batik. Use arrow keys to browse, then press Enter or Space to select. The chart updates on selection. Listen for `kc-expand` to save the open branch IDs.
+
+### Layout and surfaces
+
+Place elements directly inside each layout. For `padding`, `gutter` and `gap`, choose `none`, `sm`, `md` or `lg` for 0, 0.5, 1 or 1.5rem respectively.
+
+| Element         | Inputs and content                                                                                                                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kc-box`        | Wrap a section with optional `padding` and `surface="soft"` or `surface="tint"`. Defaults to transparent with zero padding.                                                                             |
+| `kc-paper`      | Group content on a sheet with a 1.25rem inset. Override `padding` or add `raised` for a shadow and double gold edge.                                                                                    |
+| `kc-container`  | Centre content with `size` set to `sm`, `md` or `lg` for maximum widths of 40, 68 or 90rem. The default is `md` with a 1rem `gutter`.                                                                   |
+| `kc-stack`      | Arrange children in a column or use `direction="row"` with `wrap`. Set `gap` and `align` to control spacing and alignment. Alignment defaults to `stretch` and accepts `start`, `center` or `end`.      |
+| `kc-grid`       | Fit equal cells to the available width. Set `columns` from 1 to 12, a positive `min-width` in pixels and a `gap`. The default allows up to three columns with a preferred minimum width of 160px.       |
+| `kc-masonry`    | Use the grid settings for tiles of different heights. Reading order runs down each column. Choose a grid when items belong in rows.                                                                     |
+| `kc-image-list` | Give the gallery a `label` and each image a text alternative. Grid settings apply. Direct `img` and `svg` children support `ratio` values of `square` (default), `landscape`, `portrait` and `natural`. |
 
 ### Present data
 

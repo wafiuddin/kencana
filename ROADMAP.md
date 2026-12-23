@@ -1,6 +1,6 @@
 # Kencana roadmap
 
-**Current update** — Try the weaving kit and **Plan a Visit** under **Components → Guides → Workshop** in a local Storybook build. The [visit form](docs/usage.md#plan-a-visit) brings four new controls together. All 36 elements are available in this checkout.
+**Current update** — The [component catalogue](docs/usage.md#explore-the-playground) now covers 64 elements in this checkout. The 28 latest additions include [workshop kit controls](docs/usage.md#assemble-a-workshop-kit), navigation, [collections and charts](docs/usage.md#content-and-collections) and [responsive layouts](docs/usage.md#layout-and-surfaces). Open a guide from the playground to compare two examples of each new element. Try the [visit form](docs/usage.md#plan-a-visit) under **Components → Guides → Workshop** in Storybook.
 
 ## Where we are
 

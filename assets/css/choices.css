@@ -1,0 +1,210 @@
+.kc-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  border: 1px solid var(--kc-line);
+  border-radius: 1.5rem 0.625rem;
+  background: var(--kc-soft);
+}
+
+.kc-button-group--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.kc-toggle {
+  position: relative;
+  padding-inline: 1rem 1.5rem;
+}
+
+.kc-toggle[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0.625rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+
+.kc-slider__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--kc-space-2);
+}
+
+.kc-slider__reading {
+  padding: 0.125rem 0.625rem;
+  border-radius: 0.75rem var(--kc-radius-sm);
+  color: var(--kc-brand);
+  background: var(--kc-tint);
+  font: 650 0.9375rem/1.5 var(--kc-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-slider {
+  --kc-direction: to right;
+  width: 100%;
+  min-width: 0;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(
+      var(--kc-direction),
+      var(--kc-brand) var(--kc-fill),
+      var(--kc-line) var(--kc-fill)
+    )
+    center / 100% 0.375rem no-repeat;
+}
+
+.kc-slider:dir(rtl) {
+  --kc-direction: to left;
+}
+
+.kc-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--kc-gold);
+  border: 0.25rem solid var(--kc-paper);
+  border-radius: 50% 15%;
+  box-shadow: 0 0 0 2px var(--kc-brand);
+}
+
+.kc-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--kc-gold);
+  border: 0.25rem solid var(--kc-paper);
+  border-radius: 50% 15%;
+  box-shadow: 0 0 0 2px var(--kc-brand);
+}
+
+.kc-slider:disabled,
+.kc-rating input:disabled + svg {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kc-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.kc-rating label {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 2.25rem;
+  height: 2.5rem;
+  cursor: pointer;
+  border-radius: 50% 20%;
+  color: var(--kc-muted);
+}
+
+.kc-rating svg {
+  stroke-width: 1.25;
+}
+
+.kc-rating label:has(input:checked) svg,
+.kc-rating label:has(~ label input:checked) svg {
+  color: var(--kc-brand);
+  fill: currentColor;
+  fill-rule: evenodd;
+}
+
+.kc-rating label:has(input:enabled:hover) {
+  background: var(--kc-tint);
+}
+
+.kc-rating label:has(input:checked)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  transform: rotate(45deg);
+  background: var(--kc-gold);
+}
+
+.kc-rating label:has(:focus-visible),
+.kc-slider:focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 1px;
+}
+
+.kc-transfer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--kc-space-3);
+}
+
+.kc-transfer__panel {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.625rem;
+  margin: 0;
+  border: 1px solid var(--kc-line);
+  border-radius: var(--kc-radius-lg) var(--kc-radius-sm);
+  background: var(--kc-paper);
+}
+
+.kc-transfer__panel > span {
+  color: var(--kc-muted);
+  font-size: 0.875rem;
+}
+
+.kc-transfer__panel + .kc-transfer__panel {
+  background: var(--kc-soft);
+}
+
+.kc-transfer__panel ul {
+  flex: 1;
+  list-style: none;
+  max-height: 14rem;
+  overflow: auto;
+  padding: 0;
+  margin: var(--kc-space-2) 0;
+  border-top: 1px solid var(--kc-line);
+}
+
+.kc-transfer__panel label {
+  width: auto;
+  padding-inline: var(--kc-space-2);
+}
+
+.kc-transfer__panel label:has(:disabled) {
+  color: var(--kc-muted);
+  cursor: not-allowed;
+}
+
+.kc-transfer__panel label:has(input:checked),
+.kc-transfer__panel label:hover:has(input:enabled) {
+  color: var(--kc-brand);
+  background: var(--kc-tint);
+  border-radius: 0.75rem 0.25rem;
+}
+
+@media (forced-colors: active) {
+  .kc-slider {
+    appearance: auto;
+  }
+  .kc-rating input:checked + svg {
+    outline: 2px solid Highlight;
+  }
+  .kc-toggle[aria-pressed='true'] {
+    border: 2px solid Highlight;
+  }
+}

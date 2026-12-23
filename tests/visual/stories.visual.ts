@@ -7,6 +7,45 @@ const message =
 
 const cases: { story: string; args?: string; prepare: (page: Page) => Promise<void> }[] = [
   {
+    story: 'components-forms-rating--kc-rating',
+    async prepare(page) {
+      const score = page.getByRole('radio', { name: '4 / 5' })
+      await score.press('ArrowLeft')
+      await expect(page.getByRole('radio', { name: '3 / 5' })).toBeChecked()
+    },
+  },
+  {
+    story: 'components-forms-transfer-list--kc-transfer-list',
+    async prepare(page) {
+      await page.getByRole('checkbox', { name: 'Brush' }).press('Space')
+      await expect(page.getByRole('button', { name: 'Add (1)' })).toBeEnabled()
+    },
+  },
+  {
+    story: 'components-actions-speed-dial--kc-speed-dial',
+    async prepare(page) {
+      await page.getByRole('button', { name: 'Sketch actions' }).press('ArrowUp')
+      await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused()
+    },
+  },
+  {
+    story: 'widgets-bar-chart--variant',
+    async prepare(page) {
+      await expect(page.locator('kc-bar-chart')).toContainText('-2')
+    },
+  },
+  {
+    story: 'components-layout-image-list--kc-image-list',
+    async prepare(page) {
+      await expect(page.getByRole('group', { name: 'Motif studies' })).toBeVisible()
+      // The SVGs are light-DOM children of the host, slotted into the shadow group.
+      const gallery = page.locator('kc-image-list')
+      for (const name of ['wau', 'songket', 'perahu']) {
+        await expect(gallery.getByRole('img', { name })).toBeVisible()
+      }
+    },
+  },
+  {
     story: 'components-forms-date-range--kc-date-range',
     async prepare(page) {
       await page.clock.setFixedTime(new Date('2029-06-08T12:00:00Z'))

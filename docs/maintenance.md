@@ -47,9 +47,9 @@ Run `npm test` to check both modes, SVG references and collection navigation. In
 
 Add a custom element in `web/`. Register its `kc-` tag, add the matching individual registration function and export its public types in `web/index.ts`. Extend the JSX declarations in `integrations/react.d.ts`. Keep reusable types in `types/` and pure behavior in `utils/`. Prefer native controls and test keyboard behavior, focus and accessible names with multiple instances on the page.
 
-Use `kc-` selectors and `--kc-` custom properties. Include new component styles in `assets/css/index.css` and `web/shadow.css`. Themes and font faces belong in the document stylesheet. Confirm that the component inherits the active palette and mode inside its shadow root.
+Use `kc-` selectors and `--kc-` custom properties. Include styles in `assets/css/index.css`. For a new family import its CSS with `?inline` and set `static styles` on the Web Components. Use `web/shadow.css` for shared rules. Verify that individual registration can still discard unused families. Themes and font faces belong in the document stylesheet. Confirm that the component inherits the active palette and mode inside its shadow root.
 
-Update the [usage guide](usage.md#api-guide), `stories/ui/webExamples.ts`, the relevant Storybook story and the component inventory. Keep the Vue previews consistent with the packaged behavior. Add unit tests for the custom element and exercise it in the packed app in `scripts/test-consumer.mjs`. Verify long labels, focus outlines, disabled states, both modes and a narrow viewport.
+Update the [usage guide](usage.md#api-guide), the relevant Storybook story and the component inventory. The playground indexes every tag in `stories/ui/catalogue.ts`. Add new examples in `stories/ui/collectionExamples.ts` and test both variants in `tests/collection.spec.ts`. Only use trusted, locally authored HTML for these previews. Keep `stories/ui/webExamples.ts` in sync for the original controls. Keep the Vue previews consistent with the packaged behavior. Add unit tests for the custom element and exercise it in the packed app in `scripts/test-consumer.mjs`. Verify long labels, focus outlines, disabled states, both modes and a narrow viewport.
 
 ## Protect the public API
 

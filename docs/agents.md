@@ -1,6 +1,6 @@
 # Use Kencana with an AI coding agent
 
-The [use-kencana skill](https://github.com/wafiuddin/kencana/blob/main/skills/use-kencana/SKILL.md) teaches a coding agent how to use Kencana in your existing app. It covers full and individual registration, framework bindings, scoped theme overrides, form events, overlays, tables, starter templates and browser checks. For 1.0 upgrades, use the [migration guide](migration.md) together with the skill from the target package. The [compatibility matrix](compatibility.md) lists the client and server examples tested with the package. The same Markdown file works across tools that support [Agent Skills](https://agentskills.io/). It contains instructions only.
+The [use-kencana skill](https://github.com/wafiuddin/kencana/blob/main/skills/use-kencana/SKILL.md) teaches a coding agent how to use Kencana in your existing app. It covers full and individual registration, framework bindings, scoped theme overrides, layout, form events, overlays, charts, trees, tables, starter templates and browser checks. For 1.0 upgrades, use the [migration guide](migration.md) together with the skill from the target package. The [compatibility matrix](compatibility.md) lists the client and server examples tested with the package. The same Markdown file works across tools that support [Agent Skills](https://agentskills.io/). It contains instructions only.
 
 ## Install in your app
 
@@ -47,4 +47,5 @@ In Claude Code you can start with `/use-kencana`. In Codex use `$use-kencana`. W
 - Try the form with a keyboard. Check what is submitted and whether the dialog returns focus when it closes. Compare the palette in the [playground](https://wafiuddin.github.io/kencana/?theme=selat&mode=purnama#themes).
 - For a [visit form](usage.md#plan-a-visit), check that the installed package includes the four new controls. Read all selected IDs with `FormData.getAll()`, distinguish a blank quantity from zero and check both dates and the local time after reset.
 - Try the [year grid](usage.md#choose-a-date), typed dates and [time selection](usage.md#choose-a-time). Check that Escape closes just the calendar in a drawer and that skeletons stay still with reduced motion.
+- When building with the [expanded catalogue](usage.md#explore-the-playground), verify the installed `tagNames` first. Try the [kit example](usage.md#assemble-a-workshop-kit) with an empty selection, move supplies by keyboard, then check the submitted IDs and reset.
 - If your agent cannot find the skill, check the folder name, exact filename `SKILL.md`, and the folder your agent opened. The package installation alone does not configure the agent.

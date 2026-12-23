@@ -3,6 +3,10 @@ import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import type { KencanaElements } from '@kaikid/kencana'
 
 type Field = KencanaElements[
+  | 'kc-slider'
+  | 'kc-rating'
+  | 'kc-toggle-button'
+  | 'kc-transfer-list'
   | 'kc-date-picker'
   | 'kc-time-picker'
   | 'kc-file-upload'
@@ -17,8 +21,10 @@ type Field = KencanaElements[
   | 'kc-switch']
 type Value = string | boolean | readonly File[] | readonly string[]
 
-function isMultiSelect(field: Field): field is KencanaElements['kc-multi-select'] {
-  return field.localName === 'kc-multi-select'
+function isMultiSelect(
+  field: Field,
+): field is KencanaElements['kc-multi-select' | 'kc-transfer-list'] {
+  return field.localName === 'kc-multi-select' || field.localName === 'kc-transfer-list'
 }
 
 function isSelection(value: unknown): value is readonly string[] {
@@ -29,6 +35,10 @@ function isSelection(value: unknown): value is readonly string[] {
 @Directive({
   standalone: true,
   selector: `
+    kc-slider[formControl], kc-slider[formControlName], kc-slider[ngModel],
+    kc-rating[formControl], kc-rating[formControlName], kc-rating[ngModel],
+    kc-toggle-button[formControl], kc-toggle-button[formControlName], kc-toggle-button[ngModel],
+    kc-transfer-list[formControl], kc-transfer-list[formControlName], kc-transfer-list[ngModel],
     kc-date-picker[formControl], kc-date-picker[formControlName], kc-date-picker[ngModel],
     kc-time-picker[formControl], kc-time-picker[formControlName], kc-time-picker[ngModel],
     kc-file-upload[formControl], kc-file-upload[formControlName], kc-file-upload[ngModel],

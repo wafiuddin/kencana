@@ -24,6 +24,8 @@ import RiversideVillage from './RiversideVillage.vue'
 import ScenePlayer from './ScenePlayer.vue'
 import WauFlight from './WauFlight.vue'
 import ComponentLab from './ComponentLab.vue'
+import type { KencanaTag } from '../../web/index'
+import { tagFromHash } from './catalogue'
 import StartGuide from './StartGuide.vue'
 import IconGallery from './IconGallery.vue'
 import FoundationsPanel from './FoundationsPanel.vue'
@@ -52,6 +54,14 @@ const items = {
   start: 'Get started',
 }
 type Page = keyof typeof items
+const selected = ref<KencanaTag>()
+function openGuide(tag?: KencanaTag) {
+  selected.value = tag
+  if (props.standalone) {
+    const hash = tag ? '#components/' + tag : '#components'
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash)
+  }
+}
 const menuOpen = ref(false)
 const menu = useTemplateRef<HTMLButtonElement>('menu')
 function closeMenu() {
@@ -141,6 +151,11 @@ function fromLocation() {
   collection.value = resolveCollection(searchParams.get('collection'))
   theme.value = themeInCollection(collection.value, searchParams.get('theme'))
   mode.value = resolveMode(searchParams.get('mode'))
+  selected.value = tagFromHash(hash)
+  if (selected.value) {
+    page.value = 'components'
+    return
+  }
   const slug = hash.slice(1)
   if (slug === 'typography' || slug === 'colors') {
     page.value = 'foundations'
@@ -166,6 +181,7 @@ onUnmounted(() => {
 })
 async function go(dest: Page, section?: 'colors' | 'typography') {
   menuOpen.value = false
+  selected.value = undefined
   page.value = dest
   const hash = '#' + (section ?? dest)
   if (props.standalone && window.location.hash !== hash) window.history.pushState(null, '', hash)
@@ -341,11 +357,7 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
       <FoundationsPanel v-else-if="page === 'foundations'" :theme="theme" :mode="mode" />
       <IconGallery v-else-if="page === 'icons'" />
       <StartGuide v-else-if="page === 'start'" :theme="theme" :mode="mode" />
-      <template v-else>
-        <h1 class="kc-title">Components</h1>
-        <p class="hint">Try the controls, then open Code to copy a Web Components example.</p>
-        <ComponentLab />
-      </template>
+      <ComponentLab v-else :selected="selected" @open="openGuide" />
     </main>
     <footer class="container">
       <span><img :src="mark" alt="" height="23" width="23" /> Kencana</span

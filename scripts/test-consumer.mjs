@@ -218,6 +218,33 @@ function buildApp() {
       <kc-accordion><span slot="wau">Kite making</span></kc-accordion>
       <kc-pagination pages="3"></kc-pagination>
       <kc-data-table caption="Places"></kc-data-table>
+      <kc-app-bar>Studio</kc-app-bar>
+      <kc-link href="#gallery">Gallery</kc-link>
+      <kc-menubar label="Studio tools"></kc-menubar>
+      <kc-container id="gallery"><kc-paper raised>
+        <kc-typography variant="title">Textiles</kc-typography>
+        <kc-image-list label="Motifs"><kc-icon name="wau"></kc-icon></kc-image-list>
+        <kc-masonry><kc-box surface="soft">Cotton</kc-box></kc-masonry>
+        <kc-grid>
+          <kc-tree-view label="Patterns"></kc-tree-view>
+          <kc-list label="Materials"></kc-list>
+          <kc-timeline label="Printing"></kc-timeline>
+          <kc-bar-chart label="Sales"></kc-bar-chart>
+        </kc-grid>
+        <kc-stack>
+          <kc-avatar-group label="Crew"><kc-avatar name="Maya Noor"></kc-avatar></kc-avatar-group>
+          <kc-chip>Print</kc-chip>
+          <kc-button-group label="Tools"><kc-toggle-button label="Pin"></kc-toggle-button></kc-button-group>
+          <kc-slider label="Brightness" value="70"></kc-slider>
+          <kc-rating label="Score" value="4"></kc-rating>
+          <kc-transfer-list label="Materials"></kc-transfer-list>
+          <kc-fab label="Add a pattern" icon="plus"></kc-fab>
+          <kc-speed-dial label="More actions"></kc-speed-dial>
+          <kc-popover label="Hours">Monday to Friday</kc-popover>
+          <kc-backdrop label="Saving"><kc-circular-progress value="80" label="Drying"></kc-circular-progress></kc-backdrop>
+        </kc-stack>
+      </kc-paper></kc-container>
+      <kc-bottom-navigation label="Studio views"></kc-bottom-navigation>
     </kc-theme></main></html>`,
   )
   write(
@@ -227,6 +254,11 @@ function buildApp() {
     import {defineKencana, icons, tagNames, palettes, themeNames} from '@kaikid/kencana'
     const get = name => document.querySelector('kc-' + name)
     const options = [{value:'wau',label:'Kite'},{value:'boat',label:'Boat'}]
+    get('transfer-list').options = options
+    get('transfer-list').defaultValue = ['wau']
+    get('transfer-list').value = ['boat', 'missing']
+    for (const key of ['bottom-navigation','menubar','speed-dial','list','tree-view','timeline']) get(key).items = options
+    get('bar-chart').items = [{label:'Kite',value:6}]
     get('autocomplete').options = [{value:'KUL',label:'Kuala Lumpur'}]
     get('stepper').items = [{value:'choose',label:'Choose'},{value:'finish',label:'Finish'}]
     get('select').options = options
@@ -340,12 +372,18 @@ async function checkAngularForms(page) {
   const boat = page.getByRole('radio', { name: 'Boat' })
   const member = page.getByRole('checkbox', { name: 'Member' })
   const updates = page.getByRole('switch', { name: 'Updates' })
+  const density = page.getByRole('slider', { name: 'Weave density' })
+  const rating = page.getByRole('radio', { name: '2 / 5' })
+  const patterns = page.locator('kc-transfer-list')
+  const patternBoat = patterns.getByRole('checkbox', { name: 'Boat' })
+  const bookmark = page.getByRole('button', { name: 'Save workshop' })
   const values = () => page.locator('#fields').evaluate((node) => JSON.parse(node.textContent))
   const data = () =>
     page.locator('form').evaluate((form) => {
       const values = new FormData(form)
       const submitted = Object.fromEntries(values)
-      if (values.has('activities')) submitted.activities = values.getAll('activities')
+      for (const name of ['activities', 'patterns'])
+        if (values.has(name)) submitted[name] = values.getAll(name)
       return submitted
     })
   const toggleForm = page.getByRole('button', { name: 'Toggle form' })
@@ -361,6 +399,10 @@ async function checkAngularForms(page) {
   await expect(kite).toBeChecked()
   await expect(member).toBeChecked()
   await expect(updates).not.toBeChecked()
+  await expect(density).toHaveValue('65')
+  await expect(rating).toBeChecked()
+  await expect(patterns).toHaveJSProperty('value', ['wau'])
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'false')
   assert.equal((await data()).member, 'paid')
   await toggleForm.click()
   for (const input of [
@@ -375,6 +417,10 @@ async function checkAngularForms(page) {
     boat,
     member,
     updates,
+    density,
+    rating,
+    patternBoat,
+    bookmark,
   ])
     await expect(input).toBeDisabled()
   assert.deepEqual(await data(), {})
@@ -391,6 +437,11 @@ async function checkAngularForms(page) {
   await boat.check()
   await member.press('Space')
   await updates.press('Space')
+  await density.press('ArrowRight')
+  await rating.press('ArrowRight')
+  await patternBoat.press('Space')
+  await patterns.getByRole('button', { name: 'Add (1)' }).press('Enter')
+  await bookmark.press('Space')
   await expect.poll(values).toEqual({
     motif: 'wau',
     visit: { start: '2028-02-28', end: '2028-03-01' },
@@ -402,6 +453,10 @@ async function checkAngularForms(page) {
     kit: 'perahu',
     member: false,
     updates: true,
+    density: '70',
+    rating: '3',
+    patterns: ['wau', 'perahu'],
+    bookmark: true,
   })
   assert.deepEqual(await data(), {
     motif: 'wau',
@@ -414,6 +469,10 @@ async function checkAngularForms(page) {
     notes: 'Batik',
     kit: 'perahu',
     updates: 'email',
+    density: '70',
+    rating: '3',
+    patterns: ['wau', 'perahu'],
+    bookmark: 'saved',
   })
   await member.press('Space')
   await updates.press('Space')
@@ -429,10 +488,18 @@ async function checkAngularForms(page) {
     kit: '',
     member: false,
     updates: true,
+    density: '50',
+    rating: '',
+    patterns: [],
+    bookmark: false,
   })
   await expect(member).not.toBeChecked()
   await expect(updates).toBeChecked()
   await expect(boat).not.toBeChecked()
+  await expect(density).toHaveValue('50')
+  await expect(page.locator('kc-rating')).toHaveJSProperty('value', '')
+  await expect(patterns).toHaveJSProperty('value', [])
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'false')
   await expect(page.locator('kc-multi-select')).toHaveJSProperty('value', [])
   await expect(guests).toHaveValue('')
   await expect(start).toHaveValue('')
@@ -545,6 +612,7 @@ async function checkWeb(page, url) {
   await page.locator('textarea').fill('Hello')
   const craft = page.getByRole('combobox', { name: 'Craft' })
   await craft.selectOption('boat')
+  await expect(page.locator('kc-transfer-list')).toHaveJSProperty('value', ['boat'])
   const activities = page.getByRole('combobox', { name: 'Activities' })
   await expect(button('Remove Boat')).toBeVisible()
   await activities.fill('Ki')
@@ -608,7 +676,7 @@ async function checkWeb(page, url) {
   await expect(page.locator('kc-alert')).toHaveCount(0)
   await page.getByRole('tab', { name: 'Kite' }).press('ArrowRight')
   await expect(page.getByText('Boat trip')).toBeVisible()
-  await button('Kite').click()
+  await page.locator('kc-accordion').getByRole('button', { name: 'Kite', exact: true }).click()
   await expect(page.getByText('Kite making')).toBeVisible()
   await button('Next page').click()
   await button('Seats').click()

@@ -143,19 +143,12 @@ export class KcTooltip extends Popup {
   }
 }
 
-export class KcDropdown extends Popup {
+/** A disclosure that closes on outside pointer or focus changes. */
+export abstract class Disclosure extends Popup {
   static observedAttributes = ['label', 'disabled']
-  static upgradeProperties = ['items', 'disabled']
-  private entries: readonly NavigationItem[] = []
+  static upgradeProperties = ['disabled']
   private readonly outside = (event: Event) => {
     if (!event.composedPath().includes(this)) this.dismiss()
-  }
-  get items() {
-    return this.entries
-  }
-  set items(items: readonly NavigationItem[]) {
-    this.entries = items ?? []
-    this.refresh()
   }
   get disabled() {
     return this.hasAttribute('disabled')
@@ -165,9 +158,37 @@ export class KcDropdown extends Popup {
   }
   constructor() {
     super()
+    this.trigger.setAttribute('aria-controls', this.panel.id)
+    this.trigger.setAttribute('aria-expanded', 'false')
+  }
+  protected show() {
+    super.show()
+    this.trigger.setAttribute('aria-expanded', 'true')
+    document.addEventListener('pointerdown', this.outside, true)
+    document.addEventListener('focusin', this.outside, true)
+  }
+  protected dismiss() {
+    super.dismiss()
+    this.trigger.setAttribute('aria-expanded', 'false')
+    document.removeEventListener('pointerdown', this.outside, true)
+    document.removeEventListener('focusin', this.outside, true)
+  }
+}
+
+export class KcDropdown extends Disclosure {
+  static upgradeProperties = ['items', 'disabled']
+  private entries: readonly NavigationItem[] = []
+  get items() {
+    return this.entries
+  }
+  set items(items: readonly NavigationItem[]) {
+    this.entries = items ?? []
+    this.refresh()
+  }
+  constructor() {
+    super()
     this.panel.setAttribute('role', 'menu')
     this.trigger.setAttribute('aria-haspopup', 'menu')
-    this.trigger.setAttribute('aria-controls', this.panel.id)
     this.trigger.onclick = () => (this.panel.hidden ? this.openMenu() : this.dismiss())
     this.trigger.onkeydown = (event) => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -209,29 +230,26 @@ export class KcDropdown extends Popup {
   private openMenu(last = false) {
     if (this.trigger.disabled) return
     this.show()
-    this.trigger.setAttribute('aria-expanded', 'true')
     this.enabled()
       .at(last ? -1 : 0)
       ?.focus()
-    document.addEventListener('pointerdown', this.outside, true)
-    document.addEventListener('focusin', this.outside, true)
   }
-  protected dismiss() {
-    super.dismiss()
-    this.trigger.setAttribute('aria-expanded', 'false')
-    document.removeEventListener('pointerdown', this.outside, true)
-    document.removeEventListener('focusin', this.outside, true)
+  protected renderTrigger(label: string) {
+    this.trigger.replaceChildren(label, icon('chevron-down', 16))
+  }
+  protected itemButton(item: NavigationItem) {
+    return el('button', 'kc-menu-item', item.label)
   }
   protected render() {
     const focused = this.panel.contains(this.root.activeElement)
     this.dismiss()
     const label = this.attr('label') || 'Actions'
-    this.trigger.replaceChildren(label, icon('chevron-down', 16))
+    this.renderTrigger(label)
     this.trigger.disabled = this.disabled || !this.items.some((item) => !item.disabled)
     this.panel.setAttribute('aria-label', label)
     this.panel.replaceChildren(
       ...this.items.map((item) => {
-        const action = el('button', 'kc-menu-item', item.label)
+        const action = this.itemButton(item)
         action.type = 'button'
         action.setAttribute('role', 'menuitem')
         action.tabIndex = -1

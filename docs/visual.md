@@ -12,21 +12,26 @@ The first run may download the Playwright image. Chromium runs in a Linux x64 co
 
 ## Coverage
 
-The suite compares 44 full-page screenshots. Each story runs in Zamrud with both Suria and Purnama at 390 and 1280 CSS pixels wide. The viewport height is 600 CSS pixels. It uses a scale factor of one, reduced motion, hidden carets and the fonts bundled by Storybook.
+The suite compares 64 full-page screenshots. Each story runs in Zamrud with both Suria and Purnama at 390 and 1280 CSS pixels wide. The viewport height is 600 CSS pixels. It uses a scale factor of one, reduced motion, hidden carets and the fonts bundled by Storybook.
 
-| Story        | State captured                                                                                                                               |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Date picker  | June 2027 with the clock fixed on the 8th, the 17th selected and the 18th focused                                                            |
-| Year grid    | The end calendar with 2027 selected, 2028 focused and 2029 marked as the current year                                                        |
-| Time picker  | The hour focused with 10:30 selected in a 15-minute schedule                                                                                 |
-| Plan a visit | Two selected workshops, a date range, an arrival time and a guest count increased with Space                                                 |
-| Weaving kit  | The second item checked with Space, a woven progress bar, an avatar, a motif divider, a badge and an action                                  |
-| Button       | The variant matrix with three sizes, loading and disabled examples                                                                           |
-| Text field   | An invalid email with a long message at 150% text size                                                                                       |
-| Dialog       | A modal opened with Enter, with focus on the close button                                                                                    |
-| Data table   | Launch sites sorted by wind speed. At narrow width the test checks that the sorted cell scrolls into view, then returns to the first column. |
-| Icons        | A search for the wau motif, with its HTML markup visible                                                                                     |
-| Dropdown     | A menu opened with ArrowUp, with the last item focused                                                                                       |
+| Story         | State captured                                                                                                                               |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rating        | The third motif selected with ArrowLeft                                                                                                      |
+| Transfer list | A brush checked for transfer with a second tool already selected                                                                             |
+| Speed dial    | The last command focused after opening with ArrowUp                                                                                          |
+| Bar chart     | Positive and negative seat changes on one scale                                                                                              |
+| Image list    | Three illustrated textile motifs in a responsive grid                                                                                        |
+| Date picker   | June 2027 with the clock fixed on the 8th, the 17th selected and the 18th focused                                                            |
+| Year grid     | The end calendar with 2027 selected, 2028 focused and 2029 marked as the current year                                                        |
+| Time picker   | The hour focused with 10:30 selected in a 15-minute schedule                                                                                 |
+| Plan a visit  | Two selected workshops, a date range, an arrival time and a guest count increased with Space                                                 |
+| Weaving kit   | The second item checked with Space, a woven progress bar, an avatar, a motif divider, a badge and an action                                  |
+| Button        | The variant matrix with three sizes, loading and disabled examples                                                                           |
+| Text field    | An invalid email with a long message at 150% text size                                                                                       |
+| Dialog        | A modal opened with Enter, with focus on the close button                                                                                    |
+| Data table    | Launch sites sorted by wind speed. At narrow width the test checks that the sorted cell scrolls into view, then returns to the first column. |
+| Icons         | A search for the wau motif, with its HTML markup visible                                                                                     |
+| Dropdown      | A menu opened with ArrowUp, with the last item focused                                                                                       |
 
 Each case checks the intended state, waits for fonts and images, runs axe on the preview, and checks for page errors and horizontal overflow. The comparison permits up to 20 differing pixels with a per-pixel threshold of 0.1. The [accessibility checks](accessibility.md) separately exercise installed Web Components in three browser engines.
 

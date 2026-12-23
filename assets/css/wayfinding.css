@@ -1,0 +1,177 @@
+.kc-app-bar,
+.kc-menubar,
+.kc-bottom-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--kc-space-1);
+  padding: var(--kc-space-2);
+  background: var(--kc-paper);
+  color: var(--kc-ink);
+  border-radius: var(--kc-space-5) var(--kc-radius-sm);
+}
+
+.kc-app-bar {
+  gap: var(--kc-space-3);
+  padding-inline: var(--kc-space-4);
+  border-block-end: 3px double var(--kc-gold);
+  box-shadow: var(--kc-shadow);
+}
+.kc-app-bar svg {
+  color: var(--kc-brand);
+}
+.kc-app-bar > div {
+  flex: 1 1 5rem;
+  overflow-wrap: anywhere;
+  font: 700 1.5rem/1.15 var(--kc-display);
+}
+.kc-app-bar > div:lang(ms-Arab) {
+  font: 500 1.5rem/1.5 var(--kc-jawi);
+}
+
+.kc-menubar {
+  border: 1px solid var(--kc-line);
+}
+.kc-menubar button {
+  padding: var(--kc-space-2);
+  gap: var(--kc-space-1);
+  font-size: 0.875rem;
+  min-width: 0;
+}
+.kc-menubar button:focus-visible,
+.kc-bottom-navigation button:focus-visible {
+  outline-offset: 0;
+}
+
+.kc-bottom-navigation {
+  border-block-start: 1px solid var(--kc-line);
+  box-shadow: var(--kc-shadow);
+}
+.kc-bottom-navigation button {
+  flex: 1 1 4rem;
+  flex-direction: column;
+  align-self: stretch;
+  font-size: 0.875rem;
+  color: var(--kc-muted);
+  gap: var(--kc-space-1);
+  padding: var(--kc-space-2) var(--kc-space-1);
+  min-width: 0;
+}
+.kc-bottom-navigation button[aria-current] {
+  position: relative;
+  color: var(--kc-brand);
+  background: var(--kc-tint);
+}
+.kc-bottom-navigation button[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -0.25rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+:host(kc-link),
+:host(kc-popover) {
+  max-inline-size: 100%;
+}
+.kc-link {
+  color: var(--kc-brand);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--kc-gold-ink);
+  overflow-wrap: anywhere;
+}
+.kc-link:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.125em;
+}
+.kc-link:focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 3px;
+}
+
+.kc-button.kc-fab {
+  border-radius: 50% 30%;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, currentColor 20%, transparent),
+    var(--kc-shadow);
+}
+.kc-button.kc-fab:not(.kc-button--sm, .kc-button--lg) {
+  --kc-control-size: 3rem;
+}
+.kc-fab[aria-expanded='true'] svg:first-child,
+.kc-fab[aria-expanded='false'] svg:last-child {
+  display: none;
+}
+.kc-dial {
+  min-width: min(9rem, var(--kc-popup-width));
+  background: color-mix(in srgb, var(--kc-canvas) 96%, transparent);
+  border: 0;
+  display: grid;
+  gap: var(--kc-space-2);
+}
+.kc-dial .kc-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-space-2);
+  min-height: 2.75rem;
+  background: var(--kc-paper);
+  border: 1px solid var(--kc-line);
+  border-radius: 1.375rem var(--kc-radius-sm);
+}
+.kc-dial .kc-menu-item:focus-visible {
+  outline-offset: 0;
+}
+.kc-popover {
+  max-width: min(22rem, var(--kc-popup-width));
+  padding: var(--kc-space-4);
+  font: 400 1rem/1.5 var(--kc-font);
+  overflow-wrap: anywhere;
+  border-block-start: 3px double var(--kc-gold);
+}
+
+.kc-backdrop {
+  display: grid;
+  isolation: isolate;
+}
+.kc-backdrop > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+  isolation: isolate;
+}
+.kc-backdrop [role='status']:empty {
+  pointer-events: none;
+}
+.kc-backdrop [role='status']:not(:empty) {
+  display: grid;
+  place-items: center;
+  padding: var(--kc-space-3);
+  background: color-mix(in srgb, var(--kc-canvas) 85%, transparent);
+  border-radius: var(--kc-space-5) var(--kc-radius-sm);
+}
+.kc-backdrop [role='status'] span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kc-space-2);
+  font: 600 0.9375rem/1.45 var(--kc-font);
+  overflow-wrap: anywhere;
+  color: var(--kc-brand);
+  background: var(--kc-paper);
+  border-radius: var(--kc-space-5) var(--kc-radius-sm);
+  padding: var(--kc-space-2) var(--kc-space-4);
+  box-shadow: var(--kc-shadow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kc-backdrop svg {
+    animation: kc-spin 2s linear infinite;
+  }
+}
+@media (forced-colors: active) {
+  .kc-bottom-navigation button[aria-current] {
+    text-decoration: underline;
+  }
+}

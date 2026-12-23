@@ -1,3 +1,25 @@
+import { KcSlider, KcRating, KcTransferList, KcToggleButton, KcButtonGroup } from './choices.js'
+import {
+  KcAppBar,
+  KcBottomNavigation,
+  KcLink,
+  KcFab,
+  KcSpeedDial,
+  KcPopover,
+  KcMenubar,
+  KcBackdrop,
+} from './wayfinding.js'
+import {
+  KcChip,
+  KcList,
+  KcTypography,
+  KcTimeline,
+  KcTreeView,
+  KcBarChart,
+  KcAvatarGroup,
+  KcCircularProgress,
+} from './display.js'
+import { KcBox, KcPaper, KcContainer, KcStack, KcGrid, KcMasonry, KcImageList } from './layout.js'
 import { KcButton, KcIcon, KcIconButton, KcSpinner } from './actions.js'
 import { KcBadge, KcCard, KcProgress, KcAvatar, KcAlert, KcDialog } from './content.js'
 import { KcDivider } from './divider.js'
@@ -28,7 +50,38 @@ export type * from '../types/navigation.js'
 export type * from '../types/table.js'
 export type { Size, Tone, ButtonVariant } from '../types/appearance.js'
 
+export type * from '../types/display.js'
+export type * from '../types/wayfinding.js'
+
 const definitions = {
+  'kc-slider': KcSlider,
+  'kc-rating': KcRating,
+  'kc-transfer-list': KcTransferList,
+  'kc-toggle-button': KcToggleButton,
+  'kc-button-group': KcButtonGroup,
+  'kc-app-bar': KcAppBar,
+  'kc-bottom-navigation': KcBottomNavigation,
+  'kc-link': KcLink,
+  'kc-fab': KcFab,
+  'kc-speed-dial': KcSpeedDial,
+  'kc-popover': KcPopover,
+  'kc-menubar': KcMenubar,
+  'kc-backdrop': KcBackdrop,
+  'kc-chip': KcChip,
+  'kc-list': KcList,
+  'kc-typography': KcTypography,
+  'kc-timeline': KcTimeline,
+  'kc-tree-view': KcTreeView,
+  'kc-bar-chart': KcBarChart,
+  'kc-avatar-group': KcAvatarGroup,
+  'kc-circular-progress': KcCircularProgress,
+  'kc-box': KcBox,
+  'kc-paper': KcPaper,
+  'kc-container': KcContainer,
+  'kc-stack': KcStack,
+  'kc-grid': KcGrid,
+  'kc-masonry': KcMasonry,
+  'kc-image-list': KcImageList,
   'kc-multi-select': KcMultiSelect,
   'kc-number-field': KcNumberField,
   'kc-date-range': KcDateRange,
@@ -127,3 +180,31 @@ export const defineNumberField = () => register('kc-number-field', KcNumberField
 export const defineFileUpload = () => register('kc-file-upload', KcFileUpload)
 export const defineAutocomplete = () => register('kc-autocomplete', KcAutocomplete)
 export const defineStepper = () => register('kc-stepper', KcStepper)
+export const defineSlider = () => register('kc-slider', KcSlider)
+export const defineRating = () => register('kc-rating', KcRating)
+export const defineTransferList = () => register('kc-transfer-list', KcTransferList)
+export const defineToggleButton = () => register('kc-toggle-button', KcToggleButton)
+export const defineButtonGroup = () => register('kc-button-group', KcButtonGroup)
+export const defineAppBar = () => register('kc-app-bar', KcAppBar)
+export const defineBottomNavigation = () => register('kc-bottom-navigation', KcBottomNavigation)
+export const defineLink = () => register('kc-link', KcLink)
+export const defineFab = () => register('kc-fab', KcFab)
+export const defineSpeedDial = () => register('kc-speed-dial', KcSpeedDial)
+export const definePopover = () => register('kc-popover', KcPopover)
+export const defineMenubar = () => register('kc-menubar', KcMenubar)
+export const defineBackdrop = () => register('kc-backdrop', KcBackdrop)
+export const defineChip = () => register('kc-chip', KcChip)
+export const defineList = () => register('kc-list', KcList)
+export const defineTypography = () => register('kc-typography', KcTypography)
+export const defineTimeline = () => register('kc-timeline', KcTimeline)
+export const defineTreeView = () => register('kc-tree-view', KcTreeView)
+export const defineBarChart = () => register('kc-bar-chart', KcBarChart)
+export const defineAvatarGroup = () => register('kc-avatar-group', KcAvatarGroup)
+export const defineCircularProgress = () => register('kc-circular-progress', KcCircularProgress)
+export const defineBox = () => register('kc-box', KcBox)
+export const definePaper = () => register('kc-paper', KcPaper)
+export const defineContainer = () => register('kc-container', KcContainer)
+export const defineStack = () => register('kc-stack', KcStack)
+export const defineGrid = () => register('kc-grid', KcGrid)
+export const defineMasonry = () => register('kc-masonry', KcMasonry)
+export const defineImageList = () => register('kc-image-list', KcImageList)

@@ -75,6 +75,27 @@ if (KcValueAccessor !== KcSelectValueAccessor) throw new Error('Incompatible acc
             checked
             formControlName="updates"
           ></kc-switch>
+          <kc-slider
+            label="Weave density"
+            name="density"
+            value="50"
+            step="5"
+            unit="%"
+            formControlName="density"
+          ></kc-slider>
+          <kc-rating label="Workshop rating" name="rating" formControlName="rating"></kc-rating>
+          <kc-transfer-list
+            label="Patterns"
+            name="patterns"
+            [options]="options"
+            formControlName="patterns"
+          ></kc-transfer-list>
+          <kc-toggle-button
+            label="Save workshop"
+            name="bookmark"
+            value="saved"
+            formControlName="bookmark"
+          ></kc-toggle-button>
           <kc-button type="submit">Join</kc-button>
           <kc-button type="reset">Reset</kc-button>
         </form>
@@ -125,6 +146,10 @@ class Workshop {
     kit: new FormControl('', { nonNullable: true }),
     member: new FormControl(false, { nonNullable: true }),
     updates: new FormControl(true, { nonNullable: true }),
+    density: new FormControl('50', { nonNullable: true }),
+    rating: new FormControl('', { nonNullable: true }),
+    patterns: new FormControl<readonly string[]>([], { nonNullable: true }),
+    bookmark: new FormControl(false, { nonNullable: true }),
   })
   reminder = false
   nickname = ''
@@ -169,6 +194,10 @@ class Workshop {
       kit: 'wau',
       member: true,
       updates: false,
+      density: '65',
+      rating: '2',
+      patterns: ['wau'],
+      bookmark: false,
     })
   }
 

@@ -111,17 +111,19 @@ Open [Foundations](https://wafiuddin.github.io/kencana/#foundations) or the [The
 
 ## Components
 
-This checkout contains 36 elements. The [multi-select, number field, date range and time picker](docs/usage.md#plan-a-visit) are additions since 1.0.0. Use a local build to try them in Storybook under **Components → Guides → Workshop → Plan A Visit**.
+This checkout contains **64 custom elements** across seven families. [Explore the playground](docs/usage.md#explore-the-playground) to search by name, tag or purpose. Every guide has a working example, registration details and copyable code. Try [assembling a workshop kit](docs/usage.md#assemble-a-workshop-kit) or [planning a visit](docs/usage.md#plan-a-visit).
 
-| Area       | Custom elements                                                                                                                                                                                                           |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions    | `kc-button`, `kc-icon-button`, `kc-dropdown`                                                                                                                                                                              |
-| Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-multi-select`, `kc-switch`, `kc-textarea`, `kc-text-field`, `kc-number-field`, `kc-date-picker`, `kc-date-range`, `kc-time-picker`, `kc-file-upload`, `kc-autocomplete` |
-| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-divider`, `kc-icon`, `kc-tooltip`                                                                                                                                                 |
-| Navigation | `kc-accordion`, `kc-tabs`, `kc-breadcrumb`, `kc-drawer`, `kc-stepper`                                                                                                                                                     |
-| Feedback   | `kc-alert`, `kc-dialog`, `kc-progress`, `kc-spinner`, `kc-skeleton`, `kc-toast`                                                                                                                                           |
-| Widgets    | `kc-data-table`, `kc-pagination`                                                                                                                                                                                          |
-| Theme      | `kc-theme`                                                                                                                                                                                                                |
+The published 1.0.0 package contains 32 elements. Check the installed `tagNames` before adopting additions from this checkout.
+
+| Area       | Custom elements                                                                                                                                                                                                                                                         |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions    | `kc-button`, `kc-button-group`, `kc-icon-button`, `kc-toggle-button`, `kc-fab`, `kc-speed-dial`, `kc-dropdown`                                                                                                                                                          |
+| Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-multi-select`, `kc-switch`, `kc-textarea`, `kc-text-field`, `kc-number-field`, `kc-date-picker`, `kc-date-range`, `kc-time-picker`, `kc-file-upload`, `kc-autocomplete`, `kc-slider`, `kc-rating`, `kc-transfer-list` |
+| Content    | `kc-avatar`, `kc-avatar-group`, `kc-badge`, `kc-card`, `kc-chip`, `kc-divider`, `kc-icon`, `kc-list`, `kc-theme`, `kc-timeline`, `kc-tooltip`, `kc-typography`                                                                                                          |
+| Navigation | `kc-accordion`, `kc-app-bar`, `kc-bottom-navigation`, `kc-tabs`, `kc-breadcrumb`, `kc-drawer`, `kc-link`, `kc-menubar`, `kc-stepper`                                                                                                                                    |
+| Feedback   | `kc-alert`, `kc-backdrop`, `kc-dialog`, `kc-popover`, `kc-progress`, `kc-circular-progress`, `kc-spinner`, `kc-skeleton`, `kc-toast`                                                                                                                                    |
+| Widgets    | `kc-data-table`, `kc-pagination`, `kc-tree-view`, `kc-bar-chart`                                                                                                                                                                                                        |
+| Layout     | `kc-box`, `kc-container`, `kc-grid`, `kc-image-list`, `kc-masonry`, `kc-paper`, `kc-stack`                                                                                                                                                                              |
 
 Import `@kaikid/kencana/tokens` for palette and foundation data and `@kaikid/kencana/icons` for SVG paths. Use `@kaikid/kencana/css` for all styles and fonts, `@kaikid/kencana/css/index.css` when providing your own fonts, or `@kaikid/kencana/css/tokens.css` for variables alone.
 
