@@ -1,6 +1,6 @@
 # Using Kencana
 
-`@kaikid/kencana` provides 22 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+`@kaikid/kencana` provides 28 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
@@ -86,6 +86,10 @@ Use the tag in PascalCase without the `kc-` prefix, for example `defineTextField
 
 The savings depend on the bundler removing unused ES module exports. All elements share shadow styles. The full document stylesheet still embeds fonts. Use `@kaikid/kencana/css/index.css` if the application supplies its own fonts.
 
+### Choose a font strategy
+
+For apps using only Web Components, import `@kaikid/kencana/css/core.css` once in place of the full CSS entry. This supplies theme tokens and base styles. Controls keep their shadow styles. To load DM Sans on demand, add `import '@kaikid/kencana/css/body.css'` and serve the adjacent WOFF2 files your bundler emits. The browser chooses subsets by script. Display and Jawi text use fallbacks unless your app supplies the fonts. Keep the full CSS entry for the complete, embedded typography.
+
 ## Framework examples
 
 See the [compatibility matrix](compatibility.md) for production tests and the [server-rendering guide](ssr.md) for hydration in Next.js, Nuxt and SvelteKit.
@@ -150,7 +154,7 @@ export class Workshop {
 }
 ```
 
-This example uses DOM bindings. For `formControlName`, `[formControl]` or `[(ngModel)]`, use the optional [Angular select value accessor](angular.md).
+This example uses DOM bindings. For `formControlName`, `[formControl]` or `[(ngModel)]`, use the optional [Angular value accessor](angular.md).
 
 ### Svelte 5
 
@@ -182,6 +186,12 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 | `kc-select`, `kc-radio-group`  | Assign `.options` as an array of objects with a unique string `value`, a `label` and optional `disabled`. Use `.value` for the selection.                                                                                                    |
 | `kc-switch`, `kc-checkbox`     | Use boolean `.checked`. The form receives the checked control’s `value` or `on` by default.                                                                                                                                                  |
 | `kc-divider`                   | A horizontal separator. Use `motif="ketupat"` or another icon name for decoration. Add `decorative` to hide a redundant separator from assistive technology.                                                                                 |
+| `kc-breadcrumb`                | Assign `.items` with labels and optional HTTP(S) or relative links. The last item marks the current page. Supply a unique `label` for each trail.                                                                                            |
+| `kc-dropdown`                  | Set `label` and assign `.items` with label, value and optional disabled state. Listen for `kc-change` with the action value. Arrow keys, Home, End and Escape navigate the menu.                                                             |
+| `kc-tooltip`                   | Put plain text inside the trigger and supplementary help in `label`. Hover, focus or activate to read the hint. Escape hides it. Keep essential instructions visible.                                                                        |
+| `kc-skeleton`                  | Set `lines` from 1 to 12. Supply a loading `label` for a status or omit it for a decorative placeholder. Replace it when content is ready.                                                                                                   |
+| `kc-drawer`                    | A modal side panel. Supply `title`, optional `side="start"` and footer slot. Control `.open` or call `.showModal()` and `.close()`. Synchronize on `kc-close`.                                                                               |
+| `kc-toast`                     | Use `.open` for a polite, persistent message. Dismissal closes it and emits `kc-dismiss`. Set `dismiss-label` to localize the button.                                                                                                        |
 | `kc-card`                      | Place content inside. Optional named slots are `media`, `header` and `footer`. Use `raised` for a shadow.                                                                                                                                    |
 | `kc-avatar`, `kc-badge`        | Use `tone` for color. Avatars use `name`, `src`, `size` and optional `decorative`. Badges take text content and optional `dot`.                                                                                                              |
 | `kc-alert`                     | Supply content, `title` and `tone`. With `dismissible`, handle `kc-dismiss` to remove it. Use `urgent` for interruptions.                                                                                                                    |
@@ -192,6 +202,8 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 | `kc-data-table`                | Supply a `caption`, `.columns` with `key`, `label` and optional `sortable`, and `.rows` with unique `id` values. Set `row-key` for another identifier. Use `slot="cell-name-7"` for the name cell of row 7 or `slot="empty"` for no results. |
 
 The `kc-change` event bubbles and crosses shadow boundaries. Read `event.detail` for the string value, boolean checked state or page number. For tables the detail matches `.sort`, either `{ key, direction: 'asc' | 'desc' }` or `null` to restore the supplied order. Handle user changes in your state and assign new values back to the element.
+
+For forms that focus a field when reporting a validation error, try `error-live="polite"`. This separates the error from the persistent hint. By default a new error is an alert. Test the submission flow with your target screen reader. [Recorded checks](accessibility.md) include a repeated announcement in Chrome with Orca.
 
 ### Feedback and navigation
 
@@ -211,4 +223,4 @@ Set `sortable: true` on each sortable column. Selecting the same heading cycles 
 - Import `palettes`, `themeNames`, `collections` and `foundations` from `@kaikid/kencana/tokens`. Read SVG paths from `@kaikid/kencana/icons`. Source JSON is available under `@kaikid/kencana/tokens/*.json`.
 - The JavaScript entries support ES modules and CommonJS. In TypeScript, use `KencanaElements['kc-select']` for a reference or `document.createElement('kc-select')` for automatic typing.
 - Importing the modules on a Node server is safe. Calling `defineKencana()` there does nothing. A server can emit the host tags and their children. The shadow DOM, native controls and interactions appear when the browser registers the elements. Initialize object properties in the client. Test hydration in your framework before relying on it.
-- Use a browser with custom elements, shadow DOM, `ElementInternals` for forms and native modal dialogs. These components target browser applications. See the [third-party notices](../THIRD-PARTY-NOTICES.md) for font licenses.
+- Use a browser with custom elements, shadow DOM, `ElementInternals` for forms and native modal dialogs and the Popover API for menus and tooltips. These components target browser applications. See the [third-party notices](../THIRD-PARTY-NOTICES.md) for font licenses.

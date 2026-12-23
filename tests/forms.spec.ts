@@ -16,6 +16,25 @@ const options = [
 ]
 
 describe('KcTextField', () => {
+  it('keeps the hint separate from polite validation and clears the error relation on correction', async () => {
+    const field = mount(KcTextField, {
+      props: { id: 'name', label: 'Name', hint: 'For your badge.' },
+      attrs: { 'aria-describedby': 'instructions', 'error-live': 'polite' },
+    })
+    const input = field.get('input')
+    await field.setProps({ error: 'Enter your name.' })
+    expect(input.attributes('aria-describedby')).toBe('instructions name-hint')
+    expect(input.attributes('aria-errormessage')).toBe('name-error')
+    expect(input.attributes('aria-invalid')).toBe('true')
+    expect(input.attributes('error-live')).toBeUndefined()
+    expect(field.get('#name-error').attributes('aria-live')).toBe('polite')
+    expect(field.find('[role=alert]').exists()).toBe(false)
+    await field.setProps({ error: '' })
+    expect(input.attributes('aria-errormessage')).toBeUndefined()
+    expect(input.attributes('aria-invalid')).toBeUndefined()
+    expect(input.attributes('aria-describedby')).toBe('instructions name-hint')
+  })
+
   it('connects the label, hint and validation message while preserving caller descriptions', async () => {
     const field = mount(KcTextField, {
       props: { id: 'flight', label: 'Flight', required: true, hint: 'Choose a code.' },

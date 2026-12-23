@@ -4,12 +4,14 @@
   import '@kaikid/kencana/css'
   import { defineKencana } from '@kaikid/kencana'
 
+  let { data } = $props()
   const initial = page.url.searchParams.get('craft') === 'batik' ? 'batik' : 'wau'
   let craft = $state(initial)
   let select
 
   onMount(() => {
     defineKencana()
+    select.setAttribute('value', initial)
     select.options = [
       { label: 'Kite making', value: 'wau' },
       { label: 'Batik painting', value: 'batik' },
@@ -28,5 +30,11 @@
     onkc-change={(event) => craft = event.detail}
   ></kc-select>
   <p id="choice">{craft}</p>
+  {#await data.venue}
+    <p>Loading venue</p>
+  {:then venue}
+    <kc-text-field name="notes" label="Notes" hint={venue}></kc-text-field>
+  {/await}
   <kc-button type="reset">Reset</kc-button>
+  <a href="/guide">View guide</a>
 </form>

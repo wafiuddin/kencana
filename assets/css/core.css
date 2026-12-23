@@ -1,0 +1,3 @@
+/* Only inherited tokens and document typography. The elements carry their shadow styles. */
+@import './tokens.css';
+@import './base.css';

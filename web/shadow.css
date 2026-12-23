@@ -6,6 +6,7 @@
 @import '../assets/css/forms.css';
 @import '../assets/css/navigation.css';
 @import '../assets/css/table.css';
+@import '../assets/css/overlays.css';
 
 :host {
   display: block;

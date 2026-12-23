@@ -5,6 +5,7 @@ import { KcTheme } from './theme.js'
 import { KcCheckbox, KcRadioGroup, KcSelect, KcSwitch, KcTextarea, KcTextField } from './forms.js'
 import { KcTabs, KcAccordion, KcPagination } from './navigation.js'
 import { KcDataTable } from './table.js'
+import { KcBreadcrumb, KcDropdown, KcTooltip, KcSkeleton, KcDrawer, KcToast } from './overlays.js'
 
 export * from '../composables/generated/tokens.js'
 export { icons, type IconName } from '../utils/icons.js'
@@ -14,6 +15,12 @@ export type * from '../types/table.js'
 export type { Size, Tone, ButtonVariant } from '../types/appearance.js'
 
 const definitions = {
+  'kc-toast': KcToast,
+  'kc-drawer': KcDrawer,
+  'kc-skeleton': KcSkeleton,
+  'kc-tooltip': KcTooltip,
+  'kc-dropdown': KcDropdown,
+  'kc-breadcrumb': KcBreadcrumb,
   'kc-theme': KcTheme,
   'kc-icon': KcIcon,
   'kc-button': KcButton,
@@ -84,3 +91,9 @@ export const defineAccordion = () => register('kc-accordion', KcAccordion)
 export const defineTabs = () => register('kc-tabs', KcTabs)
 export const definePagination = () => register('kc-pagination', KcPagination)
 export const defineDataTable = () => register('kc-data-table', KcDataTable)
+export const defineBreadcrumb = () => register('kc-breadcrumb', KcBreadcrumb)
+export const defineDropdown = () => register('kc-dropdown', KcDropdown)
+export const defineTooltip = () => register('kc-tooltip', KcTooltip)
+export const defineSkeleton = () => register('kc-skeleton', KcSkeleton)
+export const defineDrawer = () => register('kc-drawer', KcDrawer)
+export const defineToast = () => register('kc-toast', KcToast)

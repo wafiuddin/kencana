@@ -10,7 +10,7 @@ Every row exercises the same workshop. A named header slot displays the title. S
 | ----------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | HTML        | Vite 8                                     | All custom elements, embedded and system fonts, every theme and mode, validation, dialog, tabs, accordion, pagination and sorting |
 | React 19    | Vite 8                                     | Strict TypeScript and JSX, property assignment and event handling after re-render                                                 |
-| Angular 21  | Angular CLI with ahead-of-time compilation | Strict templates and the optional [select value accessor](angular.md) for Angular forms                                           |
+| Angular 21  | Angular CLI with ahead-of-time compilation | Strict templates and the optional [forms value accessor](angular.md) for Angular forms                                            |
 | Svelte 5    | Svelte compiler and Vite 7                 | Type checking with `svelte-check` and reactive event updates                                                                      |
 
 These projects use the browser package without Vue. The [usage guide](usage.md#framework-examples) shows the corresponding bindings.
@@ -23,13 +23,13 @@ These projects use the browser package without Vue. The [usage guide](usage.md#f
 | Nuxt 4      | Vue compiler configured for custom elements | Mounted hook with a template ref                     |
 | SvelteKit 3 | Node adapter                                | Mount hook with an element binding                   |
 
-Chromium checks the first response before registration, then verifies hydration, early property writes, edits, submission data and reset. The [server-rendering guide](ssr.md) covers the limits of initial HTML and the declarative shadow DOM experiment.
+Chromium checks the first response before registration, then verifies hydration, early property writes, edits, submission data, reset and client-side route changes. A delayed response reaches an already editable form via Next.js streaming, a SvelteKit promise or a Nuxt client fetch. The [server-rendering guide](ssr.md) covers the limits of initial HTML and the declarative shadow DOM experiment.
 
 ## Browsers and bundle size
 
 The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It compares package colors and typography with the Storybook gallery for every theme in both modes. Individual framework apps run in Chromium.
 
-The bundle test builds the same one-button page with `defineKencana()` and `defineButton()`. It reports raw and gzipped JavaScript bytes and gzipped CSS bytes, and loads the smaller build in Chromium. Registration affects JavaScript. Both pages use the same stylesheet and fonts. See [individual registration](usage.md#register-individual-elements).
+The bundle test builds the same one-button page with `defineKencana()` and `defineButton()`. It reports raw and gzipped JavaScript bytes and gzipped CSS bytes, and loads the smaller build in Chromium. The gzip limits for this fixture are 25,000 bytes for all registrations and 15,000 for the button. CSS limits are 240,000 bytes with the full fonts, 10,000 for core and 11,000 for core plus body. The optional DM Sans subsets have a combined limit of 75,000 bytes. Chromium verifies the Latin example requests just one subset. See [individual registration](usage.md#register-individual-elements).
 
 ## Run the matrix
 

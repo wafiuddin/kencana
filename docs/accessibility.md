@@ -20,18 +20,33 @@ Chromium, Firefox and WebKit run the following checks in Suria and Purnama.
 | Area            | What the test exercises                                                                                                                                                                                                                              |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Keyboard        | Tab to the required field, toggle the switch with Space and submit with Enter. Follow focus through the modal and back to the opener. Move between tabs with ArrowRight and Home, skipping a disabled tab.                                           |
-| Errors          | Submit an empty name. The example handles the native invalid event, sets the field's error and focuses it. Check the accessible hint and error, invalid state and alert. Correct the name and verify the hint remains.                               |
+| Errors          | Submit an empty name. The example handles the native invalid event, sets the field's error and focuses it. Check the accessible hint, separate error relation and invalid state. Correct the name and verify the hint remains.                       |
 | Shadow DOM      | Run axe on the page while the error is visible and again with the modal open. Chromium also checks its accessibility tree for the named required and invalid field, checked switch, modal and inert background.                                      |
 | Motion and size | Emulate reduced motion and check spinner animation and switch transitions. Apply 200% CSS zoom in a 640-pixel viewport. Check that the button doubles in height, the page and dialog avoid horizontal overflow, and the footer action returns focus. |
 | Theme gallery   | For every theme, compare the rendered button, field and hint with the corresponding Storybook tile. Check brand, on-brand, paper, ink, muted text and font family.                                                                                   |
 
 The interaction tests use Zamrud. The gallery comparison covers computed styles across all themes. It does not measure every contrast pair or compare screenshots.
 
+## Field validation
+
+Use the default `error-live="assertive"` when an error needs immediate attention without moving focus, such as a server rejection. The field announces the message through an alert and includes it in the description.
+
+For a form that moves focus to the first invalid field, set `error-live="polite"` before validation. Keep the hint in `aria-describedby` and the error in `aria-errormessage`. A polite live region carries the visible message. This avoids an assertive alert competing with the change in focus. Both settings keep the native control mounted, mark it invalid and update its form validity. Clear the error when corrected.
+
+```html
+<kc-text-field name="name" label="Name" required error-live="polite"></kc-text-field>
+```
+
 ## Screen reader findings
 
-We checked the packed workshop in Nila and Purnama with Orca 46.1 and Firefox 155 on Ubuntu 24.04. We used a virtual display and inspected Orca’s speech output log. The log included the required field, switch state changes, error and hint, dialog title and buttons, focus returning to Review after Escape, and the When and Where tabs and location text.
+We checked the packed workshop in Nila and Purnama with Orca 46.1 on Ubuntu 24.04. We sent keyboard input to a virtual display and inspected Orca’s speech logs. In both browsers the log included the required field, switch state changes, error and hint, dialog title and buttons, focus returning to Review after Escape, and the When and Where tabs and location text.
 
-**Known issue.** When the empty form submitted, Orca logged “Enter your name” as an alert and again as part of the focused field’s description. Reordering the updates or moving focus on the next frame still produced repetition. The example keeps immediate feedback and focus on the field. Check for repeated announcements when evaluating other screen reader combinations.
+| Browser                | Empty submission with `error-live="polite"`                                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Firefox 155            | Orca logged “invalid entry: Enter your name” once, followed by the badge hint. With the previous alert and description it repeated the message. |
+| Chrome for Testing 153 | Orca logged the error on focus, then repeated “Enter your name” as the live update.                                                             |
+
+Exact repetition depends on the browser and screen reader. The form gives immediate feedback and returns focus without delaying either action. Test the combination used by your audience.
 
 ## Hands-on checks
 

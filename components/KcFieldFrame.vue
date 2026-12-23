@@ -3,9 +3,14 @@ import { computed, useAttrs, useId } from 'vue'
 import type { KcFieldProps } from './props'
 
 defineOptions({ inheritAttrs: false })
-const { field, mode = 'field' } = defineProps<{
+const {
+  field,
+  mode = 'field',
+  errorLive,
+} = defineProps<{
   field: KcFieldProps
   mode?: 'field' | 'choice' | 'group'
+  errorLive?: 'polite' | 'assertive'
 }>()
 
 const attrs = useAttrs()
@@ -15,10 +20,11 @@ const id = computed(() => field.id || `kc-field-${fallbackId}`)
 // Forward native attributes and listeners to the focusable control or fieldset.
 // Read attrs during render so changing a parent's attributes updates the input.
 function controlAttrs() {
+  const focusError = field.error && errorLive === 'polite'
   const descriptions = [
     attrs['aria-describedby'],
     field.hint && `${id.value}-hint`,
-    field.error && `${id.value}-error`,
+    field.error && !focusError && `${id.value}-error`,
   ]
   return {
     ...attrs,
@@ -26,6 +32,7 @@ function controlAttrs() {
     id: id.value,
     disabled: field.disabled,
     ...(field.error && { 'aria-invalid': true }),
+    ...(focusError && { 'aria-errormessage': `${id.value}-error` }),
     'aria-describedby': descriptions.filter(Boolean).join(' ') || undefined,
   }
 }
@@ -47,7 +54,13 @@ function controlAttrs() {
     </label>
     <slot v-if="mode !== 'choice'" :control="controlAttrs()" />
     <div v-if="field.hint" :id="`${id}-hint`" class="kc-field__hint">{{ field.hint }}</div>
-    <div v-if="field.error" :id="`${id}-error`" class="kc-field__error" role="alert">
+    <div
+      v-if="field.error"
+      :id="`${id}-error`"
+      class="kc-field__error"
+      :role="errorLive === 'polite' ? undefined : 'alert'"
+      :aria-live="errorLive === 'polite' ? 'polite' : undefined"
+    >
       {{ field.error }}
     </div>
   </div>

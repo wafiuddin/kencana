@@ -1,6 +1,7 @@
 // The runtime entry is identical to @kaikid/kencana. Only this subpath opts in to JSX.
 import type { HTMLAttributes, RefAttributes } from 'react'
 import type {
+  BreadcrumbItem,
   ButtonVariant,
   IconName,
   KcColumn,
@@ -32,6 +33,7 @@ type Field = {
   name?: string
   hint?: string
   error?: string
+  'error-live'?: 'polite' | 'assertive'
   disabled?: boolean
   required?: boolean
   value?: string
@@ -49,6 +51,25 @@ type Options = Field & Change<string> & { options: readonly KcOption[] }
 type Panels = Change<string> & { items: readonly NavigationItem[]; value?: string }
 
 interface Attributes {
+  'kc-toast': {
+    open?: boolean
+    'dismiss-label'?: string
+    'onkc-dismiss'?: (event: CustomEvent) => void
+  }
+  'kc-drawer': {
+    title: string
+    side?: 'start' | 'end'
+    open?: boolean
+    'onkc-close'?: (event: CustomEvent) => void
+  }
+  'kc-skeleton': { label?: string; lines?: number }
+  'kc-tooltip': { label: string }
+  'kc-dropdown': {
+    label: string
+    items: readonly NavigationItem[]
+    disabled?: boolean
+  } & Change<string>
+  'kc-breadcrumb': { items: readonly BreadcrumbItem[]; label?: string }
   'kc-theme': { theme?: ThemeName; mode?: Mode }
   'kc-button': Action & { 'trailing-icon'?: IconName }
   'kc-icon-button': Action & { icon: IconName; label: string }

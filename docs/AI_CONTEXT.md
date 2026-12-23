@@ -10,6 +10,8 @@ Start with the [README](../README.md) for setup, [roadmap](../ROADMAP.md) for pl
 
 <a id="identity"></a>
 
+For new Web Component examples use [WebSample](../stories/ui/WebSample.ts) with [copyable code](../stories/ui/webExamples.ts). Keep options as properties. Exercise each registration in the installed consumer and check the demo in its own story and in the component gallery. Review the CSS and font budgets when changing shadow styles or `scripts/build-fonts.mjs`.
+
 ## 1. Preserve the Malaysian identity
 
 The wau bulan illustration, its crescent tail, the Bunga Emas logo and the songket-inspired border give Kencana a recognizable silhouette. The default Zamrud theme pairs a deep green ground with ivory, warm gold and terracotta. Cormorant Upright sets the Rumi title through `--kc-title`. Noto Naskh Arabic sets Jawi through `--kc-jawi`. Keep Jawi spacing natural and isolate right-to-left runs. Cormorant Garamond sets smaller headings. DM Sans carries labels, instructions and longer passages.

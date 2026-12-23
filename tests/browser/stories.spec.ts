@@ -346,3 +346,22 @@ test('search narrows collections without replacing the active theme', async ({ p
   await expect(page.getByRole('radio')).toHaveCount(themeNames.length)
   await expect(page.getByRole('radio', { name: 'Zamrud' })).toBeChecked()
 })
+
+test('the playground uses the public overlay events and can reopen a dismissed panel', async ({
+  page,
+}) => {
+  await visit(page, 'overview-welcome--explore')
+  await page
+    .getByRole('navigation', { name: 'Design system' })
+    .getByRole('button', { name: 'Components' })
+    .click()
+  await page.getByRole('button', { name: 'Export', exact: true }).click()
+  await page.getByRole('menuitem', { name: 'Save PDF' }).click()
+  await expect(page.getByText('Selected pdf')).toBeVisible()
+  for (let i = 0; i < 2; i++) {
+    await page.getByRole('button', { name: 'Review kit' }).click()
+    await expect(page.getByRole('dialog', { name: 'Workshop kit' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  }
+})

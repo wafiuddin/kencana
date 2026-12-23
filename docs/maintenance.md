@@ -9,7 +9,7 @@ Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository roo
 | `design-tokens/`                                                | Scales in `foundations.json`, Zamrud in `themes.json`, overrides in `palettes.json` and groups in `collections.json` |
 | `web/`, `integrations/react.d.ts`                               | Custom elements, shadow styles, public exports in `web/index.ts` and optional React JSX declarations                 |
 | `package.json`, `vite.config.package.ts`, `tsconfig.build.json` | Public import paths, ES module and CommonJS builds, and declaration output                                           |
-| `integrations/angular/`                                         | Optional select value accessor source for an Angular app to compile                                                  |
+| `integrations/angular/`                                         | Optional forms value accessor source for an Angular app to compile                                                   |
 | `scripts/consumers/`, `scripts/ssr/`, `scripts/accessibility/`  | Production client, server and browser fixtures for testing the archive                                               |
 | `components/`, `components/widget/`                             | Internal Vue components and widgets for Storybook and the playground                                                 |
 | `types/`, `composables/`, `utils/`                              | Shared contracts, theme state and the SVG path registry                                                              |

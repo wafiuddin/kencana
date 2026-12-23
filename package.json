@@ -1,6 +1,6 @@
 {
   "name": "@kaikid/kencana",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Kencana design system for the web. Custom elements, Malaysian motifs, themes and design tokens.",
   "homepage": "https://wafiuddin.github.io/kencana/",
   "repository": {
@@ -53,6 +53,7 @@
       "require": "./dist/icons.cjs"
     },
     "./css": "./dist/kencana.css",
+    "./css/body.css": "./dist/body.css",
     "./css/*.css": "./assets/css/*.css",
     "./tokens/*.json": "./design-tokens/*.json",
     "./package.json": "./package.json"
@@ -60,7 +61,7 @@
   "files": [
     "dist",
     "integrations/react.d.ts",
-    "integrations/angular/kc-select-value-accessor.ts",
+    "integrations/angular",
     "assets/css",
     "design-tokens",
     "docs",
@@ -78,7 +79,7 @@
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:storybook:smoke": "playwright test",
-    "build:package": "npm run tokens:check && vite build --config vite.config.package.ts && tsc -p tsconfig.build.json",
+    "build:package": "npm run tokens:check && vite build --config vite.config.package.ts && tsc -p tsconfig.build.json && node scripts/build-fonts.mjs",
     "package:check": "node scripts/check-package.mjs",
     "test:bundle": "node scripts/test-bundle.mjs",
     "test:accessibility": "node scripts/test-accessibility.mjs",

@@ -23,6 +23,7 @@ import {
   KcDataTable,
   KcPagination,
 } from '../../components'
+import WebSample from './WebSample'
 import SpecimenBox from './SpecimenBox.vue'
 import { webExamples } from './webExamples'
 
@@ -204,6 +205,27 @@ function save() {
         <SpecimenBox v-if="visible('Content')" label="Divider" :code="webExamples.divider">
           <KcDivider motif="ketupat" />
         </SpecimenBox>
+        <SpecimenBox
+          v-if="visible('Navigation')"
+          label="Breadcrumb"
+          :code="webExamples.breadcrumb"
+          ><WebSample kind="breadcrumb"
+        /></SpecimenBox>
+        <SpecimenBox v-if="visible('Actions')" label="Dropdown" :code="webExamples.dropdown"
+          ><WebSample kind="dropdown"
+        /></SpecimenBox>
+        <SpecimenBox v-if="visible('Content')" label="Tooltip" :code="webExamples.tooltip"
+          ><WebSample kind="tooltip"
+        /></SpecimenBox>
+        <SpecimenBox v-if="visible('Feedback')" label="Skeleton" :code="webExamples.skeleton"
+          ><WebSample kind="skeleton"
+        /></SpecimenBox>
+        <SpecimenBox v-if="visible('Navigation')" label="Drawer" :code="webExamples.drawer"
+          ><WebSample kind="drawer"
+        /></SpecimenBox>
+        <SpecimenBox v-if="visible('Feedback')" label="Toast" :code="webExamples.toast"
+          ><WebSample kind="toast"
+        /></SpecimenBox>
         <SpecimenBox v-if="visible('Feedback')" label="Alerts" :code="webExamples.alert">
           <KcAlert v-if="show" tone="good" title="Saved" dismissible @dismiss="show = false"
             >Your route is available offline.</KcAlert

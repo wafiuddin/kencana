@@ -16,7 +16,16 @@ function choice(input: HTMLInputElement, kind: 'checkbox' | 'switch' | 'radio') 
 /** Keep the actual control mounted while the user types or a framework updates a label. */
 abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement {
   static formAssociated = true
-  static observedAttributes = ['name', 'label', 'hint', 'error', 'required', 'disabled', 'value']
+  static observedAttributes = [
+    'name',
+    'label',
+    'hint',
+    'error',
+    'required',
+    'disabled',
+    'value',
+    'error-live',
+  ]
   static upgradeProperties = ['name', 'disabled', 'required', 'value']
   private readonly internals = this.attachInternals()
   private readonly frame = el('div', 'kc-field')
@@ -134,7 +143,6 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
       this.control.id = 'control'
       this.hintBox.id = 'hint'
       this.errorBox.id = 'error'
-      this.errorBox.setAttribute('role', 'alert')
       this.frame.append(...this.build(this.caption), this.hintBox, this.errorBox)
       this.root.append(this.frame)
     }
@@ -147,13 +155,25 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
       mark.setAttribute('aria-hidden', 'true')
       this.caption.append(mark)
     }
+    // Focus-driven validation needs one error relation, without an additional live alert
+    // or an accessible-description change during the same focus announcement.
+    const polite = this.attr('error-live') === 'polite'
+    if (polite) {
+      this.errorBox.removeAttribute('role')
+      this.errorBox.setAttribute('aria-live', 'polite')
+    } else {
+      this.errorBox.removeAttribute('aria-live')
+      this.errorBox.setAttribute('role', 'alert')
+    }
     const ids = []
     for (const node of [this.hintBox, this.errorBox]) {
       const text = this.attr(node.id)
       if (node.textContent !== text) node.textContent = text
       node.hidden = !text
-      if (text) ids.push(node.id)
+      if (text && (node === this.hintBox || !polite)) ids.push(node.id)
     }
+    if (polite && !this.errorBox.hidden) this.control.setAttribute('aria-errormessage', 'error')
+    else this.control.removeAttribute('aria-errormessage')
     if (ids.length) this.control.setAttribute('aria-describedby', ids.join(' '))
     else this.control.removeAttribute('aria-describedby')
     if (this.errorBox.hidden) this.control.removeAttribute('aria-invalid')

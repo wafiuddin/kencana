@@ -2,12 +2,14 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { bootstrapApplication } from '@angular/platform-browser'
 import { defineKencana, type Mode, type KcOption } from '@kaikid/kencana'
-import { KcSelectValueAccessor } from './kc-select-value-accessor'
+import { KcValueAccessor, KcSelectValueAccessor } from './kc-select-value-accessor'
+
+if (KcValueAccessor !== KcSelectValueAccessor) throw new Error('Incompatible accessor alias')
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, KcSelectValueAccessor],
+  imports: [FormsModule, ReactiveFormsModule, KcValueAccessor],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <kc-theme theme="nila" [mode]="mode">
@@ -22,9 +24,33 @@ import { KcSelectValueAccessor } from './kc-select-value-accessor'
             [options]="options"
             formControlName="motif"
           ></kc-select>
+          <kc-text-field label="Guest" name="guest" formControlName="guest"></kc-text-field>
+          <kc-textarea label="Notes" name="notes" formControlName="notes"></kc-textarea>
+          <kc-radio-group
+            label="Kit"
+            name="kit"
+            [options]="options"
+            formControlName="kit"
+          ></kc-radio-group>
+          <kc-checkbox
+            label="Member"
+            name="member"
+            value="paid"
+            formControlName="member"
+          ></kc-checkbox>
+          <kc-switch
+            label="Updates"
+            name="updates"
+            value="email"
+            checked
+            formControlName="updates"
+          ></kc-switch>
           <kc-button type="submit">Join</kc-button>
           <kc-button type="reset">Reset</kc-button>
         </form>
+        <output id="fields">{{ fields }}</output>
+        <button (click)="form.enabled ? form.disable() : form.enable()">Toggle form</button>
+        <button (click)="load()">Load guest</button>
         <output id="selection">{{ mode }} {{ motif.value }}</output>
         <output id="result">{{ result }}</output>
         <output id="touched">{{ motif.touched }}</output>
@@ -33,6 +59,9 @@ import { KcSelectValueAccessor } from './kc-select-value-accessor'
         <kc-select label="Sample" [options]="options" [formControl]="sample"></kc-select>
         <button (click)="sample.reset()">Clear sample</button>
         <kc-select label="Pattern" [options]="options" [(ngModel)]="pattern"></kc-select>
+        <kc-checkbox label="Reminder" [(ngModel)]="reminder"></kc-checkbox>
+        <kc-text-field label="Nickname" [(ngModel)]="nickname"></kc-text-field>
+        <output id="template">{{ reminder }} / {{ nickname }}</output>
         <output id="alternate">{{ sample.value }} / {{ pattern }}</output>
       </kc-card>
     </kc-theme>
@@ -42,7 +71,31 @@ class Workshop {
   mode: Mode = 'suria'
   options: KcOption[] = [{ value: 'wau', label: 'Kite' }]
   readonly motif = new FormControl('', { nonNullable: true })
-  readonly form = new FormGroup({ motif: this.motif })
+  readonly form = new FormGroup({
+    motif: this.motif,
+    guest: new FormControl('', { nonNullable: true }),
+    notes: new FormControl('', { nonNullable: true }),
+    kit: new FormControl('', { nonNullable: true }),
+    member: new FormControl(false, { nonNullable: true }),
+    updates: new FormControl(true, { nonNullable: true }),
+  })
+  reminder = false
+  nickname = ''
+
+  get fields() {
+    return JSON.stringify(this.form.getRawValue())
+  }
+
+  load() {
+    this.form.patchValue({
+      guest: 'Hana',
+      notes: 'Morning',
+      kit: 'wau',
+      member: true,
+      updates: false,
+    })
+  }
+
   readonly sample = new FormControl('wau')
   pattern = 'wau'
   result = ''

@@ -1,5 +1,32 @@
 // Each fragment can go in an HTML page after the registration step in Get started.
 export const webExamples = {
+  toast: `<kc-button id="save">Save draft</kc-button>
+<kc-toast id="saved">Draft saved</kc-toast>
+<script type="module">
+  document.querySelector('#save').onclick = () => { document.querySelector('#saved').open = true }
+</script>`,
+  drawer: `<kc-button id="review">Review kit</kc-button>
+<kc-drawer id="kit" title="Workshop kit">Cotton thread, a shuttle and a small loom.</kc-drawer>
+<script type="module">
+  document.querySelector('#review').onclick = () => document.querySelector('#kit').showModal()
+</script>`,
+  skeleton: `<kc-skeleton label="Loading workshops" lines="3"></kc-skeleton>`,
+  tooltip: `<kc-tooltip label="Includes all workshop materials">What’s included?</kc-tooltip>`,
+  dropdown: `<kc-dropdown id="export" label="Export"></kc-dropdown>
+<output id="action"></output>
+<script type="module">
+  const menu = document.querySelector('#export')
+  menu.items = [{label:'Print',value:'print'}, {label:'Save PDF',value:'pdf'}]
+  menu.addEventListener('kc-change', event => {
+    document.querySelector('#action').value = event.detail
+  })
+</script>`,
+  breadcrumb: `<kc-breadcrumb id="trail"></kc-breadcrumb>
+<script type="module">
+  document.querySelector('#trail').items = [
+    {label:'Workshops', href:'/workshops'}, {label:'Weaving'}
+  ]
+</script>`,
   icon: `<kc-icon name="wau"></kc-icon>`,
 
   buttons: `<kc-button icon="edit">Rename</kc-button>

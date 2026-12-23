@@ -1,6 +1,6 @@
 # Kencana
 
-Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its 22 components in plain HTML or a frontend framework that supports custom elements. The same 27 themes, typography and icons are also available as CSS and data.
+Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its 28 components in plain HTML or a frontend framework that supports custom elements. The same 27 themes, typography and icons are also available as CSS and data.
 
 [Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Compatibility matrix](docs/compatibility.md) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) · [Roadmap](ROADMAP.md)
 
@@ -97,11 +97,11 @@ Run `npm run storybook` for [Storybook](http://localhost:6006). Use the toolbar 
 
 | Area       | Custom elements                                                                           |
 | ---------- | ----------------------------------------------------------------------------------------- |
-| Actions    | `kc-button`, `kc-icon-button`                                                             |
+| Actions    | `kc-button`, `kc-icon-button`, `kc-dropdown`                                              |
 | Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-switch`, `kc-textarea`, `kc-text-field` |
-| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-divider`, `kc-icon`                               |
-| Navigation | `kc-accordion`, `kc-tabs`                                                                 |
-| Feedback   | `kc-alert`, `kc-dialog`, `kc-progress`, `kc-spinner`                                      |
+| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-divider`, `kc-icon`, `kc-tooltip`                 |
+| Navigation | `kc-accordion`, `kc-tabs`, `kc-breadcrumb`, `kc-drawer`                                   |
+| Feedback   | `kc-alert`, `kc-dialog`, `kc-progress`, `kc-spinner`, `kc-skeleton`, `kc-toast`           |
 | Widgets    | `kc-data-table`, `kc-pagination`                                                          |
 | Theme      | `kc-theme`                                                                                |
 

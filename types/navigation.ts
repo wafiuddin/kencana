@@ -4,3 +4,9 @@ export interface NavigationItem {
   value: string
   disabled?: boolean
 }
+
+export interface BreadcrumbItem {
+  label: string
+  /** Omit for a non-link. The final item always represents the current page. */
+  href?: string
+}

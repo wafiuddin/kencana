@@ -12,6 +12,51 @@ const options = [
 afterEach(() => document.body.replaceChildren())
 
 describe('Kencana form elements', () => {
+  it.each([
+    'kc-text-field',
+    'kc-textarea',
+    'kc-select',
+    'kc-checkbox',
+    'kc-switch',
+    'kc-radio-group',
+  ] as const)(
+    '%s separates a focus-driven error from the hint and restores live alerts',
+    (tag) => {
+      const field = document.createElement(tag)
+      field.setAttribute('label', 'Direction')
+      field.setAttribute('hint', 'Choose a direction.')
+      field.setAttribute('error-live', 'polite')
+      if ('options' in field) field.options = options
+      document.body.append(field)
+      const root = field.shadowRoot!
+      const control = root.getElementById('control')!
+      const error = root.getElementById('error')!
+      expect(control.hasAttribute('aria-errormessage')).toBe(false)
+      field.setAttribute('error', 'Not available.')
+      field.focus()
+      const focused = root.activeElement
+      expect(focused).toBeTruthy()
+      expect(error.getAttribute('aria-live')).toBe('polite')
+      expect(error.hasAttribute('role')).toBe(false)
+      expect(control.getAttribute('aria-invalid')).toBe('true')
+      expect(control.getAttribute('aria-describedby')).toBe('hint')
+      expect(control.getAttribute('aria-errormessage')).toBe(error.id)
+      field.setAttribute('error', 'Try again.')
+      expect(error.textContent).toBe('Try again.')
+      field.removeAttribute('hint')
+      expect(control.hasAttribute('aria-describedby')).toBe(false)
+      field.removeAttribute('error-live')
+      expect(root.activeElement).toBe(focused)
+      expect(error.getAttribute('role')).toBe('alert')
+      expect(error.hasAttribute('aria-live')).toBe(false)
+      expect(control.getAttribute('aria-describedby')).toBe('error')
+      expect(control.hasAttribute('aria-errormessage')).toBe(false)
+      field.removeAttribute('error')
+      expect(control.hasAttribute('aria-invalid')).toBe(false)
+      expect(control.hasAttribute('aria-describedby')).toBe(false)
+    },
+  )
+
   it('keeps focus and selection when a consumer updates the value and validation message', () => {
     const field = document.createElement('kc-text-field')
     field.setAttribute('label', 'Flight')

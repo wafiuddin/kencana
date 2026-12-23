@@ -40,9 +40,10 @@ defineKencana()
 - **Individual elements** — if the installed version provides named registrations and the app only needs a few tags, import and call functions such as `defineTheme()` and `defineButton()` instead of `defineKencana()`. Include any custom elements in slots.
 - **React 19 with TypeScript** — import `defineKencana` from `@kaikid/kencana/react` to enable JSX types. Use `onkc-change={(event) => setChoice(event.detail)}` and pass arrays as props.
 - **Vue** — configure the template compiler to recognize `kc-` tags as custom elements. Bind arrays with `:options.prop="choices"` and handle `@kc-change="choice = $event.detail"`.
-- **Angular** — add `CUSTOM_ELEMENTS_SCHEMA` to the relevant component or module. Use `[options]="choices"` and `(kc-change)="choose($event)"`. Import the CSS in the global styles file. Native forms work directly. For `kc-select` with Angular forms, check the installed `docs/angular.md` for the optional standalone value accessor.
+- **Angular** — add `CUSTOM_ELEMENTS_SCHEMA` to the relevant component or module. Use `[options]="choices"` and `(kc-change)="choose($event)"`. Import the CSS in the global styles file. Native forms work directly. For Angular forms, check the installed `docs/angular.md` for the optional standalone value accessor.
 - **Svelte 5** — register before mount and use `onkc-change` with a typed `CustomEvent`. For other renderers, set properties on element refs and clean up listeners on unmount.
 - **SSR** — render the host tags and register on the client. A server call to `defineKencana()` does nothing. Set complex properties in the browser and verify hydration with the actual framework. For a hydrated Next.js select, bind a native `kc-change` listener in an effect and remove it on cleanup. Keep Nuxt's value binding in sync with edits. See the installed `docs/ssr.md` when available.
+- **Lightweight CSS** — for Web Components in 0.2 or later, import `@kaikid/kencana/css/core.css` for system fonts and optionally add `@kaikid/kencana/css/body.css` for on-demand DM Sans. Keep the default stylesheet for full typography.
 - **Styles only** — use `@kaikid/kencana/css/index.css` for app-provided fonts or `@kaikid/kencana/css/tokens.css` for variables alone. Set `data-kc-theme` and `data-kc-mode` on a wrapper. No registration is needed for CSS alone.
 
 Keep the palette and mode independent. Defaults are `zamrud` and `suria` (light). Use `purnama` for dark mode. Compose layouts with tokens such as `--kc-space-4`, `--kc-paper` and `--kc-ink`. Pair `--kc-brand` with `--kc-on-brand`. Use the public tokens and slots for styling across shadow boundaries.
@@ -51,9 +52,11 @@ Keep the palette and mode independent. Defaults are `zamrud` and `suria` (light)
 
 - Use explicit closing tags in HTML. Remove false boolean attributes. Set arrays and objects as properties and replace them when state changes.
 - For a change of subject, use `<kc-divider motif="anyaman"></kc-divider>` if the installed package includes it. Use `decorative` when the break is already clear from a heading. The Ketupat theme pairs green and ivory with woven palm motifs.
+- For focus-driven validation, try `error-live="polite"` on fields from 0.2 onward. Verify spoken errors with the target browser and screen reader. Keep the default alert for immediate feedback.
 - Give fields visible labels and submitted controls a `name`. Use a native form with `<kc-button type="submit">`. Read `FormData` on submit. The `value` and `checked` attributes are reset defaults. Their properties are live state.
 - Supply `.options` on `kc-select` and `kc-radio-group` as objects with a unique string `value` and a `label`. Read `kc-change` from the host via `event.detail`. Fields send strings, switches and checkboxes send booleans, pagination sends a one-based page number.
 - Give `kc-data-table` a caption, `.columns` and `.rows` with stable IDs. Use `row-key` for an alternate ID. Sort events carry `{ key, direction }` or `null`. When paginating, sort the entire dataset before slicing.
+- From 0.2, use breadcrumb links for location, a dropdown for actions, and a titled drawer for a modal side panel. Keep tooltip text supplementary. Replace skeletons with loaded content. Set `.open` on a toast and synchronize on `kc-dismiss`.
 - On `kc-tabs` and `kc-accordion`, match each item's unique `value` to a child’s `slot`. Give `kc-icon-button` a `label`. For `kc-dialog`, set `title`, call `.showModal()` on the element and synchronize on `kc-close`.
 
 ## Check the result

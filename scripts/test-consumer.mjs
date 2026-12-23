@@ -177,6 +177,12 @@ function buildApp() {
         <kc-icon-button icon="heart" label="Save"></kc-icon-button>
       </kc-card>
       <kc-divider motif="anyaman"></kc-divider>
+      <kc-breadcrumb></kc-breadcrumb>
+      <kc-dropdown label="Export"></kc-dropdown>
+      <kc-tooltip label="Explanation">Help</kc-tooltip>
+      <kc-skeleton label="Preparing kit"></kc-skeleton>
+      <kc-drawer title="Workshop kit" side="start">Materials</kc-drawer>
+      <kc-toast dismiss-label="Dismiss notice">Saved</kc-toast>
       <form>
         <kc-text-field label="Name" name="name" required></kc-text-field>
         <kc-textarea label="Message" name="message"></kc-textarea>
@@ -207,6 +213,8 @@ function buildApp() {
     get('radio-group').options = get('tabs').items = get('accordion').items = options
     get('data-table').columns = [{key:'seats', label:'Seats',sortable:true}]
     get('data-table').rows = [{id:1,seats:20},{id:2,seats:8}]
+    get('breadcrumb').items = [{label:'Catalogue',href:'/catalogue'},{label:'Kit'}]
+    get('dropdown').items = [{label:'Print',value:'print'},{label:'Copy',value:'copy',disabled:true},{label:'Save as PDF',value:'pdf'}]
     window.dividerPath = icons.anyaman
     window.changes = []
     document.addEventListener('kc-change', e => changes.push(e.detail))
@@ -294,6 +302,68 @@ async function checkAngularForms(page) {
   await page.getByRole('button', { name: 'Clear sample' }).click()
   await expect(sample).toHaveValue('')
   await expect(pattern).toHaveValue('perahu')
+
+  const guest = page.getByRole('textbox', { name: 'Guest' })
+  const notes = page.getByRole('textbox', { name: 'Notes' })
+  const kite = page.getByRole('radio', { name: 'Kite' })
+  const boat = page.getByRole('radio', { name: 'Boat' })
+  const member = page.getByRole('checkbox', { name: 'Member' })
+  const updates = page.getByRole('switch', { name: 'Updates' })
+  const values = () => page.locator('#fields').evaluate((node) => JSON.parse(node.textContent))
+  const data = () =>
+    page.locator('form').evaluate((form) => Object.fromEntries(new FormData(form)))
+  const toggleForm = page.getByRole('button', { name: 'Toggle form' })
+  await page.getByRole('button', { name: 'Load guest' }).click()
+  await expect(guest).toHaveValue('Hana')
+  await expect(notes).toHaveValue('Morning')
+  await expect(kite).toBeChecked()
+  await expect(member).toBeChecked()
+  await expect(updates).not.toBeChecked()
+  assert.equal((await data()).member, 'paid')
+  await toggleForm.click()
+  for (const input of [guest, notes, kite, boat, member, updates])
+    await expect(input).toBeDisabled()
+  assert.deepEqual(await data(), {})
+  await toggleForm.click()
+  await guest.fill('Aina')
+  await notes.fill('Batik')
+  await boat.check()
+  await member.press('Space')
+  await updates.press('Space')
+  await expect.poll(values).toEqual({
+    motif: 'wau',
+    guest: 'Aina',
+    notes: 'Batik',
+    kit: 'perahu',
+    member: false,
+    updates: true,
+  })
+  assert.deepEqual(await data(), {
+    motif: 'wau',
+    guest: 'Aina',
+    notes: 'Batik',
+    kit: 'perahu',
+    updates: 'email',
+  })
+  await member.press('Space')
+  await updates.press('Space')
+  await page.getByRole('button', { name: 'Reset', exact: true }).click()
+  await expect.poll(values).toEqual({
+    motif: '',
+    guest: '',
+    notes: '',
+    kit: '',
+    member: false,
+    updates: true,
+  })
+  await expect(member).not.toBeChecked()
+  await expect(updates).toBeChecked()
+  await expect(boat).not.toBeChecked()
+  await expect(guest).toHaveValue('')
+  await expect(notes).toHaveValue('')
+  await page.getByRole('checkbox', { name: 'Reminder' }).press('Space')
+  await page.getByRole('textbox', { name: 'Nickname' }).fill('Ina')
+  await expect(page.locator('#template')).toHaveText('true / Ina')
 }
 
 async function checkBrowser(root, check) {
@@ -319,6 +389,36 @@ async function checkBrowser(root, check) {
   }
 }
 
+async function checkOverlays(page) {
+  await expect(page.getByRole('link', { name: 'Catalogue' })).toHaveAttribute(
+    'href',
+    '/catalogue',
+  )
+  await expect(page.locator('kc-breadcrumb [aria-current=page]')).toHaveText('Kit')
+  await expect(page.getByRole('status', { name: 'Preparing kit' })).toBeVisible()
+  const help = page.getByRole('button', { name: 'Help' })
+  await help.focus()
+  await expect(help).toHaveAccessibleDescription('Explanation')
+  await expect(page.getByRole('tooltip')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('tooltip')).toHaveCount(0)
+  const trigger = page.getByRole('button', { name: 'Export' })
+  await trigger.press('ArrowDown')
+  await expect(page.getByRole('menuitem', { name: 'Print' })).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(page.getByRole('menuitem', { name: 'Save as PDF' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(trigger).toBeFocused()
+  assert.equal(await page.evaluate(() => window.changes.at(-1)), 'pdf')
+  await page.locator('kc-drawer').evaluate((node) => node.showModal())
+  await expect(page.getByRole('dialog', { name: 'Workshop kit' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await page.locator('kc-toast').evaluate((node) => (node.open = true))
+  await page.getByRole('button', { name: 'Dismiss notice' }).click()
+  await expect(page.locator('kc-toast [role=status]')).toBeHidden()
+}
+
 async function checkWeb(page, url) {
   const button = (name) => page.getByRole('button', { name, exact: true })
   await page.goto(url + 'partial.html')
@@ -327,7 +427,7 @@ async function checkWeb(page, url) {
   await checkFonts(page, true)
   assert.deepEqual(await page.evaluate(() => window.missing), [])
   assert.deepEqual(await page.evaluate(() => window.mismatches), [])
-  await expect(page.getByText('Workshop')).toBeVisible()
+  await expect(page.getByText('Workshop', { exact: true })).toBeVisible()
   const divider = page.locator('kc-divider').getByRole('separator')
   await expect(divider).toBeVisible()
   await expect(divider.locator('path')).toHaveAttribute(
@@ -379,6 +479,7 @@ async function checkWeb(page, url) {
     2,
     { key: 'seats', direction: 'asc' },
   ])
+  await checkOverlays(page)
   await checkWorkshop(page, url + 'workshop.html')
   await checkWorkshop(page, url + 'react.html')
 }

@@ -174,5 +174,53 @@
     "demoTest": "tests/core.spec.ts",
     "story": "stories/Divider.stories.ts",
     "css": "assets/css/content.css"
+  },
+  "KcBreadcrumb": {
+    "component": "web/overlays.ts",
+    "test": "tests/web-overlays.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/Breadcrumb.stories.ts",
+    "css": "assets/css/overlays.css"
+  },
+  "KcDropdown": {
+    "component": "web/overlays.ts",
+    "test": "tests/web-overlays.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/Dropdown.stories.ts",
+    "css": "assets/css/overlays.css"
+  },
+  "KcTooltip": {
+    "component": "web/overlays.ts",
+    "test": "tests/web-overlays.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/Tooltip.stories.ts",
+    "css": "assets/css/overlays.css"
+  },
+  "KcSkeleton": {
+    "component": "web/overlays.ts",
+    "test": "tests/web-overlays.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/Skeleton.stories.ts",
+    "css": "assets/css/overlays.css"
+  },
+  "KcDrawer": {
+    "component": "web/overlays.ts",
+    "test": "tests/web-overlays.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/Drawer.stories.ts",
+    "css": "assets/css/overlays.css"
+  },
+  "KcToast": {
+    "component": "web/overlays.ts",
+    "test": "tests/web-overlays.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/Toast.stories.ts",
+    "css": "assets/css/overlays.css"
   }
 }
