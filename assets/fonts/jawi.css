@@ -1,0 +1,7 @@
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-500-normal.woff2')
+    format('woff2');
+}

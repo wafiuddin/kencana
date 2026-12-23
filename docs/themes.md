@@ -151,6 +151,61 @@ For a short Rumi dedication, try the editable **Signature** field in Typography.
 
 The full CSS entry `@kaikid/kencana/css` embeds the four core typefaces. Import `@kaikid/kencana/css/index.css` if your app supplies its own fonts or `@kaikid/kencana/css/tokens.css` for custom properties alone.
 
+### Load title fonts separately
+
+For a booking page with system body text and a Rumi title, load the core styles and the Latin title faces. Add the Jawi import for a bilingual title.
+
+```js
+import '@kaikid/kencana/css/core.css'
+import '@kaikid/kencana/css/rumi.css'
+import '@kaikid/kencana/css/jawi.css' // Omit for Rumi only.
+```
+
+Use the same `.kc-title` markup shown above. Each title import works independently. Add `@kaikid/kencana/css/body.css` for DM Sans. If you already use the full stylesheet, it includes these fonts.
+
+The optional stylesheets link to WOFF2 files through relative URLs. Deploy your bundler’s emitted assets together. When copying files from the package’s `dist` directory, keep each CSS file beside its referenced WOFF2 files and serve the fonts as `font/woff2`. Include [the font licenses](../THIRD-PARTY-NOTICES.md) with your deployment.
+
+| Cold booking page in Chromium | Requested title fonts                                 | WOFF2 payload |
+| ----------------------------- | ----------------------------------------------------- | ------------: |
+| Rumi                          | Cormorant Upright 600 Latin                           |  34,624 bytes |
+| Rumi and Jawi                 | Cormorant Upright 600 Latin and Noto Naskh Arabic 500 |  91,160 bytes |
+
+The packed consumer checks the rendered glyphs for `کنچان` and `چ ڠ ڤ ڽ ݢ ۏ`. The Rumi page makes one font request. Text that uses Latin Extended characters can also request a 27,132-byte subset. These figures exclude CSS and HTTP headers.
+
+## Optional Kebun collection
+
+Import `@kaikid/kencana/css/kebun.css` after the core or full stylesheet to add three garden palettes. Both modes supply a complete set of colour roles.
+
+| Theme    | Inspiration                      | Suria brand | Purnama brand |
+| -------- | -------------------------------- | ----------- | ------------- |
+| `ros`    | Rose petals and dark berry stems | `#a01954`   | `#ff9fc1`     |
+| `melur`  | Jasmine flowers in golden light  | `#82550a`   | `#f5d473`     |
+| `pudina` | Fresh mint and cool green shade  | `#056664`   | `#6be6c7`     |
+
+Kebun is a CSS collection. Set `data-kc-theme` and `data-kc-mode` together on a plain wrapper. The `kc-theme` element, `themeNames` and `ThemeName` continue to recognise the 51 core palettes. Omit the mode on a Kebun wrapper to start in Suria, even inside Purnama.
+
+```html
+<main class="kc-theme" data-kc-theme="ros" data-kc-mode="suria">
+  <kc-button>Book a place</kc-button>
+  <aside class="kc-theme studio" data-kc-theme="pudina" data-kc-mode="purnama">
+    <kc-button>Preview</kc-button>
+    <section class="kc-theme" data-kc-theme="melur" data-kc-mode="suria">
+      <kc-button>Details</kc-button>
+    </section>
+  </aside>
+</main>
+```
+
+Load your overrides after the palette styles. This rule changes the preview button. The nested Melur section supplies its own brand colour.
+
+```css
+.studio[data-kc-theme='pudina'][data-kc-mode='purnama'] {
+  --kc-brand: #563472;
+  --kc-brand-hover: #43265d;
+  --kc-on-brand: #ffffff;
+}
+```
+
 ## Use a theme in HTML
 
 Load `@kaikid/kencana/css` and call `defineKencana()` in your [browser entry file](usage.md#start-with-html). Set `theme` to a palette such as `nila` and `mode` to `suria` or `purnama`.

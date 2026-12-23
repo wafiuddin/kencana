@@ -61,6 +61,8 @@
     "./css": "./dist/kencana.css",
     "./css/cursive.css": "./dist/cursive.css",
     "./css/body.css": "./dist/body.css",
+    "./css/rumi.css": "./dist/rumi.css",
+    "./css/jawi.css": "./dist/jawi.css",
     "./css/*.css": "./assets/css/*.css",
     "./tokens/*.json": "./design-tokens/*.json",
     "./package.json": "./package.json"

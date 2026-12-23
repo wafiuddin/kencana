@@ -11,4 +11,5 @@ coverage
 package-lock.json
 composables/generated
 assets/css/tokens.css
+assets/css/kebun.css
 THIRD-PARTY-NOTICES.md

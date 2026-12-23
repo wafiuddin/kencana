@@ -11,6 +11,8 @@ const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
 const temp = mkdtempSync(join(tmpdir(), 'kencana-consumer-'))
 const dir = join(temp, 'web')
 const adapter = 'integrations/angular/kc-select-value-accessor.ts'
+const rumiFont = 'cormorant-upright-latin-600-normal.woff2'
+const jawiFont = 'noto-naskh-arabic-arabic-500-normal.woff2'
 const write = (name, text) => writeFileSync(join(dir, name), text)
 const run = (cwd, command, ...args) => execFileSync(command, args, { cwd, stdio: 'inherit' })
 
@@ -52,6 +54,13 @@ function checkArchive(packed) {
     'dist/plus.js',
     'dist/plus.cjs',
     'dist/cursive.css',
+    'dist/rumi.css',
+    'dist/jawi.css',
+    'dist/' + rumiFont,
+    'dist/cormorant-upright-latin-ext-600-normal.woff2',
+    'dist/' + jawiFont,
+    'assets/css/kebun.css',
+    'design-tokens/kebun.json',
     'integrations/react.d.ts',
     adapter,
     'LICENSE',
@@ -68,6 +77,11 @@ function checkArchive(packed) {
       /\.vue(\.d\.ts)?$|^(assets\/brand|docs\/images|components|stories|playground|tests|scripts)\/|AI_CONTEXT/,
     )
   const installed = join(dir, 'node_modules', packed.name)
+  const notices = readFileSync(join(installed, 'THIRD-PARTY-NOTICES.md'), 'utf8')
+  for (const family of ['cormorant-upright', 'noto-naskh-arabic']) {
+    const license = readFileSync(join('node_modules', '@fontsource', family, 'LICENSE'), 'utf8')
+    assert.ok(notices.includes(license.trim()), 'Missing title font license for ' + family)
+  }
   const manifest = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'))
   assert.equal(manifest.name, packed.name)
   assert.equal(manifest.version, packed.version)
@@ -131,24 +145,21 @@ function checkModules() {
   )
 }
 
+const titleRuns = [
+  ['#rumi', /^Cormorant Upright/i, '600'],
+  ['#jawi', /^Noto Naskh Arabic/i, '500'],
+  ['#letters', /^Noto Naskh Arabic/i, '500'],
+]
+
 // A loaded face can still fall back for individual glyphs. Inspect the actual rendered runs.
-async function checkFonts(page, embedded) {
-  await expect(page.locator('#rumi')).toBeVisible()
-  await expect(page.locator('#jawi')).toHaveText('کنچان')
+async function checkFontRuns(page, runs, custom) {
   await page.evaluate(() => document.fonts.ready)
-  if (!embedded) assert.equal(await page.evaluate(() => document.fonts.size), 0)
+  if (!custom) assert.equal(await page.evaluate(() => document.fonts.size), 0)
   const client = await page.context().newCDPSession(page)
   await client.send('DOM.enable')
   await client.send('CSS.enable')
   const { root } = await client.send('DOM.getDocument')
-  for (const [selector, family, weight] of [
-    ['#rumi', /^Cormorant Upright/i, '600'],
-    ['#jawi', /^Noto Naskh Arabic/i, '500'],
-    ['#letters', /^Noto Naskh Arabic/i, '500'],
-    ['#specimen-heading', /^Cormorant Garamond/i, '700'],
-    ['#body-copy', /^DM Sans/i, '400'],
-    ...(embedded ? [['#signature', /^Dancing Script/i, '600']] : []),
-  ]) {
+  for (const [selector, family, weight] of runs) {
     await expect(page.locator(selector)).toHaveCSS('font-weight', weight)
     const { nodeId } = await client.send('DOM.querySelector', { nodeId: root.nodeId, selector })
     const { fonts } = await client.send('CSS.getPlatformFontsForNode', { nodeId })
@@ -157,23 +168,130 @@ async function checkFonts(page, embedded) {
       'No rendered text in ' + selector,
     )
     for (const font of fonts) {
-      assert.equal(font.isCustomFont, embedded, selector + ' rendered with ' + font.familyName)
-      if (embedded)
+      assert.equal(font.isCustomFont, custom, selector + ' rendered with ' + font.familyName)
+      if (custom)
         assert.match(font.familyName, family, selector + ' rendered with ' + font.familyName)
     }
   }
   await client.detach()
 }
 
+async function checkFonts(page, embedded) {
+  await expect(page.locator('#rumi')).toBeVisible()
+  await expect(page.locator('#jawi')).toHaveText('کنچان')
+  await checkFontRuns(
+    page,
+    [
+      ...titleRuns,
+      ['#specimen-heading', /^Cormorant Garamond/i, '700'],
+      ['#body-copy', /^DM Sans/i, '400'],
+      ...(embedded ? [['#signature', /^Dancing Script/i, '600']] : []),
+    ],
+    embedded,
+  )
+}
+
+async function checkBookingStyles(page, url) {
+  const installed = join(dir, 'node_modules/@kaikid/kencana')
+  // Measure both pages cold, even when Vite shares their CSS and font chunks.
+  const client = await page.context().newCDPSession(page)
+  await client.send('Network.enable')
+  await client.send('Network.setCacheDisabled', { cacheDisabled: true })
+  for (const mixed of [false, true]) {
+    await page.goto(url + (mixed ? 'mixed.html' : 'rumi.html'))
+    await expect(page.getByRole('button', { name: 'Book a place' })).toBeVisible()
+    await checkFontRuns(page, mixed ? titleRuns : titleRuns.slice(0, 1), true)
+    const requests = await page.evaluate(() =>
+      performance
+        .getEntriesByType('resource')
+        .filter((entry) => entry.name.endsWith('.woff2'))
+        .map(({ name, encodedBodySize, decodedBodySize, transferSize }) => ({
+          name: name.split('/').pop(),
+          encodedBodySize,
+          decodedBodySize,
+          transferSize,
+        })),
+    )
+    const expected = mixed ? [rumiFont, jawiFont] : [rumiFont]
+    assert.equal(requests.length, expected.length)
+    for (const file of expected) {
+      const request = requests.find(({ name }) => name.startsWith(basename(file, '.woff2')))
+      assert.ok(request?.transferSize > 0, 'Expected a cold request for ' + file)
+      assert.equal(request.decodedBodySize, readFileSync(join(installed, 'dist', file)).length)
+    }
+    const bytes = requests.reduce((sum, entry) => sum + entry.encodedBodySize, 0)
+    console.log(mixed ? 'Rumi and Jawi' : 'Rumi only', bytes, 'WOFF2 payload bytes')
+  }
+  await client.detach()
+  // A local override must stop at each nested palette, including a return to core.
+  const brand = (id) =>
+    page
+      .locator('#' + id + ' button')
+      .first()
+      .evaluate((node) => getComputedStyle(node).getPropertyValue('--kc-brand').trim())
+  const tokens = (name) =>
+    JSON.parse(readFileSync(join(installed, 'design-tokens', name + '.json'), 'utf8'))
+  const kebun = tokens('kebun')
+  const zamrud = tokens('themes')
+  for (const [theme, palette] of Object.entries(kebun)) {
+    for (const mode of ['suria', 'purnama']) {
+      await page
+        .locator('#garden')
+        .evaluate((node, attrs) => Object.assign(node.dataset, attrs), {
+          kcTheme: theme,
+          kcMode: mode,
+        })
+      assert.equal(await brand('garden'), palette[mode].brand)
+      assert.equal(await brand('custom'), '#563472')
+      assert.equal(await brand('nested'), kebun.melur.suria.brand)
+      assert.equal(await brand('core'), zamrud.purnama.brand)
+      assert.equal(await brand('existing'), '#824531')
+    }
+  }
+}
+
 function buildApp() {
   write(
     'vite.config.mjs',
-    "export default {build:{rolldownOptions:{input:['index.html','partial.html','workshop.html','react.html']}}}",
+    "export default {build:{rolldownOptions:{input:['index.html','partial.html','workshop.html','react.html','rumi.html','mixed.html']}}}",
   )
+  const jawi = `<bdi id="jawi" lang="ms-Arab" dir="rtl">کنچان</bdi>
+    <bdi id="letters" lang="ms-Arab" dir="rtl">چ ڠ ڤ ڽ ݢ ۏ</bdi>`
+  for (const mixed of [false, true]) {
+    write(
+      mixed ? 'mixed.html' : 'rumi.html',
+      `<!doctype html>
+      <html lang="ms"><meta charset="utf-8"><title>Workshop booking</title>
+      <script type="module">
+        import '@kaikid/kencana/css/core.css'
+        import '@kaikid/kencana/css/rumi.css'
+        ${mixed ? "import '@kaikid/kencana/css/jawi.css'" : ''}
+        import '@kaikid/kencana/css/kebun.css'
+        import { defineButton, defineTheme } from '@kaikid/kencana'
+        defineButton()
+        defineTheme()
+      </script>
+      <style>
+        .studio[data-kc-theme="pudina"][data-kc-mode="purnama"]{--kc-brand:#563472;--kc-brand-hover:#43265d;--kc-on-brand:#ffffff}
+        .studio[data-kc-theme="nila"][data-kc-mode="suria"]{--kc-brand:#824531}
+      </style>
+      <main class="kc-theme" id="garden" data-kc-theme="ros">
+        <h1 class="kc-title"><span id="rumi">Tempahan Kencana</span> ${mixed ? jawi : ''}</h1>
+        <form><kc-button type="submit">Book a place</kc-button></form>
+        <aside id="custom" class="studio" data-kc-theme="pudina" data-kc-mode="purnama">
+          <kc-button>Preview</kc-button>
+          <section id="nested" data-kc-theme="melur">
+            <kc-button>Details</kc-button>
+            <kc-theme id="core" theme="zamrud" mode="purnama"><kc-button>Help</kc-button></kc-theme>
+          </section>
+        </aside>
+        <kc-theme id="existing" class="studio" theme="nila" mode="suria"><kc-button>Save</kc-button></kc-theme>
+      </main></html>`,
+    )
+  }
   const specimen = `<h1 class="kc-theme kc-title">
     <span id="rumi">Kencana</span>
-    <bdi id="jawi" lang="ms-Arab" dir="rtl">کنچان</bdi>
-    <bdi id="letters" lang="ms-Arab" dir="rtl">چ ڠ ڤ ڽ ݢ ۏ</bdi>
+    ${jawi}
   </h1>
   <h2 id="specimen-heading" style="font-family:var(--kc-display)">Flight plan</h2>
   <p id="body-copy" style="font-family:var(--kc-font)">Choose a theme</p>`
@@ -603,6 +721,7 @@ async function checkOverlays(page) {
 
 async function checkWeb(page, url) {
   const button = (name) => page.getByRole('button', { name, exact: true })
+  await checkBookingStyles(page, url)
   await page.goto(url + 'partial.html')
   await checkFonts(page, false)
   await page.goto(url)

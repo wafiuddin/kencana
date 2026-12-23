@@ -1,5 +1,7 @@
 # Third-party font licenses
 
+The optional Rumi title stylesheet distributes Cormorant Upright 600 (Latin and Latin Extended). The optional Jawi title stylesheet distributes Noto Naskh Arabic 500 (Arabic). Their notices and licenses below also cover the same fonts embedded in the full stylesheet.
+
 ## DM Sans
 
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)

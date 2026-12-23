@@ -104,6 +104,8 @@
     "./css/*.css": "asset",
     "./css/body.css": "asset",
     "./css/cursive.css": "asset",
+    "./css/jawi.css": "asset",
+    "./css/rumi.css": "asset",
     "./icons": { "values": { "icons": "map" }, "types": ["IconName"] },
     "./package.json": "asset",
     "./plus": {
