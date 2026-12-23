@@ -64,6 +64,23 @@ it('kc-tooltip has a programmatic description and can be dismissed without losin
   expect(panel.hidden).toBe(true)
   expect(hint.shadowRoot!.activeElement).toBe(button)
 })
+
+it('positions a zoomed tooltip when the browser lacks currentCSSZoom', () => {
+  const hint = document.createElement('kc-tooltip')
+  hint.setAttribute('label', 'Materials included')
+  document.body.append(hint)
+  const trigger = hint.shadowRoot!.querySelector('button')!
+  const panel = hint.shadowRoot!.getElementById('panel')!
+  Object.defineProperty(panel, 'currentCSSZoom', { value: undefined })
+  // A 200.5px border box at 150% zoom measures 300.75px in viewport coordinates.
+  panel.style.width = '200.5px'
+  vi.spyOn(panel, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 300.75, 60))
+  vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue(new DOMRect(150, 30, 120, 60))
+  trigger.focus()
+  expect(panel.style.left).toBe('100px')
+  expect(panel.style.top).toBe('68px')
+})
+
 it('kc-toast closes and signals dismissal without timing out', () => {
   const toast = document.createElement('kc-toast')
   const dismissed = vi.fn()

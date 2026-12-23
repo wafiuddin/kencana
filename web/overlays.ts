@@ -44,8 +44,11 @@ abstract class Popup extends KcElement {
   protected readonly reposition = () => {
     const rect = this.trigger.getBoundingClientRect()
     const panel = this.panel
-    // DOM rectangles include CSS zoom. Position offsets and panel dimensions do not.
-    const zoom = panel.currentCSSZoom || 1
+    // Without currentCSSZoom, compare the rendered and CSS widths of the same border box.
+    const zoom =
+      panel.currentCSSZoom ||
+      panel.getBoundingClientRect().width / parseFloat(getComputedStyle(panel).width) ||
+      1
     const width = innerWidth / zoom
     const top = rect.top / zoom
     const bottom = rect.bottom / zoom
