@@ -91,8 +91,16 @@ jobs:
     needs: [check, publish]
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    permissions: {}
+    permissions:
+      contents: read
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
       - name: Check the public download after npm scanning
         env:
           CHECKSUM: ${{ needs.check.outputs.checksum }}
@@ -102,6 +110,10 @@ jobs:
             "https://registry.npmjs.org/@kaikid/kencana/-/kencana-${GITHUB_REF_NAME#v}.tgz" -o public.tgz
           echo "$CHECKSUM  public.tgz" | sha512sum --check -
           test "$(npm view @kaikid/kencana@latest version --prefer-online)" = "${GITHUB_REF_NAME#v}"
+      - name: Verify a fresh public install and signed provenance
+        env:
+          CHECKSUM: ${{ needs.check.outputs.checksum }}
+        run: node scripts/verify-public.mjs
 
   release:
     needs: verify
