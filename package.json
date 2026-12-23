@@ -1,6 +1,6 @@
 {
   "name": "@kaikid/kencana",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Kencana design system for the web. Custom elements, Malaysian motifs, themes and design tokens.",
   "homepage": "https://wafiuddin.github.io/kencana/",
   "repository": {
@@ -21,6 +21,7 @@
     "web-components",
     "custom-elements",
     "design-tokens",
+    "templates",
     "css",
     "malaysia"
   ],
@@ -64,6 +65,7 @@
     "integrations/angular",
     "assets/css",
     "design-tokens",
+    "templates",
     "docs",
     "skills/use-kencana/SKILL.md",
     "ROADMAP.md",
@@ -81,6 +83,8 @@
     "test:storybook:smoke": "playwright test",
     "build:package": "npm run tokens:check && vite build --config vite.config.package.ts && tsc -p tsconfig.build.json && node scripts/build-fonts.mjs",
     "package:check": "node scripts/check-package.mjs",
+    "build:templates": "vite build templates --outDir ../playground/.output/public/templates",
+    "test:templates": "node scripts/test-templates.mjs",
     "test:bundle": "node scripts/test-bundle.mjs",
     "test:accessibility": "node scripts/test-accessibility.mjs",
     "test:ssr": "node scripts/test-ssr.mjs",

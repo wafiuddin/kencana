@@ -53,6 +53,8 @@ function checkArchive(packed) {
     'LICENSE',
     'assets/css/index.css',
     'design-tokens/collections.json',
+    'templates/index.html',
+    'templates/vite.config.mjs',
     'THIRD-PARTY-NOTICES.md',
   ])
     assert.ok(files.includes(path), 'Missing from archive: ' + path)

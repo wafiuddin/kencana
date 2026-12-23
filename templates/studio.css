@@ -1,0 +1,309 @@
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+a {
+  color: var(--kc-brand);
+  font-weight: 650;
+  text-underline-offset: 0.25em;
+}
+:focus-visible {
+  outline: 3px solid var(--kc-focus);
+  outline-offset: 0.25rem;
+}
+main:focus {
+  outline: none;
+}
+.skip {
+  position: absolute;
+  inset: -10rem auto auto 1rem;
+  padding: 1rem;
+  background: var(--kc-paper);
+}
+.skip:focus {
+  top: 1rem;
+  z-index: 1;
+}
+.wrap {
+  width: min(68rem, 92%);
+  margin-inline: auto;
+}
+header {
+  background: var(--kc-paper);
+  border-bottom: 1px solid var(--kc-line);
+}
+.masthead,
+.actions,
+.row,
+nav,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+}
+.row,
+.masthead {
+  justify-content: space-between;
+}
+.masthead {
+  padding-block: 1.125rem;
+}
+.brand {
+  font: 600 1.875rem/1 var(--kc-title);
+  text-decoration: none;
+  gap: 0.625rem;
+}
+.brand kc-icon,
+.eyebrow {
+  color: var(--kc-gold-ink);
+}
+nav {
+  gap: 0.375rem;
+}
+nav a {
+  padding: 0.625rem 0.875rem;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  border-radius: var(--kc-radius);
+}
+nav a[aria-current],
+nav a:hover {
+  background: var(--kc-tint);
+}
+nav a:hover {
+  text-decoration: underline;
+}
+main {
+  padding-block: clamp(1.5rem, 5vw, 4rem);
+}
+.flow,
+.stack {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+.stack {
+  gap: 1.25rem;
+  align-content: start;
+}
+.flow > *,
+.stack > *,
+.row > *,
+.columns > * {
+  min-width: 0;
+}
+.narrow {
+  max-width: 40rem;
+}
+h2,
+h3 {
+  font: 700 1.875rem/1.1 var(--kc-display);
+}
+h3 {
+  font-size: 1.5rem;
+}
+h1 + p {
+  margin-top: 0.5rem;
+}
+p,
+dt {
+  color: var(--kc-muted);
+}
+p,
+dd {
+  overflow-wrap: anywhere;
+}
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.75rem;
+}
+.panel,
+.entrance {
+  background: var(--kc-paper);
+  border: 1px solid var(--kc-line);
+  border-radius: var(--kc-radius-lg);
+  box-shadow: var(--kc-shadow);
+}
+.panel {
+  padding: clamp(1.125rem, 4vw, 2.5rem);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.columns [role='status']:empty {
+  display: none;
+}
+.columns kc-card .stack {
+  gap: 0.75rem;
+}
+aside {
+  padding-block: 1rem;
+}
+.review div {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.5rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--kc-line);
+}
+.review dd {
+  font-weight: 600;
+}
+#back + kc-button {
+  margin-left: auto;
+}
+
+/* Crossed bands and gold threads echo the geometry of a woven songket border. */
+.weave,
+.banner,
+.textile {
+  background-color: var(--kc-brand);
+  color: var(--kc-on-brand);
+}
+.weave {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+  --thread: color-mix(in srgb, var(--kc-on-brand) 12%, transparent);
+  --stripe:
+    transparent 0 8px, var(--thread) 8px 10px, transparent 10px 14px, var(--thread) 14px 20px,
+    transparent 20px 27px;
+  background-image:
+    repeating-linear-gradient(45deg, var(--stripe)),
+    repeating-linear-gradient(-45deg, var(--stripe));
+}
+.weave kc-icon {
+  display: grid;
+  place-items: center;
+  padding: 1.375rem;
+  background: var(--kc-brand);
+  border: 1px solid var(--kc-gold);
+  outline: 1px solid var(--kc-gold);
+  outline-offset: 0.375rem;
+  border-radius: 50%;
+}
+.banner,
+.entrance {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  border-radius: var(--kc-radius-lg);
+  overflow: hidden;
+}
+.banner > :first-child,
+.entrance .flow {
+  padding: clamp(1.375rem, 4.5vw, 3.5rem);
+}
+.banner p {
+  color: inherit;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.metrics div {
+  border: 1px solid var(--kc-line);
+  background: var(--kc-paper);
+  border-radius: var(--kc-radius);
+  padding: 1.125rem 1.5rem;
+}
+.metrics dd {
+  font: 700 2.5rem/1.2 var(--kc-display);
+  color: var(--kc-brand);
+}
+.row kc-select {
+  width: min(16rem, 100%);
+}
+.entrance {
+  grid-template-columns: 4fr 5fr;
+  margin-block: clamp(1.5rem, 6vw, 5rem);
+  padding: 0;
+  max-width: 58rem;
+}
+.entrance .flow {
+  align-content: center;
+  min-width: 0;
+}
+.textile {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.textile span {
+  text-align: center;
+  font: 600 2rem/1.2 var(--kc-title);
+  padding: 1.75rem;
+}
+@media (max-width: 48rem) {
+  .masthead {
+    justify-content: center;
+  }
+  .columns,
+  .entrance,
+  .banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .textile .weave,
+  .banner .weave {
+    min-height: 1.5rem;
+  }
+  .textile kc-icon,
+  .textile span,
+  .banner kc-icon {
+    display: none;
+  }
+  .metrics {
+    gap: 0.5rem;
+  }
+  .metrics div {
+    padding: 0.75rem;
+  }
+}
+.table-hint {
+  display: none;
+}
+@media (max-width: 38rem) {
+  .table-hint {
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+}
+@media (max-width: 32rem) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    text-align: center;
+  }
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metrics div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .metrics dd {
+    font-size: 2rem;
+  }
+  .row kc-select {
+    width: 100%;
+  }
+}

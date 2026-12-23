@@ -48,6 +48,10 @@ defineKencana()
 
 Keep the palette and mode independent. Defaults are `zamrud` and `suria` (light). Use `purnama` for dark mode. Compose layouts with tokens such as `--kc-space-4`, `--kc-paper` and `--kc-ink`. Pair `--kc-brand` with `--kc-on-brand`. Use the public tokens and slots for styling across shadow boundaries.
 
+## Adapt a starter page
+
+From 0.4, the installed `templates/` directory supplies dashboard, sign-in, settings and onboarding examples. Follow `docs/templates.md` to copy into a new project. For an existing app, adapt only the needed markup and interactions to its router, state and build. The sample sign-in checks public demonstration values in the browser. Connect the app’s own identity service for real sign-in. Onboarding creates no booking.
+
 ## Wire behavior
 
 - Use explicit closing tags in HTML. Remove false boolean attributes. Set arrays and objects as properties and replace them when state changes.

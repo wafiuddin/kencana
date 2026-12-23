@@ -31,6 +31,6 @@ Check the [release notes](https://github.com/wafiuddin/kencana/tree/main/docs/re
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | [0.2.0](docs/releases/v0.2.0.md) | Compatibility checks, optional styles, Angular forms, breadcrumbs, dropdowns, drawers, skeletons, toasts and tooltips |
 | [0.3.0](docs/releases/v0.3.0.md) | Date and file inputs, autocomplete, stepper and advanced data tables                                                  |
-| 0.4.0                            | Application templates for a dashboard, sign-in, settings and onboarding                                               |
+| [0.4.0](docs/releases/v0.4.0.md) | Application templates for a dashboard, sign-in, settings and onboarding                                               |
 | 0.5.0                            | Theme builder and visual regression tests                                                                             |
 | 1.0.0                            | Stable public API, migration guide and accessibility validation                                                       |

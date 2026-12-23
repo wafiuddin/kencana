@@ -31,7 +31,10 @@ jobs:
         env:
           NUXT_APP_BASE_URL: ${{ steps.pages.outputs.base_path }}/
         run: |
+          npm run build:package
           npx --offline nuxt generate playground
+          npm run build:templates
+          test -s playground/.output/public/templates/index.html
           npm run build-storybook -- --output-dir playground/.output/public/storybook
           cp THIRD-PARTY-NOTICES.md playground/.output/public/THIRD-PARTY-NOTICES.txt
           test -s playground/.output/public/index.html

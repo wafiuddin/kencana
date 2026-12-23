@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Onboarding · Rumah Seni</title>
+    <script type="module" src="./onboarding.js"></script>
+  </head>
+  <body class="kc-theme">
+    <header></header>
+    <main id="main" class="wrap flow narrow" tabindex="-1">
+      <div>
+        <p class="eyebrow">Studio onboarding</p>
+        <h1 class="kc-title">Find your first class</h1>
+        <p>Plan a visit with a sample profile. This demo keeps your choices on this page.</p>
+      </div>
+      <form class="stack panel" novalidate>
+        <kc-progress hide-value></kc-progress>
+        <section class="stack">
+          <h2 tabindex="-1">About you</h2>
+          <kc-text-field
+            label="Display name"
+            name="visitor"
+            hint="A nickname is fine."
+            maxlength="60"
+            autocomplete="off"
+            required
+          ></kc-text-field>
+          <kc-select
+            label="Studio"
+            name="studio"
+            placeholder="Choose a studio"
+            required
+          ></kc-select>
+        </section>
+        <section class="stack" hidden>
+          <h2 tabindex="-1">Choose your class</h2>
+          <kc-radio-group name="workshop" label="Workshop" required></kc-radio-group>
+          <kc-checkbox
+            name="kit"
+            label="Include a starter kit"
+            hint="Materials and tools for your first session."
+          ></kc-checkbox>
+        </section>
+        <section class="stack" hidden>
+          <h2 tabindex="-1">Review your visit</h2>
+          <dl class="review">
+            <div>
+              <dt>Name</dt>
+              <dd id="visitor"></dd>
+            </div>
+            <div>
+              <dt>Studio</dt>
+              <dd id="studio"></dd>
+            </div>
+            <div>
+              <dt>Class</dt>
+              <dd id="workshop"></dd>
+            </div>
+            <div>
+              <dt>Starter kit</dt>
+              <dd id="kit"></dd>
+            </div>
+          </dl>
+        </section>
+        <div class="row">
+          <kc-button variant="secondary" icon="arrow-left" id="back" hidden>Back</kc-button>
+          <kc-button type="submit" trailing-icon="arrow-right">Continue</kc-button>
+        </div>
+      </form>
+      <div class="stack panel" id="finish" hidden>
+        <kc-divider motif="songket" decorative></kc-divider>
+        <h2 tabindex="-1">Your plan is ready</h2>
+        <p></p>
+        <p>This is a preview. No booking was made.</p>
+        <div><kc-button variant="secondary">Plan another visit</kc-button></div>
+      </div>
+    </main>
+  </body>
+</html>

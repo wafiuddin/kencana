@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings · Rumah Seni</title>
+    <script type="module" src="./settings.js"></script>
+  </head>
+  <body class="kc-theme">
+    <header></header>
+    <main id="main" class="wrap flow" tabindex="-1">
+      <div>
+        <p class="eyebrow">Your workspace</p>
+        <h1 class="kc-title">Settings</h1>
+        <p>Preview a palette, then save your preferences in this browser.</p>
+      </div>
+      <div class="columns">
+        <form class="stack panel">
+          <h2>Appearance</h2>
+          <kc-select name="theme" label="Colour palette"></kc-select>
+          <kc-switch name="dark" label="Purnama · dark mode"></kc-switch>
+          <kc-divider decorative></kc-divider>
+          <h2>Dashboard</h2>
+          <kc-switch
+            name="totals"
+            label="Show booking totals"
+            hint="Display class and seat counts above the schedule."
+          ></kc-switch>
+          <div class="actions">
+            <kc-button type="submit" icon="check">Save settings</kc-button>
+            <kc-button variant="secondary" id="discard">Discard changes</kc-button>
+          </div>
+          <p role="status"></p>
+        </form>
+        <aside aria-label="Live preview" class="stack">
+          <h2>Live preview</h2>
+          <kc-card raised>
+            <div class="weave" slot="media"><kc-icon name="bunga" size="56"></kc-icon></div>
+            <div class="stack">
+              <div class="row">
+                <h3>Batik painting</h3>
+                <kc-badge tone="good" dot>Open</kc-badge>
+              </div>
+              <p>George Town · 04 Jun</p>
+              <kc-progress label="14 of 16 booked" value="87.5" hide-value></kc-progress>
+            </div>
+          </kc-card>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

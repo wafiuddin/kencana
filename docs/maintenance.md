@@ -51,6 +51,10 @@ Use `kc-` selectors and `--kc-` custom properties. Include new component styles 
 
 Update the [usage guide](usage.md#api-guide), `stories/ui/webExamples.ts`, the relevant Storybook story and the component inventory. Keep the Vue previews consistent with the packaged behavior. Add unit tests for the custom element and exercise it in the packed app in `scripts/test-consumer.mjs`. Verify long labels, focus outlines, disabled states, both modes and a narrow viewport.
 
+## Application templates
+
+The package ships the editable [Rumah Seni examples](templates.md) from `templates/`. Check an installed archive with `npm run test:templates`. To preview the Pages build, run `npm run build:package`, `npx --offline nuxt generate playground` and then `npm run build:templates`. Serve `playground/.output/public` and open `templates/index.html`. Vite resolves the package’s own built exports in this checkout.
+
 ## Validate changes
 
 ```sh

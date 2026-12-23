@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard · Rumah Seni</title>
+    <script type="module" src="./dashboard.js"></script>
+  </head>
+  <body class="kc-theme">
+    <header></header>
+    <main id="main" class="wrap flow" tabindex="-1">
+      <div class="banner">
+        <div>
+          <p class="eyebrow">Studio dashboard · June</p>
+          <h1 class="kc-title">Workshop bookings</h1>
+          <p>Plan the next round of craft classes across three studios.</p>
+        </div>
+        <div class="weave" aria-hidden="true"><kc-icon name="anyaman" size="64"></kc-icon></div>
+      </div>
+      <div class="row">
+        <kc-select label="Studio" value="all"></kc-select>
+        <p id="summary" role="status"></p>
+      </div>
+      <dl class="metrics">
+        <div>
+          <dt>Workshops</dt>
+          <dd id="count"></dd>
+        </div>
+        <div>
+          <dt>Seats booked</dt>
+          <dd id="booked"></dd>
+        </div>
+        <div>
+          <dt>Seats remaining</dt>
+          <dd id="open"></dd>
+        </div>
+      </dl>
+      <div>
+        <p class="table-hint">Scroll the table sideways to see bookings and capacity.</p>
+        <kc-data-table caption="Class schedule"></kc-data-table>
+      </div>
+    </main>
+  </body>
+</html>

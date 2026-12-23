@@ -93,6 +93,10 @@ Run `npm run storybook` for [Storybook](http://localhost:6006). Use the toolbar 
 
 [![Storybook in Purnama showing primary, secondary, ghost and danger buttons](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/storybook-buttons-purnama.webp)](https://wafiuddin.github.io/kencana/storybook/?path=/story/components-actions-button--variant-matrix&globals=mode:purnama)
 
+## Starter templates
+
+[Explore Rumah Seni](https://wafiuddin.github.io/kencana/templates/) or [copy the source](docs/templates.md) from the npm package. Adapt a workshop dashboard, sample sign-in, appearance settings and guided onboarding. The four pages use plain HTML, JavaScript and Kencana, with Vite for the build. Sign-in and reservations are local demonstrations.
+
 ## Components
 
 | Area       | Custom elements                                                                                                                                  |

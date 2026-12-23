@@ -42,6 +42,7 @@ npm run build-storybook
 npx --no-install playwright install chromium firefox webkit
 archive=$(npm pack --ignore-scripts --silent)
 npm run test:consumer -- "$archive"
+npm run test:templates -- "$archive"
 npm run test:bundle -- "$archive"
 npm run test:ssr -- "$archive"
 npm run test:accessibility -- "$archive"

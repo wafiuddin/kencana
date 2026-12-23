@@ -33,6 +33,7 @@ jobs:
           mv "$archive" kencana.tgz
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
       - run: npm run test:consumer -- ./kencana.tgz
+      - run: npm run test:templates -- ./kencana.tgz
       - run: npm run test:bundle -- ./kencana.tgz
       - run: npm run test:ssr -- ./kencana.tgz
       - run: npm run build-storybook

@@ -37,6 +37,16 @@ const sample = computed(
       Suria (light) and Purnama (dark) to update this example.
     </p>
     <CodeBlock :key="sample" :code="sample" />
+    <h2>Start from a complete page</h2>
+    <p>
+      Explore the Rumah Seni dashboard, sample sign-in, settings and onboarding. Copy the HTML,
+      JavaScript and CSS from the installed package to adapt them.
+    </p>
+    <a href="https://wafiuddin.github.io/kencana/templates/">Open the studio demo</a>
+    <br />
+    <a href="https://github.com/wafiuddin/kencana/blob/main/docs/templates.md"
+      >Copy the starter templates</a
+    >
     <h2>Working with an AI coding agent?</h2>
     <p>
       Install the optional <code>use-kencana</code> skill for Claude Code, Cursor, GitHub Copilot,

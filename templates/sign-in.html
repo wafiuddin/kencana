@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in · Rumah Seni</title>
+    <script type="module" src="./sign-in.js"></script>
+  </head>
+  <body class="kc-theme">
+    <header></header>
+    <main id="main" class="wrap entrance" tabindex="-1">
+      <div class="textile">
+        <div class="weave" aria-hidden="true"><kc-icon name="wau" size="84"></kc-icon></div>
+        <span lang="ms">Selamat datang</span>
+      </div>
+      <div class="flow">
+        <div>
+          <p class="eyebrow">Studio access</p>
+          <h1 class="kc-title">Sign in</h1>
+        </div>
+        <form class="stack" autocomplete="off" novalidate>
+          <kc-alert title="Practice account"
+            >Use only the sample details below. Nothing is sent or saved.</kc-alert
+          >
+          <kc-text-field
+            type="email"
+            name="email"
+            label="Demo email"
+            hint="guest@example.test"
+            icon="mail"
+            autocomplete="off"
+            required
+          ></kc-text-field>
+          <kc-text-field
+            name="code"
+            label="Demo code"
+            hint="Enter 2468"
+            inputmode="numeric"
+            maxlength="4"
+            autocomplete="off"
+            required
+          ></kc-text-field>
+          <div class="actions">
+            <kc-button type="submit" trailing-icon="arrow-right">Sign in</kc-button>
+            <kc-button id="sample" variant="secondary">Fill sample</kc-button>
+          </div>
+        </form>
+        <div id="success" class="stack" hidden>
+          <h2 tabindex="-1">Welcome, guest</h2>
+          <p>The demo details match. You can explore the studio without an account.</p>
+          <div class="actions">
+            <a href="./index.html">Open dashboard</a>
+            <kc-button variant="secondary">Start over</kc-button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
