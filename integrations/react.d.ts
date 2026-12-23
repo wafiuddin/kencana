@@ -22,7 +22,18 @@ import type {
 } from '../dist/web/index.js'
 export * from '../dist/web/index.js'
 
-import type { KencanaIconName as IconName } from '../dist/web/plus.js'
+import type {
+  KencanaIconName as IconName,
+  ChartItem,
+  GraphNode,
+  ScatterChartItem,
+  ChatMessage,
+  PresenceStatus,
+  ReactionItem,
+  ReactionChange,
+  KencanaPlusTag,
+  KencanaPlusElements,
+} from '../dist/web/plus.js'
 
 type Change<T> = { 'onkc-change'?: (event: CustomEvent<T>) => void }
 type Action = {
@@ -61,7 +72,53 @@ type Spacing = 'none' | Size
 type Tiles = { columns?: number; 'min-width'?: number; gap?: Spacing }
 type Collection<T> = { label: string; items: readonly T[] }
 type Commands = Collection<WayfindingItem> & Change<string>
+type Composer = {
+  label?: string
+  placeholder?: string
+  value?: string
+  'send-label'?: string
+  disabled?: boolean
+  'onkc-input'?: (event: CustomEvent<string>) => void
+  'onkc-send'?: (event: CustomEvent<string>) => void
+}
+type ChartProps = { label: string; tone?: Tone; unit?: string }
+type Series<T = ChartItem> = ChartProps & { items: readonly T[] }
 interface Attributes {
+  'kc-line-chart': Series
+  'kc-area-chart': Series
+  'kc-sparkline': Series
+  'kc-donut-chart': Series
+  'kc-pie-chart': Series
+  'kc-scatter-chart': Series<ScatterChartItem> & { 'x-unit'?: string }
+  'kc-gauge': ChartProps & { value: number; min?: number; max?: number }
+  'kc-graph': Change<string> & { label: string; items: readonly GraphNode[]; value?: string }
+  'kc-chat': Composer & {
+    messages?: readonly ChatMessage[]
+    typing?: boolean
+    'typing-label'?: string
+    'empty-label'?: string
+    'input-label'?: string
+  }
+  'kc-chat-composer': Composer
+  'kc-chat-message': { author: string; text?: string; time?: string; own?: boolean }
+  'kc-typing-indicator': { label?: string }
+  'kc-presence': { label?: string; status?: PresenceStatus }
+  'kc-reactions': Change<ReactionChange> & {
+    label?: string
+    items: readonly ReactionItem[]
+    disabled?: boolean
+  }
+  'kc-stat': { label: string; value: string | number; change?: string; tone?: Tone }
+  'kc-empty-state': { label: string; description?: string; icon?: IconName }
+  'kc-highlight': { text: string; query: string }
+  'kc-code-block': {
+    code: string
+    language?: string
+    'copy-label'?: string
+    'copied-label'?: string
+    'error-label'?: string
+  }
+
   'kc-app-bar': object
   'kc-link': { href: string; target?: '_blank' | '_self' }
   'kc-menubar': Commands
@@ -238,10 +295,11 @@ interface Attributes {
   }
 }
 
+type AllElements = KencanaElements & KencanaPlusElements
 type KencanaJSX = {
-  [K in KencanaTag]: Attributes[K] &
-    HTMLAttributes<KencanaElements[K]> &
-    RefAttributes<KencanaElements[K]>
+  [K in KencanaTag | KencanaPlusTag]: Attributes[K] &
+    HTMLAttributes<AllElements[K]> &
+    RefAttributes<AllElements[K]>
 }
 declare module 'react' {
   namespace JSX {

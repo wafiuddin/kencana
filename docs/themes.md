@@ -147,7 +147,9 @@ Use `.kc-title` for a short title. In mixed text, isolate Jawi with `<bdi>` and 
 <h1 class="kc-title">Kencana <bdi lang="ms-Arab" dir="rtl">کنچان</bdi></h1>
 ```
 
-The full CSS entry `@kaikid/kencana/css` embeds all four typefaces. Import `@kaikid/kencana/css/index.css` if your app supplies its own fonts or `@kaikid/kencana/css/tokens.css` for custom properties alone.
+For a short Rumi dedication, try the editable **Signature** field in Typography. Import `@kaikid/kencana/css/cursive.css` and set `class="kc-cursive"` to use Dancing Script. The optional stylesheet also provides `--kc-cursive` for custom styles. Keep longer passages and labels in the body typeface.
+
+The full CSS entry `@kaikid/kencana/css` embeds the four core typefaces. Import `@kaikid/kencana/css/index.css` if your app supplies its own fonts or `@kaikid/kencana/css/tokens.css` for custom properties alone.
 
 ## Use a theme in HTML
 

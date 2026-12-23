@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useId, watch } from 'vue'
 import { KcIcon } from '../../components'
-import { defineKencana, type KencanaTag } from '../../web/index'
-import { catalogue, isNewSample } from './catalogue'
-import { specimen } from './collectionExamples'
+import { defineKencana } from '../../web/index'
+import { defineKencanaPlus } from '../../web/plus'
+import { catalogue, isNewSample, type KencanaTag } from './catalogue'
+import { specimen, registrationName, isOptionalTag } from './collectionExamples'
 import CodeBlock from './CodeBlock.vue'
 
 const props = defineProps<{ tag: KencanaTag; detail: boolean; compact?: boolean }>()
@@ -22,20 +23,12 @@ const version = ref(0)
 const code = computed(() =>
   isNewSample(props.tag) ? specimen(props.tag, alternate.value).code : item.value.html,
 )
-const registration = computed(
-  () =>
-    'define' +
-    props.tag
-      .slice(3)
-      .split('-')
-      .map((word) => word[0].toUpperCase() + word.slice(1))
-      .join('') +
-    '()',
-)
+const registration = computed(() => registrationName(props.tag) + '()')
 const attributes = ref<string[]>([])
 const properties = ref<string[]>([])
 function loadAttributes() {
   if (!props.detail) return
+  defineKencanaPlus()
   defineKencana()
   const component = customElements.get(props.tag) as CustomElementConstructor & {
     observedAttributes?: string[]
@@ -112,7 +105,11 @@ watch(() => props.detail, loadAttributes)
         </template>
       </dl>
       <h2>Example code</h2>
-      <p>
+      <p v-if="isOptionalTag(tag)">
+        This example uses <code>@kaikid/kencana/plus</code> from the current checkout. Import
+        <code>@kaikid/kencana/css</code> once in your app and use the registration below.
+      </p>
+      <p v-else>
         Import the styles once and call <code>defineKencana()</code> before using these elements.
         For individual registration, include any children in the example too.
       </p>

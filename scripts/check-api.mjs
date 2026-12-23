@@ -47,7 +47,7 @@ const resolve = (symbol) =>
   symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol
 
 // Read registration metadata without constructing elements or running a browser.
-function registrations(api) {
+function registrations(define, names) {
   const registry = new Map()
   assert.equal(globalThis.customElements, undefined, 'Run this check in Node')
   try {
@@ -59,11 +59,11 @@ function registrations(api) {
           ...(ctor.formAssociated && { formAssociated: true }),
         }),
     }
-    api.defineKencana()
+    define()
   } finally {
     delete globalThis.customElements
   }
-  assert.deepEqual([...registry.keys()].sort(), [...api.tagNames].sort())
+  assert.deepEqual([...registry.keys()].sort(), [...names].sort())
   return sorted(Object.fromEntries(registry))
 }
 
@@ -86,8 +86,13 @@ function checkData(value, type, name) {
 
 const plus = await import(manifest.name + '/plus')
 const api = await import(manifest.name)
-const elements = registrations(api)
-assert.deepEqual(registrations(require(manifest.name)), elements)
+const core = registrations(api.defineKencana, api.tagNames)
+const optional = registrations(plus.defineKencanaPlus, plus.plusTagNames)
+const elements = sorted({ ...core, ...optional })
+const cjsCore = require(manifest.name)
+const cjsPlus = require(manifest.name + '/plus')
+assert.deepEqual(registrations(cjsCore.defineKencana, cjsCore.tagNames), core)
+assert.deepEqual(registrations(cjsPlus.defineKencanaPlus, cjsPlus.plusTagNames), optional)
 const exports = {}
 const shared = {}
 for (const key of keys(manifest.exports)) {
@@ -183,19 +188,25 @@ const jsx = checker.getDeclaredTypeOfSymbol(
   getExports(namespace).find((item) => item.name === 'IntrinsicElements'),
 )
 const tags = keys(elements)
-for (const map of [shared.KencanaElements, dom, jsx]) {
+for (const [map, expected] of [
+  [shared.KencanaElements, keys(core)],
+  [shared.KencanaPlusElements, keys(optional)],
+  [dom, tags],
+  [jsx, tags],
+]) {
   assert.deepEqual(
     map
       .getProperties()
       .map((item) => item.name)
       .filter((key) => key.startsWith('kc-'))
       .sort(),
-    tags,
+    expected,
   )
 }
 for (const tag of tags) {
   const type = typeOf(dom.getProperty(tag))
-  assert.ok(type === typeOf(shared.KencanaElements.getProperty(tag)), tag + ' DOM type')
+  const map = Object.hasOwn(core, tag) ? shared.KencanaElements : shared.KencanaPlusElements
+  assert.ok(type === typeOf(map.getProperty(tag)), tag + ' DOM type')
   const props = typeOf(jsx.getProperty(tag))
   assert.ok(props.getProperty('ref') && props.getProperty('onClick'), tag + ' React defaults')
   elements[tag].members = members(type)
@@ -205,13 +216,15 @@ for (const tag of tags) {
 const types = {}
 for (const name of keys(shared)) {
   const type = shared[name]
-  if (name === 'KencanaElements') continue
+  if (name === 'KencanaElements' || name === 'KencanaPlusElements') continue
   if (type.isUnion() && type.types.every((option) => option.isStringLiteral()))
     types[name] = type.types.map((option) => option.value).sort()
   else if (type.isClassOrInterface()) types[name] = members(type)
   else types[name] = describe(type, ts.TypeFormatFlags.InTypeAlias)
 }
-assert.deepEqual(types.KencanaTag, tags)
+assert.deepEqual(types.KencanaTag, keys(core))
+assert.deepEqual(types.KencanaPlusTag, keys(optional))
+delete types.KencanaPlusTag
 delete types.KencanaTag
 assert.deepEqual(types.IconName, keys(api.icons))
 assert.deepEqual(types.ExtraIconName, keys(plus.extraIcons))

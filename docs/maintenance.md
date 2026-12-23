@@ -4,20 +4,20 @@ Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository roo
 
 ## Source map
 
-| Path                                                            | Purpose                                                                                                              |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `design-tokens/`                                                | Scales in `foundations.json`, Zamrud in `themes.json`, overrides in `palettes.json` and groups in `collections.json` |
-| `web/`, `integrations/react.d.ts`                               | Custom elements, shadow styles, public exports in `web/index.ts` and optional React JSX declarations                 |
-| `package.json`, `vite.config.package.ts`, `tsconfig.build.json` | Public import paths, ES module and CommonJS builds, and declaration output                                           |
-| `integrations/angular/`                                         | Optional forms value accessor source for an Angular app to compile                                                   |
-| `scripts/consumers/`, `scripts/ssr/`, `scripts/accessibility/`  | Production client, server and browser fixtures for testing the archive                                               |
-| `components/`, `components/widget/`                             | Internal Vue components and widgets for Storybook and the playground                                                 |
-| `types/`, `composables/`, `utils/`                              | Shared contracts, theme state and the SVG path registry                                                              |
-| `assets/brand/`, `assets/css/`                                  | Original artwork and component styles                                                                                |
-| `stories/`, `.storybook/`                                       | Developer examples, interactive controls, matrices and foundations                                                   |
-| `playground/`                                                   | Nuxt app that shares the overview with Storybook                                                                     |
-| `design-system-coverage.json`                                   | Component inventory with source, story, test and stylesheet references                                               |
-| `scripts/`, `tests/`                                            | Token generation, package checks, unit tests and browser tests                                                       |
+| Path                                                            | Purpose                                                                                                                |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `design-tokens/`                                                | Scales in `foundations.json`, Zamrud in `themes.json`, overrides in `palettes.json` and groups in `collections.json`   |
+| `web/`, `integrations/react.d.ts`                               | Custom elements, shadow styles, public exports in `web/index.ts` and `web/plus.ts` and optional React JSX declarations |
+| `package.json`, `vite.config.package.ts`, `tsconfig.build.json` | Public import paths, ES module and CommonJS builds, and declaration output                                             |
+| `integrations/angular/`                                         | Optional forms value accessor source for an Angular app to compile                                                     |
+| `scripts/consumers/`, `scripts/ssr/`, `scripts/accessibility/`  | Production client, server and browser fixtures for testing the archive                                                 |
+| `components/`, `components/widget/`                             | Internal Vue components and widgets for Storybook and the playground                                                   |
+| `types/`, `composables/`, `utils/`                              | Shared contracts, theme state and the SVG path registry                                                                |
+| `assets/brand/`, `assets/css/`                                  | Original artwork and component styles                                                                                  |
+| `stories/`, `.storybook/`                                       | Developer examples, interactive controls, matrices and foundations                                                     |
+| `playground/`                                                   | Nuxt app that shares the overview with Storybook                                                                       |
+| `design-system-coverage.json`                                   | Component inventory with source, story, test and stylesheet references                                                 |
+| `scripts/`, `tests/`                                            | Token generation, package checks, unit tests and browser tests                                                         |
 
 ## Maintain the agent skill
 
@@ -45,11 +45,11 @@ Run `npm test` to check both modes, SVG references and collection navigation. In
 
 ## Add a component
 
-Add a custom element in `web/`. Register its `kc-` tag, add the matching individual registration function and export its public types in `web/index.ts`. Extend the JSX declarations in `integrations/react.d.ts`. Keep reusable types in `types/` and pure behavior in `utils/`. Prefer native controls and test keyboard behavior, focus and accessible names with multiple instances on the page.
+Add a custom element in `web/`. Register its `kc-` tag, add the matching individual registration function and export its public types in `web/index.ts` for core or `web/plus.ts` for opt-in components. Extend the JSX declarations in `integrations/react.d.ts`. Keep reusable types in `types/` and pure behavior in `utils/`. Prefer native controls and test keyboard behavior, focus and accessible names with multiple instances on the page.
 
-Use `kc-` selectors and `--kc-` custom properties. Include styles in `assets/css/index.css`. For a new family import its CSS with `?inline` and set `static styles` on the Web Components. Use `web/shadow.css` for shared rules. Verify that individual registration can still discard unused families. Themes and font faces belong in the document stylesheet. Confirm that the component inherits the active palette and mode inside its shadow root.
+Use `kc-` selectors and `--kc-` custom properties. Include core styles in `assets/css/index.css`. Optional families keep their styles in their modules. `assets/css/shared.css` contains title and tone rules used in both the document and shadow roots. For a new family import its CSS with `?inline` and set `static styles` on the Web Components. Use `web/shadow.css` for shared rules. Verify that individual registration can still discard unused families. Themes and font faces belong in the document stylesheet. Confirm that the component inherits the active palette and mode inside its shadow root.
 
-Update the [usage guide](usage.md#api-guide), the relevant Storybook story and the component inventory. The playground indexes every tag in `stories/ui/catalogue.ts`. Add new examples in `stories/ui/collectionExamples.ts` and test both variants in `tests/collection.spec.ts`. Only use trusted, locally authored HTML for these previews. Keep `stories/ui/webExamples.ts` in sync for the original controls. Keep the Vue previews consistent with the packaged behavior. Add unit tests for the custom element and exercise it in the packed app in `scripts/test-consumer.mjs`. Verify long labels, focus outlines, disabled states, both modes and a narrow viewport.
+Update the [usage guide](usage.md#api-guide), the relevant Storybook story and the component inventory. The playground indexes every tag in `stories/ui/catalogue.ts`. Add new examples in `stories/ui/collectionExamples.ts` and test both variants in `tests/collection.spec.ts`. Only use trusted, locally authored HTML for these previews. Keep `stories/ui/webExamples.ts` in sync for the original controls. Keep the Vue previews consistent with the packaged behavior. Add unit tests for the custom element and exercise it in the packed catalogue in `scripts/accessibility/` and check its types in `scripts/consumers/web/contracts.tsx`. Verify long labels, focus outlines, disabled states, both modes and a narrow viewport.
 
 ## Protect the public API
 
@@ -149,6 +149,8 @@ The [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/) for `@ka
 ## Change the typography
 
 The interactive samples in `stories/ui/TypeSpecimen.vue` show the [font roles and weights](themes.md#titles-in-rumi-and-jawi). The full entry in `assets/styles.css` loads variable DM Sans and the WOFF2 files for Cormorant Upright, Cormorant Garamond and Noto Naskh Arabic. Keep the partial entry in `assets/css/index.css` free of font files.
+
+The optional body and cursive entries come from `scripts/build-fonts.mjs`. It emits the Fontsource styles and WOFF2 subsets for DM Sans and Dancing Script, and appends `assets/css/signature.css` for the cursive class and variable. The browser checks cover the signature and the title on a shared theme boundary.
 
 When changing a face, update the dependencies, CSS sources, `design-tokens/foundations.json` and `THIRD-PARTY-NOTICES.md`. Regenerate the tokens. The Latin extended ranges come from the Fontsource packages’ `unicode.json` files. The Storybook wordmark in `assets/brand/wordmark.svg` uses the outlines of Cormorant Upright SemiBold so it can render outside the preview frame.
 

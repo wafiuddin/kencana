@@ -25,9 +25,16 @@ import {
 } from '../../components'
 import WebSample from './WebSample'
 import SpecimenBox from './SpecimenBox.vue'
-import { catalogue, families, tags, isNewSample, labelFor, matchTag } from './catalogue'
+import {
+  type KencanaTag,
+  catalogue,
+  families,
+  tags,
+  isNewSample,
+  labelFor,
+  matchTag,
+} from './catalogue'
 import CollectionSample from './CollectionSample.vue'
-import { type KencanaTag } from '../../web/index'
 
 const props = defineProps<{ compact?: boolean; selected?: KencanaTag }>()
 const emit = defineEmits<{ open: [tag?: KencanaTag] }>()

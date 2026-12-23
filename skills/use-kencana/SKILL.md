@@ -20,6 +20,12 @@ The installed package includes `docs/usage.md` (examples, events and slots), `do
 node --input-type=module -e "import { tagNames, themeNames, icons } from '@kaikid/kencana'; console.log(tagNames, themeNames, Object.keys(icons))"
 ```
 
+For a build that exports `./plus`, also inspect `docs/plus.md`, `dist/web/plus.d.ts` and the additional inventory. Check `package.json` first. Version 1.0.0 predates this entry.
+
+```sh
+node --input-type=module -e "import { plusTagNames, extraIcons, extraMotifs } from '@kaikid/kencana/plus'; console.log(plusTagNames, Object.keys(extraIcons), extraMotifs)"
+```
+
 Use the public exports. The Vue components seen in the Kencana demos are internal. Use the Web Components in the app.
 
 ## Load only what the app needs
@@ -39,6 +45,10 @@ defineKencana()
 </kc-theme>
 ```
 
+- **Optional elements** — when available, import individual functions such as `defineGraph`, `defineLineChart` and `defineChat` from `@kaikid/kencana/plus`. Call each before mounting. For everything, call `defineKencanaPlus()` before `defineKencana()`. Keep the React JSX opt-in even when using the optional elements.
+- **Charts and graphs** — assign `.items` with labelled numeric values in display order. Scatter points also need `x`. Use unique string values for graph nodes and reference those values in `links`. Handle the selected ID from `kc-change`. Provide a meaningful label and keep the data disclosure usable.
+- **Chat** — bind `.messages` to a history of objects with `author`, `text`, optional `time` and `own`. The application owns delivery and persistence. Handle the trimmed text in `kc-send` and update the history. Call `preventDefault()` synchronously to preserve the draft when needed. Test Enter, Shift+Enter, focus and scrolling.
+- **Extra icons and type** — call `defineExtraIcons()` from the optional entry before registering icon-bearing controls when only the additional paths are needed. `defineKencanaPlus()` includes these paths. If the installed build exports `./css/cursive.css`, import `@kaikid/kencana/css/cursive.css` for a short Latin-script signature with `class="kc-cursive"`. Keep body and Jawi typography unchanged.
 - **Individual elements** — if the installed version provides named registrations and the app only needs a few tags, import and call functions such as `defineTheme()` and `defineButton()` instead of `defineKencana()`. Include any custom elements in slots.
 - **React 19 with TypeScript** — import `defineKencana` from `@kaikid/kencana/react` to enable JSX types. Use `onkc-change={(event) => setChoice(event.detail)}` and pass arrays as props.
 - **Vue** — configure the template compiler to recognize `kc-` tags as custom elements. Bind arrays with `:options.prop="choices"` and handle `@kc-change="choice = $event.detail"`.

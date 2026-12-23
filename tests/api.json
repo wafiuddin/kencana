@@ -107,8 +107,44 @@
     "./icons": { "values": { "icons": "map" }, "types": ["IconName"] },
     "./package.json": "asset",
     "./plus": {
-      "values": { "defineExtraIcons": "() => void", "extraIcons": "map", "extraMotifs": "list" },
-      "types": ["ExtraIconName", "KencanaIconName"]
+      "values": {
+        "defineAreaChart": "() => void",
+        "defineChat": "() => void",
+        "defineChatComposer": "() => void",
+        "defineChatMessage": "() => void",
+        "defineCodeBlock": "() => void",
+        "defineDonutChart": "() => void",
+        "defineEmptyState": "() => void",
+        "defineExtraIcons": "() => void",
+        "defineGauge": "() => void",
+        "defineGraph": "() => void",
+        "defineHighlight": "() => void",
+        "defineKencanaPlus": "() => void",
+        "defineLineChart": "() => void",
+        "definePieChart": "() => void",
+        "definePresence": "() => void",
+        "defineReactions": "() => void",
+        "defineScatterChart": "() => void",
+        "defineSparkline": "() => void",
+        "defineStat": "() => void",
+        "defineTypingIndicator": "() => void",
+        "extraIcons": "map",
+        "extraMotifs": "list",
+        "plusTagNames": "list"
+      },
+      "types": [
+        "ChartItem",
+        "ChatMessage",
+        "ExtraIconName",
+        "GraphNode",
+        "KencanaIconName",
+        "KencanaPlusElements",
+        "KencanaPlusTag",
+        "PresenceStatus",
+        "ReactionChange",
+        "ReactionItem",
+        "ScatterChartItem"
+      ]
     },
     "./react": "same exports as .",
     "./tokens": {
@@ -128,6 +164,8 @@
     "BarChartItem": { "label": "string", "value": "number" },
     "BreadcrumbItem": { "href?": "string", "label": "string" },
     "ButtonVariant": ["danger", "ghost", "primary", "secondary"],
+    "ChartItem": { "label": "string", "value": "number" },
+    "ChatMessage": { "author": "string", "own?": "boolean", "text": "string", "time?": "string" },
     "CollectionName": ["alam", "nusantara", "pesisir", "pusaka", "rimba", "warisan"],
     "ExtraIconName": [
       "activity",
@@ -250,6 +288,7 @@
       "volume-off",
       "wallet"
     ],
+    "GraphNode": { "label": "string", "links?": "readonly string[]", "value": "string" },
     "IconName": [
       "alert",
       "anyaman",
@@ -512,6 +551,16 @@
     },
     "Mode": ["purnama", "suria"],
     "NavigationItem": { "disabled?": "boolean", "label": "string", "value": "string" },
+    "PresenceStatus": ["away", "busy", "offline", "online"],
+    "ReactionChange": { "count": "number", "selected": "boolean", "value": "string" },
+    "ReactionItem": {
+      "count": "number",
+      "emoji": "string",
+      "label": "string",
+      "selected?": "boolean",
+      "value": "string"
+    },
+    "ScatterChartItem": { "label": "string", "value": "number", "x": "number" },
     "Size": ["lg", "md", "sm"],
     "ThemeName": [
       "awan",
@@ -660,6 +709,16 @@
       }
     },
     "kc-app-bar": { "attributes": "", "members": {}, "react": {} },
+    "kc-area-chart": {
+      "attributes": "label tone unit",
+      "members": { "items": "readonly ChartItem[]" },
+      "react": {
+        "items": "readonly ChartItem[]",
+        "label": "string",
+        "tone?": "Tone",
+        "unit?": "string"
+      }
+    },
     "kc-autocomplete": {
       "attributes": "disabled error error-live hint label name placeholder required value",
       "formAssociated": true,
@@ -767,6 +826,52 @@
       "react": { "label": "string", "vertical?": "boolean" }
     },
     "kc-card": { "attributes": "raised", "members": {}, "react": { "raised?": "boolean" } },
+    "kc-chat": {
+      "attributes": "disabled empty-label input-label label placeholder send-label typing typing-label value",
+      "members": {
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "messages": "readonly ChatMessage[]",
+        "typing": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "disabled?": "boolean",
+        "empty-label?": "string",
+        "input-label?": "string",
+        "label?": "string",
+        "messages?": "readonly ChatMessage[]",
+        "onkc-input?": "(event: CustomEvent<string>) => void",
+        "onkc-send?": "(event: CustomEvent<string>) => void",
+        "placeholder?": "string",
+        "send-label?": "string",
+        "typing-label?": "string",
+        "typing?": "boolean",
+        "value?": "string"
+      }
+    },
+    "kc-chat-composer": {
+      "attributes": "disabled label placeholder send-label value",
+      "members": {
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "value": "string"
+      },
+      "react": {
+        "disabled?": "boolean",
+        "label?": "string",
+        "onkc-input?": "(event: CustomEvent<string>) => void",
+        "onkc-send?": "(event: CustomEvent<string>) => void",
+        "placeholder?": "string",
+        "send-label?": "string",
+        "value?": "string"
+      }
+    },
+    "kc-chat-message": {
+      "attributes": "author own text time",
+      "members": { "own": "boolean" },
+      "react": { "author": "string", "own?": "boolean", "text?": "string", "time?": "string" }
+    },
     "kc-checkbox": {
       "attributes": "checked disabled error error-live hint label name required value",
       "formAssociated": true,
@@ -817,6 +922,17 @@
         "label": "string",
         "tone?": "Tone",
         "value?": "number"
+      }
+    },
+    "kc-code-block": {
+      "attributes": "code copied-label copy-label error-label language",
+      "members": { "code": "string" },
+      "react": {
+        "code": "string",
+        "copied-label?": "string",
+        "copy-label?": "string",
+        "error-label?": "string",
+        "language?": "string"
       }
     },
     "kc-container": {
@@ -931,6 +1047,16 @@
       "members": {},
       "react": { "decorative?": "boolean", "motif?": "KencanaIconName" }
     },
+    "kc-donut-chart": {
+      "attributes": "label tone unit",
+      "members": { "items": "readonly ChartItem[]" },
+      "react": {
+        "items": "readonly ChartItem[]",
+        "label": "string",
+        "tone?": "Tone",
+        "unit?": "string"
+      }
+    },
     "kc-drawer": {
       "attributes": "open side title",
       "members": { "close": "() => void", "open": "boolean", "showModal": "() => void" },
@@ -950,6 +1076,11 @@
         "label": "string",
         "onkc-change?": "(event: CustomEvent<string>) => void"
       }
+    },
+    "kc-empty-state": {
+      "attributes": "description icon label",
+      "members": {},
+      "react": { "description?": "string", "icon?": "KencanaIconName", "label": "string" }
     },
     "kc-fab": {
       "attributes": "aria-label disabled icon label loading size trailing-icon type variant",
@@ -997,10 +1128,37 @@
         "required?": "boolean"
       }
     },
+    "kc-gauge": {
+      "attributes": "label max min tone unit value",
+      "members": { "max": "number", "min": "number", "value": "number" },
+      "react": {
+        "label": "string",
+        "max?": "number",
+        "min?": "number",
+        "tone?": "Tone",
+        "unit?": "string",
+        "value": "number"
+      }
+    },
+    "kc-graph": {
+      "attributes": "label value",
+      "members": { "items": "readonly GraphNode[]", "value": "string" },
+      "react": {
+        "items": "readonly GraphNode[]",
+        "label": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "value?": "string"
+      }
+    },
     "kc-grid": {
       "attributes": "columns gap min-width",
       "members": {},
       "react": { "columns?": "number", "gap?": "Spacing", "min-width?": "number" }
+    },
+    "kc-highlight": {
+      "attributes": "query text",
+      "members": {},
+      "react": { "query": "string", "text": "string" }
     },
     "kc-icon": {
       "attributes": "label name size",
@@ -1030,6 +1188,16 @@
         "label": "string",
         "min-width?": "number",
         "ratio?": "'square' | 'landscape' | 'portrait' | 'natural'"
+      }
+    },
+    "kc-line-chart": {
+      "attributes": "label tone unit",
+      "members": { "items": "readonly ChartItem[]" },
+      "react": {
+        "items": "readonly ChartItem[]",
+        "label": "string",
+        "tone?": "Tone",
+        "unit?": "string"
       }
     },
     "kc-link": {
@@ -1144,10 +1312,25 @@
       "members": {},
       "react": { "padding?": "Spacing", "raised?": "boolean" }
     },
+    "kc-pie-chart": {
+      "attributes": "label tone unit",
+      "members": { "items": "readonly ChartItem[]" },
+      "react": {
+        "items": "readonly ChartItem[]",
+        "label": "string",
+        "tone?": "Tone",
+        "unit?": "string"
+      }
+    },
     "kc-popover": {
       "attributes": "disabled label",
       "members": { "disabled": "boolean" },
       "react": { "disabled?": "boolean", "label": "string" }
+    },
+    "kc-presence": {
+      "attributes": "label status",
+      "members": { "status": "PresenceStatus" },
+      "react": { "label?": "string", "status?": "PresenceStatus" }
     },
     "kc-progress": {
       "attributes": "hide-value label tone value",
@@ -1211,6 +1394,27 @@
         "onkc-change?": "(event: CustomEvent<string>) => void",
         "required?": "boolean",
         "value?": "string"
+      }
+    },
+    "kc-reactions": {
+      "attributes": "disabled label",
+      "members": { "disabled": "boolean", "items": "readonly ReactionItem[]" },
+      "react": {
+        "disabled?": "boolean",
+        "items": "readonly ReactionItem[]",
+        "label?": "string",
+        "onkc-change?": "(event: CustomEvent<ReactionChange>) => void"
+      }
+    },
+    "kc-scatter-chart": {
+      "attributes": "label tone unit x-unit",
+      "members": { "items": "readonly ScatterChartItem[]" },
+      "react": {
+        "items": "readonly ScatterChartItem[]",
+        "label": "string",
+        "tone?": "Tone",
+        "unit?": "string",
+        "x-unit?": "string"
       }
     },
     "kc-select": {
@@ -1282,6 +1486,16 @@
         "value?": "string"
       }
     },
+    "kc-sparkline": {
+      "attributes": "label tone unit",
+      "members": { "items": "readonly ChartItem[]" },
+      "react": {
+        "items": "readonly ChartItem[]",
+        "label": "string",
+        "tone?": "Tone",
+        "unit?": "string"
+      }
+    },
     "kc-speed-dial": {
       "attributes": "disabled icon label",
       "members": { "disabled": "boolean", "items": "readonly WayfindingItem[]" },
@@ -1306,6 +1520,16 @@
         "direction?": "'column' | 'row'",
         "gap?": "Spacing",
         "wrap?": "boolean"
+      }
+    },
+    "kc-stat": {
+      "attributes": "change label tone value",
+      "members": {},
+      "react": {
+        "change?": "string",
+        "label": "string",
+        "tone?": "Tone",
+        "value": "string | number"
       }
     },
     "kc-stepper": {
@@ -1563,6 +1787,11 @@
         "onkc-expand?": "(event: CustomEvent<readonly string[]>) => void",
         "value?": "string"
       }
+    },
+    "kc-typing-indicator": {
+      "attributes": "label",
+      "members": {},
+      "react": { "label?": "string" }
     },
     "kc-typography": {
       "attributes": "heading-level variant",

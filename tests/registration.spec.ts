@@ -1,8 +1,11 @@
 import { expect, it } from 'vitest'
-import * as api from '../web/index'
+import * as core from '../web/index'
+import * as plus from '../web/plus'
 import inventory from '../design-system-coverage.json'
 
 it('registers only the requested tags and composes with full registration', () => {
+  const api = { ...core, ...plus }
+  const tags = [...api.tagNames, ...api.plusTagNames]
   const installed = new Set()
   for (const name of Object.keys(inventory)) {
     const register = api[('define' + name.slice(2)) as keyof typeof api]
@@ -11,8 +14,9 @@ it('registers only the requested tags and composes with full registration', () =
     register()
     register()
     installed.add(tag)
-    expect(new Set(api.tagNames.filter((tag) => customElements.get(tag)))).toEqual(installed)
+    expect(new Set(tags.filter((tag) => customElements.get(tag)))).toEqual(installed)
   }
   api.defineKencana()
-  expect(installed).toEqual(new Set(api.tagNames))
+  api.defineKencanaPlus()
+  expect(installed).toEqual(new Set(tags))
 })

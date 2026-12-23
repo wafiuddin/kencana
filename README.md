@@ -113,21 +113,34 @@ Open [Foundations](https://wafiuddin.github.io/kencana/#foundations) or the [The
 
 ## Components
 
-This checkout contains **64 custom elements** across seven families. [Explore the playground](docs/usage.md#explore-the-playground) to search by name, tag or purpose. Every guide has a working example, registration details and copyable code. Try [assembling a workshop kit](docs/usage.md#assemble-a-workshop-kit) or [planning a visit](docs/usage.md#plan-a-visit).
+This checkout contains **82 custom elements** across nine families. The core entry registers 64. The [optional entry](docs/plus.md) adds 18 elements for charts, graphs, chat and content, plus 119 icons. Browse all 180 icons or filter the gallery to the 19 Malaysian motifs. [Explore the playground](docs/usage.md#explore-the-playground) to search by name, tag or purpose. Every guide has a working example, registration details and copyable code. Try [assembling a workshop kit](docs/usage.md#assemble-a-workshop-kit) or [planning a visit](docs/usage.md#plan-a-visit).
 
-The published 1.0.0 package contains 32 elements. Check the installed `tagNames` before adopting additions from this checkout.
+The published 1.0.0 package contains 32 elements. Check the installed `tagNames` before adopting additions from this checkout. For a local build with `@kaikid/kencana/plus`, import individual registrations in your browser entry.
+
+```js
+import '@kaikid/kencana/css'
+import { defineChat, defineGraph, defineLineChart } from '@kaikid/kencana/plus'
+
+defineChat()
+defineGraph()
+defineLineChart()
+```
+
+See [data, events and examples](docs/plus.md) for the input formats, chat delivery and registration of the full set.
 
 | Area       | Custom elements                                                                                                                                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Actions    | `kc-button`, `kc-button-group`, `kc-icon-button`, `kc-toggle-button`, `kc-fab`, `kc-speed-dial`, `kc-dropdown`                                                                                                                                                          |
 | Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-multi-select`, `kc-switch`, `kc-textarea`, `kc-text-field`, `kc-number-field`, `kc-date-picker`, `kc-date-range`, `kc-time-picker`, `kc-file-upload`, `kc-autocomplete`, `kc-slider`, `kc-rating`, `kc-transfer-list` |
-| Content    | `kc-avatar`, `kc-avatar-group`, `kc-badge`, `kc-card`, `kc-chip`, `kc-divider`, `kc-icon`, `kc-list`, `kc-theme`, `kc-timeline`, `kc-tooltip`, `kc-typography`                                                                                                          |
+| Content    | `kc-avatar`, `kc-avatar-group`, `kc-badge`, `kc-card`, `kc-chip`, `kc-divider`, `kc-icon`, `kc-list`, `kc-theme`, `kc-timeline`, `kc-tooltip`, `kc-typography`, `kc-stat`, `kc-code-block`, `kc-highlight`                                                              |
 | Navigation | `kc-accordion`, `kc-app-bar`, `kc-bottom-navigation`, `kc-tabs`, `kc-breadcrumb`, `kc-drawer`, `kc-link`, `kc-menubar`, `kc-stepper`                                                                                                                                    |
-| Feedback   | `kc-alert`, `kc-backdrop`, `kc-dialog`, `kc-popover`, `kc-progress`, `kc-circular-progress`, `kc-spinner`, `kc-skeleton`, `kc-toast`                                                                                                                                    |
+| Feedback   | `kc-alert`, `kc-backdrop`, `kc-dialog`, `kc-popover`, `kc-progress`, `kc-circular-progress`, `kc-spinner`, `kc-skeleton`, `kc-toast`, `kc-empty-state`                                                                                                                  |
 | Widgets    | `kc-data-table`, `kc-pagination`, `kc-tree-view`, `kc-bar-chart`                                                                                                                                                                                                        |
+| Charts     | `kc-line-chart`, `kc-area-chart`, `kc-sparkline`, `kc-pie-chart`, `kc-donut-chart`, `kc-scatter-chart`, `kc-gauge`, `kc-graph`                                                                                                                                          |
+| Chat       | `kc-chat`, `kc-chat-composer`, `kc-chat-message`, `kc-typing-indicator`, `kc-presence`, `kc-reactions`                                                                                                                                                                  |
 | Layout     | `kc-box`, `kc-container`, `kc-grid`, `kc-image-list`, `kc-masonry`, `kc-paper`, `kc-stack`                                                                                                                                                                              |
 
-Import `@kaikid/kencana/tokens` for palette and foundation data and `@kaikid/kencana/icons` for SVG paths. Use `@kaikid/kencana/css` for all styles and fonts, `@kaikid/kencana/css/index.css` when providing your own fonts, or `@kaikid/kencana/css/tokens.css` for variables alone.
+Import `@kaikid/kencana/tokens` for palette and foundation data and `@kaikid/kencana/icons` for core SVG paths. Use `@kaikid/kencana/css` for core styles and embedded fonts, `@kaikid/kencana/css/index.css` when providing your own fonts, or `@kaikid/kencana/css/tokens.css` for variables alone.
 
 ## Development
 

@@ -1,4 +1,6 @@
-import type { KencanaTag } from '../../web/index'
+import type { KencanaTag as CoreTag } from '../../web/index'
+import type { KencanaPlusTag } from '../../web/plus'
+export type KencanaTag = CoreTag | KencanaPlusTag
 import { webExamples as code } from './webExamples'
 import { collectionExamples, type Family, type CollectionTag } from './collectionExamples'
 
@@ -278,6 +280,8 @@ export const families = [
   'Navigation',
   'Widgets',
   'Layout',
+  'Charts',
+  'Chat',
 ] as const
 export function matchTag(tag: KencanaTag, query: string) {
   const item = catalogue[tag]

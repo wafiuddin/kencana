@@ -323,7 +323,8 @@ test('setup, themes, icons and components provide Web Component examples', async
   const app = page.locator('.showcase')
   const go = (name: string) =>
     app.getByRole('navigation', { name: 'Design system' }).getByRole('button', { name }).click()
-  const code = app.locator('pre')
+  // Limit these assertions to guide snippets. The code-block demo also contains a pre.
+  const code = app.locator('.code > pre')
   await go('Get started')
   await expect(code).toHaveCount(5)
   await expect(code.first()).toHaveText(`npm install ${manifest.name}`)
@@ -341,6 +342,10 @@ test('setup, themes, icons and components provide Web Component examples', async
   await go('Icons')
   await app.getByRole('button', { name: 'Copy songket icon markup' }).click()
   await expect(app.locator('input[readonly]')).toHaveValue('<kc-icon name="songket"></kc-icon>')
+  await app.getByRole('checkbox', { name: 'Malaysian motifs only' }).check()
+  await expect(app.getByRole('button', { name: /Copy .* icon markup/ })).toHaveCount(19)
+  await app.getByRole('button', { name: 'Copy bunga-raya icon markup' }).click()
+  await expect(app.getByText(/import .*defineExtraIcons/)).toBeVisible()
   await go('Components')
   await app.getByRole('button', { name: 'Show Select code' }).click()
   await expect(code).toContainText('<kc-radio-group')

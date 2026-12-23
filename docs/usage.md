@@ -1,6 +1,6 @@
 # Using Kencana
 
-This build of `@kaikid/kencana` provides 64 custom elements, [51 Malaysian-inspired themes](themes.md), Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+This build of `@kaikid/kencana` provides 82 custom elements, [51 Malaysian-inspired themes](themes.md), Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
@@ -10,9 +10,15 @@ Upgrading an existing application? See the [1.0 migration guide](migration.md) f
 
 Open [Components](https://wafiuddin.github.io/kencana/#components) and search by name, tag, family or a phrase describing what the control does. Try `Tree view`, `kc-tree-view` or `nested collections`. Open a guide to try the control and inspect its code. Share the standalone link, such as [`#components/kc-tree-view`](https://wafiuddin.github.io/kencana/#components/kc-tree-view).
 
-The 28 additions in this update each have a second example. Compare the expanded and collapsed tree, or switch the [bar chart](https://wafiuddin.github.io/kencana/#components/kc-bar-chart) from total bookings to gains and losses. Change the theme and switch between Suria and Purnama to check the result.
+There are 46 guides with two live examples each. Compare the expanded and collapsed tree, or switch the [bar chart](https://wafiuddin.github.io/kencana/#components/kc-bar-chart) from total bookings to gains and losses. Change the theme and switch between Suria and Purnama to check the result.
 
 The playground and npm package can update separately. Check `tagNames` and `themeNames` in your installed version before adopting a new element or palette. To try this checkout, run `npm run dev` from the repository and visit [local Components](http://localhost:3000/#components).
+
+### Optional elements in this checkout
+
+The core entry registers 64 elements. The [optional component guide](plus.md) covers 18 more. Try the [chart data](http://localhost:3000/#components/kc-line-chart), [relationship graph](http://localhost:3000/#components/kc-graph) and [chat composer](http://localhost:3000/#components/kc-chat) locally. Each guide includes a registration you can copy. Chat replies stay on the page until reset. Connect `kc-send` to your app for delivery.
+
+For the whole catalogue, import `defineKencanaPlus` from `@kaikid/kencana/plus` and call it before `defineKencana()`. Read the additional tags from `plusTagNames`. The published 1.0.0 package predates this entry.
 
 ## Start with HTML
 
@@ -232,7 +238,9 @@ The savings depend on the bundler removing unused ES module exports. Elements sh
 
 ### Choose a font strategy
 
-For apps using only Web Components, import `@kaikid/kencana/css/core.css` once in place of the full CSS entry. This supplies theme tokens and base styles. Controls keep their shadow styles. To load DM Sans on demand, add `import '@kaikid/kencana/css/body.css'` and serve the adjacent WOFF2 files your bundler emits. The browser chooses subsets by script. Display and Jawi text use fallbacks unless your app supplies the fonts. Keep the full CSS entry for the complete, embedded typography.
+For apps using only Web Components, import `@kaikid/kencana/css/core.css` once in place of the full CSS entry. This supplies theme tokens and base styles. Controls keep their shadow styles. To load DM Sans on demand, add `import '@kaikid/kencana/css/body.css'` and serve the adjacent WOFF2 files your bundler emits. The browser chooses subsets by script. Display and Jawi text use fallbacks unless your app supplies the fonts. Keep the full CSS entry for the four embedded typefaces.
+
+For a signature or a short dedication in Latin script, import `@kaikid/kencana/css/cursive.css` separately. Use `<span class="kc-cursive">Terima kasih</span>` or apply `font-family: var(--kc-cursive)` at weights from 400 to 700. Serve the emitted Dancing Script files beside the stylesheet. Keep Jawi text in `--kc-jawi`.
 
 ## Framework examples
 
@@ -318,6 +326,8 @@ Register before `mount`. Bind data as properties and listen with the lowercase e
 ```
 
 ## API guide
+
+See [additional elements and icons](plus.md) for charts, graphs, chat, stats, empty states, code blocks and search highlights.
 
 Use attributes for strings and numbers. Boolean attributes such as `disabled` are true when present. Remove them to turn them off. Use properties for arrays and objects, replacing the array when it changes. The `value` and `checked` attributes specify reset defaults for single-value fields. The properties hold current values. Give each field a visible `label` and each submitted value a `name`. A date range uses `start-name` and `end-name`. Use `hint` for help and `error` for validation feedback.
 

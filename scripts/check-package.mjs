@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import * as api from '../dist/index.js'
+import * as plus from '../dist/plus.js'
 import * as tokens from '../dist/tokens.js'
 import { icons } from '../dist/icons.js'
 
@@ -14,18 +15,20 @@ const tags = Object.keys(coverage).map(tagFor).sort()
 assert.equal(manifest.name, '@kaikid/kencana')
 assert.deepEqual(Object.keys(manifest.dependencies ?? {}), [])
 assert.deepEqual(Object.keys(manifest.peerDependencies ?? {}), [])
-assert.deepEqual([...api.tagNames].sort(), tags)
+assert.deepEqual([...api.tagNames, ...plus.plusTagNames].sort(), tags)
 assert.deepEqual(api.icons, icons)
 assert.deepEqual(api.palettes, tokens.palettes)
-for (const key of ['index', 'tokens', 'icons']) {
+for (const key of ['index', 'tokens', 'icons', 'plus']) {
   const esm = await import('../dist/' + key + '.js')
   const cjs = require('../dist/' + key + '.cjs')
   assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort())
 }
 // A Node import or register call during SSR must not need window, document or HTMLElement.
+plus.defineKencanaPlus()
 api.defineKencana()
 for (const [name, entry] of Object.entries(coverage)) {
-  const register = api['define' + name.slice(2)]
+  const entryPoint = plus.plusTagNames.includes(tagFor(name)) ? plus : api
+  const register = entryPoint['define' + name.slice(2)]
   assert.equal(typeof register, 'function', 'Missing individual registration for ' + name)
   register()
   for (const path of Object.values(entry))
@@ -41,7 +44,9 @@ for (const [name, entry] of Object.entries(coverage)) {
   assert.ok(read(entry.demoTest).includes(name), entry.demoTest + ' must reference ' + name)
   assert.ok(read(entry.story).includes(name), entry.story + ' must reference ' + name)
   assert.ok(
-    read('assets/css/index.css').includes(entry.css.split('/').pop()),
+    entryPoint === plus
+      ? read(entry.component).includes(entry.css + '?inline')
+      : read('assets/css/index.css').includes(entry.css.split('/').pop()),
     'Missing stylesheet ' + entry.css,
   )
 }
@@ -69,6 +74,6 @@ assert.ok(
 console.log(
   Object.keys(coverage).length +
     ' custom elements, ' +
-    Object.keys(api.icons).length +
+    (Object.keys(api.icons).length + Object.keys(plus.extraIcons).length) +
     ' icons. Entry points, styles and coverage paths verified.',
 )

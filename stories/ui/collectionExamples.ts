@@ -1,4 +1,8 @@
 import type { KencanaTag } from '../../web/index'
+import type { KencanaPlusTag } from '../../web/plus'
+import { chartExamples } from './chartExamples'
+import { chatExamples } from './chatExamples'
+import { toolExamples } from './toolExamples'
 import { icons } from '../../utils/icons'
 
 export type Family =
@@ -9,8 +13,10 @@ export type Family =
   | 'Feedback'
   | 'Widgets'
   | 'Layout'
+  | 'Charts'
+  | 'Chat'
 
-interface Example {
+export interface Example {
   family: Family
   title: string
   purpose: string
@@ -18,7 +24,8 @@ interface Example {
   html: string
   alternative: [name: string, html: string]
   properties?: Record<string, unknown>
-  event?: 'click' | 'kc-change' | 'kc-remove'
+  alternativeProperties?: Record<string, unknown>
+  event?: 'kc-send' | 'click' | 'kc-change' | 'kc-remove'
 }
 
 const people = `<kc-avatar name="Maya Noor"></kc-avatar>
@@ -455,7 +462,29 @@ export const collectionExamples = {
 </kc-masonry>`,
     ],
   },
-} satisfies Partial<Record<KencanaTag, Example>>
+  ...chartExamples,
+  ...chatExamples,
+  ...toolExamples,
+} satisfies Partial<Record<KencanaTag | KencanaPlusTag, Example>>
+
+export function isOptionalTag(tag: KencanaTag | KencanaPlusTag): tag is KencanaPlusTag {
+  return (
+    Object.hasOwn(chartExamples, tag) ||
+    Object.hasOwn(chatExamples, tag) ||
+    Object.hasOwn(toolExamples, tag)
+  )
+}
+
+export function registrationName(tag: KencanaTag | KencanaPlusTag) {
+  return (
+    'define' +
+    tag
+      .slice(3)
+      .split('-')
+      .map((word) => word[0].toUpperCase() + word.slice(1))
+      .join('')
+  )
+}
 
 export type CollectionTag = keyof typeof collectionExamples
 
@@ -464,6 +493,7 @@ export function specimen(tag: CollectionTag, alternate = false) {
   const html = alternate ? example.alternative[1] : example.html
   const properties = { ...example.properties }
   if (alternate) {
+    Object.assign(properties, example.alternativeProperties)
     if (tag === 'kc-tree-view') properties.expanded = []
     if (tag === 'kc-menubar')
       properties.items = commands.map(({ label, value }) => ({ label, value }))
@@ -488,16 +518,26 @@ export function specimen(tag: CollectionTag, alternate = false) {
   )
   if (event === 'kc-remove')
     setup.push("  control.addEventListener('kc-remove', () => control.remove())")
+  else if (tag === 'kc-chat')
+    setup.push(`  control.addEventListener('kc-send', event => {
+    control.messages = [...control.messages, { author: 'You', text: event.detail, own: true }]
+  })`)
   else if (event)
     setup.push(`  control.addEventListener('${event}', event => {
-    document.querySelector('#result').value = ${event === 'click' ? "control.getAttribute('label')" : 'event.detail'}
+    document.querySelector('#result').value = ${event === 'click' ? "control.getAttribute('label')" : tag === 'kc-reactions' ? 'JSON.stringify(event.detail)' : 'event.detail'}
   })`)
-  const code = !setup.length
-    ? html
-    : `${html}${event && event !== 'kc-remove' ? '\n<output id="result"></output>' : ''}
+  const registration = registrationName(tag)
+  const imports = isOptionalTag(tag)
+    ? `  import { ${registration} } from '@kaikid/kencana/plus'
+  ${registration}()
+`
+    : ''
+  const code =
+    !setup.length && !imports
+      ? html
+      : `${html}${event && event !== 'kc-remove' && tag !== 'kc-chat' ? '\n<output id="result"></output>' : ''}
 <script type="module">
-  const control = document.querySelector('${tag}')
-${setup.join('\n')}
+${imports}${setup.length ? `  const control = document.querySelector('${tag}')\n` + setup.join('\n') : ''}
 </script>`
   return { html, properties, event, code }
 }

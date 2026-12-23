@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, useTemplateRef, watch } from 'vue'
 import { defineKencana } from '../../web/index'
+import { defineKencanaPlus } from '../../web/plus'
 import { specimen, type CollectionTag } from './collectionExamples'
 
 const props = defineProps<{ tag: CollectionTag; alternate?: boolean }>()
@@ -22,13 +23,25 @@ function mountSample() {
       if (event === 'kc-remove') {
         control.remove()
         removed.value = true
+      } else if (control.localName === 'kc-chat') {
+        const chat = control as HTMLElementTagNameMap['kc-chat']
+        chat.messages = [
+          ...chat.messages,
+          { author: 'You', text: (e as CustomEvent<string>).detail, own: true },
+        ]
       } else {
+        const detail = (e as CustomEvent).detail
         result.value =
-          event === 'click' ? control.getAttribute('label')! : (e as CustomEvent<string>).detail
+          event === 'click'
+            ? control.getAttribute('label')!
+            : typeof detail === 'object'
+              ? JSON.stringify(detail)
+              : String(detail)
       }
     })
 }
 onMounted(() => {
+  defineKencanaPlus()
   defineKencana()
   mountSample()
 })
