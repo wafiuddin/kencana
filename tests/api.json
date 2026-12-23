@@ -136,6 +136,8 @@
       },
       "types": [
         "ChartItem",
+        "ChartSeries",
+        "ChatDelivery",
         "ChatMessage",
         "ExtraIconName",
         "GraphNode",
@@ -167,7 +169,19 @@
     "BreadcrumbItem": { "href?": "string", "label": "string" },
     "ButtonVariant": ["danger", "ghost", "primary", "secondary"],
     "ChartItem": { "label": "string", "value": "number" },
-    "ChatMessage": { "author": "string", "own?": "boolean", "text": "string", "time?": "string" },
+    "ChartSeries": {
+      "items": "readonly { label: string; value: number | null; }[]",
+      "label": "string"
+    },
+    "ChatDelivery": ["failed", "pending", "sent"],
+    "ChatMessage": {
+      "author": "string",
+      "delivery?": "ChatDelivery",
+      "id?": "string",
+      "own?": "boolean",
+      "text": "string",
+      "time?": "string"
+    },
     "CollectionName": ["alam", "nusantara", "pesisir", "pusaka", "rimba", "warisan"],
     "ExtraIconName": [
       "activity",
@@ -829,11 +843,12 @@
     },
     "kc-card": { "attributes": "raised", "members": {}, "react": { "raised?": "boolean" } },
     "kc-chat": {
-      "attributes": "disabled empty-label input-label label placeholder send-label typing typing-label value",
+      "attributes": "disabled empty-label input-label label pending placeholder send-label typing typing-label value",
       "members": {
         "disabled": "boolean",
         "focus": "(options?: FocusOptions) => void",
         "messages": "readonly ChatMessage[]",
+        "pending": "boolean",
         "typing": "boolean",
         "value": "string"
       },
@@ -844,7 +859,9 @@
         "label?": "string",
         "messages?": "readonly ChatMessage[]",
         "onkc-input?": "(event: CustomEvent<string>) => void",
+        "onkc-retry?": "(event: CustomEvent<string>) => void",
         "onkc-send?": "(event: CustomEvent<string>) => void",
+        "pending?": "boolean",
         "placeholder?": "string",
         "send-label?": "string",
         "typing-label?": "string",
@@ -853,10 +870,11 @@
       }
     },
     "kc-chat-composer": {
-      "attributes": "disabled label placeholder send-label value",
+      "attributes": "disabled label pending placeholder send-label value",
       "members": {
         "disabled": "boolean",
         "focus": "(options?: FocusOptions) => void",
+        "pending": "boolean",
         "value": "string"
       },
       "react": {
@@ -864,6 +882,7 @@
         "label?": "string",
         "onkc-input?": "(event: CustomEvent<string>) => void",
         "onkc-send?": "(event: CustomEvent<string>) => void",
+        "pending?": "boolean",
         "placeholder?": "string",
         "send-label?": "string",
         "value?": "string"
@@ -1196,10 +1215,11 @@
     },
     "kc-line-chart": {
       "attributes": "label tone unit",
-      "members": { "items": "readonly ChartItem[]" },
+      "members": { "items": "readonly ChartItem[]", "series": "readonly ChartSeries[]" },
       "react": {
-        "items": "readonly ChartItem[]",
+        "items?": "readonly ChartItem[]",
         "label": "string",
+        "series?": "readonly ChartSeries[]",
         "tone?": "Tone",
         "unit?": "string"
       }

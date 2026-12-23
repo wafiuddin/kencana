@@ -25,6 +25,7 @@ export * from '../dist/web/index.js'
 import type {
   KencanaIconName as IconName,
   ChartItem,
+  ChartSeries,
   GraphNode,
   ScatterChartItem,
   ChatMessage,
@@ -73,6 +74,7 @@ type Tiles = { columns?: number; 'min-width'?: number; gap?: Spacing }
 type Collection<T> = { label: string; items: readonly T[] }
 type Commands = Collection<WayfindingItem> & Change<string>
 type Composer = {
+  pending?: boolean
   label?: string
   placeholder?: string
   value?: string
@@ -84,7 +86,11 @@ type Composer = {
 type ChartProps = { label: string; tone?: Tone; unit?: string }
 type Series<T = ChartItem> = ChartProps & { items: readonly T[] }
 interface Attributes {
-  'kc-line-chart': Series
+  'kc-line-chart': ChartProps &
+    (
+      | { items: readonly ChartItem[]; series?: never }
+      | { items?: never; series: readonly ChartSeries[] }
+    )
   'kc-area-chart': Series
   'kc-sparkline': Series
   'kc-donut-chart': Series
@@ -93,6 +99,7 @@ interface Attributes {
   'kc-gauge': ChartProps & { value: number; min?: number; max?: number }
   'kc-graph': Change<string> & { label: string; items: readonly GraphNode[]; value?: string }
   'kc-chat': Composer & {
+    'onkc-retry'?: (event: CustomEvent<string>) => void
     messages?: readonly ChatMessage[]
     typing?: boolean
     'typing-label'?: string

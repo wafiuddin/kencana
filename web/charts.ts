@@ -1,5 +1,6 @@
 import styles from '../assets/css/charts.css?inline'
-import type { ChartItem, GraphNode, ScatterChartItem } from '../types/charts.js'
+import lineStyles from '../assets/css/live-line.css?inline'
+import type { ChartItem, ChartSeries, GraphNode, ScatterChartItem } from '../types/charts.js'
 import { el, KcElement } from './base.js'
 
 function shape<K extends keyof SVGElementTagNameMap>(
@@ -45,6 +46,31 @@ function extent(values: number[]) {
     max = Math.max(value, max)
   }
   return { min, max }
+}
+
+function grid(svg: SVGSVGElement, min: number, max: number) {
+  for (const at of [8, 68, 128]) {
+    svg.append(shape('path', { d: `M8 ${at}H312`, class: 'kc-chart__grid' }))
+  }
+  if (min <= 0 && max >= 0) {
+    const zero = 128 - position(0, min, max) * 120
+    svg.append(shape('path', { d: `M8 ${zero}H312`, stroke: 'var(--kc-edge)' }))
+  }
+}
+
+function axes(
+  svg: SVGSVGElement,
+  min: number,
+  max: number,
+  unit: string,
+  first: string,
+  last?: string,
+) {
+  const axis = el('div', 'kc-chart__axis', el('span', '', amount(max, unit)))
+  if (min !== max) axis.append(el('span', '', amount(min, unit)))
+  const ends = el('div', 'kc-chart__ends', el('span', '', first))
+  if (last !== undefined) ends.append(el('span', '', last))
+  return el('div', 'kc-chart__plot', axis, svg, ends)
 }
 
 abstract class Chart extends KcElement {
@@ -135,13 +161,7 @@ abstract class Plot<T extends ChartItem> extends Series<T> {
       y: y(point.y),
     }))
 
-    if (!spark) {
-      for (const at of [8, height / 2, height - 8]) {
-        svg.append(shape('path', { d: `M8 ${at}H312`, class: 'kc-chart__grid' }))
-      }
-      if (min <= 0 && max >= 0)
-        svg.append(shape('path', { d: `M8 ${y(0)}H312`, stroke: 'var(--kc-edge)' }))
-    }
+    if (!spark) grid(svg, min, max)
     if (!scatter && coords.length > 1) {
       const line = 'M' + coords.map(({ x, y }) => x + ' ' + y).join('L')
       if (this.kind === 'area') {
@@ -176,20 +196,180 @@ abstract class Plot<T extends ChartItem> extends Series<T> {
         svg,
       )
     } else {
-      const axis = el('div', 'kc-chart__axis', el('span', '', amount(max, unit)))
-      if (min !== max) axis.append(el('span', '', amount(min, unit)))
-      const ends = el('div', 'kc-chart__ends')
-      const edge = (n: number) => el('span', '', scatter ? amount(n, xUnit) : points[n].label)
-      ends.append(edge(xRange.min))
-      if (xRange.min !== xRange.max) ends.append(edge(xRange.max))
-      figure.append(el('div', 'kc-chart__plot', axis, svg, ends))
+      const edge = (n: number) => (scatter ? amount(n, xUnit) : points[n].label)
+      figure.append(
+        axes(
+          svg,
+          min,
+          max,
+          unit,
+          edge(xRange.min),
+          xRange.min !== xRange.max ? edge(xRange.max) : undefined,
+        ),
+      )
     }
     figure.append(this.details('View data', records))
   }
 }
 
+type Readings = Map<string, number | null>
+
+function seriesTable(
+  caption: string,
+  columns: Map<string, Readings>,
+  labels: string[],
+  unit: string,
+) {
+  const table = el('table', 'kc-chart__values')
+  table.setAttribute('aria-label', caption.trim() || 'Series values')
+  const heading = el('tr')
+  for (const label of ['Sample', ...columns.keys()]) {
+    const title = el('th', '', label)
+    title.scope = 'col'
+    heading.append(title)
+  }
+  const body = el('tbody')
+  for (const label of labels) {
+    const name = el('th', '', label)
+    name.scope = 'row'
+    const row = el('tr', '', name)
+    for (const column of columns.values()) {
+      const value = column.get(label)
+      row.append(el('td', '', value == null ? 'No sample' : amount(value, unit)))
+    }
+    body.append(row)
+  }
+  table.append(el('thead', '', heading), body)
+  return table
+}
+
+function drawSeries(
+  svg: SVGSVGElement,
+  label: string,
+  column: Readings,
+  labels: string[],
+  unit: string,
+  min: number,
+  max: number,
+  alternate: boolean,
+) {
+  const group = shape('g', { color: alternate ? 'var(--kc-gold-ink)' : 'currentColor' })
+  let path = ''
+  let start = true
+  for (const [index, sample] of labels.entries()) {
+    const value = column.get(sample)
+    if (value == null) {
+      start = true
+      continue
+    }
+    const x = 8 + position(index, 0, labels.length - 1) * 304
+    const y = 128 - position(value, min, max) * 120
+    path += (start ? 'M' : 'L') + x + ' ' + y
+    start = false
+    const marker = alternate
+      ? shape('path', { d: `M${x} ${y - 5}l5 5-5 5-5-5Z` })
+      : shape('circle', { cx: x, cy: y, r: 4 })
+    marker.setAttribute('class', 'kc-chart__point')
+    const title = shape('title', {})
+    title.textContent = label + ' · ' + sample + ' · ' + amount(value, unit)
+    marker.append(title)
+    group.append(marker)
+  }
+  if (path) {
+    const stroke = shape('path', { d: path, class: 'kc-chart__line' })
+    if (alternate) stroke.setAttribute('stroke-dasharray', '7 4')
+    group.prepend(stroke)
+    svg.append(group)
+  }
+}
+
 export class KcLineChart extends Plot<ChartItem> {
+  // Delay concatenation so graph-only imports can omit the comparison controls.
+  static get styles() {
+    return styles + lineStyles
+  }
+  static upgradeProperties = ['items', 'series']
   protected kind = 'line' as const
+  private lines: readonly ChartSeries[] = []
+  private muted = new Set<string>()
+
+  get series() {
+    return this.lines
+  }
+  set series(value: readonly ChartSeries[]) {
+    this.lines = Array.isArray(value) ? value : []
+    const labels = new Set(this.lines.map((line) => line?.label))
+    for (const label of this.muted) if (!labels.has(label)) this.muted.delete(label)
+    this.refresh()
+  }
+
+  protected plot(figure: HTMLElement, items: ChartItem[]) {
+    if (!this.series.length) return super.plot(figure, items)
+    const unit = this.attr('unit').trim()
+    // Match by observation label so a missing reading never shifts later samples.
+    const columns = new Map<string, Readings>()
+    const samples = new Set<string>()
+    const values: number[] = []
+    for (const line of this.series) {
+      if (
+        typeof line?.label !== 'string' ||
+        !line.label.trim() ||
+        columns.has(line.label) ||
+        !Array.isArray(line.items)
+      )
+        continue
+      const column = new Map<string, number | null>()
+      for (const item of line.items) {
+        if (typeof item?.label !== 'string' || !item.label.trim() || column.has(item.label))
+          continue
+        const value = Number.isFinite(item.value) ? item.value : null
+        column.set(item.label, value)
+        if (value !== null) values.push(value)
+        samples.add(item.label)
+      }
+      columns.set(line.label, column)
+    }
+    if (!samples.size) return
+    const labels = Array.from(samples)
+    if (values.length) {
+      // Keep both scales stable while a line is hidden.
+      const { min, max } = extent(values)
+      const svg = drawing(320, 136)
+      grid(svg, min, max)
+      const legend = el('div', 'kc-chart__legend')
+      legend.setAttribute('role', 'group')
+      legend.setAttribute('aria-label', 'Visible series')
+      for (const [label, column] of columns) {
+        const alternate = legend.childElementCount % 2 === 1
+        const visible = !this.muted.has(label)
+        const button = el(
+          'button',
+          'kc-button kc-button--secondary kc-button--sm',
+          el('span'),
+          label,
+        )
+        button.type = 'button'
+        button.value = label
+        button.setAttribute('aria-pressed', String(visible))
+        button.onclick = () => {
+          if (visible) this.muted.add(label)
+          else this.muted.delete(label)
+          this.refresh()
+        }
+        legend.append(button)
+        if (!visible) continue
+        drawSeries(svg, label, column, labels, unit, min, max, alternate)
+      }
+      figure.append(
+        legend,
+        axes(svg, min, max, unit, labels[0], labels.length > 1 ? labels.at(-1) : undefined),
+      )
+      if (!svg.querySelector('g')) figure.append(el('p', '', 'No visible samples'))
+    }
+    figure.append(
+      this.details('View data', seriesTable(this.attr('label'), columns, labels, unit)),
+    )
+  }
 }
 export class KcAreaChart extends Plot<ChartItem> {
   protected kind = 'area' as const

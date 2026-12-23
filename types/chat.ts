@@ -1,3 +1,5 @@
+export type ChatDelivery = 'pending' | 'failed' | 'sent'
+
 export interface ChatMessage {
   author: string
   text: string
@@ -5,6 +7,10 @@ export interface ChatMessage {
   time?: string
   /** The current reader sent this message. */
   own?: boolean
+  /** Stable application key used to retry this message. */
+  id?: string
+  /** The application supplies delivery updates as the transport settles. */
+  delivery?: ChatDelivery
 }
 
 export type PresenceStatus = 'online' | 'away' | 'busy' | 'offline'

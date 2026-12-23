@@ -20,7 +20,7 @@ async function measure(entry, styles = ['css'], plus = []) {
     <kc-button icon="wau">Fly</kc-button>
     <script type="module">
       ${styles.map((style) => "import '@kaikid/kencana/" + style + "'").join('\n')}
-      import { ${registrations.join(', ')} } from '@kaikid/kencana'
+      ${registrations.length ? `import { ${registrations.join(', ')} } from '@kaikid/kencana'` : ''}
       ${plus.length ? `import { ${plus.join(', ')} } from '@kaikid/kencana/plus'` : ''}
       ${[...plus, ...registrations].map((name) => name + '()').join('\n')}
     </script>`,
@@ -42,9 +42,15 @@ async function measure(entry, styles = ['css'], plus = []) {
       )
     if (plus.length && !plus.includes('defineKencanaPlus')) {
       if (!plus.includes('defineExtraIcons')) assert.doesNotMatch(source, /bunga-raya/)
-      if (!plus.includes('defineChat')) assert.doesNotMatch(source, /kc-chat-log/)
-      if (!plus.includes('defineGraph') && !plus.includes('defineLineChart'))
-        assert.doesNotMatch(source, /kc-chart__network/)
+      if (!plus.includes('defineChat') && !plus.includes('defineChatComposer'))
+        assert.doesNotMatch(source, /kc-chat-log/)
+      if (!plus.includes('defineLineChart'))
+        assert.doesNotMatch(source, /Visible series|kc-chart__legend/)
+      if (!plus.includes('defineChat')) assert.doesNotMatch(source, /kc-retry/)
+      if (!plus.includes('defineGraph')) {
+        assert.doesNotMatch(source, /kc-graph["'`]/)
+        if (!plus.includes('defineLineChart')) assert.doesNotMatch(source, /kc-chart__network/)
+      }
       if (!plus.includes('defineStat')) assert.doesNotMatch(source, /kc-code__head/)
     }
     if (!styles.includes('css/cursive.css'))
@@ -87,6 +93,12 @@ async function measureAdditions(core) {
     ],
     tools: ['defineStat', 'defineEmptyState', 'defineCodeBlock', 'defineHighlight'],
   }
+  const standalone = {}
+  for (const entry of ['defineLineChart', 'defineGraph', 'defineChat', 'defineChatComposer']) {
+    standalone[entry] = await measure([], ['css'], [entry])
+  }
+  console.log('Standalone optional registrations with no core registration')
+  console.table(standalone)
   const additions = {}
   for (const [name, plus] of Object.entries(groups)) {
     const result = await measure('defineKencana', ['css'], plus)

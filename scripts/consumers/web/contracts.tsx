@@ -33,10 +33,16 @@ export function Review(props: {
       </kc-stack>
       <kc-icon name="bunga-raya" />
       <kc-line-chart label="Orders" items={[{ label: 'Mon', value: 14 }]} />
+      <kc-line-chart
+        label="Comparison"
+        series={[{ label: 'Orders', items: [{ label: 'Mon', value: null }] }]}
+      />
       <kc-scatter-chart label="Orders" items={[{ label: 'Mon', value: 14, x: 1 }]} />
       <kc-graph label="Stops" items={steps} onkc-change={(event) => props.choose(event.detail)} />
       <kc-chat
-        messages={[{ author: 'Ayu', text: 'Hello!' }]}
+        pending={false}
+        messages={[{ id: 'one', author: 'Ayu', text: 'Hello!', delivery: 'sent' }]}
+        onkc-retry={(event) => props.choose(event.detail)}
         onkc-send={(event) => props.choose(event.detail)}
       />
       <kc-reactions items={[]} onkc-change={(event) => props.choose(event.detail.value)} />

@@ -3,11 +3,15 @@ import type { ChatMessage, PresenceStatus, ReactionChange, ReactionItem } from '
 import { el, icon, KcElement } from './base.js'
 import { iconButton } from './actions.js'
 
+const deliveryLabels = { pending: 'Sending…', failed: 'Failed to send', sent: 'Sent' }
+
 function messageRow(message: ChatMessage, slotted = false) {
   const author = el('strong', '', String(message.author || (message.own ? 'You' : 'Guest')))
   author.dir = 'auto'
   const meta = el('div', 'kc-chat-meta', author)
   if (message.time) meta.append(el('span', '', String(message.time)))
+  if (typeof message.delivery === 'string' && Object.hasOwn(deliveryLabels, message.delivery))
+    meta.append(el('span', '', deliveryLabels[message.delivery]))
   const text = String(message.text ?? '')
   // Let the text choose its own direction without moving the bubble's corner.
   const content = el('div', '', slotted ? el('slot', '', text) : text)
@@ -89,8 +93,15 @@ export class KcPresence extends KcElement {
 
 abstract class ChatInput extends KcElement {
   static styles = styles
-  static observedAttributes = ['label', 'placeholder', 'send-label', 'disabled', 'value']
-  static upgradeProperties = ['disabled', 'value']
+  static observedAttributes = [
+    'label',
+    'placeholder',
+    'send-label',
+    'disabled',
+    'value',
+    'pending',
+  ]
+  static upgradeProperties = ['disabled', 'value', 'pending']
   private readonly input = el('textarea', 'kc-control')
   private readonly send = iconButton('send', '', 'kc-button kc-icon-button')
   protected readonly composer = el('div', 'kc-composer', this.input, this.send)
@@ -130,6 +141,12 @@ abstract class ChatInput extends KcElement {
   set disabled(value: boolean) {
     this.toggleAttribute('disabled', value)
   }
+  get pending() {
+    return this.hasAttribute('pending')
+  }
+  set pending(value: boolean) {
+    this.toggleAttribute('pending', value)
+  }
   get value() {
     return this.input.value
   }
@@ -150,18 +167,19 @@ abstract class ChatInput extends KcElement {
   }
 
   private syncSend() {
-    this.send.disabled = this.disabled || !this.value.trim()
+    this.send.disabled = this.disabled || this.pending || !this.value.trim()
+    this.send.setAttribute('aria-busy', String(this.pending))
   }
 
   private submit() {
     const draft = this.value
     const detail = draft.trim()
-    if (!detail || this.disabled || this.composing) return
+    if (!detail || this.disabled || this.pending || this.composing) return
     const accepted = this.dispatchEvent(
       new CustomEvent('kc-send', { detail, bubbles: true, composed: true, cancelable: true }),
     )
     // A listener can reject the draft or replace it with a new one synchronously.
-    if (accepted && draft === this.value) this.value = ''
+    if (accepted && !this.pending && draft === this.value) this.value = ''
     this.focus({ preventScroll: true })
   }
 
@@ -183,7 +201,14 @@ export class KcChatComposer extends ChatInput {
 }
 
 function sameMessage(a: ChatMessage, b: ChatMessage) {
-  return a.text === b.text && a.author === b.author && a.own === b.own && a.time === b.time
+  return (
+    a.text === b.text &&
+    a.author === b.author &&
+    a.own === b.own &&
+    a.time === b.time &&
+    a.id === b.id &&
+    a.delivery === b.delivery
+  )
 }
 
 function hasText(value: unknown): value is string {
@@ -197,12 +222,13 @@ export class KcChat extends ChatInput {
     'send-label',
     'disabled',
     'value',
+    'pending',
     'input-label',
     'empty-label',
     'typing',
     'typing-label',
   ]
-  static upgradeProperties = ['disabled', 'value', 'messages', 'typing']
+  static upgradeProperties = ['disabled', 'value', 'pending', 'messages', 'typing']
   private readonly heading = el('strong')
   private readonly log = el('div', 'kc-chat-log')
   private readonly empty = el('div', 'kc-chat-empty', icon('wau', 30), el('span'))
@@ -280,6 +306,9 @@ export class KcChat extends ChatInput {
 
   protected render() {
     this.configure(this.attr('input-label'))
+    for (const retry of this.log.querySelectorAll('button')) {
+      retry.disabled = this.disabled || this.pending
+    }
     this.heading.textContent = this.attr('label').trim() || 'Conversation'
     this.empty.lastElementChild!.textContent =
       this.attr('empty-label').trim() || 'No messages yet'
@@ -298,6 +327,19 @@ export class KcChat extends ChatInput {
       const message = this.entries[i]
       if (this.displayed[i] && sameMessage(this.displayed[i], message)) continue
       const row = messageRow(message)
+      const id = message.id
+      if (message.delivery === 'failed' && message.own && hasText(id)) {
+        const retry = el('button', 'kc-button kc-button--secondary kc-button--sm', 'Retry')
+        retry.type = 'button'
+        retry.disabled = this.disabled || this.pending
+        retry.setAttribute('aria-label', 'Retry “' + message.text + '”')
+        retry.onclick = () => {
+          if (this.pending || this.disabled || !retry.isConnected) return
+          this.focus({ preventScroll: true })
+          this.emit('kc-retry', id)
+        }
+        row.append(retry)
+      }
       if (log.children[i]) log.children[i].replaceWith(row)
       else log.append(row)
     }

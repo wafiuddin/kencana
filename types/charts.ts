@@ -4,6 +4,12 @@ export interface ChartItem {
   value: number
 }
 
+/** A named line. Use null to leave a gap at a particular observation. */
+export interface ChartSeries {
+  label: string
+  items: readonly { label: string; value: number | null }[]
+}
+
 /** The horizontal coordinate is x and the vertical coordinate is value. */
 export interface ScatterChartItem extends ChartItem {
   x: number

@@ -57,12 +57,60 @@ Assign arrays as JavaScript properties. Replace the array to refresh a chart. Ea
 | Element            | Individual registration | Data and reading                                                                                                                     |
 | ------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `kc-line-chart`    | `defineLineChart()`     | Set `.items` in display order. Open **View data** for the exact values.                                                              |
-| `kc-area-chart`    | `defineAreaChart()`     | Same input as a line chart. The fill extends to zero.                                                                                |
+| `kc-area-chart`    | `defineAreaChart()`     | Set `.items` in display order. The fill extends to zero.                                                                             |
 | `kc-sparkline`     | `defineSparkline()`     | Set `.items` for a compact trend with the latest value.                                                                              |
 | `kc-scatter-chart` | `defineScatterChart()`  | Each `ScatterChartItem` adds a numeric `x`. Use `x-unit` for the horizontal axis and `unit` for the vertical axis.                   |
 | `kc-pie-chart`     | `definePieChart()`      | Set `.items` to nonnegative amounts. The legend shows each value.                                                                    |
 | `kc-donut-chart`   | `defineDonutChart()`    | Same input as a pie chart, drawn as a ring.                                                                                          |
 | `kc-gauge`         | `defineGauge()`         | Set numeric `value`, `min` and `max` as attributes or properties. The default range is 0 to 100. The reading stays within the range. |
+
+## Compare live readings
+
+This preview uses the package built from this checkout. In Storybook, open **Components → Guides → Live → Comparison**. Start the updates, hide a workshop and add Wednesday’s missing count.
+
+Use `defineLineChart()` for both single and comparison charts. Set `.series` to an array of `ChartSeries` with distinct labels. The following example compares two workshops on the same scale. A negative value means cancellations exceeded new bookings.
+
+```html
+<kc-line-chart label="Daily change in bookings" unit="seats"></kc-line-chart>
+```
+
+```js
+const chart = document.querySelector('kc-line-chart')
+chart.series = [
+  {
+    label: 'Batik',
+    items: [
+      { label: 'Tuesday', value: -3 },
+      { label: 'Wednesday', value: null },
+      { label: 'Thursday', value: 2 },
+    ],
+  },
+  {
+    label: 'Weaving',
+    items: [
+      { label: 'Tuesday', value: 4 },
+      { label: 'Wednesday', value: 2 },
+      { label: 'Thursday', value: -2 },
+    ],
+  },
+]
+
+// Replace the array when a late reading arrives.
+chart.series = chart.series.map((line) =>
+  line.label === 'Batik'
+    ? {
+        ...line,
+        items: line.items.map((item) =>
+          item.label === 'Wednesday' ? { ...item, value: -2 } : item,
+        ),
+      }
+    : line,
+)
+```
+
+The chart matches samples by label in first-seen order. Use a unique label for each observation within a line. Set `value: null` to reserve a missing reading’s place. Missing or nonfinite samples leave gaps. A zero remains a plotted value.
+
+Press Tab to reach each legend button, then Enter or Space to hide or show that line. Circles and diamonds distinguish the lines alongside solid and dashed strokes. The scale stays fixed when visibility changes. **View data** lists both series with units and identifies each missing reading. Replacing `.series` preserves the open table and hidden lines by name. Set `.series = []` to return to the single `.items` chart.
 
 ## Explore connections
 
@@ -114,6 +162,57 @@ Enter sends a nonempty message. Shift+Enter inserts a line break. The composer w
 | `kc-typing-indicator` | `defineTypingIndicator()` | Change the visible status with `label`. Hide the element when the person stops typing.                                                                           |
 | `kc-presence`         | `definePresence()`        | Set `status` to `online`, `away`, `busy` or `offline` (the default). Override the status text with `label`.                                                      |
 | `kc-reactions`        | `defineReactions()`       | Assign `.items` and use `label` and `disabled`. Each toggle emits `kc-change` with a `ReactionChange`.                                                           |
+
+## Retry a failed message
+
+This preview uses the package built from this checkout. In Storybook, open **Components → Guides → Live → Conversation**. Send a reply, try **Retry** and edit the draft while delivery is pending. Select **Schedule a reply** and scroll to an earlier message to see how the log handles delayed arrivals.
+
+Use `defineChat()` for the conversation. The app supplies a stable `ChatMessage.id` and sets `delivery` to `'pending'`, `'failed'` or `'sent'`. An outgoing message with `own: true`, a nonempty ID and failed delivery shows a **Retry** button. Its `kc-retry` event carries the ID in `event.detail`. Messages without delivery metadata keep their original appearance.
+
+Set `.pending` on `kc-chat` or `kc-chat-composer` to prevent a second send while keeping the draft editable. The example below replaces the earlier `kc-send` handler. Pass your own asynchronous delivery function to `connect`. It should accept the message ID and text, resolve on success and reject on failure. Use the same ID on the server to prevent a retry from delivering the same reply twice.
+
+```js
+function connect(chat, send) {
+  async function deliver(id, text) {
+    if (chat.pending) return
+    const draft = chat.value
+    chat.pending = true
+    const message = { id, author: 'You', own: true, text, delivery: 'pending' }
+    const update = (delivery) => {
+      chat.messages = chat.messages.map((item) => (item.id === id ? { ...item, delivery } : item))
+    }
+    if (chat.messages.some((item) => item.id === id)) update('pending')
+    else chat.messages = [...chat.messages, message]
+    try {
+      await send(id, text)
+      update('sent')
+      if (draft.trim() === text && chat.value === draft) chat.value = ''
+    } catch {
+      update('failed')
+    } finally {
+      chat.pending = false
+    }
+  }
+  chat.addEventListener('kc-send', (event) => {
+    event.preventDefault()
+    const text = event.detail
+    const retry = chat.messages.find(
+      (item) => item.own && item.delivery === 'failed' && item.text === text,
+    )
+    deliver(retry?.id ?? crypto.randomUUID(), text)
+  })
+  chat.addEventListener('kc-retry', (event) => {
+    const failed = chat.messages.find(
+      (item) => item.id === event.detail && item.delivery === 'failed',
+    )
+    if (failed) deliver(failed.id, failed.text)
+  })
+}
+```
+
+Each completion reads the latest `.messages`, so a reply that arrived during a send stays in the log. A failure keeps the draft. Success clears it only when the draft still matches the submitted text.
+
+## Collect reactions
 
 For a standalone reaction group, give each `ReactionItem` a stable key, an accessible name and a count that includes the current user's reaction when selected.
 

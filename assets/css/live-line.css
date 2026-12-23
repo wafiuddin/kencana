@@ -1,0 +1,49 @@
+.kc-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kc-space-2);
+  margin-block-end: var(--kc-space-3);
+}
+.kc-chart__legend button[aria-pressed='false'] {
+  color: var(--kc-muted);
+  text-decoration: line-through;
+}
+.kc-chart__legend span {
+  flex: none;
+  width: 1.625rem;
+  height: 0;
+  color: var(--kc-tone);
+  border-block-start: 2px solid;
+}
+.kc-chart__legend span::after {
+  content: '';
+  display: block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--kc-paper);
+  border: 2px solid;
+  transform: translateY(calc(-50% - 1px));
+}
+.kc-chart__legend button:nth-child(even) span {
+  color: var(--kc-gold-ink);
+  border-block-start-style: dashed;
+}
+.kc-chart__legend button:nth-child(even) span::after {
+  border-radius: 0;
+  transform: translateY(calc(-50% - 1px)) rotate(45deg);
+}
+.kc-chart__values {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--kc-text-sm);
+}
+.kc-chart__values :is(th, td) {
+  text-align: end;
+  padding: var(--kc-space-2) var(--kc-space-1);
+  border-block-end: 1px solid var(--kc-line);
+}
+.kc-chart__values th:first-child {
+  text-align: start;
+}
