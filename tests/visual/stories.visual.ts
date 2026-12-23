@@ -7,6 +7,19 @@ const message =
 
 const cases: { story: string; args?: string; prepare: (page: Page) => Promise<void> }[] = [
   {
+    story: 'components-forms-datepicker--kc-date-picker',
+    async prepare(page) {
+      await page.clock.setFixedTime(new Date('2027-06-08T12:00:00Z'))
+      await page.locator('kc-date-picker input').fill('2027-06-17')
+      await page.getByRole('button', { name: 'Choose date for Workshop date' }).press('Enter')
+      await page.keyboard.press('ArrowRight')
+      const grid = page.getByRole('grid')
+      await expect(grid.locator('[aria-selected="true"]')).toHaveText('17')
+      await expect(grid.locator('[aria-current="date"]')).toHaveText('8')
+      await expect(grid.locator('[tabindex="0"]')).toBeFocused()
+    },
+  },
+  {
     story: 'components-guides-workshop--plan-a-visit',
     async prepare(page) {
       const search = page.getByRole('combobox', { name: 'Workshops' })
@@ -17,7 +30,7 @@ const cases: { story: string; args?: string; prepare: (page: Page) => Promise<vo
       await expect(page.getByRole('button', { name: 'Remove Batik painting' })).toBeVisible()
       await page.getByRole('button', { name: 'Increase Guests' }).press('Space')
       await expect(page.getByRole('spinbutton', { name: 'Guests' })).toHaveValue('3')
-      await expect(page.getByLabel('End date')).toHaveValue('2027-06-09')
+      await expect(page.getByLabel('End date', { exact: true })).toHaveValue('2027-06-09')
     },
   },
   {

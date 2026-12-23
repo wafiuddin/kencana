@@ -128,11 +128,46 @@ for (const mode of ['suria', 'purnama']) {
     ).toEqual([])
   })
 }
+test('calendar navigation, clearing and dismissal work at 320px with enlarged text', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 600 })
+  await visit(page, 'components-forms-datepicker--kc-date-picker')
+  await page.addStyleTag({ content: 'html { font-size: 150% }' })
+  const input = page.locator('kc-date-picker input')
+  const trigger = page.getByRole('button', { name: 'Choose date for Workshop date' })
+  await input.fill('2027-01-31')
+  await trigger.click()
+  const calendar = page.getByRole('dialog')
+  await expect(calendar).toBeInViewport({ ratio: 1 })
+  expect(await calendar.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+  await expect(calendar.getByRole('button', { name: 'Previous month' })).toBeDisabled()
+  await calendar.getByRole('button', { name: 'Next month' }).click()
+  await calendar.locator('td [tabindex="0"]').click()
+  await expect(input).toHaveValue('2027-02-28')
+  await expect(trigger).toBeFocused()
+  await trigger.press('Enter')
+  await page.mouse.click(2, 2)
+  await expect(calendar).toBeHidden()
+  await expect(input).toHaveValue('2027-02-28')
+  await trigger.click()
+  await calendar.getByRole('button', { name: 'Clear' }).click()
+  await expect(input).toHaveValue('')
+})
+
+test('a skeleton keeps the weave still in forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'no-preference' })
+  await visit(page, 'components-feedback-skeleton--kc-skeleton')
+  const line = page.locator('kc-skeleton span').first()
+  await expect(line).toHaveCSS('outline-style', 'solid')
+  expect(await line.evaluate((el) => getComputedStyle(el, '::after').animationName)).toBe('none')
+})
+
 test('a workshop plan submits multiple IDs and resets all three fields', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 })
   await visit(page, 'components-guides-workshop--plan-a-visit', 'purnama')
   const workshops = page.getByRole('combobox', { name: 'Workshops' })
-  const end = page.getByLabel('End date')
+  const end = page.getByLabel('End date', { exact: true })
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   await workshops.click()
   await page.getByRole('option', { name: 'Batik painting' }).click()

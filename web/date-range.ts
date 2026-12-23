@@ -1,4 +1,5 @@
 import { el, KcElement } from './base.js'
+import { Calendar } from './calendar.js'
 
 const dates = ['start', 'end'] as const
 type DateKey = (typeof dates)[number]
@@ -26,6 +27,10 @@ export class KcDateRange extends KcElement {
   private readonly hintBox = el('div', 'kc-field__hint')
   private readonly errorBox = el('div', 'kc-field__error')
   private readonly inputs = { start: el('input'), end: el('input') }
+  private readonly calendars = {
+    start: new Calendar(this.inputs.start),
+    end: new Calendar(this.inputs.end),
+  }
   private readonly edited = new Set<DateKey>()
   private disabledByForm = false
   private state = ''
@@ -35,9 +40,9 @@ export class KcDateRange extends KcElement {
     const row = el('div', 'kc-date-range__dates')
     for (const key of dates) {
       const input = this.inputs[key]
-      input.type = 'date'
-      input.className = 'kc-control kc-control--date'
-      row.append(el('label', 'kc-field', el('span', 'kc-field__hint'), input))
+      const label = el('label', 'kc-field__hint')
+      label.htmlFor = input.id = key
+      row.append(el('div', 'kc-field', label, this.calendars[key].box))
       const change = () => {
         const previous = this.state
         this.edited.add(key)
@@ -139,6 +144,9 @@ export class KcDateRange extends KcElement {
     this.start = start
     this.end = end
   }
+  disconnectedCallback() {
+    for (const key of dates) this.calendars[key].close()
+  }
 
   protected render() {
     const disabled = this.disabled || this.disabledByForm
@@ -149,10 +157,8 @@ export class KcDateRange extends KcElement {
     this.hintBox.hidden = !this.hintBox.textContent
     for (const key of dates) {
       const input = this.inputs[key]
-      input.previousElementSibling!.textContent = this.attr(
-        key + '-label',
-        key === 'start' ? 'Start date' : 'End date',
-      )
+      const label = this.attr(key + '-label', key === 'start' ? 'Start date' : 'End date')
+      input.labels![0].textContent = label
       input.disabled = disabled
       input.required = this.required
       input.name = this.attr(key + '-name')
@@ -161,6 +167,7 @@ export class KcDateRange extends KcElement {
       // Moving the start forward must not silently discard an existing end date.
       input.min =
         key === 'end' && this.start && this.inputs.start.validity.valid ? this.start : this.min
+      this.calendars[key].update(label)
       if (input.name) data.append(input.name, input.value)
     }
     this.state = this.start + '/' + this.end

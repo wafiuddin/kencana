@@ -12,10 +12,11 @@ The first run may download the Playwright image. Chromium runs in a Linux x64 co
 
 ## Coverage
 
-The suite compares 32 full-page screenshots. Each story runs in Zamrud with both Suria and Purnama at 390 and 1280 CSS pixels wide. The viewport height is 600 CSS pixels. It uses a scale factor of one, reduced motion, hidden carets and the fonts bundled by Storybook.
+The suite compares 36 full-page screenshots. Each story runs in Zamrud with both Suria and Purnama at 390 and 1280 CSS pixels wide. The viewport height is 600 CSS pixels. It uses a scale factor of one, reduced motion, hidden carets and the fonts bundled by Storybook.
 
 | Story        | State captured                                                                                                                               |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date picker  | June 2027 with the clock fixed on the 8th, the 17th selected and the 18th focused                                                            |
 | Plan a visit | Two selected workshops, a date range and a guest count increased with Space                                                                  |
 | Weaving kit  | The second item checked with Space, a woven progress bar, an avatar, a motif divider, a badge and an action                                  |
 | Button       | The variant matrix with three sizes, loading and disabled examples                                                                           |

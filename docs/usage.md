@@ -123,6 +123,20 @@ Keep a number field’s value as a string while editing. Check for `''` before c
 
 The range submits each named endpoint as a calendar string. A blank optional endpoint submits `''`. The end can equal the start. An earlier end stays visible and fails validation. Setting `required` requires both endpoints. Reset restores the `start` and `end` attributes.
 
+### Choose a date
+
+Type a date or click the field or calendar button to open the Kencana calendar. With the field focused, press **Alt+Down** or **Space**. The calendar opens on the selected date or today, within the allowed interval. The filled petal marks the selection, the underline marks today and the outline follows keyboard focus.
+
+| Key                  | Action                                               |
+| -------------------- | ---------------------------------------------------- |
+| Arrow keys           | Move a day horizontally or a week vertically         |
+| Home or End          | Move to Monday or Sunday within the allowed interval |
+| Page Up or Page Down | Move one month. Hold Shift to move one year.         |
+| Enter or Space       | Select the focused day                               |
+| Escape               | Close without changing the date                      |
+
+Each endpoint of `kc-date-range` uses the same calendar as `kc-date-picker`. The end calendar disables earlier dates. **Today** uses the visitor's local date. **Clear** empties the field. Calendar navigation leaves the submitted value unchanged until selection.
+
 ## Register individual elements
 
 For a smaller production JavaScript bundle, import the registration functions your page uses. A function registers one tag and is safe to call repeatedly. For example, this page needs a theme boundary and a button. The icon inside the button is drawn internally.
@@ -245,10 +259,10 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 | `kc-breadcrumb`                | Assign `.items` with labels and optional HTTP(S) or relative links. The last item marks the current page. Supply a unique `label` for each trail.                                                                                            |
 | `kc-dropdown`                  | Set `label` and assign `.items` with label, value and optional disabled state. Listen for `kc-change` with the action value. Arrow keys, Home, End and Escape navigate the menu.                                                             |
 | `kc-tooltip`                   | Put plain text inside the trigger and supplementary help in `label`. Hover, focus or activate to read the hint. Escape hides it. Keep essential instructions visible.                                                                        |
-| `kc-skeleton`                  | Set `lines` from 1 to 12. Supply a loading `label` for a status or omit it for a decorative placeholder. Replace it when content is ready.                                                                                                   |
+| `kc-skeleton`                  | Set `lines` from 1 to 12. Supply a loading `label` for a status or omit it for a decorative placeholder. The sheen stops for reduced motion and forced colors. Replace the skeleton when content is ready.                                   |
 | `kc-drawer`                    | A modal side panel. Supply `title`, optional `side="start"` and footer slot. Control `.open` or call `.showModal()` and `.close()`. Synchronize on `kc-close`.                                                                               |
 | `kc-toast`                     | Use `.open` for a polite, persistent message. Dismissal closes it and emits `kc-dismiss`. Set `dismiss-label` to localize the button.                                                                                                        |
-| `kc-date-picker`               | Provide a label and an ISO date such as `2027-02-18` for `value`, `min` or `max`. The browser supplies a localized calendar. The submitted value and `kc-change` detail are date strings without a time zone.                                |
+| `kc-date-picker`               | Use the [Kencana calendar](#choose-a-date) or type directly. Provide a label and ISO dates such as `2027-02-18` for `value`, `min` and `max`. The submitted value and `kc-change` detail are strings without a time zone.                    |
 | `kc-file-upload`               | Use `accept` to hint at file types and `multiple` to allow several. Read the File array from `.files` or `kc-change`. Call `.clear()` to reset. Empty controls omit the field. Validate files on your server.                                |
 | `kc-autocomplete`              | Assign `.options` like a select. Users can type free text, or choose a suggestion with the arrow keys and Enter. Escape closes suggestions. A choice shows the label and submits the option value. Listen for `kc-change`.                   |
 | `kc-stepper`                   | Assign `.items` with unique values and matching panel slots. Label the sequence. Set `.value` to the active step and listen for `kc-change`. Disable steps until their prerequisites are met. The parent owns validation.                    |

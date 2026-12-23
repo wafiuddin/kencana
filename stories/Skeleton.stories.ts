@@ -13,7 +13,7 @@ const meta = {
       source: { code: webExamples.skeleton, language: 'html' },
       description: {
         component:
-          'Set `lines` from 1 to 12. Supply a loading `label` for a status or omit it for a decorative placeholder. Replace it when content is ready.',
+          'A soft sheen moves across the woven lines while content loads. The lines stay still with reduced motion or forced colors. Set `lines` from 1 to 12. Supply a loading `label` for a status or omit it for a decorative placeholder. Replace it when content is ready.',
       },
     },
   },

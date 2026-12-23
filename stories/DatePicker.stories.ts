@@ -13,7 +13,7 @@ const meta = {
       source: { code: webExamples.datePicker, language: 'html' },
       description: {
         component:
-          'Provide a label and an ISO date such as `2027-02-18` for `value`, `min` or `max`. The browser supplies a localized calendar. The submitted value and `kc-change` detail are date strings without a time zone.',
+          'Type a date or open the Kencana calendar with the calendar button or Alt+Down. Use arrow keys to explore, Page Up and Page Down to change month, Enter to select and Escape to cancel. Set value, min and max using ISO dates such as 2027-02-18.',
       },
     },
   },

@@ -73,4 +73,6 @@ From 0.4, the installed `templates/` directory supplies dashboard, sign-in, sett
 
 ## Check the result
 
+For builds with the Kencana calendar, verify both typed dates and calendar selection. Use Alt+Down to open, arrows to move, Enter to select and Escape to cancel. Check that Escape leaves a surrounding drawer open. Keep skeletons static when testing reduced motion.
+
 Run the app’s relevant build or type checks. Exercise the actual interaction in a browser, including keyboard use, the requested palette and narrow screens. For forms verify validation, submitted values and reset. Wait for the resulting state after submit or reset. Test Enter inside a text field separately from activating the submit button. If tags render as plain text or inert hosts, check the client registration, stylesheet import and `customElements.get('kc-button')` first. Report what you could verify.

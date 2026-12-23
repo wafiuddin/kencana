@@ -1,5 +1,6 @@
 import type { KcOption } from '../types/forms.js'
 import { KcElement, el, icon } from './base.js'
+import { Calendar } from './calendar.js'
 import { Suggestions } from './suggestions.js'
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -511,12 +512,19 @@ abstract class BoundedField extends Field<HTMLInputElement> {
   }
 }
 
-/** Native calendar display with timezone-free wire values. */
 export class KcDatePicker extends BoundedField {
-  constructor() {
-    super()
-    this.control.type = 'date'
-    this.control.classList.add('kc-control--date')
+  private readonly calendar = new Calendar(this.control)
+
+  protected build(caption: HTMLElement) {
+    const [title] = super.build(caption)
+    return [title, this.calendar.box]
+  }
+  protected update() {
+    super.update()
+    this.calendar.update(this.attr('label'))
+  }
+  disconnectedCallback() {
+    this.calendar.close()
   }
 }
 

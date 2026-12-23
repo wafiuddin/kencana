@@ -13,7 +13,7 @@ const meta = {
       source: { code: webExamples.dateRange, language: 'html' },
       description: {
         component:
-          'Use separate form names for the start and end. The end can match the start. An earlier end remains visible for correction.',
+          'Use separate form names for the start and end. The end calendar disables days before the start. Both dates can match. If the start changes, an earlier end remains visible for correction.',
       },
     },
   },

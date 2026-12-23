@@ -221,6 +221,29 @@ async function checkCatalogue(page, tab) {
   assert.equal(await date.evaluate((input) => input.validity.rangeOverflow), true)
   await date.fill('2028-02-29')
   assert.equal(await date.evaluate((input) => input.validity.valid), true)
+  await date.press('Alt+ArrowDown')
+  const calendar = page.getByRole('dialog', { name: 'Choose date for Arrival' })
+  const cursor = calendar.locator('td button[tabindex="0"]')
+  await expect(cursor).toBeFocused()
+  await expect(cursor).toHaveText('29')
+  await expect(calendar.getByRole('button', { name: 'Next month' })).toBeDisabled()
+  await page.keyboard.press('ArrowLeft')
+  await expect(cursor).toHaveText('28')
+  await expect(calendar.locator('[aria-selected="true"]')).toHaveText('29')
+  await scan(page, 'calendar')
+  await page.keyboard.press('Enter')
+  await expect(calendar).toBeHidden()
+  await expect(date).toHaveValue('2028-02-28')
+  await expect(date).toBeFocused()
+  await date.click()
+  await expect(calendar).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(calendar).toBeHidden()
+  await expect(date).toHaveValue('2028-02-28')
+  await button('Choose date for Arrival').click()
+  await calendar.getByRole('button', { name: 'Clear' }).click()
+  await expect(date).toHaveValue('')
+  await expect(page.locator('kc-date-picker')).toHaveJSProperty('value', '')
   const upload = page.locator('kc-file-upload input')
   await expect(upload).toHaveAccessibleName('Receipt')
   const [chooser] = await Promise.all([
@@ -273,11 +296,15 @@ async function checkCatalogue(page, tab) {
   await button('Increase Tickets').press('Space')
   await expect(tickets).toHaveValue('2')
   const dates = page.getByRole('group', { name: 'Visit dates' })
-  await dates.getByLabel('Start date').fill('2028-02-28')
-  const end = dates.getByLabel('End date')
+  await dates.getByLabel('Start date', { exact: true }).fill('2028-02-28')
+  const end = dates.getByLabel('End date', { exact: true })
   await end.fill('2028-02-27')
   await expect(end).toHaveAttribute('aria-invalid', 'true')
-  await end.fill('2028-02-29')
+  await button('Choose date for End date').click()
+  const days = page.getByRole('grid').locator('td button')
+  await expect(days.filter({ hasText: /^27$/ })).toBeDisabled()
+  await days.filter({ hasText: /^29$/ }).click()
+  await expect(end).toHaveValue('2028-02-29')
   await expect(end).not.toHaveAttribute('aria-invalid')
 
   const help = button('Change date')
@@ -390,9 +417,19 @@ async function checkContent(page) {
 }
 
 async function checkMotionAndZoom(page) {
+  const sheen = () =>
+    page
+      .locator('kc-skeleton span')
+      .first()
+      .evaluate((line) => {
+        const style = getComputedStyle(line, '::after')
+        return [style.animationName, style.animationIterationCount]
+      })
+  assert.deepEqual(await sheen(), ['kc-sheen', 'infinite'])
   const spinner = page.locator('kc-spinner svg')
   await expect(spinner).toHaveCSS('animation-name', 'kc-spin')
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  assert.equal((await sheen())[0], 'none')
   await expect(spinner).toHaveCSS('animation-name', 'none')
   await expect(page.locator('kc-switch .kc-choice__face')).toHaveCSS(
     'transition-duration',

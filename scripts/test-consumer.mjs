@@ -330,8 +330,8 @@ async function checkAngularForms(page) {
   const guest = page.getByRole('textbox', { name: 'Guest' })
   const activities = page.getByRole('combobox', { name: 'Activities' })
   const guests = page.getByRole('spinbutton', { name: 'Guests' })
-  const start = page.getByLabel('Start date')
-  const end = page.getByLabel('End date')
+  const start = page.getByLabel('Start date', { exact: true })
+  const end = page.getByLabel('End date', { exact: true })
   const notes = page.getByRole('textbox', { name: 'Notes' })
   const kite = page.getByRole('radio', { name: 'Kite' })
   const boat = page.getByRole('radio', { name: 'Boat' })
@@ -532,7 +532,7 @@ async function checkWeb(page, url) {
   const copies = page.getByRole('spinbutton', { name: 'Copies' })
   await button('Increase Copies').click()
   await expect(copies).toHaveValue('1')
-  const departure = page.locator('kc-date-range').getByLabel('Departure')
+  const departure = page.locator('kc-date-range').getByLabel('Departure', { exact: true })
   await departure.fill('2027-06-03')
   assert.deepEqual(await page.evaluate(() => window.changes.at(-1)), {
     start: '2027-06-01',
