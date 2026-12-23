@@ -1,6 +1,6 @@
 {
   "name": "@kaikid/kencana",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Kencana design system for the web. Custom elements, Malaysian motifs, themes and design tokens.",
   "homepage": "https://wafiuddin.github.io/kencana/",
   "repository": {
@@ -85,6 +85,7 @@
     "package:check": "node scripts/check-package.mjs",
     "build:templates": "vite build templates --outDir ../playground/.output/public/templates",
     "test:templates": "node scripts/test-templates.mjs",
+    "test:visual": "node scripts/test-visual.mjs",
     "test:bundle": "node scripts/test-bundle.mjs",
     "test:accessibility": "node scripts/test-accessibility.mjs",
     "test:ssr": "node scripts/test-ssr.mjs",

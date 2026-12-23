@@ -266,9 +266,9 @@ The dry run uses the outputs just built. Normal `npm pack` invokes `prepack` to 
 
 When validating a specific release, install that exact archive in a clean application outside the checkout. Use no repository aliases or linked dependencies. Exercise the changed API, fonts, icons, CSS, theme nesting and console or network failures. Test server rendering and hydration separately in the relevant application. The local Nuxt playground uses source components.
 
-## Future practices
+## Design reviews and delivery
 
-The following four sections describe options for future work. Kencana already has package tests and a tag-driven npm release workflow. A live design audit, approved screenshot baseline suite and MCP server remain future work.
+Use the [visual regression guide](visual.md) to reproduce the reference environment. Kencana already has package tests and a tag-driven npm release workflow. A live design audit and MCP server remain future work.
 
 <a id="design-audits"></a>
 
@@ -292,7 +292,7 @@ An expanded record could include the Kencana design reference, last comparison d
 
 <a id="visual-regression"></a>
 
-## 10. If screenshot baselines are added, review every change
+## 10. Review every screenshot change
 
 Begin with stable story IDs and an explicit case list. Pick cases that reveal real failures, such as the button matrix, a long validation message, a dialog with focus, a sorted table and an icon gallery with a filtered result. Include Suria and Purnama, desktop and narrow widths, and an increased text size where wrapping matters.
 
@@ -302,7 +302,7 @@ Begin with stable story IDs and an explicit case list. Pick cases that reveal re
 - Inspect each difference. Look for clipped labels, misplaced overlays, invisible icons, wrong palette inheritance, changed focus treatment and unexpected scrollbars. A disappearing accessibility finding can mean the affected element disappeared too.
 - Update only approved cases and record the reason. Review renamed stories, orphaned images and new variants without cases. Re-run the comparison from the accepted baseline and exercise keyboard and pointer behavior separately.
 
-Keep this optional until maintainers agree on a reproducible environment, ownership of baseline reviews and the treatment of existing differences.
+Run `npm run build-storybook` and `npm run test:visual` with Docker available. The compatibility workflow saves the difference images for review on failure.
 
 <a id="delivery"></a>
 

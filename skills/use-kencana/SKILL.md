@@ -48,6 +48,10 @@ defineKencana()
 
 Keep the palette and mode independent. Defaults are `zamrud` and `suria` (light). Use `purnama` for dark mode. Compose layouts with tokens such as `--kc-space-4`, `--kc-paper` and `--kc-ink`. Pair `--kc-brand` with `--kc-on-brand`. Use the public tokens and slots for styling across shadow boundaries.
 
+## Customize colors
+
+The theme builder under Foundations (0.5 and later) exports scoped CSS. Load it after the Kencana stylesheet, add `class="studio"` to the matching `kc-theme` host, and keep the theme and mode explicit. Export each mode separately. Review contrast warnings, keyboard focus and disabled states in the actual layout. Keep generated package tokens intact.
+
 ## Adapt a starter page
 
 From 0.4, the installed `templates/` directory supplies dashboard, sign-in, settings and onboarding examples. Follow `docs/templates.md` to copy into a new project. For an existing app, adapt only the needed markup and interactions to its router, state and build. The sample sign-in checks public demonstration values in the browser. Connect the app’s own identity service for real sign-in. Onboarding creates no booking.

@@ -1,3 +1,4 @@
+import { contrast, controlPairs, textPairs } from '../utils/contrast'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
@@ -309,59 +310,6 @@ describe('Theme boundaries', () => {
   })
 })
 
-function luminance(hex: string) {
-  if (!/^#[\da-f]{6}$/i.test(hex))
-    throw new Error(`Expected an opaque sRGB hex color, got ${hex}`)
-  const [red, green, blue] = [1, 3, 5].map((start) => {
-    const channel = parseInt(hex.slice(start, start + 2), 16) / 255
-    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
-  })
-  return red * 0.2126 + green * 0.7152 + blue * 0.0722
-}
-
-// Check opaque token pairs at full precision before any rounding for display.
-const textPairs = [
-  ['ink', 'canvas'],
-  ['ink', 'paper'],
-  ['ink', 'soft'],
-  ['ink', 'tint'],
-  ['muted', 'canvas'],
-  ['muted', 'paper'],
-  ['muted', 'soft'],
-  ['muted', 'tint'],
-  ['gold-ink', 'canvas'],
-  ['gold-ink', 'paper'],
-  ['gold-ink', 'soft'],
-  ['clay', 'canvas'],
-  ['clay', 'paper'],
-  ['clay', 'soft'],
-  ['brand', 'canvas'],
-  ['brand', 'paper'],
-  ['brand', 'soft'],
-  ['brand', 'tint'],
-  ['on-brand', 'brand'],
-  ['on-brand', 'brand-hover'],
-  ['on-danger', 'danger'],
-  ['on-danger', 'danger-hover'],
-  ['danger', 'danger-soft'],
-  ['danger', 'paper'],
-  ['danger', 'canvas'],
-  ['caution', 'caution-soft'],
-  ['good', 'good-soft'],
-] as const
-const controlPairs = [
-  ['focus', 'canvas'],
-  ['focus', 'paper'],
-  ['focus', 'soft'],
-  ['focus', 'tint'],
-  ['edge', 'canvas'],
-  ['edge', 'paper'],
-  ['edge', 'soft'],
-  ['danger', 'soft'],
-  ['good', 'soft'],
-  ['caution', 'soft'],
-] as const
-
 describe('Color tokens', () => {
   it('groups each theme once and provides a matching reverse lookup', () => {
     expect(collectionNames).toEqual([
@@ -411,9 +359,7 @@ describe('Color tokens', () => {
         [controlPairs, 3],
       ] as const) {
         for (const [foreground, background] of pairs) {
-          const a = luminance(palette[foreground])
-          const b = luminance(palette[background])
-          const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+          const ratio = contrast(palette[foreground], palette[background])
           expect
             .soft(ratio, `${name} · ${mode} · ${foreground} on ${background}`)
             .toBeGreaterThanOrEqual(minimum)

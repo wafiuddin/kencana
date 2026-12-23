@@ -378,3 +378,30 @@ test('selecting visible records keeps earlier selections when filtering', async 
   await expect(page.getByRole('checkbox', { name: 'Select row wau' })).toBeChecked()
   await expect(page.getByRole('checkbox', { name: 'Select row batik' })).toBeChecked()
 })
+
+for (const mode of ['suria', 'purnama']) {
+  test('theme builder previews and exports scoped colors in ' + mode, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await visit(page, 'design-system-foundations--builder', mode)
+    const builder = page.getByRole('region', { name: 'Theme builder' })
+    await expect(builder.getByText('All 37 contrast pairs pass the color checks.')).toBeVisible()
+    const input = builder.getByRole('textbox', { name: 'Brand', exact: true })
+    await input.fill('#12')
+    await expect(builder.getByRole('link', { name: 'Download CSS' })).toHaveCount(0)
+    await input.fill('#123456')
+    await expect(builder.getByRole('button', { name: 'Save workshop' })).toHaveCSS(
+      'background-color',
+      'rgb(18, 52, 86)',
+    )
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      builder.getByRole('link', { name: 'Download CSS' }).click(),
+    ])
+    const css = readFileSync(await download.path(), 'utf8')
+    expect(css).toContain('[data-kc-mode="' + mode + '"]')
+    expect(css).toContain('--kc-brand: #123456;')
+    await builder.getByRole('button', { name: 'Reset colors' }).click()
+    await expect(builder.locator('pre')).not.toContainText('--kc-brand: #123456;')
+    expect((await new AxeBuilder({ page }).include('.builder').analyze()).violations).toEqual([])
+  })
+}

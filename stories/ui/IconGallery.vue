@@ -67,7 +67,13 @@ async function copyIcon(name: IconName) {
           <template v-else-if="copied">Copied {{ selected }}</template>
           <template v-else>HTML markup</template>
         </span>
-        <input ref="codeInput" readonly :value="snippet" @focus="codeInput?.select()" />
+        <input
+          ref="codeInput"
+          aria-label="HTML markup"
+          readonly
+          :value="snippet"
+          @focus="codeInput?.select()"
+        />
       </label>
     </div>
     <p class="kc-gallery__count" role="status">

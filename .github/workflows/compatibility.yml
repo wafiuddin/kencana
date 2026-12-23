@@ -39,4 +39,12 @@ jobs:
       - run: npm run build-storybook
       - run: npm run test:accessibility -- ./kencana.tgz
       - run: npm run test:storybook:smoke
+      - run: npm run test:visual
+      - name: Save visual differences
+        if: failure() && hashFiles('test-results/visual/**') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-differences
+          path: test-results/visual/
+          retention-days: 7
       - run: npm run build

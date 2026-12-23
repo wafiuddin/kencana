@@ -182,3 +182,17 @@ function brandColor(theme: ThemeName, mode: Mode) {
   return palettes[theme][mode].brand
 }
 ```
+
+## Theme builder
+
+In [Foundations](https://wafiuddin.github.io/kencana/#foundations), choose a palette and mode. Edit a color with the swatch picker or enter a six-digit hex value. Preview focus, hover and button text. The builder tests 27 text pairs against a minimum contrast ratio of 4.5 to 1 and 10 control pairs against 3 to 1. The checks use full precision. Review any warnings and test your own layouts, imagery, states and text sizes.
+
+Use **Download CSS** or copy the rule. Import it after Kencana’s stylesheet, then mark the matching theme boundary with the class `studio`. For example, a rule exported for Nila in Purnama applies here.
+
+```html
+<kc-theme class="studio" theme="nila" mode="purnama">
+  <kc-button>Save workshop</kc-button>
+</kc-theme>
+```
+
+The selector uses the rendered `data-kc-theme` and `data-kc-mode` attributes. The same class works on a plain wrapper carrying those attributes. Export separate rules for each mode. Drafts stay in memory while the builder is mounted. Reset colors affects only the active palette and mode.

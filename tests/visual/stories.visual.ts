@@ -1,0 +1,122 @@
+import { test, expect, type Page } from '@playwright/test'
+import { readdirSync, writeFileSync } from 'node:fs'
+import AxeBuilder from '@axe-core/playwright'
+
+const message =
+  'Enter a valid email address with a domain so that we can send your workshop confirmation'
+
+const cases: { story: string; args?: string; prepare: (page: Page) => Promise<void> }[] = [
+  {
+    story: 'components-actions-button--variant-matrix',
+    async prepare(page) {
+      await expect(page.getByRole('button')).toHaveCount(20)
+      await expect(page.getByRole('button', { name: 'Loading' })).toHaveCount(4)
+    },
+  },
+  {
+    story: 'components-forms-text-field--invalid-email',
+    args: 'error:' + message,
+    async prepare(page) {
+      await page.addStyleTag({ content: 'html { font-size: 150% }' })
+      await expect(page.getByRole('alert')).toHaveText(message)
+      await expect(page.getByRole('textbox', { name: 'Contact email' })).toHaveAttribute(
+        'aria-invalid',
+        'true',
+      )
+    },
+  },
+  {
+    story: 'components-feedback-dialog--playground',
+    async prepare(page) {
+      await page.getByRole('button', { name: 'View meeting point' }).press('Enter')
+      await expect(page.getByRole('dialog', { name: 'Meeting point' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Close dialog' })).toBeFocused()
+    },
+  },
+  {
+    story: 'widgets-data-table--sorted',
+    async prepare(page) {
+      await expect(page.locator('th[aria-sort="ascending"]')).toContainText('Wind')
+      await expect(
+        page.getByRole('table', { name: 'Launch sites' }).locator('tbody tr').first(),
+      ).toContainText('North Pier')
+      // Reveal the sorted column in the table's own scroller on narrow screens.
+      const speed = page.getByRole('cell', { name: '8', exact: true })
+      await speed.scrollIntoViewIfNeeded()
+      await expect(speed).toBeInViewport({ ratio: 1 })
+      // Return to the start so the screenshot shows the caption and the first column.
+      await page
+        .getByRole('region', { name: 'Launch sites' })
+        .evaluate((el) => (el.scrollLeft = 0))
+    },
+  },
+  {
+    story: 'design-system-icons--gallery',
+    async prepare(page) {
+      await page.getByRole('searchbox', { name: 'Find an icon' }).fill('wau')
+      await expect(page.getByRole('textbox', { name: 'HTML markup' })).toHaveValue(
+        '<kc-icon name="wau"></kc-icon>',
+      )
+      await expect(page.getByRole('button', { name: /Copy .* icon markup/ })).toHaveCount(1)
+      await expect(
+        page.getByRole('button', { name: 'Copy wau icon markup' }).locator('svg'),
+      ).toBeVisible()
+    },
+  },
+  {
+    story: 'components-actions-dropdown--kc-dropdown',
+    async prepare(page) {
+      await page.getByRole('button', { name: 'Export' }).press('ArrowUp')
+      await expect(page.getByRole('menuitem', { name: 'Save PDF' })).toBeFocused()
+    },
+  },
+]
+
+const filenames = new Set<string>()
+for (const { story, args, prepare } of cases) {
+  for (const width of [390, 1280]) {
+    for (const mode of ['suria', 'purnama']) {
+      const name = [story, width, mode].join('-')
+      filenames.add(name + '.png')
+      test(name, async ({ page }, info) => {
+        const errors: string[] = []
+        page.on('pageerror', (error) => errors.push(error.message))
+        page.on('console', (message) => {
+          if (message.type() === 'error') errors.push(message.text())
+        })
+        await page.setViewportSize({ width, height: 600 })
+        const query = new URLSearchParams({
+          id: story,
+          viewMode: 'story',
+          globals: 'theme:zamrud;mode:' + mode,
+        })
+        if (args) query.set('args', args)
+        await page.goto('/iframe.html?' + query)
+        const preview = page.locator('#storybook-root .kc-story').first()
+        await expect(preview).toHaveAttribute('data-kc-mode', mode)
+        await expect(preview).toHaveAttribute('data-kc-theme', 'zamrud')
+        await prepare(page)
+        await page.evaluate(async () => {
+          await document.fonts.ready
+          await Promise.all(Array.from(document.images, (image) => image.decode()))
+        })
+        const { violations } = await new AxeBuilder({ page }).include('#storybook-root').analyze()
+        writeFileSync(
+          info.outputPath('checks.json'),
+          JSON.stringify({ story, width, mode, violations, errors }, null, 2),
+        )
+        expect(errors).toEqual([])
+        expect(violations.map((v) => v.id)).toEqual([])
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width)
+        await expect(page).toHaveScreenshot(name + '.png', { fullPage: true })
+      })
+    }
+  }
+}
+
+for (const file of readdirSync('tests/visual/baselines')) {
+  if (file.endsWith('.png') && !filenames.has(file))
+    throw new Error('Review obsolete visual baseline: ' + file)
+}

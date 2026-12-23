@@ -8,6 +8,7 @@ import {
   type Mode,
   type ThemeName,
 } from '../../composables/generated/tokens'
+import ThemeBuilder from './ThemeBuilder.vue'
 import TypeSpecimen from './TypeSpecimen.vue'
 import { collectionGuide, themeGuide } from './themeGuide'
 const props = defineProps<{ theme: ThemeName; mode: Mode }>()
@@ -54,6 +55,7 @@ const scale = Object.entries(foundations).filter(([key]) => key.startsWith('spac
         <span>{{ color.toUpperCase() }}</span>
       </button>
     </div>
+    <ThemeBuilder :theme="theme" :mode="mode" />
     <h2 id="typography">Typography</h2>
     <TypeSpecimen />
     <h2>Spacing</h2>

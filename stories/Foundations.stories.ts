@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import ThemeBuilder from './ui/ThemeBuilder.vue'
 import FoundationsPanel from './ui/FoundationsPanel.vue'
 import ThemeGallery from './ui/ThemeGallery.vue'
 import { useStoryTheme } from './ui/storyTheme'
@@ -52,6 +53,18 @@ export const Modes: StoryObj<typeof meta> = {
           </KcTheme>
         </div>
       `,
+    }
+  },
+}
+
+export const Builder: StoryObj<typeof meta> = {
+  name: 'Theme builder',
+  render: () => {
+    const selection = useStoryTheme()
+    return {
+      components: { ThemeBuilder },
+      setup: () => selection,
+      template: '<ThemeBuilder :theme="theme" :mode="mode" />',
     }
   },
 }

@@ -51,6 +51,10 @@ Use `kc-` selectors and `--kc-` custom properties. Include new component styles 
 
 Update the [usage guide](usage.md#api-guide), `stories/ui/webExamples.ts`, the relevant Storybook story and the component inventory. Keep the Vue previews consistent with the packaged behavior. Add unit tests for the custom element and exercise it in the packed app in `scripts/test-consumer.mjs`. Verify long labels, focus outlines, disabled states, both modes and a narrow viewport.
 
+## Visual checks
+
+Follow the [visual regression guide](visual.md) to run the same browser and font rasterizer on Linux and macOS via Docker. After intentional changes, review the screenshots, changed pixel counts and axe output before committing updated references. The compatibility workflow collects failure artifacts.
+
 ## Application templates
 
 The package ships the editable [Rumah Seni examples](templates.md) from `templates/`. Check an installed archive with `npm run test:templates`. To preview the Pages build, run `npm run build:package`, `npx --offline nuxt generate playground` and then `npm run build:templates`. Serve `playground/.output/public` and open `templates/index.html`. Vite resolves the package’s own built exports in this checkout.
@@ -63,8 +67,10 @@ npm run build
 npm run build-storybook
 npx --no-install playwright install chromium firefox webkit
 npm run test:storybook:smoke
+npm run test:visual
 archive=$(npm pack --ignore-scripts --silent)
 npm run test:consumer -- "$archive"
+npm run test:templates -- "$archive"
 npm run test:bundle -- "$archive"
 npm run test:accessibility -- "$archive"
 npm run test:ssr -- "$archive"
@@ -92,6 +98,7 @@ version=$(node -p "require('./package.json').version")
 archive="./kaikid-kencana-$version.tgz"
 tar -xOzf "$archive" "package/docs/releases/v$version.md"
 npm run test:consumer -- "$archive"
+npm run test:templates -- "$archive"
 npm publish "$archive" --access public --dry-run
 ```
 
