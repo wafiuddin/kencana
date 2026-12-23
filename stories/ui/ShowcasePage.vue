@@ -126,6 +126,15 @@ function showSection(section: 'colors' | 'typography') {
   heading?.focus({ preventScroll: true })
   heading?.scrollIntoView()
 }
+function restoreInitialSection() {
+  // Give the browser its native fragment focus first. Nuxt may have mounted the
+  // heading too late for that lookup, or the visitor may already be elsewhere.
+  requestAnimationFrame(() => {
+    if (document.activeElement !== document.body) return
+    const slug = window.location.hash.slice(1)
+    if (slug === 'typography' || slug === 'colors') showSection(slug)
+  })
+}
 function fromLocation() {
   menuOpen.value = false
   const { hash, searchParams } = new URL(window.location.href)
@@ -135,9 +144,8 @@ function fromLocation() {
   const slug = hash.slice(1)
   if (slug === 'typography' || slug === 'colors') {
     page.value = 'foundations'
-    // The browser handles the initial fragment during load. Focusing it twice can
-    // send the next Tab to the top of the page in Firefox.
     if (document.readyState === 'complete') void nextTick(() => showSection(slug))
+    else window.addEventListener('load', restoreInitialSection, { once: true })
     return
   }
   page.value = Object.hasOwn(items, slug) ? (slug as Page) : 'overview'
@@ -151,6 +159,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   if (props.standalone) {
+    window.removeEventListener('load', restoreInitialSection)
     window.removeEventListener('hashchange', fromLocation)
     window.removeEventListener('popstate', fromLocation)
   }

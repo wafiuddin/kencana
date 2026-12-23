@@ -1,6 +1,30 @@
 import { expect, test } from '@playwright/test'
 import { collections } from '../../composables/generated/tokens'
 
+test('a fragment that mounts during load receives focus when the browser misses it', async ({
+  page,
+}) => {
+  // Hold load open while Nuxt mounts the section after the browser's fragment lookup.
+  await page.addInitScript(() => {
+    const image = new Image()
+    image.src = '/kencana/slow-image.png'
+  })
+  const heading = page.getByRole('heading', { name: 'Typography', exact: true })
+  await page.route('**/slow-image.png', async (route) => {
+    await heading.waitFor()
+    await route.fulfill({ status: 204 })
+  })
+  await page.goto('./?theme=ketupat', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('.showcase')).toHaveAttribute('data-kc-theme', 'ketupat')
+  expect(await page.evaluate(() => document.readyState)).toBe('interactive')
+  await page.evaluate(() => {
+    location.hash = 'typography'
+  })
+  await page.waitForLoadState('load')
+  await expect(heading).toBeFocused()
+  await expect(heading).toBeInViewport({ ratio: 1 })
+})
+
 test('standalone links restore the section, theme and mode across history', async ({
   page,
   browserName,
