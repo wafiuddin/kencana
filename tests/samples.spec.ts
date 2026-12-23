@@ -12,6 +12,7 @@ const samples = {
   autocomplete: 'KcAutocomplete',
   fileUpload: 'KcFileUpload',
   datePicker: 'KcDatePicker',
+  timePicker: 'KcTimePicker',
   toast: 'KcToast',
   drawer: 'KcDrawer',
   skeleton: 'KcSkeleton',

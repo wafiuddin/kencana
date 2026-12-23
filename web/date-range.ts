@@ -1,5 +1,6 @@
 import { el, KcElement } from './base.js'
-import { Calendar } from './calendar.js'
+import { calendar } from './calendar.js'
+import { Picker } from './picker.js'
 
 const dates = ['start', 'end'] as const
 type DateKey = (typeof dates)[number]
@@ -28,8 +29,8 @@ export class KcDateRange extends KcElement {
   private readonly errorBox = el('div', 'kc-field__error')
   private readonly inputs = { start: el('input'), end: el('input') }
   private readonly calendars = {
-    start: new Calendar(this.inputs.start),
-    end: new Calendar(this.inputs.end),
+    start: new Picker(this.inputs.start, 'date', calendar),
+    end: new Picker(this.inputs.end, 'date', calendar),
   }
   private readonly edited = new Set<DateKey>()
   private disabledByForm = false

@@ -19,7 +19,7 @@ export const PlanAVisit: StoryObj<typeof meta> = {
         const data = new FormData(event.currentTarget as HTMLFormElement)
         const count = data.getAll('workshop').length
         const guests = data.get('guests')
-        summary.value = `${count} workshop${count === 1 ? '' : 's'} for ${guests} ${guests === '1' ? 'guest' : 'guests'} · ${data.get('arrival')} to ${data.get('departure')}`
+        summary.value = `${count} workshop${count === 1 ? '' : 's'} for ${guests} ${guests === '1' ? 'guest' : 'guests'} · ${data.get('arrival')} at ${data.get('time')} to ${data.get('departure')}`
       }
       const clear = () => {
         summary.value = ''
@@ -34,6 +34,7 @@ export const PlanAVisit: StoryObj<typeof meta> = {
               [
                 h(WebSample, { kind: 'multiSelect', required: true }),
                 h(WebSample, { kind: 'dateRange' }),
+                h(WebSample, { kind: 'timePicker', required: true }),
                 h('kc-number-field', {
                   label: 'Guests',
                   name: 'guests',

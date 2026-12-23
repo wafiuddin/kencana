@@ -20,6 +20,7 @@ describe('Kencana form elements', () => {
     'kc-switch',
     'kc-radio-group',
     'kc-date-picker',
+    'kc-time-picker',
     'kc-file-upload',
     'kc-autocomplete',
     'kc-multi-select',

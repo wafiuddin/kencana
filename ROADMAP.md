@@ -1,6 +1,6 @@
 # Kencana roadmap
 
-**Current update** — Try the weaving kit and **Plan a Visit** under **Components → Guides → Workshop** in a local Storybook build. The [visit form](docs/usage.md#plan-a-visit) brings three new controls together. All 35 elements are available in this checkout.
+**Current update** — Try the weaving kit and **Plan a Visit** under **Components → Guides → Workshop** in a local Storybook build. The [visit form](docs/usage.md#plan-a-visit) brings four new controls together. All 36 elements are available in this checkout.
 
 ## Where we are
 
@@ -27,6 +27,7 @@ The new controls are implemented locally and are awaiting release. Existing form
 - [x] Try `kc-multi-select` in Rumah Seni. Select two workshops, remove one by keyboard and reset the form. Verify `FormData.getAll()` returns the selected values and disabled options cannot be added.
 - [x] Try `kc-number-field` in [Ruang Cetak](https://github.com/wafiuddin/kencana/tree/main/examples/print-studio). Distinguish an empty field from zero. Test minimum, maximum and step rules against the studio’s 1–9,999 whole-number range.
 - [x] Link the start and end dates in `kc-date-range`. Allow day trips and flag end dates that precede the start. Submit each date under its own name.
+- [x] Jump to a year in the calendar and choose a local arrival time with `kc-time-picker`. Check that each time respects the interval and that cancelling restores the previous value.
 - [x] Check native form submission, strict React types and [Angular bindings](docs/angular.md). Keep the existing `kc-select` and `kc-text-field` contracts intact.
 
 ### 1.3.0 · Server-driven tables

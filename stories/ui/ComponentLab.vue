@@ -229,6 +229,9 @@ function save() {
         <SpecimenBox v-if="visible('Forms')" label="DatePicker" :code="webExamples.datePicker"
           ><WebSample kind="datePicker"
         /></SpecimenBox>
+        <SpecimenBox v-if="visible('Forms')" label="TimePicker" :code="webExamples.timePicker">
+          <WebSample kind="timePicker" />
+        </SpecimenBox>
         <SpecimenBox v-if="visible('Forms')" label="FileUpload" :code="webExamples.fileUpload"
           ><WebSample kind="fileUpload"
         /></SpecimenBox>

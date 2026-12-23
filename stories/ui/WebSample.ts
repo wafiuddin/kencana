@@ -41,7 +41,17 @@ const examples = {
       label: 'Workshop date',
       name: 'date',
       min: '2027-01-01',
-      max: '2027-12-31',
+      max: '2037-12-31',
+    }),
+  timePicker: () =>
+    h('kc-time-picker', {
+      label: 'Arrival time',
+      name: 'time',
+      min: '09:00',
+      max: '17:00',
+      'minute-step': '15',
+      '^value': '10:30',
+      hint: 'Choose a 15-minute slot from 09:00 to 17:00.',
     }),
   fileUpload: () =>
     h('kc-file-upload', {

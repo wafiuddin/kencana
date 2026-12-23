@@ -231,6 +231,14 @@
     "story": "stories/DatePicker.stories.ts",
     "css": "assets/css/forms.css"
   },
+  "KcTimePicker": {
+    "component": "web/forms.ts",
+    "test": "tests/web-time.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/TimePicker.stories.ts",
+    "css": "assets/css/forms.css"
+  },
   "KcFileUpload": {
     "component": "web/forms.ts",
     "test": "tests/web-pickers.spec.ts",

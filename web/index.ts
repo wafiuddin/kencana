@@ -13,6 +13,7 @@ import {
   KcTextarea,
   KcTextField,
   KcDatePicker,
+  KcTimePicker,
   KcFileUpload,
   KcAutocomplete,
 } from './forms.js'
@@ -35,6 +36,7 @@ const definitions = {
   'kc-autocomplete': KcAutocomplete,
   'kc-file-upload': KcFileUpload,
   'kc-date-picker': KcDatePicker,
+  'kc-time-picker': KcTimePicker,
   'kc-toast': KcToast,
   'kc-drawer': KcDrawer,
   'kc-skeleton': KcSkeleton,
@@ -118,6 +120,7 @@ export const defineSkeleton = () => register('kc-skeleton', KcSkeleton)
 export const defineDrawer = () => register('kc-drawer', KcDrawer)
 export const defineToast = () => register('kc-toast', KcToast)
 export const defineDatePicker = () => register('kc-date-picker', KcDatePicker)
+export const defineTimePicker = () => register('kc-time-picker', KcTimePicker)
 export const defineDateRange = () => register('kc-date-range', KcDateRange)
 export const defineMultiSelect = () => register('kc-multi-select', KcMultiSelect)
 export const defineNumberField = () => register('kc-number-field', KcNumberField)

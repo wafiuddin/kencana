@@ -46,6 +46,14 @@ if (KcValueAccessor !== KcSelectValueAccessor) throw new Error('Incompatible acc
             [disabled]="visit.disabled"
             (kc-change)="updateVisit($event)"
           ></kc-date-range>
+          <kc-time-picker
+            label="Start time"
+            name="startTime"
+            min="09:00"
+            max="17:00"
+            [minuteStep]="15"
+            formControlName="startTime"
+          ></kc-time-picker>
           <kc-text-field label="Guest" name="guest" formControlName="guest"></kc-text-field>
           <kc-textarea label="Notes" name="notes" formControlName="notes"></kc-textarea>
           <kc-radio-group
@@ -109,6 +117,7 @@ class Workshop {
   readonly form = new FormGroup({
     motif: this.motif,
     visit: this.visit,
+    startTime: new FormControl('', { nonNullable: true }),
     activities: new FormControl<readonly string[]>([], { nonNullable: true }),
     guests: new FormControl('', { nonNullable: true }),
     guest: new FormControl('', { nonNullable: true }),
@@ -152,6 +161,7 @@ class Workshop {
   load() {
     this.form.patchValue({
       visit: { start: '2028-02-28', end: '2028-02-29' },
+      startTime: '09:15',
       activities: ['wau'],
       guests: '0',
       guest: 'Hana',

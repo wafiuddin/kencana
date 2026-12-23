@@ -201,6 +201,8 @@ function buildApp() {
         <kc-number-field label="Copies" name="copies" value="0" min="0" max="4"></kc-number-field>
         <kc-date-range label="Visit" start-label="Arrival" end-label="Departure"
           start-name="arrival" end-name="departure" start="2027-06-01" end="2027-06-02"></kc-date-range>
+        <kc-time-picker label="Start time" name="startTime" value="09:15"
+          min="09:00" max="17:00" minute-step="15" required></kc-time-picker>
         <kc-radio-group label="Kit" name="kit" value="wau"></kc-radio-group>
         <kc-checkbox name="paid" label="Paid"></kc-checkbox>
         <kc-switch name="alerts" label="Alerts" checked></kc-switch>
@@ -332,6 +334,7 @@ async function checkAngularForms(page) {
   const guests = page.getByRole('spinbutton', { name: 'Guests' })
   const start = page.getByLabel('Start date', { exact: true })
   const end = page.getByLabel('End date', { exact: true })
+  const time = page.locator('kc-time-picker input[type=time]')
   const notes = page.getByRole('textbox', { name: 'Notes' })
   const kite = page.getByRole('radio', { name: 'Kite' })
   const boat = page.getByRole('radio', { name: 'Boat' })
@@ -351,6 +354,8 @@ async function checkAngularForms(page) {
   await expect(guests).toHaveValue('0')
   await expect(start).toHaveValue('2028-02-28')
   await expect(end).toHaveValue('2028-02-29')
+  await expect(time).toHaveValue('09:15')
+  await expect(page.locator('kc-time-picker')).toHaveJSProperty('minuteStep', 15)
   await expect(guest).toHaveValue('Hana')
   await expect(notes).toHaveValue('Morning')
   await expect(kite).toBeChecked()
@@ -358,7 +363,19 @@ async function checkAngularForms(page) {
   await expect(updates).not.toBeChecked()
   assert.equal((await data()).member, 'paid')
   await toggleForm.click()
-  for (const input of [activities, guests, start, end, guest, notes, kite, boat, member, updates])
+  for (const input of [
+    activities,
+    guests,
+    start,
+    end,
+    time,
+    guest,
+    notes,
+    kite,
+    boat,
+    member,
+    updates,
+  ])
     await expect(input).toBeDisabled()
   assert.deepEqual(await data(), {})
   await toggleForm.click()
@@ -368,6 +385,7 @@ async function checkAngularForms(page) {
   await activities.press('Escape')
   await page.getByRole('button', { name: 'Increase Guests' }).click()
   await end.fill('2028-03-01')
+  await time.fill('13:45')
   await guest.fill('Aina')
   await notes.fill('Batik')
   await boat.check()
@@ -376,6 +394,7 @@ async function checkAngularForms(page) {
   await expect.poll(values).toEqual({
     motif: 'wau',
     visit: { start: '2028-02-28', end: '2028-03-01' },
+    startTime: '13:45',
     activities: ['wau', 'perahu'],
     guests: '1',
     guest: 'Aina',
@@ -388,6 +407,7 @@ async function checkAngularForms(page) {
     motif: 'wau',
     start: '2028-02-28',
     end: '2028-03-01',
+    startTime: '13:45',
     activities: ['wau', 'perahu'],
     guests: '1',
     guest: 'Aina',
@@ -401,6 +421,7 @@ async function checkAngularForms(page) {
   await expect.poll(values).toEqual({
     motif: '',
     visit: { start: '', end: '' },
+    startTime: '',
     activities: [],
     guests: '',
     guest: '',
@@ -416,6 +437,7 @@ async function checkAngularForms(page) {
   await expect(guests).toHaveValue('')
   await expect(start).toHaveValue('')
   await expect(end).toHaveValue('')
+  await expect(time).toHaveValue('')
   await expect(guest).toHaveValue('')
   await expect(notes).toHaveValue('')
   await page.getByRole('checkbox', { name: 'Reminder' }).press('Space')
@@ -430,7 +452,7 @@ async function checkAngularForms(page) {
   await expect(page.locator('#design')).toHaveText('perahu')
   await expect(design).toHaveValue('Boat')
 
-  const arrival = page.locator('kc-date-picker input')
+  const arrival = page.locator('kc-date-picker input[type=date]')
   const receipts = page.locator('kc-file-upload input')
   await expect(arrival).toHaveValue('2028-02-29')
   await arrival.fill('2028-03-11')
@@ -521,7 +543,8 @@ async function checkWeb(page, url) {
   assert.equal(await page.evaluate(() => window.submission), undefined)
   await page.locator('kc-text-field input').fill('Aina')
   await page.locator('textarea').fill('Hello')
-  await page.locator('select').selectOption('boat')
+  const craft = page.getByRole('combobox', { name: 'Craft' })
+  await craft.selectOption('boat')
   const activities = page.getByRole('combobox', { name: 'Activities' })
   await expect(button('Remove Boat')).toBeVisible()
   await activities.fill('Ki')
@@ -538,6 +561,16 @@ async function checkWeb(page, url) {
     start: '2027-06-01',
     end: '2027-06-03',
   })
+  const time = page.locator('kc-time-picker input[type=time]')
+  await expect(time).toHaveAccessibleName('Start time')
+  await expect(time).toHaveValue('09:15')
+  await time.fill('12:07')
+  assert.equal(
+    await page.locator('kc-time-picker').evaluate((field) => field.validity.stepMismatch),
+    true,
+  )
+  await time.fill('14:30')
+  assert.equal(await page.evaluate(() => window.changes.at(-1)), '14:30')
   await page.getByRole('radio', { name: 'Boat' }).check()
   await page.getByText('Paid').click()
   // The click travels from a native shadow button through the host to the app.
@@ -557,6 +590,7 @@ async function checkWeb(page, url) {
     copies: '1',
     arrival: '2027-06-01',
     departure: '2027-06-03',
+    startTime: '14:30',
     kit: 'boat',
     paid: 'on',
     alerts: 'on',
@@ -565,10 +599,11 @@ async function checkWeb(page, url) {
   await page.waitForFunction(() => window.closedDialog)
   await expect(button('Join')).toBeFocused()
   await button('Reset').click()
-  await expect(page.locator('select')).toHaveValue('wau')
+  await expect(craft).toHaveValue('wau')
   await expect(page.locator('kc-multi-select')).toHaveJSProperty('value', ['boat'])
   await expect(copies).toHaveValue('0')
   await expect(departure).toHaveValue('2027-06-02')
+  await expect(time).toHaveValue('09:15')
   await button('Dismiss').click()
   await expect(page.locator('kc-alert')).toHaveCount(0)
   await page.getByRole('tab', { name: 'Kite' }).press('ArrowRight')
@@ -593,7 +628,7 @@ async function checkWeb(page, url) {
   await city.press('Enter')
   await expect(page.locator('kc-autocomplete')).toHaveJSProperty('value', 'KUL')
   const date = page.locator('kc-date-picker')
-  await date.locator('input').fill('2027-06-01')
+  await date.locator('input[type=date]').fill('2027-06-01')
   await expect(date).toHaveJSProperty('value', '2027-06-01')
   const upload = page.locator('kc-file-upload')
   await upload

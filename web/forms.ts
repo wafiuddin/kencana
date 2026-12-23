@@ -1,6 +1,8 @@
 import type { KcOption } from '../types/forms.js'
 import { KcElement, el, icon } from './base.js'
-import { Calendar } from './calendar.js'
+import { calendar } from './calendar.js'
+import { clock } from './clock.js'
+import { Picker } from './picker.js'
 import { Suggestions } from './suggestions.js'
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -512,19 +514,44 @@ abstract class BoundedField extends Field<HTMLInputElement> {
   }
 }
 
-export class KcDatePicker extends BoundedField {
-  private readonly calendar = new Calendar(this.control)
+abstract class PickerField extends BoundedField {
+  protected abstract readonly picker: Picker
 
   protected build(caption: HTMLElement) {
     const [title] = super.build(caption)
-    return [title, this.calendar.box]
+    return [title, this.picker.box]
   }
   protected update() {
     super.update()
-    this.calendar.update(this.attr('label'))
+    this.picker.update(this.attr('label'))
   }
   disconnectedCallback() {
-    this.calendar.close()
+    this.picker.close()
+  }
+}
+
+export class KcDatePicker extends PickerField {
+  protected readonly picker = new Picker(this.control, 'date', calendar)
+}
+
+export class KcTimePicker extends PickerField {
+  static get observedAttributes() {
+    return [...PickerField.observedAttributes, 'minute-step']
+  }
+  static get upgradeProperties() {
+    return [...PickerField.upgradeProperties, 'minuteStep']
+  }
+  protected readonly picker = new Picker(this.control, 'time', clock)
+  get minuteStep() {
+    const step = Number(this.attr('minute-step'))
+    return Number.isInteger(step) && step > 0 && step <= 60 ? step : 1
+  }
+  set minuteStep(value: number) {
+    this.setAttribute('minute-step', String(value))
+  }
+  protected update() {
+    this.control.step = String(this.minuteStep * 60)
+    super.update()
   }
 }
 

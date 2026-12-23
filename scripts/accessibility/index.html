@@ -86,9 +86,17 @@
         <kc-date-picker
           label="Arrival"
           name="arrival"
-          min="2028-02-01"
+          min="2024-02-01"
           max="2028-02-29"
         ></kc-date-picker>
+        <kc-time-picker
+          label="Start time"
+          name="time"
+          min="09:00"
+          max="17:00"
+          value="10:30"
+          minute-step="15"
+        ></kc-time-picker>
         <kc-file-upload label="Receipt" name="receipt" accept=".txt"></kc-file-upload>
         <kc-autocomplete label="Meeting point" name="place"></kc-autocomplete>
         <kc-multi-select label="Workshops" name="workshops" required></kc-multi-select>

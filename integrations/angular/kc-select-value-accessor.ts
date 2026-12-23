@@ -4,6 +4,7 @@ import type { KencanaElements } from '@kaikid/kencana'
 
 type Field = KencanaElements[
   | 'kc-date-picker'
+  | 'kc-time-picker'
   | 'kc-file-upload'
   | 'kc-autocomplete'
   | 'kc-multi-select'
@@ -29,6 +30,7 @@ function isSelection(value: unknown): value is readonly string[] {
   standalone: true,
   selector: `
     kc-date-picker[formControl], kc-date-picker[formControlName], kc-date-picker[ngModel],
+    kc-time-picker[formControl], kc-time-picker[formControlName], kc-time-picker[ngModel],
     kc-file-upload[formControl], kc-file-upload[formControlName], kc-file-upload[ngModel],
     kc-autocomplete[formControl], kc-autocomplete[formControlName], kc-autocomplete[ngModel],
     kc-multi-select[formControl], kc-multi-select[formControlName], kc-multi-select[ngModel],

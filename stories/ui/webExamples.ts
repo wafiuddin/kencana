@@ -54,7 +54,10 @@ export const webExamples = {
   ]
 </script>`,
   fileUpload: `<kc-file-upload label="Sketches" name="sketches" accept="image/*" multiple></kc-file-upload>`,
-  datePicker: `<kc-date-picker label="Workshop date" name="date" min="2027-01-01" max="2027-12-31"></kc-date-picker>`,
+  datePicker: `<kc-date-picker label="Workshop date" name="date" min="2027-01-01" max="2037-12-31"></kc-date-picker>`,
+  timePicker: `<kc-time-picker label="Arrival time" name="time"
+  min="09:00" max="17:00" minute-step="15" value="10:30"
+  hint="Choose a 15-minute slot from 09:00 to 17:00."></kc-time-picker>`,
   toast: `<kc-button id="save">Save draft</kc-button>
 <kc-toast id="saved">Draft saved</kc-toast>
 <script type="module">

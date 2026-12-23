@@ -319,6 +319,58 @@
 .kc-calendar .kc-dialog__footer button:first-child {
   margin-inline-end: auto;
 }
+.kc-calendar h2 button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.kc-calendar h2 button:disabled {
+  cursor: auto;
+  opacity: 1;
+}
+.kc-calendar h2 button:disabled svg {
+  display: none;
+}
+.kc-clock {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1.25rem 0 0.75rem;
+  direction: ltr;
+}
+.kc-clock > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+.kc-clock::after {
+  content: '';
+  position: absolute;
+  top: calc(50% + 0.3rem);
+  width: 0.32rem;
+  height: 0.32rem;
+  transform: rotate(45deg);
+  background: var(--kc-gold);
+  box-shadow: 0.4rem 0.4rem var(--kc-gold);
+}
+.kc-clock select {
+  padding: 0.5rem;
+  width: min(2.5em, 28vw);
+  text-align: center;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--kc-radius-lg) var(--kc-radius-sm);
+  background: var(--kc-tint);
+  color: var(--kc-brand);
+  font: 600 2rem var(--kc-font);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.kc-clock select:focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 2px;
+}
 .kc-calendar table {
   width: calc(100% - 1.5rem);
   margin: 1.25rem auto 0.75rem;

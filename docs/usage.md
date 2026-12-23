@@ -1,6 +1,6 @@
 # Using Kencana
 
-This build of `@kaikid/kencana` provides 35 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+This build of `@kaikid/kencana` provides 36 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
@@ -63,7 +63,7 @@ Without a bundler, serve the contents of `node_modules/@kaikid/kencana/dist/` un
 
 Use a button to run an action and an icon button for a compact action with a clear accessible label. A checkbox records an independent choice. A switch changes a setting immediately. For one choice from a short list, use a radio group. A select accommodates a longer list in a small space.
 
-Listen for `kc-change` to react to an edit before submission. Single selects, autocomplete, single dates, radio groups, number fields, text fields and textareas report strings. Multi-select reports an array of IDs and date range reports a pair of dates. File upload reports an array of files. Use a multipart form or send the FormData directly to upload the bytes. Switches and checkboxes report booleans. Assign the corresponding property to update a field from your app.
+Listen for `kc-change` to react to an edit before submission. Single selects, autocomplete, single dates, times, radio groups, number fields, text fields and textareas report strings. Multi-select reports an array of IDs and date range reports a pair of dates. File upload reports an array of files. Use a multipart form or send the FormData directly to upload the bytes. Switches and checkboxes report booleans. Assign the corresponding property to update a field from your app.
 
 ```js
 workshop.addEventListener('kc-change', (event) => {
@@ -74,7 +74,7 @@ workshop.addEventListener('kc-change', (event) => {
 
 ## Plan a visit
 
-The following example uses three additions since 1.0.0. In a build that includes them, call `defineKencana()` or register `defineMultiSelect()`, `defineNumberField()` and `defineDateRange()` alongside `defineButton()`.
+The following example uses four additions since 1.0.0. In a build that includes them, call `defineKencana()` or register `defineMultiSelect()`, `defineNumberField()`, `defineDateRange()` and `defineTimePicker()` alongside `defineButton()`.
 
 ```html
 <form id="visit">
@@ -85,6 +85,15 @@ The following example uses three additions since 1.0.0. In a build that includes
     end-name="departure"
     required
   ></kc-date-range>
+  <kc-time-picker
+    label="Arrival time"
+    name="time"
+    value="10:30"
+    min="09:00"
+    max="17:00"
+    minute-step="15"
+    required
+  ></kc-time-picker>
   <kc-number-field
     name="guests"
     label="Guests"
@@ -113,7 +122,7 @@ visit.addEventListener('submit', (event) => {
   const data = new FormData(visit)
   const classes = data.getAll('workshop').join(', ')
   visit.querySelector('output').value =
-    `${classes} · ${data.get('guests')} guests · ${data.get('arrival')} to ${data.get('departure')}`
+    `${classes} · ${data.get('guests')} guests · ${data.get('arrival')} at ${data.get('time')} to ${data.get('departure')}`
 })
 ```
 
@@ -135,7 +144,17 @@ Type a date or click the field or calendar button to open the Kencana calendar. 
 | Enter or Space       | Select the focused day                               |
 | Escape               | Close without changing the date                      |
 
+Select the month and year heading to browse up to 12 years at a time. Use the arrow buttons or Page Up and Page Down to switch pages. Choosing a year returns to the day grid. The calendar keeps the month and day where possible, so February 29 becomes February 28 in a non-leap year. Only choosing a day updates the full date.
+
 Each endpoint of `kc-date-range` uses the same calendar as `kc-date-picker`. The end calendar disables earlier dates. **Today** uses the visitor's local date. **Clear** empties the field. Calendar navigation leaves the submitted value unchanged until selection.
+
+### Choose a time
+
+Type a time or open the clock with the button or Alt+Down. Choose the hour and minute directly or use the arrows. **Set time** applies the draft. **Cancel** and Escape discard it. **Clear** empties the field.
+
+Use local 24-hour strings such as `09:15` and `00:00`. The editable field follows browser display preferences. The clock, submitted value and `kc-change` detail use 24-hour time. Keep the date and time separate until the application knows the intended time zone.
+
+Set `minute-step` or the numeric `.minuteStep` property to a whole number from 1 to 60. The default is one minute. Intervals start at `min` or midnight. For example, `min="09:05" minute-step="15"` offers 09:05, 09:20 and 09:35. A minimum later than the maximum allows times across midnight. The clock offers valid times and the browser validates typed entries.
 
 ## Register individual elements
 
@@ -262,6 +281,7 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 | `kc-skeleton`                  | Set `lines` from 1 to 12. Supply a loading `label` for a status or omit it for a decorative placeholder. The sheen stops for reduced motion and forced colors. Replace the skeleton when content is ready.                                   |
 | `kc-drawer`                    | A modal side panel. Supply `title`, optional `side="start"` and footer slot. Control `.open` or call `.showModal()` and `.close()`. Synchronize on `kc-close`.                                                                               |
 | `kc-toast`                     | Use `.open` for a polite, persistent message. Dismissal closes it and emits `kc-dismiss`. Set `dismiss-label` to localize the button.                                                                                                        |
+| `kc-time-picker`               | [Choose a time](#choose-a-time) with `value`, `min`, `max` and `minute-step`. A cleared field submits an empty string.                                                                                                                       |
 | `kc-date-picker`               | Use the [Kencana calendar](#choose-a-date) or type directly. Provide a label and ISO dates such as `2027-02-18` for `value`, `min` and `max`. The submitted value and `kc-change` detail are strings without a time zone.                    |
 | `kc-file-upload`               | Use `accept` to hint at file types and `multiple` to allow several. Read the File array from `.files` or `kc-change`. Call `.clear()` to reset. Empty controls omit the field. Validate files on your server.                                |
 | `kc-autocomplete`              | Assign `.options` like a select. Users can type free text, or choose a suggestion with the arrow keys and Enter. Escape closes suggestions. A choice shows the label and submits the option value. Listen for `kc-change`.                   |

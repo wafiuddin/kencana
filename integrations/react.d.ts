@@ -48,6 +48,7 @@ type Text = Field &
     inputmode?: string
   }
 type Options = Field & Change<string> & { options: readonly KcOption[] }
+type Picker = Field & Change<string> & { min?: string; max?: string; readonly?: boolean }
 type Panels = Change<string> & { items: readonly NavigationItem[]; value?: string }
 
 interface Attributes {
@@ -86,7 +87,8 @@ interface Attributes {
     }
   'kc-file-upload': Omit<Field, 'value'> &
     Change<readonly File[]> & { multiple?: boolean; accept?: string }
-  'kc-date-picker': Field & Change<string> & { min?: string; max?: string; readonly?: boolean }
+  'kc-date-picker': Picker
+  'kc-time-picker': Picker & { 'minute-step'?: number }
   'kc-toast': {
     open?: boolean
     'dismiss-label'?: string

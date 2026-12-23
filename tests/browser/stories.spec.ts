@@ -142,6 +142,10 @@ test('calendar navigation, clearing and dismissal work at 320px with enlarged te
   await expect(calendar).toBeInViewport({ ratio: 1 })
   expect(await calendar.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
   await expect(calendar.getByRole('button', { name: 'Previous month' })).toBeDisabled()
+  await calendar.getByRole('button', { name: /Choose year/ }).click()
+  await expect(calendar.getByRole('button', { name: '2037', exact: true })).toBeEnabled()
+  expect(await calendar.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+  await calendar.getByRole('button', { name: '2027', exact: true }).click()
   await calendar.getByRole('button', { name: 'Next month' }).click()
   await calendar.locator('td [tabindex="0"]').click()
   await expect(input).toHaveValue('2027-02-28')
@@ -155,6 +159,23 @@ test('calendar navigation, clearing and dismissal work at 320px with enlarged te
   await expect(input).toHaveValue('')
 })
 
+test('a time selection fits at 320px and only applies on confirmation', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 600 })
+  await visit(page, 'components-forms-timepicker--kc-time-picker')
+  await page.addStyleTag({ content: 'html { font-size: 150% }' })
+  const input = page.locator('kc-time-picker input')
+  const trigger = page.getByRole('button', { name: 'Choose time for Arrival time' })
+  await trigger.click()
+  const panel = page.getByRole('dialog')
+  expect(await panel.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+  await panel.getByRole('combobox', { name: 'Hour' }).selectOption('14')
+  await panel.getByRole('button', { name: 'Decrease Minute' }).click()
+  await expect(input).toHaveValue('10:30')
+  await panel.getByRole('button', { name: 'Set time' }).click()
+  await expect(input).toHaveValue('14:15')
+  await expect(trigger).toBeFocused()
+})
+
 test('a skeleton keeps the weave still in forced colors', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'no-preference' })
   await visit(page, 'components-feedback-skeleton--kc-skeleton')
@@ -163,25 +184,31 @@ test('a skeleton keeps the weave still in forced colors', async ({ page }) => {
   expect(await line.evaluate((el) => getComputedStyle(el, '::after').animationName)).toBe('none')
 })
 
-test('a workshop plan submits multiple IDs and resets all three fields', async ({ page }) => {
+test('a workshop plan submits multiple IDs and resets all four fields', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 })
   await visit(page, 'components-guides-workshop--plan-a-visit', 'purnama')
   const workshops = page.getByRole('combobox', { name: 'Workshops' })
   const end = page.getByLabel('End date', { exact: true })
+  const time = page.locator('kc-time-picker input[type=time]')
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   await workshops.click()
   await page.getByRole('option', { name: 'Batik painting' }).click()
   await workshops.press('Escape')
   await end.fill('2027-06-08')
+  await expect(time).toHaveValue('10:30')
+  await time.fill('14:15')
   await button('Increase Guests').click()
   await button('Review plan').click()
   await expect(page.locator('output')).toHaveText(
-    '2 workshops for 3 guests · 2027-06-07 to 2027-06-08',
+    '2 workshops for 3 guests · 2027-06-07 at 14:15 to 2027-06-08',
   )
   await checkPageWidth(page)
+  await time.fill('14:30')
+  await expect(page.locator('output')).toBeHidden()
   await button('Reset').click()
   await expect(page.locator('kc-multi-select')).toHaveJSProperty('value', ['pandan'])
   await expect(end).toHaveValue('2027-06-09')
+  await expect(time).toHaveValue('10:30')
   await expect(page.getByRole('spinbutton', { name: 'Guests' })).toHaveValue('2')
   await expect(page.locator('output')).toBeHidden()
   await button('Remove Pandan weaving').press('Enter')

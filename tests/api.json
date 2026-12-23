@@ -39,6 +39,7 @@
         "defineTextField": "() => void",
         "defineTextarea": "() => void",
         "defineTheme": "() => void",
+        "defineTimePicker": "() => void",
         "defineToast": "() => void",
         "defineTooltip": "() => void",
         "foundations": "map",
@@ -827,6 +828,41 @@
       "attributes": "mode theme",
       "members": { "mode": "Mode", "theme": "ThemeName" },
       "react": { "mode?": "Mode", "theme?": "ThemeName" }
+    },
+    "kc-time-picker": {
+      "attributes": "disabled error error-live hint label max min minute-step name readonly required value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "max": "string",
+        "min": "string",
+        "minuteStep": "number",
+        "name": "string",
+        "readOnly": "boolean",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "max?": "string",
+        "min?": "string",
+        "minute-step?": "number",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "readonly?": "boolean",
+        "required?": "boolean",
+        "value?": "string"
+      }
     },
     "kc-toast": {
       "attributes": "dismiss-label open",

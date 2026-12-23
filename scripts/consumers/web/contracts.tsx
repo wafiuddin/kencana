@@ -54,6 +54,20 @@ export function Review(props: {
         error-live="polite"
         onkc-change={(e) => props.choose(e.detail)}
       />
+      <kc-time-picker
+        label="Start time"
+        name="startTime"
+        value="09:15"
+        min="09:00"
+        max="17:00"
+        minute-step={15}
+        required
+        onkc-change={(e) => props.choose(e.detail)}
+      />
+      {/* @ts-expect-error Local times use strings, including midnight. */}
+      <kc-time-picker label="Start time" value={0} />
+      {/* @ts-expect-error The minute interval is a number. */}
+      <kc-time-picker label="Start time" minute-step="15" />
       <kc-file-upload label="Photographs" multiple onkc-change={(e) => props.files(e.detail)} />
       <kc-breadcrumb items={[{ label: 'Studio', href: '/' }, { label: 'Review' }]} />
       <kc-dropdown label="Actions" items={steps} onkc-change={(e) => props.choose(e.detail)} />

@@ -8,6 +8,7 @@ Use the [Angular DOM bindings](usage.md#angular-21) for ordinary properties and 
 | `kc-multi-select`                                                                | `readonly string[]` in selection order      | `.value`      |
 | `kc-number-field`                                                                | Numeric string or `''`                      | `.value`      |
 | `kc-date-picker`                                                                 | Calendar date string in `YYYY-MM-DD` format | `.value`      |
+| `kc-time-picker`                                                                 | Local time string in `HH:mm` format or `''` | `.value`      |
 | `kc-file-upload`                                                                 | `readonly File[]`                           | `.files`      |
 | `kc-checkbox`, `kc-switch`                                                       | Boolean                                     | `.checked`    |
 
@@ -112,11 +113,28 @@ readonly guests = new FormControl('', { nonNullable: true })
 
 For an initial selection, bind `[defaultValue]` to the same array used to initialize the non-nullable Angular control. The number field preserves the difference between an empty string and `'0'`. Check for a blank value before converting to a number.
 
-## Date and file fields
+## Date, time and file fields
 
-Use a string for dates to avoid time zone conversion. Use an empty file list as the initial model. Reset the Angular control to clear both the selection and the model. Assigning a different nonempty list programmatically raises `InvalidStateError`.
+Keep dates and local times as separate strings to avoid time zone conversion. For a workshop with quarter-hour slots, bind the numeric `minuteStep` property. Midnight is `'00:00'`. An empty string clears the time.
+
+```ts
+readonly startTime = new FormControl('', { nonNullable: true })
+```
+
+```html
+<kc-time-picker
+  label="Start time"
+  name="startTime"
+  min="09:00"
+  max="17:00"
+  [minuteStep]="15"
+  [formControl]="startTime"
+></kc-time-picker>
+```
 
 For `kc-date-range`, bind `[start]`, `[end]` and `(kc-change)` directly. The value accessor covers individual date pickers. The range submits two entries through `start-name` and `end-name`.
+
+For file inputs, use an empty file list as the initial model. Reset the Angular control to clear both the selection and the model. Assigning a different nonempty list programmatically raises `InvalidStateError`.
 
 ```ts
 const arrival = new FormControl('2028-02-29', { nonNullable: true })

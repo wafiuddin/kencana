@@ -13,7 +13,7 @@ const meta = {
       source: { code: webExamples.datePicker, language: 'html' },
       description: {
         component:
-          'Type a date or open the Kencana calendar with the calendar button or Alt+Down. Use arrow keys to explore, Page Up and Page Down to change month, Enter to select and Escape to cancel. Set value, min and max using ISO dates such as 2027-02-18.',
+          'Type a date or open the calendar with Alt+Down. Select the month and year heading to jump to another year. The value changes when you choose a day. Use arrows to explore, Page Up and Page Down to change month, Enter to select and Escape to cancel.',
       },
     },
   },

@@ -7,6 +7,27 @@ const message =
 
 const cases: { story: string; args?: string; prepare: (page: Page) => Promise<void> }[] = [
   {
+    story: 'components-forms-date-range--kc-date-range',
+    async prepare(page) {
+      await page.clock.setFixedTime(new Date('2029-06-08T12:00:00Z'))
+      await page.getByRole('button', { name: 'Choose date for End date' }).press('Enter')
+      await page.getByRole('button', { name: /Choose year/ }).press('Enter')
+      await page.keyboard.press('ArrowRight')
+      const grid = page.getByRole('grid')
+      await expect(grid.locator('[aria-selected="true"]')).toHaveText('2027')
+      await expect(grid.locator('[tabindex="0"]')).toHaveText('2028')
+      await expect(grid.locator('[tabindex="0"]')).toBeFocused()
+    },
+  },
+  {
+    story: 'components-forms-timepicker--kc-time-picker',
+    async prepare(page) {
+      await page.getByRole('button', { name: 'Choose time for Arrival time' }).press('Enter')
+      await expect(page.getByRole('combobox', { name: 'Hour' })).toBeFocused()
+      await expect(page.getByRole('combobox', { name: 'Minute' })).toHaveValue('30')
+    },
+  },
+  {
     story: 'components-forms-datepicker--kc-date-picker',
     async prepare(page) {
       await page.clock.setFixedTime(new Date('2027-06-08T12:00:00Z'))
@@ -31,6 +52,7 @@ const cases: { story: string; args?: string; prepare: (page: Page) => Promise<vo
       await page.getByRole('button', { name: 'Increase Guests' }).press('Space')
       await expect(page.getByRole('spinbutton', { name: 'Guests' })).toHaveValue('3')
       await expect(page.getByLabel('End date', { exact: true })).toHaveValue('2027-06-09')
+      await expect(page.locator('kc-time-picker input')).toHaveValue('10:30')
     },
   },
   {

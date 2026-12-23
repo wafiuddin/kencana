@@ -111,17 +111,17 @@ Open [Foundations](https://wafiuddin.github.io/kencana/#foundations) or the [The
 
 ## Components
 
-This checkout contains 35 elements. The [multi-select, number field and date range](docs/usage.md#plan-a-visit) are additions since 1.0.0. Use a local build to try them in Storybook under **Components → Guides → Workshop → Plan A Visit**.
+This checkout contains 36 elements. The [multi-select, number field, date range and time picker](docs/usage.md#plan-a-visit) are additions since 1.0.0. Use a local build to try them in Storybook under **Components → Guides → Workshop → Plan A Visit**.
 
-| Area       | Custom elements                                                                                                                                                                                         |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions    | `kc-button`, `kc-icon-button`, `kc-dropdown`                                                                                                                                                            |
-| Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-multi-select`, `kc-switch`, `kc-textarea`, `kc-text-field`, `kc-number-field`, `kc-date-picker`, `kc-date-range`, `kc-file-upload`, `kc-autocomplete` |
-| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-divider`, `kc-icon`, `kc-tooltip`                                                                                                                               |
-| Navigation | `kc-accordion`, `kc-tabs`, `kc-breadcrumb`, `kc-drawer`, `kc-stepper`                                                                                                                                   |
-| Feedback   | `kc-alert`, `kc-dialog`, `kc-progress`, `kc-spinner`, `kc-skeleton`, `kc-toast`                                                                                                                         |
-| Widgets    | `kc-data-table`, `kc-pagination`                                                                                                                                                                        |
-| Theme      | `kc-theme`                                                                                                                                                                                              |
+| Area       | Custom elements                                                                                                                                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions    | `kc-button`, `kc-icon-button`, `kc-dropdown`                                                                                                                                                                              |
+| Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-multi-select`, `kc-switch`, `kc-textarea`, `kc-text-field`, `kc-number-field`, `kc-date-picker`, `kc-date-range`, `kc-time-picker`, `kc-file-upload`, `kc-autocomplete` |
+| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-divider`, `kc-icon`, `kc-tooltip`                                                                                                                                                 |
+| Navigation | `kc-accordion`, `kc-tabs`, `kc-breadcrumb`, `kc-drawer`, `kc-stepper`                                                                                                                                                     |
+| Feedback   | `kc-alert`, `kc-dialog`, `kc-progress`, `kc-spinner`, `kc-skeleton`, `kc-toast`                                                                                                                                           |
+| Widgets    | `kc-data-table`, `kc-pagination`                                                                                                                                                                                          |
+| Theme      | `kc-theme`                                                                                                                                                                                                                |
 
 Import `@kaikid/kencana/tokens` for palette and foundation data and `@kaikid/kencana/icons` for SVG paths. Use `@kaikid/kencana/css` for all styles and fonts, `@kaikid/kencana/css/index.css` when providing your own fonts, or `@kaikid/kencana/css/tokens.css` for variables alone.
 
