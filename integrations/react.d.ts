@@ -281,6 +281,7 @@ interface Attributes {
     disabled?: boolean
   }
   'kc-data-table': Change<KcSort> & {
+    server?: boolean
     selectable?: boolean
     sticky?: boolean
     filter?: string

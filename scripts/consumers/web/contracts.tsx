@@ -140,6 +140,7 @@ export function Review(props: {
       <kc-stepper label="Book" items={steps} onkc-change={(e) => props.choose(e.detail)} />
       <kc-data-table
         caption="Visits"
+        server
         columns={[]}
         rows={[]}
         sticky

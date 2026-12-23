@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, expect, it, vi } from 'vitest'
-import { defineDataTable, type KcRow } from '../web/index.js'
+import { defineDataTable, type KcRow, type KcSort } from '../web/index.js'
 
 beforeAll(defineDataTable)
 afterEach(() => document.body.replaceChildren())
@@ -154,4 +154,35 @@ it('disables ambiguous and missing IDs, even when the duplicate is filtered away
   table.filter = 'first'
   expect(boxes()[0].disabled).toBe(true)
   expect(all().disabled).toBe(true)
+})
+
+it('reports server sort intent without filtering or ordering a returned page', () => {
+  const { table, root, boxes } = setup()
+  table.selectable = true
+  table.server = true
+  expect(table.hasAttribute('server')).toBe(true)
+  table.filter = 'batik'
+  const changes: KcSort[] = []
+  table.addEventListener('kc-change', (event) =>
+    changes.push((event as CustomEvent<KcSort>).detail),
+  )
+  const header = root.querySelector('button')!
+  header.focus()
+  header.click()
+  expect(header.parentElement!.getAttribute('aria-sort')).toBe('ascending')
+  expect(boxes().map((box) => box.value)).toEqual(['8', '4', '7'])
+  table.rows = [rows[2], rows[0], rows[1]]
+  header.click()
+  expect(boxes().map((box) => box.value)).toEqual(['7', '8', '4'])
+  expect(root.activeElement).toBe(header)
+  header.click()
+  expect(changes).toEqual([
+    { key: 'seats', direction: 'asc' },
+    { key: 'seats', direction: 'desc' },
+    null,
+  ])
+  table.sort = { key: 'seats', direction: 'desc' }
+  table.removeAttribute('server')
+  expect(boxes().map((box) => box.value)).toEqual(['8', '7'])
+  expect(changes).toHaveLength(3)
 })

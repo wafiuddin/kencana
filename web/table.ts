@@ -19,6 +19,7 @@ function countIds(rows: readonly KcRow[], key: string) {
 
 export class KcDataTable extends KcElement {
   static observedAttributes = [
+    'server',
     'caption',
     'row-key',
     'empty-text',
@@ -27,6 +28,7 @@ export class KcDataTable extends KcElement {
     'sticky',
   ]
   static upgradeProperties = [
+    'server',
     'columns',
     'rows',
     'sort',
@@ -65,6 +67,13 @@ export class KcDataTable extends KcElement {
     }
   }
 
+  /** Leave sorting and filtering to the application that supplied this page. */
+  get server() {
+    return this.hasAttribute('server')
+  }
+  set server(value: boolean) {
+    this.toggleAttribute('server', value)
+  }
   get selectable() {
     return this.hasAttribute('selectable')
   }
@@ -207,8 +216,8 @@ export class KcDataTable extends KcElement {
     this.updateHeadings(sort)
 
     const rowKey = this.attr('row-key', 'id')
-    const ordered = orderedRows(this.rows, rowKey, sort)
-    const query = this.filter.trim().toLowerCase()
+    const ordered = orderedRows(this.rows, rowKey, this.server ? null : sort)
+    const query = !this.server && this.filter.trim().toLowerCase()
     const rows = query
       ? ordered.filter(({ row }) =>
           this.columns.some(({ key }) =>

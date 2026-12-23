@@ -482,7 +482,9 @@ Place elements directly inside each layout. For `padding`, `gutter` and `gap`, c
 
 ### Present data
 
-Set `sortable: true` on each sortable column. Selecting the same heading cycles through ascending, descending and original order. Missing values remain last. Sorting applies to the supplied rows. For paginated data, sort the full collection before slicing it, or request sorted pages from the server. Disable local column sorting when the server owns the order.
+Set `sortable: true` on each sortable column. Selecting the same heading cycles through ascending, descending and original order. Missing values remain last. Sorting applies to the supplied rows. For paginated data, sort the full collection before slicing it, or request sorted pages from the server. For the server-driven example in this checkout, keep sortable headings and set `table.server = true` or add the `server` attribute. The table updates `aria-sort` and emits `kc-change` with the same sort object or `null`, but displays incoming rows in the supplied order and ignores local `.filter`. Remove the attribute to resume local sorting and filtering.
+
+The [booking dashboard](../stories/ui/ServerBookings.vue) sends the search query, page and sort together. Reset to page one when the query or sort changes. Give each request a sequence number and apply a result or error only if it belongs to the latest request. Keep selected IDs across retries and use the header checkbox to clear only visible rows.
 
 Use `selectable` to reveal a checkbox column. Give every row a stable, unique string or numeric ID. A missing or duplicate ID disables that row’s checkbox. Assign `.selected` an array of string IDs. User actions emit `kc-selection` with all selected IDs, including rows on other pages. The header selects or clears visible rows. Trim the selection in your application when records are deleted.
 

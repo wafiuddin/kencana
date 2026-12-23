@@ -941,13 +941,14 @@
       "react": { "gutter?": "Spacing", "size?": "Size" }
     },
     "kc-data-table": {
-      "attributes": "caption empty-text filter row-key selectable sticky",
+      "attributes": "caption empty-text filter row-key selectable server sticky",
       "members": {
         "columns": "readonly KcColumn[]",
         "filter": "string",
         "rows": "readonly KcRow[]",
         "selectable": "boolean",
         "selected": "readonly string[]",
+        "server": "boolean",
         "sort": "KcSort",
         "sticky": "boolean"
       },
@@ -962,6 +963,7 @@
         "rows": "readonly KcRow[]",
         "selectable?": "boolean",
         "selected?": "readonly string[]",
+        "server?": "boolean",
         "sort?": "KcSort",
         "sticky?": "boolean"
       }
