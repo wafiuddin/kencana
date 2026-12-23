@@ -365,3 +365,16 @@ test('the playground uses the public overlay events and can reopen a dismissed p
     await expect(page.getByRole('dialog')).toHaveCount(0)
   }
 })
+
+test('selecting visible records keeps earlier selections when filtering', async ({ page }) => {
+  await visit(page, 'widgets-data-table--selection')
+  await page.getByRole('checkbox', { name: 'Select row wau' }).check()
+  const filter = page.getByRole('textbox', { name: 'Filter workshops' })
+  await filter.fill('Batik')
+  await expect(page.getByRole('row')).toHaveCount(2)
+  await page.getByRole('checkbox', { name: 'Select all visible rows' }).check()
+  await expect(page.getByText('2 selected')).toBeVisible()
+  await filter.clear()
+  await expect(page.getByRole('checkbox', { name: 'Select row wau' })).toBeChecked()
+  await expect(page.getByRole('checkbox', { name: 'Select row batik' })).toBeChecked()
+})

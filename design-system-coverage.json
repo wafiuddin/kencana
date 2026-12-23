@@ -222,5 +222,37 @@
     "demoTest": "tests/samples.spec.ts",
     "story": "stories/Toast.stories.ts",
     "css": "assets/css/overlays.css"
+  },
+  "KcDatePicker": {
+    "component": "web/forms.ts",
+    "test": "tests/web-pickers.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/DatePicker.stories.ts",
+    "css": "assets/css/forms.css"
+  },
+  "KcFileUpload": {
+    "component": "web/forms.ts",
+    "test": "tests/web-pickers.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/FileUpload.stories.ts",
+    "css": "assets/css/forms.css"
+  },
+  "KcAutocomplete": {
+    "component": "web/forms.ts",
+    "test": "tests/web-pickers.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/Autocomplete.stories.ts",
+    "css": "assets/css/forms.css"
+  },
+  "KcStepper": {
+    "component": "web/navigation.ts",
+    "test": "tests/web-stepper.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/Stepper.stories.ts",
+    "css": "assets/css/navigation.css"
   }
 }

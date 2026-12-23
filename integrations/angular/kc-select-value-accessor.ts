@@ -3,18 +3,24 @@ import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import type { KencanaElements } from '@kaikid/kencana'
 
 type Field = KencanaElements[
+  | 'kc-date-picker'
+  | 'kc-file-upload'
+  | 'kc-autocomplete'
   | 'kc-select'
   | 'kc-text-field'
   | 'kc-textarea'
   | 'kc-radio-group'
   | 'kc-checkbox'
   | 'kc-switch']
-type Value = string | boolean
+type Value = string | boolean | readonly File[]
 
 /** Copy into your Angular app so its own compiler builds the directive. */
 @Directive({
   standalone: true,
   selector: `
+    kc-date-picker[formControl], kc-date-picker[formControlName], kc-date-picker[ngModel],
+    kc-file-upload[formControl], kc-file-upload[formControlName], kc-file-upload[ngModel],
+    kc-autocomplete[formControl], kc-autocomplete[formControlName], kc-autocomplete[ngModel],
     kc-select[formControl], kc-select[formControlName], kc-select[ngModel],
     kc-text-field[formControl], kc-text-field[formControlName], kc-text-field[ngModel],
     kc-textarea[formControl], kc-textarea[formControlName], kc-textarea[ngModel],
@@ -37,6 +43,21 @@ export class KcValueAccessor implements ControlValueAccessor {
   private touched?: () => void
 
   writeValue(value: Value | null | undefined) {
+    if ('files' in this.field) {
+      if (value == null || value === '' || (Array.isArray(value) && value.length === 0)) {
+        this.field.clear()
+        return
+      }
+      // A model can echo the current selection, never populate a file chooser.
+      const selected = this.field.files
+      if (
+        !Array.isArray(value) ||
+        value.length !== selected.length ||
+        value.some((file, index) => file !== selected[index])
+      )
+        throw new DOMException('Only the user can select files.', 'InvalidStateError')
+      return
+    }
     // Checkbox value is the string submitted by FormData. Angular owns its checked state.
     if ('checked' in this.field) this.field.checked = value === true
     else this.field.value = String(value ?? '')
@@ -57,7 +78,8 @@ export class KcValueAccessor implements ControlValueAccessor {
   protected update(event: Event) {
     if (event.target !== this.field || this.field.disabled) return
     const value = (event as CustomEvent<unknown>).detail
-    if ('checked' in this.field) {
+    if ('files' in this.field) this.change?.(this.field.files)
+    else if ('checked' in this.field) {
       if (typeof value === 'boolean') this.change?.(value)
     } else if (typeof value === 'string') this.change?.(value)
   }

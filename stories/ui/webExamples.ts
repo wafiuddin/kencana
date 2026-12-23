@@ -1,5 +1,41 @@
 // Each fragment can go in an HTML page after the registration step in Get started.
 export const webExamples = {
+  advancedTable: `<kc-text-field id="filter" label="Filter workshops"></kc-text-field>
+<kc-data-table id="classes" caption="Upcoming workshops" sticky selectable></kc-data-table>
+<output id="count">0 selected</output>
+<script type="module">
+  const table = document.querySelector('#classes')
+  table.columns = [
+    {key:'name',label:'Workshop',sortable:true},
+    {key:'seats',label:'Seats',sortable:true,align:'end'}
+  ]
+  table.rows = [
+    {id:'wau',name:'Wau making',seats:10},
+    {id:'songket',name:'Songket weaving',seats:6},
+    {id:'batik',name:'Batik printing',seats:12}
+  ]
+  document.querySelector('#filter').addEventListener('kc-change', e => { table.filter = e.detail })
+  table.addEventListener('kc-selection', e => {
+    document.querySelector('#count').value = e.detail.length + ' selected'
+  })
+</script>`,
+  stepper: `<kc-stepper id="schedule" label="Plan a visit">
+  <p slot="pick">Choose a workshop.</p>
+  <p slot="review">Review your itinerary.</p>
+</kc-stepper>
+<script type="module">
+  document.querySelector('#schedule').items = [
+    {label:'Choose',value:'pick'}, {label:'Review',value:'review'}
+  ]
+</script>`,
+  autocomplete: `<kc-autocomplete id="venue" label="Venue" name="venue"></kc-autocomplete>
+<script type="module">
+  document.querySelector('#venue').options = [
+    {label:'Kota Bharu',value:'KBR'}, {label:'Kuala Lumpur',value:'KUL'}
+  ]
+</script>`,
+  fileUpload: `<kc-file-upload label="Sketches" name="sketches" accept="image/*" multiple></kc-file-upload>`,
+  datePicker: `<kc-date-picker label="Workshop date" name="date" min="2027-01-01" max="2027-12-31"></kc-date-picker>`,
   toast: `<kc-button id="save">Save draft</kc-button>
 <kc-toast id="saved">Draft saved</kc-toast>
 <script type="module">

@@ -2,6 +2,75 @@ import { defineComponent, h, onMounted, ref, type PropType } from 'vue'
 import { defineKencana } from '../../web/index'
 
 const examples = {
+  datePicker: () =>
+    h('kc-date-picker', {
+      label: 'Workshop date',
+      name: 'date',
+      min: '2027-01-01',
+      max: '2027-12-31',
+    }),
+  fileUpload: () =>
+    h('kc-file-upload', {
+      label: 'Sketches',
+      name: 'sketches',
+      accept: 'image/*',
+      multiple: true,
+    }),
+  autocomplete: () =>
+    h('kc-autocomplete', {
+      label: 'Venue',
+      name: 'venue',
+      options: [
+        { label: 'Kota Bharu', value: 'KBR' },
+        { label: 'Kuala Lumpur', value: 'KUL' },
+      ],
+    }),
+  stepper: () =>
+    h(
+      'kc-stepper',
+      {
+        label: 'Plan a visit',
+        items: [
+          { label: 'Choose', value: 'pick' },
+          { label: 'Review', value: 'review' },
+        ],
+      },
+      [
+        h('p', { slot: 'pick' }, 'Choose a workshop.'),
+        h('p', { slot: 'review' }, 'Review your itinerary.'),
+      ],
+    ),
+  advancedTable: () => {
+    const filter = ref('')
+    const selected = ref<readonly string[]>([])
+    const columns = [
+      { key: 'name', label: 'Workshop', sortable: true },
+      { key: 'seats', label: 'Seats', sortable: true, align: 'end' },
+    ]
+    const rows = [
+      { id: 'wau', name: 'Wau making', seats: 10 },
+      { id: 'songket', name: 'Songket weaving', seats: 6 },
+      { id: 'batik', name: 'Batik printing', seats: 12 },
+    ]
+    return () =>
+      h('div', { style: { display: 'grid', gap: '1rem', minWidth: 0 } }, [
+        h('kc-text-field', {
+          label: 'Filter workshops',
+          'onKc-change': (e: CustomEvent<string>) => (filter.value = e.detail),
+        }),
+        h('kc-data-table', {
+          caption: 'Upcoming workshops',
+          columns,
+          rows,
+          sticky: true,
+          selectable: true,
+          filter: filter.value,
+          selected: selected.value,
+          'onKc-selection': (e: CustomEvent<readonly string[]>) => (selected.value = e.detail),
+        }),
+        h('output', selected.value.length + ' selected'),
+      ])
+  },
   breadcrumb: () =>
     h('kc-breadcrumb', {
       items: [{ label: 'Workshops', href: '#components' }, { label: 'Weaving' }],

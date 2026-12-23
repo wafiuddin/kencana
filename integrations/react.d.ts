@@ -51,6 +51,12 @@ type Options = Field & Change<string> & { options: readonly KcOption[] }
 type Panels = Change<string> & { items: readonly NavigationItem[]; value?: string }
 
 interface Attributes {
+  'kc-stepper': Panels & { label: string }
+  'kc-autocomplete': Field &
+    Change<string> & { options: readonly KcOption[]; placeholder?: string }
+  'kc-file-upload': Omit<Field, 'value'> &
+    Change<readonly File[]> & { multiple?: boolean; accept?: string }
+  'kc-date-picker': Field & Change<string> & { min?: string; max?: string; readonly?: boolean }
   'kc-toast': {
     open?: boolean
     'dismiss-label'?: string
@@ -103,6 +109,11 @@ interface Attributes {
     disabled?: boolean
   }
   'kc-data-table': Change<KcSort> & {
+    selectable?: boolean
+    sticky?: boolean
+    filter?: string
+    selected?: readonly string[]
+    'onkc-selection'?: (event: CustomEvent<readonly string[]>) => void
     caption: string
     columns: readonly KcColumn[]
     rows: readonly KcRow[]

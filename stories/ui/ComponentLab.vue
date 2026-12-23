@@ -226,6 +226,18 @@ function save() {
         <SpecimenBox v-if="visible('Feedback')" label="Toast" :code="webExamples.toast"
           ><WebSample kind="toast"
         /></SpecimenBox>
+        <SpecimenBox v-if="visible('Forms')" label="DatePicker" :code="webExamples.datePicker"
+          ><WebSample kind="datePicker"
+        /></SpecimenBox>
+        <SpecimenBox v-if="visible('Forms')" label="FileUpload" :code="webExamples.fileUpload"
+          ><WebSample kind="fileUpload"
+        /></SpecimenBox>
+        <SpecimenBox v-if="visible('Forms')" label="Autocomplete" :code="webExamples.autocomplete"
+          ><WebSample kind="autocomplete"
+        /></SpecimenBox>
+        <SpecimenBox v-if="visible('Navigation')" label="Stepper" :code="webExamples.stepper"
+          ><WebSample kind="stepper"
+        /></SpecimenBox>
         <SpecimenBox v-if="visible('Feedback')" label="Alerts" :code="webExamples.alert">
           <KcAlert v-if="show" tone="good" title="Saved" dismissible @dismiss="show = false"
             >Your route is available offline.</KcAlert
@@ -264,6 +276,12 @@ function save() {
         <SpecimenBox v-if="visible('Widgets')" label="Data table" :code="webExamples.table">
           <KcDataTable caption="Wind report" :columns="columns" :rows="rows" />
         </SpecimenBox>
+        <SpecimenBox
+          v-if="visible('Widgets')"
+          label="Select and filter"
+          :code="webExamples.advancedTable"
+          ><WebSample kind="advancedTable"
+        /></SpecimenBox>
         <SpecimenBox v-if="visible('Widgets')" label="Pagination" :code="webExamples.pagination">
           <strong>{{ rows[page - 1].name }}</strong>
           <KcPagination v-model="page" :pages="rows.length" />

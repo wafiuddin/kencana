@@ -4,6 +4,11 @@ import { expect, it } from 'vitest'
 import WebSample from '../stories/ui/WebSample'
 import { webExamples } from '../stories/ui/webExamples'
 const samples = {
+  advancedTable: 'KcDataTable',
+  stepper: 'KcStepper',
+  autocomplete: 'KcAutocomplete',
+  fileUpload: 'KcFileUpload',
+  datePicker: 'KcDatePicker',
   toast: 'KcToast',
   drawer: 'KcDrawer',
   skeleton: 'KcSkeleton',

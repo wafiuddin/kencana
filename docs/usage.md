@@ -1,6 +1,6 @@
 # Using Kencana
 
-`@kaikid/kencana` provides 28 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+`@kaikid/kencana` provides 32 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
@@ -61,7 +61,7 @@ Without a bundler, serve the contents of `node_modules/@kaikid/kencana/dist/` un
 
 Use a button to run an action and an icon button for a compact action with a clear accessible label. A checkbox records an independent choice. A switch changes a setting immediately. For one choice from a short list, use a radio group. A select accommodates a longer list in a small space.
 
-Listen for `kc-change` to react to an edit before submission. Selects, radio groups, text fields and textareas report strings. Switches and checkboxes report booleans. Assign the corresponding property to update a field from your app.
+Listen for `kc-change` to react to an edit before submission. Selects, autocomplete, dates, radio groups, text fields and textareas report strings. File upload reports an array of files. Use a multipart form or send the FormData directly to upload the bytes. Switches and checkboxes report booleans. Assign the corresponding property to update a field from your app.
 
 ```js
 workshop.addEventListener('kc-change', (event) => {
@@ -192,6 +192,10 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 | `kc-skeleton`                  | Set `lines` from 1 to 12. Supply a loading `label` for a status or omit it for a decorative placeholder. Replace it when content is ready.                                                                                                   |
 | `kc-drawer`                    | A modal side panel. Supply `title`, optional `side="start"` and footer slot. Control `.open` or call `.showModal()` and `.close()`. Synchronize on `kc-close`.                                                                               |
 | `kc-toast`                     | Use `.open` for a polite, persistent message. Dismissal closes it and emits `kc-dismiss`. Set `dismiss-label` to localize the button.                                                                                                        |
+| `kc-date-picker`               | Provide a label and an ISO date such as `2027-02-18` for `value`, `min` or `max`. The browser supplies a localized calendar. The submitted value and `kc-change` detail are date strings without a time zone.                                |
+| `kc-file-upload`               | Use `accept` to hint at file types and `multiple` to allow several. Read the File array from `.files` or `kc-change`. Call `.clear()` to reset. Empty controls omit the field. Validate files on your server.                                |
+| `kc-autocomplete`              | Assign `.options` like a select. Users can type free text, or choose a suggestion with the arrow keys and Enter. Escape closes suggestions. A choice shows the label and submits the option value. Listen for `kc-change`.                   |
+| `kc-stepper`                   | Assign `.items` with unique values and matching panel slots. Label the sequence. Set `.value` to the active step and listen for `kc-change`. Disable steps until their prerequisites are met. The parent owns validation.                    |
 | `kc-card`                      | Place content inside. Optional named slots are `media`, `header` and `footer`. Use `raised` for a shadow.                                                                                                                                    |
 | `kc-avatar`, `kc-badge`        | Use `tone` for color. Avatars use `name`, `src`, `size` and optional `decorative`. Badges take text content and optional `dot`.                                                                                                              |
 | `kc-alert`                     | Supply content, `title` and `tone`. With `dismissible`, handle `kc-dismiss` to remove it. Use `urgent` for interruptions.                                                                                                                    |
@@ -201,7 +205,7 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 | `kc-pagination`                | Set `pages` and a one-based `.value`. Supply a unique `label` for multiple pagers.                                                                                                                                                           |
 | `kc-data-table`                | Supply a `caption`, `.columns` with `key`, `label` and optional `sortable`, and `.rows` with unique `id` values. Set `row-key` for another identifier. Use `slot="cell-name-7"` for the name cell of row 7 or `slot="empty"` for no results. |
 
-The `kc-change` event bubbles and crosses shadow boundaries. Read `event.detail` for the string value, boolean checked state or page number. For tables the detail matches `.sort`, either `{ key, direction: 'asc' | 'desc' }` or `null` to restore the supplied order. Handle user changes in your state and assign new values back to the element.
+The `kc-change` event bubbles and crosses shadow boundaries. Read `event.detail` for the string value, array of files, boolean checked state or page number. For tables the detail matches `.sort`, either `{ key, direction: 'asc' | 'desc' }` or `null` to restore the supplied order. Handle user changes in your state and assign new values back to the element.
 
 For forms that focus a field when reporting a validation error, try `error-live="polite"`. This separates the error from the persistent hint. By default a new error is an alert. Test the submission flow with your target screen reader. [Recorded checks](accessibility.md) include a repeated announcement in Chrome with Orca.
 
@@ -216,6 +220,20 @@ Icons inherit the text color. Unlabelled icons are decorative. Use the `label` a
 ### Present data
 
 Set `sortable: true` on each sortable column. Selecting the same heading cycles through ascending, descending and original order. Missing values remain last. Sorting applies to the supplied rows. For paginated data, sort the full collection before slicing it, or request sorted pages from the server. Disable local column sorting when the server owns the order.
+
+Use `selectable` to reveal a checkbox column. Give every row a stable, unique string or numeric ID. A missing or duplicate ID disables that row’s checkbox. Assign `.selected` an array of string IDs. User actions emit `kc-selection` with all selected IDs, including rows on other pages. The header selects or clears visible rows. Trim the selection in your application when records are deleted.
+
+Set `.filter` to search the supplied rows by case-insensitive substring across raw column values. Slotted content is presentation only. Add `sticky` to keep headers visible within the scroll area. Set `--kc-table-max-height` on the table to change its default 24rem limit.
+
+```js
+const table = document.querySelector('kc-data-table')
+table.selectable = true
+table.selected = ['bay']
+table.filter = 'open'
+table.addEventListener('kc-selection', (event) => {
+  document.querySelector('output').value = event.detail.length + ' selected'
+})
+```
 
 ## Styles, tokens and server rendering
 

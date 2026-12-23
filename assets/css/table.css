@@ -98,3 +98,44 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
+
+.kc-table--sticky {
+  max-height: var(--kc-table-max-height, 24rem);
+  scroll-padding-block-start: 3.5rem;
+}
+
+.kc-table--sticky .kc-table__heading {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  box-shadow: 0 1px var(--kc-line);
+}
+
+.kc-table__select {
+  min-inline-size: 0;
+  width: 2.25rem;
+  padding: 0.25rem;
+  text-align: center;
+}
+
+.kc-table__checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.5rem;
+  vertical-align: middle;
+  accent-color: var(--kc-brand);
+  cursor: pointer;
+}
+
+.kc-table__checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.kc-table__checkbox:focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 2px;
+}
+
+.kc-table__row:has(.kc-table__checkbox:checked) {
+  background: var(--kc-tint);
+}

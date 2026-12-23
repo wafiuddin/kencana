@@ -104,7 +104,7 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
     this.active?.focus(options)
   }
 
-  protected get submission(): string | null {
+  protected get submission(): string | FormData | null {
     return this.active?.value ?? null
   }
 
@@ -408,5 +408,269 @@ export class KcRadioGroup extends OptionField<HTMLFieldSetElement> {
       input.disabled = this.control.disabled || Boolean(this.options[index].disabled)
       input.checked = input.value === value
     })
+  }
+}
+
+/** Calendar dates use the native input's local display and timezone-free wire value. */
+export class KcDatePicker extends Field<HTMLInputElement> {
+  static observedAttributes = [...Field.observedAttributes, 'min', 'max', 'readonly']
+  static upgradeProperties = [...Field.upgradeProperties, 'min', 'max', 'readOnly']
+  protected readonly control = el('input', 'kc-control kc-control--date')
+
+  constructor() {
+    super()
+    this.control.type = 'date'
+  }
+
+  get min() {
+    return this.attr('min')
+  }
+  set min(value: string) {
+    this.setAttribute('min', value)
+  }
+  get max() {
+    return this.attr('max')
+  }
+  set max(value: string) {
+    this.setAttribute('max', value)
+  }
+  get readOnly() {
+    return this.hasAttribute('readonly')
+  }
+  set readOnly(value: boolean) {
+    this.toggleAttribute('readonly', value)
+  }
+
+  get value() {
+    return this.control.value
+  }
+  set value(value: string) {
+    this.control.value = value ?? ''
+    super.value = this.control.value
+  }
+
+  protected build(caption: HTMLElement) {
+    const change = () => {
+      const value = this.control.value
+      // A partial edit can change badInput without changing the exposed date.
+      if (value === super.value) this.syncForm()
+      else {
+        super.value = value
+        this.emit('kc-change', value)
+      }
+    }
+    this.control.addEventListener('input', change)
+    this.control.addEventListener('change', change)
+    return [label(caption), this.control]
+  }
+
+  protected update() {
+    this.control.min = this.min
+    this.control.max = this.max
+    this.control.readOnly = this.readOnly
+    if (this.control.value !== super.value) this.control.value = super.value
+  }
+}
+
+export class KcFileUpload extends Field<HTMLInputElement> {
+  static observedAttributes = [...Field.observedAttributes, 'accept', 'multiple']
+  static upgradeProperties = [...Field.upgradeProperties, 'accept', 'multiple', 'files']
+  protected readonly control = el('input', 'kc-control kc-control--file')
+
+  constructor() {
+    super()
+    this.control.type = 'file'
+  }
+
+  get accept() {
+    return this.attr('accept')
+  }
+  set accept(value: string) {
+    this.setAttribute('accept', value)
+  }
+  get multiple() {
+    return this.hasAttribute('multiple')
+  }
+  set multiple(value: boolean) {
+    this.toggleAttribute('multiple', value)
+  }
+  get files(): readonly File[] {
+    return Object.freeze(Array.from(this.control.files ?? []))
+  }
+  get value() {
+    return this.control.value
+  }
+  set value(value: string) {
+    if (value != null && value !== '')
+      throw new DOMException('Only the user can select files.', 'InvalidStateError')
+    this.clear()
+  }
+
+  clear() {
+    this.control.value = ''
+    this.syncForm()
+  }
+  formResetCallback() {
+    this.clear()
+  }
+  formStateRestoreCallback() {
+    this.clear()
+  }
+  protected get restoreState() {
+    return ''
+  }
+  protected get submission() {
+    const files = this.files
+    if (!files.length) return null
+    // FormData entries retain the original File objects and support repeated names.
+    const data = new FormData()
+    if (this.name) for (const file of files) data.append(this.name, file)
+    return data
+  }
+
+  protected build(caption: HTMLElement) {
+    this.control.addEventListener('change', () => {
+      this.syncForm()
+      this.emit('kc-change', this.files)
+    })
+    return [label(caption), this.control]
+  }
+  protected update() {
+    this.control.accept = this.accept
+    if (!this.multiple && this.files.length > 1) this.control.value = ''
+    this.control.multiple = this.multiple
+  }
+}
+
+/** Editable combobox. A suggestion displays its label and submits its value. */
+export class KcAutocomplete extends Field<HTMLInputElement> {
+  static observedAttributes = [...Field.observedAttributes, 'placeholder']
+  static upgradeProperties = [...Field.upgradeProperties, 'options']
+  protected readonly control = el('input', 'kc-control')
+  private readonly list = el('ul', 'kc-autocomplete__list')
+  private choices: readonly KcOption[] = []
+  private filtered: readonly KcOption[] = []
+  private query?: string
+  private current = -1
+
+  get options() {
+    return this.choices
+  }
+  set options(options: readonly KcOption[]) {
+    this.choices = Array.isArray(options) ? options : []
+    this.refresh()
+  }
+  protected get submission() {
+    return this.value
+  }
+
+  formResetCallback() {
+    this.query = undefined
+    this.close()
+    super.formResetCallback()
+  }
+
+  protected build(caption: HTMLElement) {
+    const input = this.control
+    this.list.id = 'suggestions'
+    this.list.hidden = true
+    this.list.setAttribute('role', 'listbox')
+    input.autocomplete = 'off'
+    input.setAttribute('role', 'combobox')
+    input.setAttribute('aria-autocomplete', 'list')
+    input.setAttribute('aria-controls', this.list.id)
+    input.setAttribute('aria-expanded', 'false')
+    input.addEventListener('input', (event) => {
+      this.query = input.value
+      this.commit(input.value)
+      if (!(event instanceof InputEvent && event.isComposing)) this.suggest()
+    })
+    input.addEventListener('compositionend', () => this.suggest())
+    input.addEventListener('click', () => this.suggest())
+    input.addEventListener('blur', () => this.close())
+    input.addEventListener('keydown', (event) => this.keydown(event))
+    // Keep focus on the input so the list survives until the click, including touch.
+    this.list.addEventListener('pointerdown', (event) => event.preventDefault())
+    return [label(caption), el('div', 'kc-field__box', input, this.list)]
+  }
+
+  protected update() {
+    if (this.query !== this.value) this.query = undefined
+    const selected = this.value && this.options.find((item) => item.value === this.value)
+    const display = this.query ?? (selected ? selected.label : this.value)
+    if (this.control.value !== display) this.control.value = display
+    this.control.placeholder = this.attr('placeholder')
+    this.list.setAttribute('aria-label', this.attr('label'))
+    if (this.control.disabled) this.close()
+    else if (!this.list.hidden) this.suggest()
+  }
+
+  private close() {
+    this.current = -1
+    this.list.hidden = true
+    this.control.setAttribute('aria-expanded', 'false')
+    this.control.removeAttribute('aria-activedescendant')
+  }
+
+  private suggest() {
+    this.close()
+    if (this.control.disabled) return
+    const query = this.query?.trim().toLowerCase() ?? ''
+    this.filtered = this.options.filter(
+      (item) =>
+        item.value &&
+        (item.label.toLowerCase().includes(query) || item.value.toLowerCase().includes(query)),
+    )
+    this.list.replaceChildren(
+      ...this.filtered.map((item, index) => {
+        const row = el('li', 'kc-autocomplete__option', item.label)
+        row.id = 'suggestion-' + index
+        row.setAttribute('role', 'option')
+        row.setAttribute('aria-selected', 'false')
+        if (item.disabled) row.setAttribute('aria-disabled', 'true')
+        else row.addEventListener('click', () => this.choose(item))
+        return row
+      }),
+    )
+    if (!this.filtered.length) return
+    this.list.hidden = false
+    this.control.setAttribute('aria-expanded', 'true')
+  }
+
+  private choose(item: KcOption) {
+    if (item.disabled || this.control.disabled) return
+    this.close()
+    this.query = undefined
+    this.control.value = item.label
+    this.commit(item.value)
+  }
+
+  private keydown(event: KeyboardEvent) {
+    if (event.isComposing) return
+    if (event.key === 'Escape' && !this.list.hidden) {
+      event.preventDefault()
+      this.close()
+    } else if (event.key === 'Enter' && this.current !== -1) {
+      event.preventDefault()
+      this.choose(this.filtered[this.current])
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (this.list.hidden) this.suggest()
+      const count = this.filtered.length
+      if (!count || this.list.hidden) return
+      event.preventDefault()
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      let next = this.current < 0 && step < 0 ? 0 : this.current
+      for (let i = 0; i < count; i++) {
+        next = (next + step + count) % count
+        if (this.filtered[next].disabled) continue
+        this.list.children[this.current]?.setAttribute('aria-selected', 'false')
+        this.current = next
+        const row = this.list.children[next]
+        row.setAttribute('aria-selected', 'true')
+        this.control.setAttribute('aria-activedescendant', row.id)
+        row.scrollIntoView?.({ block: 'nearest' })
+        return
+      }
+    }
   }
 }

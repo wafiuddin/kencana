@@ -3,6 +3,7 @@ import { useArgs } from 'storybook/preview-api'
 import KcBadge from '../components/KcBadge.vue'
 import KcDataTable from '../components/widget/KcDataTable.vue'
 import type { KcSort } from '../types/table'
+import WebSample from './ui/WebSample'
 import { webExamples } from './ui/webExamples'
 
 const meta = {
@@ -70,4 +71,13 @@ export const Playground: Story = {}
 export const Sorted: Story = { args: { sort: { key: 'wind', direction: 'asc' } } }
 export const Empty: Story = {
   args: { rows: [], emptyText: 'No launch sites match this forecast.' },
+}
+
+export const Selection: Story = {
+  name: 'Selection and filtering',
+  parameters: {
+    controls: { disable: true },
+    docs: { source: { code: webExamples.advancedTable, language: 'html' } },
+  },
+  render: () => ({ components: { WebSample }, template: '<WebSample kind="advancedTable" />' }),
 }

@@ -61,6 +61,18 @@ if (KcValueAccessor !== KcSelectValueAccessor) throw new Error('Incompatible acc
         <kc-select label="Pattern" [options]="options" [(ngModel)]="pattern"></kc-select>
         <kc-checkbox label="Reminder" [(ngModel)]="reminder"></kc-checkbox>
         <kc-text-field label="Nickname" [(ngModel)]="nickname"></kc-text-field>
+        <kc-autocomplete
+          label="Design"
+          [options]="options"
+          [(ngModel)]="design"
+        ></kc-autocomplete>
+        <output id="design">{{ design }}</output>
+        <kc-date-picker label="Arrival" [formControl]="arrival"></kc-date-picker>
+        <kc-file-upload label="Receipts" [formControl]="receipts" multiple></kc-file-upload>
+        <button (click)="tryFileWrite()">Replace receipts</button>
+        <output id="file-error">{{ fileError }}</output>
+        <output id="documents">{{ arrival.value }} / {{ filenames }}</output>
+        <button (click)="receipts.reset(); arrival.reset()">Clear details</button>
         <output id="template">{{ reminder }} / {{ nickname }}</output>
         <output id="alternate">{{ sample.value }} / {{ pattern }}</output>
       </kc-card>
@@ -81,6 +93,27 @@ class Workshop {
   })
   reminder = false
   nickname = ''
+  design = ''
+  readonly arrival = new FormControl('2028-02-29', { nonNullable: true })
+  readonly receipts = new FormControl<readonly File[]>([], { nonNullable: true })
+
+  fileError = ''
+
+  tryFileWrite() {
+    const selected = this.receipts.value
+    try {
+      this.receipts.setValue([new File(['replacement'], 'replacement.txt')])
+    } catch (error) {
+      if (!(error instanceof DOMException)) throw error
+      this.fileError = error.name
+    } finally {
+      this.receipts.setValue(selected)
+    }
+  }
+
+  get filenames() {
+    return this.receipts.value.map((file) => file.name).join(', ')
+  }
 
   get fields() {
     return JSON.stringify(this.form.getRawValue())

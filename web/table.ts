@@ -2,9 +2,39 @@ import type { KcColumn, KcRow, KcSort } from '../types/table.js'
 import { activeSort, direction, nextSort, orderedRows } from '../utils/table.js'
 import { KcElement, el, icon } from './base.js'
 
+// Index fallbacks work for column slots but cannot identify records across page changes.
+function selectionId(value: KcRow[string]) {
+  if (typeof value === 'string' && value.trim()) return value
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value)
+}
+
+function countIds(rows: readonly KcRow[], key: string) {
+  const counts = new Map<string, number>()
+  for (const row of rows) {
+    const id = selectionId(row[key])
+    if (id !== undefined) counts.set(id, (counts.get(id) ?? 0) + 1)
+  }
+  return counts
+}
+
 export class KcDataTable extends KcElement {
-  static observedAttributes = ['caption', 'row-key', 'empty-text']
-  static upgradeProperties = ['columns', 'rows', 'sort']
+  static observedAttributes = [
+    'caption',
+    'row-key',
+    'empty-text',
+    'filter',
+    'selectable',
+    'sticky',
+  ]
+  static upgradeProperties = [
+    'columns',
+    'rows',
+    'sort',
+    'filter',
+    'selectable',
+    'sticky',
+    'selected',
+  ]
 
   private fields: readonly KcColumn[] = []
   private records: readonly KcRow[] = []
@@ -12,6 +42,54 @@ export class KcDataTable extends KcElement {
   private readonly captionNode = el('caption', 'kc-table__caption')
   private readonly headings = el('tr')
   private readonly body = el('tbody')
+
+  private readonly region = el('div', 'kc-table')
+  private readonly selectAll = this.checkbox('Select all visible rows')
+  private readonly selectionHeading = el(
+    'th',
+    'kc-table__heading kc-table__select',
+    this.selectAll,
+  )
+  private readonly visible = new Map<string, HTMLInputElement>()
+  private selection = new Set<string>()
+
+  constructor() {
+    super()
+    this.selectionHeading.scope = 'col'
+    this.selectAll.onchange = () => {
+      for (const id of this.visible.keys()) {
+        if (this.selectAll.checked) this.selection.add(id)
+        else this.selection.delete(id)
+      }
+      this.selectionChanged()
+    }
+  }
+
+  get selectable() {
+    return this.hasAttribute('selectable')
+  }
+  set selectable(value: boolean) {
+    this.toggleAttribute('selectable', value)
+  }
+  get sticky() {
+    return this.hasAttribute('sticky')
+  }
+  set sticky(value: boolean) {
+    this.toggleAttribute('sticky', value)
+  }
+  get filter() {
+    return this.attr('filter')
+  }
+  set filter(value: string) {
+    this.setAttribute('filter', value ?? '')
+  }
+  get selected(): readonly string[] {
+    return Array.from(this.selection)
+  }
+  set selected(ids: readonly string[]) {
+    this.selection = new Set((ids ?? []).map(String))
+    this.syncSelection()
+  }
 
   get columns() {
     return this.fields
@@ -21,6 +99,7 @@ export class KcDataTable extends KcElement {
     this.fields = columns ?? []
     this.headings.replaceChildren(...this.columns.map((column) => this.heading(column)))
     this.refresh()
+    if (focused === this.selectAll) this.selectAll.focus({ preventScroll: true })
     if (focused instanceof HTMLButtonElement) {
       const buttons = Array.from(this.headings.querySelectorAll('button'))
       buttons.find((button) => button.value === focused.value)?.focus({ preventScroll: true })
@@ -39,6 +118,45 @@ export class KcDataTable extends KcElement {
   set sort(order: KcSort) {
     this.order = order
     this.refresh()
+  }
+
+  private checkbox(label: string) {
+    const box = el('input', 'kc-table__checkbox')
+    box.type = 'checkbox'
+    box.setAttribute('aria-label', label)
+    return box
+  }
+
+  // A page change or filter never discards IDs that are outside the current view.
+  private syncSelection() {
+    let checked = 0
+    for (const [id, box] of this.visible) {
+      box.checked = this.selection.has(id)
+      if (box.checked) checked++
+    }
+    this.selectAll.disabled = this.visible.size === 0
+    this.selectAll.checked = checked > 0 && checked === this.visible.size
+    this.selectAll.indeterminate = checked > 0 && checked < this.visible.size
+  }
+
+  private selectionChanged() {
+    this.syncSelection()
+    this.emit('kc-selection', this.selected)
+  }
+
+  private selectionCell(id: string, enabled: boolean) {
+    const box = this.checkbox('Select row ' + id)
+    box.disabled = !enabled
+    if (enabled) {
+      this.visible.set(id, box)
+      box.value = id
+      box.onchange = () => {
+        if (box.checked) this.selection.add(id)
+        else this.selection.delete(id)
+        this.selectionChanged()
+      }
+    }
+    return el('td', 'kc-table__cell kc-table__select', box)
   }
 
   private heading(column: KcColumn) {
@@ -68,28 +186,50 @@ export class KcDataTable extends KcElement {
         el('thead', '', this.headings),
         this.body,
       )
-      const region = el('div', 'kc-table', grid)
+      const region = this.region
+      region.append(grid)
       region.setAttribute('role', 'region')
       region.setAttribute('aria-labelledby', this.captionNode.id)
       region.tabIndex = 0
       this.root.append(region)
     }
+    const focused = this.root.activeElement
+    this.region.classList.toggle('kc-table--sticky', this.sticky)
+    if (this.selectable) {
+      if (!this.selectionHeading.parentNode) this.headings.prepend(this.selectionHeading)
+    } else this.selectionHeading.remove()
     this.captionNode.textContent = this.attr('caption')
     const sort = activeSort(this.columns, this.sort)
     this.updateHeadings(sort)
 
-    const rows = orderedRows(this.rows, this.attr('row-key', 'id'), sort)
+    const rowKey = this.attr('row-key', 'id')
+    const ordered = orderedRows(this.rows, rowKey, sort)
+    const query = this.filter.trim().toLowerCase()
+    const rows = query
+      ? ordered.filter(({ row }) =>
+          this.columns.some(({ key }) =>
+            String(row[key] ?? '')
+              .toLowerCase()
+              .includes(query),
+          ),
+        )
+      : ordered
+    const counts = this.selectable ? countIds(this.rows, rowKey) : null
+    this.visible.clear()
+    const fragment = document.createDocumentFragment()
     if (!rows.length) {
       const empty = el('slot', '', this.attr('empty-text', 'No results'))
       empty.name = 'empty'
       const cell = el('td', 'kc-table__empty', empty)
-      cell.colSpan = Math.max(this.columns.length, 1)
-      this.body.replaceChildren(el('tr', '', cell))
-      return
+      cell.colSpan = Math.max(this.columns.length + Number(this.selectable), 1)
+      fragment.append(el('tr', '', cell))
     }
-    const fragment = document.createDocumentFragment()
     for (const { row, id } of rows) {
       const tr = el('tr', 'kc-table__row')
+      if (counts) {
+        const key = selectionId(row[rowKey])
+        tr.append(this.selectionCell(String(id), key !== undefined && counts.get(key) === 1))
+      }
       for (const column of this.columns) {
         const slot = el('slot', '', String(row[column.key] ?? '—'))
         slot.name = `cell-${column.key}-${id}`
@@ -100,6 +240,12 @@ export class KcDataTable extends KcElement {
       fragment.append(tr)
     }
     this.body.replaceChildren(fragment)
+    this.syncSelection()
+    if (focused instanceof HTMLInputElement) {
+      const box = focused === this.selectAll ? this.selectAll : this.visible.get(focused.value)
+      const target = this.selectable && box && !box.disabled ? box : this.region
+      target.focus({ preventScroll: true })
+    }
   }
 
   // Preserve the sort button and the horizontal scroll position as the order changes.

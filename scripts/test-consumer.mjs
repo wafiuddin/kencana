@@ -192,6 +192,10 @@ function buildApp() {
         <kc-switch name="alerts" label="Alerts" checked></kc-switch>
         <kc-button type="submit">Join</kc-button><kc-button type="reset">Reset</kc-button>
       </form>
+      <kc-stepper label="Steps"><span slot="finish">Check itinerary</span></kc-stepper>
+      <kc-autocomplete label="City"></kc-autocomplete>
+      <kc-date-picker label="Date" min="2027-01-01"></kc-date-picker>
+      <kc-file-upload label="Notes" multiple></kc-file-upload>
       <kc-dialog title="Details">Registered</kc-dialog>
       <kc-alert dismissible>Ready</kc-alert>
       <kc-tabs label="Menu"><span slot="boat">Boat trip</span></kc-tabs>
@@ -207,6 +211,8 @@ function buildApp() {
     import {defineKencana, icons, tagNames, palettes, themeNames} from '@kaikid/kencana'
     const get = name => document.querySelector('kc-' + name)
     const options = [{value:'wau',label:'Kite'},{value:'boat',label:'Boat'}]
+    get('autocomplete').options = [{value:'KUL',label:'Kuala Lumpur'}]
+    get('stepper').items = [{value:'choose',label:'Choose'},{value:'finish',label:'Finish'}]
     get('select').options = options
     defineKencana()
     defineKencana()
@@ -364,6 +370,31 @@ async function checkAngularForms(page) {
   await page.getByRole('checkbox', { name: 'Reminder' }).press('Space')
   await page.getByRole('textbox', { name: 'Nickname' }).fill('Ina')
   await expect(page.locator('#template')).toHaveText('true / Ina')
+
+  const design = page.getByRole('combobox', { name: 'Design' })
+  await design.fill('Bo')
+  await expect(page.locator('#design')).toHaveText('Bo')
+  await design.press('ArrowDown')
+  await design.press('Enter')
+  await expect(page.locator('#design')).toHaveText('perahu')
+  await expect(design).toHaveValue('Boat')
+
+  const arrival = page.locator('kc-date-picker input')
+  const receipts = page.locator('kc-file-upload input')
+  await expect(arrival).toHaveValue('2028-02-29')
+  await arrival.fill('2028-03-11')
+  await receipts.setInputFiles([
+    { name: 'bus.txt', mimeType: 'text/plain', buffer: Buffer.from('Bus') },
+    { name: 'rail.txt', mimeType: 'text/plain', buffer: Buffer.from('Train') },
+  ])
+  await expect(page.locator('#documents')).toHaveText('2028-03-11 / bus.txt, rail.txt')
+  await page.getByRole('button', { name: 'Replace receipts' }).click()
+  await expect(page.locator('#file-error')).toHaveText('InvalidStateError')
+  await expect(page.locator('#documents')).toHaveText('2028-03-11 / bus.txt, rail.txt')
+  await page.getByRole('button', { name: 'Clear details' }).click()
+  await expect(arrival).toHaveValue('2028-02-29')
+  await expect(receipts).toHaveValue('')
+  await expect(page.locator('#documents')).toHaveText('2028-02-29 /')
 }
 
 async function checkBrowser(root, check) {
@@ -480,6 +511,35 @@ async function checkWeb(page, url) {
     { key: 'seats', direction: 'asc' },
   ])
   await checkOverlays(page)
+  await button('Choose').press('ArrowRight')
+  await expect(page.getByText('Check itinerary')).toBeVisible()
+  const city = page.getByRole('combobox', { name: 'City' })
+  await city.fill('Kua')
+  await city.press('ArrowDown')
+  await city.press('Enter')
+  await expect(page.locator('kc-autocomplete')).toHaveJSProperty('value', 'KUL')
+  const date = page.locator('kc-date-picker')
+  await date.locator('input').fill('2027-06-01')
+  await expect(date).toHaveJSProperty('value', '2027-06-01')
+  const upload = page.locator('kc-file-upload')
+  await upload
+    .locator('input')
+    .setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('notes') })
+  assert.equal(await upload.evaluate((e) => e.files[0].text()), 'notes')
+  await upload.evaluate((e) => e.clear())
+  assert.equal(await upload.evaluate((e) => e.files.length), 0)
+  const table = page.locator('kc-data-table')
+  await table.evaluate((e) => {
+    e.selectable = true
+    e.sticky = true
+    e.filter = '20'
+  })
+  await table.getByRole('checkbox', { name: 'Select all visible rows' }).check()
+  await table.evaluate((e) => {
+    e.filter = ''
+  })
+  await expect(table.getByRole('checkbox', { name: 'Select row 1' })).toBeChecked()
+  await expect(table.getByRole('checkbox', { name: 'Select row 2' })).not.toBeChecked()
   await checkWorkshop(page, url + 'workshop.html')
   await checkWorkshop(page, url + 'react.html')
 }

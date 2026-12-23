@@ -7,7 +7,7 @@ Kencana brings Malaysian craft to web interfaces. A team should be able to chang
 | Area           | What works                                                                                                                                                |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Foundations    | Six collections and 27 themes in Suria and Purnama, Rumi and Jawi typography, and 61 icons. The demos use the reserved Bunga Emas logo.                   |
-| Web Components | [One package](docs/usage.md) registers 28 custom elements without runtime dependencies. React JSX declarations are opt-in.                                |
+| Web Components | [One package](docs/usage.md) registers 32 custom elements without runtime dependencies. React JSX declarations are opt-in.                                |
 | Demos          | The playground and Storybook share examples and independent theme and mode controls. Vue stays internal to the demos.                                     |
 | Agent skill    | [use-kencana](docs/agents.md) is available through the Skills CLI and as a portable Markdown file in the package.                                         |
 | npm releases   | [Version tags](docs/maintenance.md#publish-a-stable-release) trigger archive checks, trusted publishing with provenance and public download verification. |
@@ -30,7 +30,7 @@ Check the [release notes](https://github.com/wafiuddin/kencana/tree/main/docs/re
 | Version                          | Scope                                                                                                                 |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | [0.2.0](docs/releases/v0.2.0.md) | Compatibility checks, optional styles, Angular forms, breadcrumbs, dropdowns, drawers, skeletons, toasts and tooltips |
-| 0.3.0                            | Date and file inputs, autocomplete, stepper and advanced data tables                                                  |
+| [0.3.0](docs/releases/v0.3.0.md) | Date and file inputs, autocomplete, stepper and advanced data tables                                                  |
 | 0.4.0                            | Application templates for a dashboard, sign-in, settings and onboarding                                               |
 | 0.5.0                            | Theme builder and visual regression tests                                                                             |
 | 1.0.0                            | Stable public API, migration guide and accessibility validation                                                       |

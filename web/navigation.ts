@@ -66,45 +66,13 @@ abstract class Panels extends KcElement {
   }
 }
 
-export class KcTabs extends Panels {
-  static observedAttributes = ['label', 'value']
-
-  protected render() {
-    const list = el('div', 'kc-tabs__list')
-    list.setAttribute('role', 'tablist')
-    list.setAttribute('aria-label', this.attr('label'))
-    const wrapper = el('div', 'kc-tabs', list)
-    this.items.forEach((item, index) => {
-      const { button, panel } = this.pair(item, index)
-      button.className = 'kc-tabs__tab'
-      button.setAttribute('role', 'tab')
-      button.onclick = () => this.choose(item.value)
-      button.onkeydown = (event) => this.navigate(event, button)
-      panel.className = 'kc-tabs__panel'
-      panel.setAttribute('role', 'tabpanel')
-      panel.tabIndex = 0
-      list.append(button)
-      wrapper.append(panel)
-    })
-    this.mountPanels(wrapper)
-  }
-
+abstract class SinglePanel extends Panels {
   protected selection(value: string) {
     const enabled = this.items.filter((item) => !item.disabled)
     return enabled.find((item) => item.value === value)?.value ?? enabled[0]?.value ?? ''
   }
 
-  protected updateSelection() {
-    const active = this.value
-    this.root.querySelectorAll('button').forEach((button, index) => {
-      const selected = button.value === active
-      button.setAttribute('aria-selected', String(selected))
-      button.tabIndex = selected ? 0 : -1
-      this.root.getElementById('panel-' + index)!.hidden = !selected
-    })
-  }
-
-  private navigate(event: KeyboardEvent, button: HTMLButtonElement) {
+  protected navigate(event: KeyboardEvent, button: HTMLButtonElement) {
     if (event.altKey || event.ctrlKey || event.metaKey || button.disabled) return
     const choices = Array.from(this.root.querySelectorAll<HTMLButtonElement>('button:enabled'))
     let index = choices.indexOf(button)
@@ -128,6 +96,40 @@ export class KcTabs extends Panels {
     event.preventDefault()
     choices[index].focus()
     this.choose(choices[index].value)
+  }
+}
+
+export class KcTabs extends SinglePanel {
+  static observedAttributes = ['label', 'value']
+
+  protected render() {
+    const list = el('div', 'kc-tabs__list')
+    list.setAttribute('role', 'tablist')
+    list.setAttribute('aria-label', this.attr('label'))
+    const wrapper = el('div', 'kc-tabs', list)
+    this.items.forEach((item, index) => {
+      const { button, panel } = this.pair(item, index)
+      button.className = 'kc-tabs__tab'
+      button.setAttribute('role', 'tab')
+      button.onclick = () => this.choose(item.value)
+      button.onkeydown = (event) => this.navigate(event, button)
+      panel.className = 'kc-tabs__panel'
+      panel.setAttribute('role', 'tabpanel')
+      panel.tabIndex = 0
+      list.append(button)
+      wrapper.append(panel)
+    })
+    this.mountPanels(wrapper)
+  }
+
+  protected updateSelection() {
+    const active = this.value
+    this.root.querySelectorAll('button').forEach((button, index) => {
+      const selected = button.value === active
+      button.setAttribute('aria-selected', String(selected))
+      button.tabIndex = selected ? 0 : -1
+      this.root.getElementById('panel-' + index)!.hidden = !selected
+    })
   }
 }
 
@@ -222,5 +224,38 @@ export class KcPagination extends KcElement {
         buttons.find((button) => button.hasAttribute('aria-current'))
       target?.focus()
     }
+  }
+}
+
+export class KcStepper extends SinglePanel {
+  static observedAttributes = ['label', 'value']
+
+  protected render() {
+    const list = el('ol', 'kc-stepper__steps')
+    list.setAttribute('aria-label', this.attr('label', 'Steps'))
+    const wrapper = el('div', 'kc-stepper', list)
+    this.items.forEach((item, index) => {
+      const { button, panel } = this.pair(item, index)
+      button.className = 'kc-stepper__button'
+      button.onclick = () => this.choose(item.value)
+      button.onkeydown = (event) => this.navigate(event, button)
+      const number = el('span', 'kc-stepper__number', String(index + 1))
+      number.setAttribute('aria-hidden', 'true')
+      button.prepend(number)
+      panel.setAttribute('role', 'region')
+      list.append(el('li', '', button))
+      wrapper.append(panel)
+    })
+    this.mountPanels(wrapper)
+  }
+
+  protected updateSelection() {
+    const active = this.value
+    this.root.querySelectorAll('button').forEach((button, index) => {
+      const selected = !button.disabled && button.value === active
+      if (selected) button.setAttribute('aria-current', 'step')
+      else button.removeAttribute('aria-current')
+      this.root.getElementById('panel-' + index)!.hidden = !selected
+    })
   }
 }

@@ -2,8 +2,18 @@ import { KcButton, KcIcon, KcIconButton, KcSpinner } from './actions.js'
 import { KcBadge, KcCard, KcProgress, KcAvatar, KcAlert, KcDialog } from './content.js'
 import { KcDivider } from './divider.js'
 import { KcTheme } from './theme.js'
-import { KcCheckbox, KcRadioGroup, KcSelect, KcSwitch, KcTextarea, KcTextField } from './forms.js'
-import { KcTabs, KcAccordion, KcPagination } from './navigation.js'
+import {
+  KcCheckbox,
+  KcRadioGroup,
+  KcSelect,
+  KcSwitch,
+  KcTextarea,
+  KcTextField,
+  KcDatePicker,
+  KcFileUpload,
+  KcAutocomplete,
+} from './forms.js'
+import { KcTabs, KcAccordion, KcPagination, KcStepper } from './navigation.js'
 import { KcDataTable } from './table.js'
 import { KcBreadcrumb, KcDropdown, KcTooltip, KcSkeleton, KcDrawer, KcToast } from './overlays.js'
 
@@ -15,6 +25,10 @@ export type * from '../types/table.js'
 export type { Size, Tone, ButtonVariant } from '../types/appearance.js'
 
 const definitions = {
+  'kc-stepper': KcStepper,
+  'kc-autocomplete': KcAutocomplete,
+  'kc-file-upload': KcFileUpload,
+  'kc-date-picker': KcDatePicker,
   'kc-toast': KcToast,
   'kc-drawer': KcDrawer,
   'kc-skeleton': KcSkeleton,
@@ -97,3 +111,7 @@ export const defineTooltip = () => register('kc-tooltip', KcTooltip)
 export const defineSkeleton = () => register('kc-skeleton', KcSkeleton)
 export const defineDrawer = () => register('kc-drawer', KcDrawer)
 export const defineToast = () => register('kc-toast', KcToast)
+export const defineDatePicker = () => register('kc-date-picker', KcDatePicker)
+export const defineFileUpload = () => register('kc-file-upload', KcFileUpload)
+export const defineAutocomplete = () => register('kc-autocomplete', KcAutocomplete)
+export const defineStepper = () => register('kc-stepper', KcStepper)
