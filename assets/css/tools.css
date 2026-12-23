@@ -1,0 +1,107 @@
+.kc-stat,
+.kc-empty,
+.kc-code {
+  margin: 0;
+  color: var(--kc-ink);
+  font: 450 1rem/1.5 var(--kc-font);
+  background: var(--kc-paper);
+  border: 1px solid var(--kc-line);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+.kc-stat {
+  padding: 1rem 1.25rem;
+  border-inline-start: 0.25rem solid var(--kc-tone);
+}
+.kc-stat dt,
+.kc-empty p,
+.kc-code__head {
+  color: var(--kc-muted);
+  font-size: 0.875rem;
+}
+.kc-stat dd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 0.25rem 0 0;
+  font: 650 2.25rem/1.15 var(--kc-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.kc-stat span {
+  font: 650 0.8125rem/1.5 var(--kc-font);
+  color: var(--kc-tone);
+  background: var(--kc-tone-soft);
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+}
+.kc-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: linear-gradient(var(--kc-tint), transparent 80%);
+}
+.kc-empty svg {
+  color: var(--kc-brand);
+  margin-block-end: 0.75rem;
+}
+.kc-empty strong {
+  font: 700 1.5rem/1.2 var(--kc-display);
+}
+.kc-empty p {
+  margin: 0.5rem 0 0;
+  max-inline-size: 48ch;
+}
+.kc-empty ::slotted(*) {
+  margin-block-start: 1rem;
+}
+.kc-code__head,
+.kc-code button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.kc-code__head {
+  padding: 0.5rem 1rem;
+  background: var(--kc-soft);
+  border-radius: 1rem 1rem 0 0;
+}
+.kc-code strong {
+  margin-inline-end: auto;
+}
+.kc-code button {
+  font: inherit;
+  font-weight: 650;
+  border: 1px solid var(--kc-line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--kc-brand);
+  background: var(--kc-paper);
+  cursor: pointer;
+}
+.kc-code button:hover {
+  background: var(--kc-tint);
+}
+.kc-code :focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: -2px;
+}
+.kc-code pre {
+  overflow: auto;
+  padding: 1rem;
+  margin: 0;
+  direction: ltr;
+}
+.kc-code code {
+  font: 0.9375rem/1.6 var(--kc-mono);
+}
+:host(kc-highlight) {
+  display: inline;
+}
+.kc-highlight mark {
+  background: var(--kc-tint);
+  color: var(--kc-brand);
+  box-shadow: inset 0 -0.125em var(--kc-gold);
+}
