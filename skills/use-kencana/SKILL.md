@@ -50,6 +50,7 @@ Keep the palette and mode independent. Defaults are `zamrud` and `suria` (light)
 ## Wire behavior
 
 - Use explicit closing tags in HTML. Remove false boolean attributes. Set arrays and objects as properties and replace them when state changes.
+- For a change of subject, use `<kc-divider motif="anyaman"></kc-divider>` if the installed package includes it. Use `decorative` when the break is already clear from a heading. The Ketupat theme pairs green and ivory with woven palm motifs.
 - Give fields visible labels and submitted controls a `name`. Use a native form with `<kc-button type="submit">`. Read `FormData` on submit. The `value` and `checked` attributes are reset defaults. Their properties are live state.
 - Supply `.options` on `kc-select` and `kc-radio-group` as objects with a unique string `value` and a `label`. Read `kc-change` from the host via `event.detail`. Fields send strings, switches and checkboxes send booleans, pagination sends a one-based page number.
 - Give `kc-data-table` a caption, `.columns` and `.rows` with stable IDs. Use `row-key` for an alternate ID. Sort events carry `{ key, direction }` or `null`. When paginating, sort the entire dataset before slicing.

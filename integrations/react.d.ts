@@ -55,6 +55,7 @@ interface Attributes {
   'kc-icon': { name: IconName; size?: number; label?: string }
   'kc-spinner': { size?: number; label?: string }
   'kc-badge': { tone?: Tone; dot?: boolean }
+  'kc-divider': { motif?: IconName; decorative?: boolean }
   'kc-card': { raised?: boolean }
   'kc-avatar': { name: string; tone?: Tone; size?: Size; src?: string; decorative?: boolean }
   'kc-progress': { label: string; value: number; tone?: Tone; 'hide-value'?: boolean }

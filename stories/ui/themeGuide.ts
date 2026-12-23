@@ -125,6 +125,11 @@ export const themeGuide: Record<ThemeName, { name: string; inspiration: string }
     inspiration:
       'Red and yellow pennants flutter above a lepa at the regatta. The hull cuts through cobalt blue water.',
   },
+  ketupat: {
+    name: 'Ketupat',
+    inspiration:
+      'Green and yellow strips of young coconut leaf cross over one another. A cut through the woven pouch reveals the ivory rice inside.',
+  },
   sayong: {
     name: 'Sayong',
     inspiration:

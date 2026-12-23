@@ -37,6 +37,8 @@ export const webExamples = {
   ]
 </script>`,
 
+  divider: `<kc-divider motif="ketupat"></kc-divider>`,
+
   card: `<kc-card raised>
   <strong slot="header">Saturday crew</strong>
   <kc-avatar name="Ali Chen"></kc-avatar>

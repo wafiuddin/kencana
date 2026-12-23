@@ -5,6 +5,7 @@ import {
   KcIcon,
   KcIconButton,
   KcCard,
+  KcDivider,
   KcBadge,
   KcAvatar,
   KcTextField,
@@ -199,6 +200,9 @@ function save() {
             </div>
             <template #footer><KcBadge tone="brand">3 members</KcBadge></template></KcCard
           >
+        </SpecimenBox>
+        <SpecimenBox v-if="visible('Content')" label="Divider" :code="webExamples.divider">
+          <KcDivider motif="ketupat" />
         </SpecimenBox>
         <SpecimenBox v-if="visible('Feedback')" label="Alerts" :code="webExamples.alert">
           <KcAlert v-if="show" tone="good" title="Saved" dismissible @dismiss="show = false"

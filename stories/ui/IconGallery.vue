@@ -13,6 +13,7 @@ const motifs: IconName[] = [
   'perahu',
   'padi',
   'pelita',
+  'anyaman',
 ]
 const others = (Object.keys(icons) as IconName[]).filter((name) => !motifs.includes(name)).sort()
 const names = [...motifs, ...others]
@@ -49,7 +50,7 @@ async function copyIcon(name: IconName) {
   <section class="kc-gallery">
     <h1 class="kc-title">Icons</h1>
     <p>
-      Explore eight Malaysian motifs and the everyday icons below. Choose an icon to copy its
+      Explore nine Malaysian motifs and the everyday icons below. Choose an icon to copy its
       markup.
     </p>
     <div class="kc-gallery__tools">

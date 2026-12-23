@@ -186,6 +186,10 @@ test('setup, themes, icons and components provide Web Component examples', async
   await app.getByRole('button', { name: 'Show Single choice code' }).click()
   await expect(code).toContainText('<kc-radio-group')
   await expect(code).toContainText('.options = [')
+  await app.getByRole('button', { name: 'Content', exact: true }).click()
+  await app.getByRole('button', { name: 'Show Divider code' }).click()
+  await expect(code).toContainText('<kc-divider motif="ketupat"></kc-divider>')
+  await expect(app.getByRole('separator').locator('svg')).toHaveAttribute('aria-hidden', 'true')
 })
 
 test('Rumi and Jawi type samples can be tried and reset independently of the active palette', async ({
@@ -326,6 +330,8 @@ test('search narrows collections without replacing the active theme', async ({ p
   await expect(page.getByRole('radio')).toHaveCount(collections.rimba.length)
   await expect(page.getByRole('radio', { name: 'Bakau' })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Gunung' })).toBeVisible()
+  await search.fill('coconut leaf')
+  await expect(page.getByRole('radio', { name: 'Ketupat' })).toHaveAccessibleDescription(/rice/)
   await search.fill('straw gold')
   await expect(page.getByRole('radio', { name: 'Bendang' })).toBeVisible()
   await search.fill('velvet')

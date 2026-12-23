@@ -1,6 +1,6 @@
 # Kencana
 
-Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its 21 components in plain HTML or a frontend framework that supports custom elements. The same 26 themes, typography and icons are also available as CSS and data.
+Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its 22 components in plain HTML or a frontend framework that supports custom elements. The same 27 themes, typography and icons are also available as CSS and data.
 
 [Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) · [Roadmap](ROADMAP.md)
 
@@ -68,18 +68,18 @@ Open **Get started** for installation instructions. The theme gallery and icon b
 
 Try your own Rumi and Jawi titles in the [interactive type samples](https://wafiuddin.github.io/kencana/#typography). Cormorant Garamond sets section headings, while DM Sans keeps labels, controls and paragraphs easy to read. The full stylesheet includes all four typefaces. See [titles in Rumi and Jawi](docs/themes.md#titles-in-rumi-and-jawi) for the CSS tokens and markup.
 
-## Six collections, 26 themes, two modes
+## Six collections, 27 themes, two modes
 
 Kencana starts with **Zamrud** in **Suria** (light). Choose a collection in the [illustrated gallery](https://wafiuddin.github.io/kencana/#themes), pick a theme and switch to **Purnama** (dark) to see it by moonlight. Try searching for `batik`, `straw gold` or a brand color like `#075449`.
 
-| Collection                                                                    | Inspiration                            | Themes                                 |
-| ----------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------- |
-| [Warisan](https://wafiuddin.github.io/kencana/?collection=warisan#themes)     | Textile traditions                     | Zamrud, Tekat, Pua, Nila               |
-| [Nusantara](https://wafiuddin.github.io/kencana/?collection=nusantara#themes) | Port towns and trade                   | Selat, Cengkih, Gambir, Nyonya         |
-| [Alam](https://wafiuddin.github.io/kencana/?collection=alam#themes)           | Fields and gardens                     | Bendang, Padi, Delima, Orkid, Kenanga  |
-| [Pesisir](https://wafiuddin.github.io/kencana/?collection=pesisir#themes)     | Life by the sea                        | Samudera, Lepa, Mahsuri, Bayu          |
-| [Rimba](https://wafiuddin.github.io/kencana/?collection=rimba#themes)         | Mountain forests, timber and mangroves | Gunung, Belian, Cengal, Bakau          |
-| [Pusaka](https://wafiuddin.github.io/kencana/?collection=pusaka#themes)       | The family home and its heirlooms      | Serambi, Mutiara, Timah, Tanah, Sayong |
+| Collection                                                                    | Inspiration                            | Themes                                          |
+| ----------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------- |
+| [Warisan](https://wafiuddin.github.io/kencana/?collection=warisan#themes)     | Textile traditions                     | Zamrud, Tekat, Pua, Nila                        |
+| [Nusantara](https://wafiuddin.github.io/kencana/?collection=nusantara#themes) | Port towns and trade                   | Selat, Cengkih, Gambir, Nyonya                  |
+| [Alam](https://wafiuddin.github.io/kencana/?collection=alam#themes)           | Fields and gardens                     | Bendang, Padi, Delima, Orkid, Kenanga           |
+| [Pesisir](https://wafiuddin.github.io/kencana/?collection=pesisir#themes)     | Life by the sea                        | Samudera, Lepa, Mahsuri, Bayu                   |
+| [Rimba](https://wafiuddin.github.io/kencana/?collection=rimba#themes)         | Mountain forests, timber and mangroves | Gunung, Belian, Cengal, Bakau                   |
+| [Pusaka](https://wafiuddin.github.io/kencana/?collection=pusaka#themes)       | The family home and its heirlooms      | Serambi, Mutiara, Timah, Tanah, Sayong, Ketupat |
 
 The [theme guide](docs/themes.md) explains the inspiration and brand colors for each palette. Collections help you browse. Set the two choices independently, for example `<kc-theme theme="selat" mode="purnama">`.
 
@@ -97,7 +97,7 @@ Run `npm run storybook` for [Storybook](http://localhost:6006). Use the toolbar 
 | ---------- | ----------------------------------------------------------------------------------------- |
 | Actions    | `kc-button`, `kc-icon-button`                                                             |
 | Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-switch`, `kc-textarea`, `kc-text-field` |
-| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-icon`                                             |
+| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-divider`, `kc-icon`                               |
 | Navigation | `kc-accordion`, `kc-tabs`                                                                 |
 | Feedback   | `kc-alert`, `kc-dialog`, `kc-progress`, `kc-spinner`                                      |
 | Widgets    | `kc-data-table`, `kc-pagination`                                                          |

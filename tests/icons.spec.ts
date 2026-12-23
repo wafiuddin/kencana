@@ -53,7 +53,7 @@ describe('Icon gallery', () => {
   it('opens with the Malaysian motifs and includes the full catalog once', () => {
     const gallery = mount(IconGallery)
     const names = gallery.findAll('.kc-gallery__grid button').map((button) => button.text())
-    expect(names.slice(0, 8)).toEqual([
+    expect(names.slice(0, 9)).toEqual([
       'wau',
       'bunga',
       'songket',
@@ -62,6 +62,7 @@ describe('Icon gallery', () => {
       'perahu',
       'padi',
       'pelita',
+      'anyaman',
     ])
     expect(names.sort()).toEqual(Object.keys(icons).sort())
     expect(gallery.get<HTMLInputElement>('input[readonly]').element.value).toBe(

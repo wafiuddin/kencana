@@ -10,7 +10,7 @@ Each collection groups palettes by what inspired their colors. In the [playgroun
 
 Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Copy the HTML example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
 
-Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 26 scenes.
+Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 27 scenes.
 
 Pause or play the illustration with the round button beside it. A pause carries over when you change themes. With reduced motion enabled, each scene opens as a still illustration.
 
@@ -89,6 +89,7 @@ A family can pass down a house, a string of pearls or a favorite pot. Here the m
 | [Timah](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=timah&mode=suria#themes)     | A pewter cup catches a band of silver on its rim. The grooves stay graphite gray, giving this palette a quieter range of cool tones.       | `#384858` | `#C2D2E2` |
 | [Tanah](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=tanah&mode=suria#themes)     | A well-used cooking pot brings terracotta and copper to the table. The pale beige surfaces recall the dusting of clay on a potter’s wheel. | `#984419` | `#FFA974` |
 | [Sayong](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=sayong&mode=suria#themes)   | A labu sayong water jar has a distinctive gourd silhouette. Warm black and smoky gray trace its curves, with copper as a small highlight.  | `#242220` | `#ECE7DC` |
+| [Ketupat](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=ketupat&mode=suria#themes) | Young coconut leaves fold over one another around a pouch of rice. Fresh green and yellow strips frame a soft ivory center.                | `#35601D` | `#B6E582` |
 
 ## Compare themes and modes
 

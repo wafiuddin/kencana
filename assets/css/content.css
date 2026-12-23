@@ -136,3 +136,18 @@
     forced-color-adjust: none;
   }
 }
+
+.kc-divider {
+  display: flex;
+  align-items: center;
+  color: var(--kc-gold-ink);
+}
+.kc-divider::before,
+.kc-divider:not(:empty)::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px solid var(--kc-edge);
+}
+.kc-divider svg {
+  margin-inline: var(--kc-space-3);
+}

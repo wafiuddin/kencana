@@ -1,5 +1,6 @@
 import { KcButton, KcIcon, KcIconButton, KcSpinner } from './actions.js'
 import { KcBadge, KcCard, KcProgress, KcAvatar, KcAlert, KcDialog } from './content.js'
+import { KcDivider } from './divider.js'
 import { KcTheme } from './theme.js'
 import { KcCheckbox, KcRadioGroup, KcSelect, KcSwitch, KcTextarea, KcTextField } from './forms.js'
 import { KcTabs, KcAccordion, KcPagination } from './navigation.js'
@@ -19,6 +20,7 @@ const definitions = {
   'kc-icon-button': KcIconButton,
   'kc-spinner': KcSpinner,
   'kc-card': KcCard,
+  'kc-divider': KcDivider,
   'kc-badge': KcBadge,
   'kc-avatar': KcAvatar,
   'kc-progress': KcProgress,
@@ -65,6 +67,7 @@ export const defineIcon = () => register('kc-icon', KcIcon)
 export const defineButton = () => register('kc-button', KcButton)
 export const defineIconButton = () => register('kc-icon-button', KcIconButton)
 export const defineSpinner = () => register('kc-spinner', KcSpinner)
+export const defineDivider = () => register('kc-divider', KcDivider)
 export const defineCard = () => register('kc-card', KcCard)
 export const defineBadge = () => register('kc-badge', KcBadge)
 export const defineAvatar = () => register('kc-avatar', KcAvatar)

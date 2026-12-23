@@ -8,6 +8,7 @@ import {
   KcBadge,
   KcButton,
   KcCard,
+  KcDivider,
   KcIcon,
   KcIconButton,
   KcProgress,
@@ -73,6 +74,16 @@ describe('Actions', () => {
     button.get('button').element.click()
     expect(button.emitted('click')).toHaveLength(1)
   })
+})
+
+it('uses a single separator unless the divider is decorative', async () => {
+  const line = mount(KcDivider)
+  expect(line.attributes('role')).toBe('separator')
+  expect(line.find('svg').exists()).toBe(false)
+  await line.setProps({ motif: 'anyaman', decorative: true })
+  expect(line.attributes('role')).toBeUndefined()
+  expect(line.attributes('aria-hidden')).toBe('true')
+  expect(line.get('svg').attributes('aria-hidden')).toBe('true')
 })
 
 describe('Feedback', () => {
@@ -377,7 +388,8 @@ describe('Color tokens', () => {
   })
 
   it('provides both modes and a distinct brand color for every theme and mode', () => {
-    expect(themeNames).toHaveLength(26)
+    expect(themeCollections.ketupat).toBe('pusaka')
+    expect(themeNames).toHaveLength(27)
     expect(themeNames).toEqual(Object.keys(palettes))
     const brands = new Set<string>()
     const roles = Object.keys(palettes.zamrud.suria).sort()

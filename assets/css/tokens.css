@@ -1381,3 +1381,55 @@
   --kc-clay: #b1c6ff;
   --kc-shadow: 0 2px 4px #0002, 0 12px 36px -12px #0005;
 }
+[data-kc-theme="ketupat"] {
+  --kc-canvas: #fcfaeb;
+  --kc-paper: #fffef7;
+  --kc-soft: #f3f1dc;
+  --kc-line: #d8dab9;
+  --kc-edge: #777e5a;
+  --kc-ink: #202d18;
+  --kc-muted: #505a3a;
+  --kc-brand: #35601d;
+  --kc-brand-hover: #214312;
+  --kc-on-brand: #fffef0;
+  --kc-tint: #e5efc9;
+  --kc-focus: #48721a;
+  --kc-good: #266023;
+  --kc-good-soft: #e1f3dc;
+  --kc-danger: #a03529;
+  --kc-danger-hover: #82281e;
+  --kc-on-danger: #ffffff;
+  --kc-danger-soft: #ffe9e0;
+  --kc-caution: #754300;
+  --kc-caution-soft: #fff0c6;
+  --kc-gold: #dca735;
+  --kc-gold-ink: #7b5210;
+  --kc-clay: #963c26;
+  --kc-shadow: 0 2px 4px #333e1108, 0 12px 36px -12px #333e1122;
+}
+[data-kc-theme="ketupat"][data-kc-mode="purnama"] {
+  --kc-canvas: #101d10;
+  --kc-paper: #1c2a16;
+  --kc-soft: #2c3b20;
+  --kc-line: #455632;
+  --kc-edge: #97aa76;
+  --kc-ink: #fcf9e3;
+  --kc-muted: #ccd6b0;
+  --kc-brand: #b6e582;
+  --kc-brand-hover: #d2ffa1;
+  --kc-on-brand: #162c0a;
+  --kc-tint: #30491a;
+  --kc-focus: #d7ee71;
+  --kc-good: #ade59a;
+  --kc-good-soft: #1d4127;
+  --kc-danger: #ffa991;
+  --kc-danger-hover: #ffccb9;
+  --kc-on-danger: #51160d;
+  --kc-danger-soft: #4b2b26;
+  --kc-caution: #ffd27c;
+  --kc-caution-soft: #493817;
+  --kc-gold: #f1bd54;
+  --kc-gold-ink: #ffdb8a;
+  --kc-clay: #ffac88;
+  --kc-shadow: 0 2px 4px #0002, 0 12px 36px -12px #0005;
+}

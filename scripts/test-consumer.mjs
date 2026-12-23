@@ -181,6 +181,7 @@ function buildApp() {
         <kc-progress label="Bookings" value="52"></kc-progress>
         <kc-icon-button icon="heart" label="Save"></kc-icon-button>
       </kc-card>
+      <kc-divider motif="anyaman"></kc-divider>
       <form>
         <kc-text-field label="Name" name="name" required></kc-text-field>
         <kc-textarea label="Message" name="message"></kc-textarea>

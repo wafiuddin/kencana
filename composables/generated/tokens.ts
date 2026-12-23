@@ -1433,6 +1433,60 @@ export const palettes = {
       "clay": "#b1c6ff",
       "shadow": "0 2px 4px #0002, 0 12px 36px -12px #0005"
     }
+  },
+  "ketupat": {
+    "suria": {
+      "canvas": "#fcfaeb",
+      "paper": "#fffef7",
+      "soft": "#f3f1dc",
+      "line": "#d8dab9",
+      "edge": "#777e5a",
+      "ink": "#202d18",
+      "muted": "#505a3a",
+      "brand": "#35601d",
+      "brand-hover": "#214312",
+      "on-brand": "#fffef0",
+      "tint": "#e5efc9",
+      "focus": "#48721a",
+      "good": "#266023",
+      "good-soft": "#e1f3dc",
+      "danger": "#a03529",
+      "danger-hover": "#82281e",
+      "on-danger": "#ffffff",
+      "danger-soft": "#ffe9e0",
+      "caution": "#754300",
+      "caution-soft": "#fff0c6",
+      "gold": "#dca735",
+      "gold-ink": "#7b5210",
+      "clay": "#963c26",
+      "shadow": "0 2px 4px #333e1108, 0 12px 36px -12px #333e1122"
+    },
+    "purnama": {
+      "canvas": "#101d10",
+      "paper": "#1c2a16",
+      "soft": "#2c3b20",
+      "line": "#455632",
+      "edge": "#97aa76",
+      "ink": "#fcf9e3",
+      "muted": "#ccd6b0",
+      "brand": "#b6e582",
+      "brand-hover": "#d2ffa1",
+      "on-brand": "#162c0a",
+      "tint": "#30491a",
+      "focus": "#d7ee71",
+      "good": "#ade59a",
+      "good-soft": "#1d4127",
+      "danger": "#ffa991",
+      "danger-hover": "#ffccb9",
+      "on-danger": "#51160d",
+      "danger-soft": "#4b2b26",
+      "caution": "#ffd27c",
+      "caution-soft": "#493817",
+      "gold": "#f1bd54",
+      "gold-ink": "#ffdb8a",
+      "clay": "#ffac88",
+      "shadow": "0 2px 4px #0002, 0 12px 36px -12px #0005"
+    }
   }
 } as const
 export const themeNames = [
@@ -1461,7 +1515,8 @@ export const themeNames = [
   "mutiara",
   "gambir",
   "belian",
-  "bayu"
+  "bayu",
+  "ketupat"
 ] as const
 export type ThemeName = keyof typeof palettes
 export type Mode = keyof typeof palettes.zamrud
@@ -1503,7 +1558,8 @@ export const collections = {
     "mutiara",
     "timah",
     "tanah",
-    "sayong"
+    "sayong",
+    "ketupat"
   ]
 } as const
 export type CollectionName = keyof typeof collections
@@ -1541,5 +1597,6 @@ export const themeCollections = {
   "mutiara": "pusaka",
   "timah": "pusaka",
   "tanah": "pusaka",
-  "sayong": "pusaka"
+  "sayong": "pusaka",
+  "ketupat": "pusaka"
 } as const satisfies Record<ThemeName, CollectionName>

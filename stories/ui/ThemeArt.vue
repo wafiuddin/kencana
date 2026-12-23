@@ -297,6 +297,16 @@ defineProps<{ theme: ThemeName }>()
         d="M13 76L25 61H42L55 76ZM18 77V99M50 77V99M17 91H51M27 91V81H40V91M35 50V57M95 52V67Q99 75 103 67V55"
       />
     </g>
+    <g v-else-if="theme === 'ketupat'">
+      <path d="M60 18Q38 14 32 22Q44 25 60 18Q75 3 86 14Q79 26 60 18Z" />
+      <path d="M60 18L96 54L60 90L24 54Z" />
+      <path class="thread" d="M36 42L72 78M48 30L84 66M36 66L72 30M48 78L84 42" />
+      <path
+        class="gilt"
+        d="M60 22L70 32L60 42L50 32ZM38 44L48 54L38 64L28 54ZM60 44L70 54L60 64L50 54ZM82 44L92 54L82 64L72 54ZM60 66L70 76L60 86L50 76Z"
+      />
+      <path d="M54 84Q52 96 36 99L46 105L60 90Q63 99 75 107L85 99Q72 97 66 84" />
+    </g>
     <g v-else-if="theme === 'bayu'">
       <circle class="gilt" cx="39" cy="35" r="14" />
       <path class="thread" d="M39 9V15M21 17L26 22M13 35H20M58 17L53 22M57 35H64M20 52L26 47" />

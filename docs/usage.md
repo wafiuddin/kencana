@@ -1,6 +1,6 @@
 # Using Kencana
 
-`@kaikid/kencana` provides 21 custom elements, 26 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+`@kaikid/kencana` provides 22 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
@@ -179,6 +179,7 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 | `kc-text-field`, `kc-textarea` | Read or set the string `.value`. For a field use `type`, `icon` and `pattern`. For a textarea use `rows`.                                                                                                                                    |
 | `kc-select`, `kc-radio-group`  | Assign `.options` as an array of objects with a unique string `value`, a `label` and optional `disabled`. Use `.value` for the selection.                                                                                                    |
 | `kc-switch`, `kc-checkbox`     | Use boolean `.checked`. The form receives the checked control’s `value` or `on` by default.                                                                                                                                                  |
+| `kc-divider`                   | A horizontal separator. Use `motif="ketupat"` or another icon name for decoration. Add `decorative` to hide a redundant separator from assistive technology.                                                                                 |
 | `kc-card`                      | Place content inside. Optional named slots are `media`, `header` and `footer`. Use `raised` for a shadow.                                                                                                                                    |
 | `kc-avatar`, `kc-badge`        | Use `tone` for color. Avatars use `name`, `src`, `size` and optional `decorative`. Badges take text content and optional `dot`.                                                                                                              |
 | `kc-alert`                     | Supply content, `title` and `tone`. With `dismissible`, handle `kc-dismiss` to remove it. Use `urgent` for interruptions.                                                                                                                    |
@@ -196,7 +197,7 @@ Use a badge for a state and include its text. Use a progress bar for a known per
 
 Use tabs to switch between views of a subject. Use an accordion to expand a short answer. Each item’s unique `value` names its panel slot. Tabs support the arrow keys, Home and End. The accordion allows one expanded item and uses an empty string to collapse all.
 
-Icons inherit the text color. Unlabelled icons are decorative. Use the `label` attribute for meaningful standalone symbols. The library includes eight Malaysian motifs called `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi` and `pelita`.
+Icons inherit the text color. Unlabelled icons are decorative. Use the `label` attribute for meaningful standalone symbols. The library includes nine Malaysian motifs called `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi`, `pelita` and `anyaman`. The interlaced strips of a woven basket inspired the `anyaman` icon.
 
 ### Present data
 

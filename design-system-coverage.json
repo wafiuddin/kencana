@@ -166,5 +166,13 @@
     "demoTest": "tests/table.spec.ts",
     "story": "stories/DataTable.stories.ts",
     "css": "assets/css/table.css"
+  },
+  "KcDivider": {
+    "component": "web/divider.ts",
+    "test": "tests/web.spec.ts",
+    "demo": "components/KcDivider.vue",
+    "demoTest": "tests/core.spec.ts",
+    "story": "stories/Divider.stories.ts",
+    "css": "assets/css/content.css"
   }
 }

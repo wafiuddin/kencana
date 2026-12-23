@@ -923,5 +923,42 @@
       "gold-ink": "#ffe680",
       "clay": "#b1c6ff"
     }
+  },
+  "ketupat": {
+    "suria": {
+      "canvas": "#fcfaeb",
+      "paper": "#fffef7",
+      "soft": "#f3f1dc",
+      "line": "#d8dab9",
+      "edge": "#777e5a",
+      "ink": "#202d18",
+      "muted": "#505a3a",
+      "brand": "#35601d",
+      "brand-hover": "#214312",
+      "on-brand": "#fffef0",
+      "tint": "#e5efc9",
+      "focus": "#48721a",
+      "gold": "#dca735",
+      "gold-ink": "#7b5210",
+      "clay": "#963c26",
+      "shadow": "0 2px 4px #333e1108, 0 12px 36px -12px #333e1122"
+    },
+    "purnama": {
+      "canvas": "#101d10",
+      "paper": "#1c2a16",
+      "soft": "#2c3b20",
+      "line": "#455632",
+      "edge": "#97aa76",
+      "ink": "#fcf9e3",
+      "muted": "#ccd6b0",
+      "brand": "#b6e582",
+      "brand-hover": "#d2ffa1",
+      "on-brand": "#162c0a",
+      "tint": "#30491a",
+      "focus": "#d7ee71",
+      "gold": "#f1bd54",
+      "gold-ink": "#ffdb8a",
+      "clay": "#ffac88"
+    }
   }
 }

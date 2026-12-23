@@ -134,3 +134,18 @@ it('bounds progress and leaves alert dismissal to the application', () => {
   expect(dismiss).toHaveBeenCalledOnce()
   expect(alert.isConnected).toBe(true)
 })
+
+it('keeps a motif out of the accessibility tree and falls back to a plain divider', () => {
+  const line = document.createElement('kc-divider')
+  line.setAttribute('motif', 'ketupat')
+  document.body.append(line)
+  const root = line.shadowRoot!
+  expect(root.querySelector('[role=separator] svg')?.getAttribute('aria-hidden')).toBe('true')
+  expect(root.querySelector('path')?.getAttribute('d')).toBe(icons.ketupat)
+  line.setAttribute('decorative', '')
+  expect(root.querySelector('[role=separator]')).toBeNull()
+  expect(root.querySelector('.kc-divider')?.getAttribute('aria-hidden')).toBe('true')
+  line.setAttribute('motif', 'unknown')
+  line.removeAttribute('decorative')
+  expect(root.querySelector('[role=separator]')?.childElementCount).toBe(0)
+})

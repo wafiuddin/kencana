@@ -104,6 +104,11 @@ export const scenes = {
     description: 'Two wisps of steam curl up from a terracotta pot on a woven mat.',
     load: () => import('./art/Tanah.vue'),
   },
+  ketupat: {
+    description:
+      'Two woven ketupat sway above a serving plate, their palm leaf tails trailing behind.',
+    load: () => import('./art/Ketupat.vue'),
+  },
   sayong: {
     description: 'A black water jar turns on a wheel, carrying its copper motifs into view.',
     load: () => import('./art/Sayong.vue'),
