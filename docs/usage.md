@@ -88,6 +88,8 @@ The savings depend on the bundler removing unused ES module exports. All element
 
 ## Framework examples
 
+See the [compatibility matrix](compatibility.md) for production tests and the [server-rendering guide](ssr.md) for hydration in Next.js, Nuxt and SvelteKit.
+
 These examples use the browser entry above. Import the CSS once. Register before rendering so the framework can assign arrays and objects to element properties. With other frameworks, use element references to assign properties and `addEventListener('kc-change', handler)` to read changes. Remove listeners when the view unmounts.
 
 ### React 19

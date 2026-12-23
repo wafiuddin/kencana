@@ -1,0 +1,41 @@
+name: Kencana compatibility
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compatibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Pack the checked build once
+        run: |
+          archive=$(npm pack --ignore-scripts --silent)
+          mv "$archive" kencana.tgz
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: npm run test:consumer -- ./kencana.tgz
+      - run: npm run test:bundle -- ./kencana.tgz
+      - run: npm run test:ssr -- ./kencana.tgz
+      - run: npm run build-storybook
+      - run: npm run test:accessibility -- ./kencana.tgz
+      - run: npm run test:storybook:smoke
+      - run: npm run build

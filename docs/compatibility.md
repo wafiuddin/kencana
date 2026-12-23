@@ -1,0 +1,50 @@
+# Framework compatibility
+
+The checks install one Kencana npm archive in separate temporary projects. Each project builds for production. Browser tests load the built files or start the framework’s production server on loopback. The tests cover the combinations below. Other versions, adapters and rendering modes need their own checks.
+
+## Client applications
+
+Every row exercises the same workshop. A named header slot displays the title. Switching to Purnama replaces the select’s options array and changes the rendered colors. Selecting a workshop sends `kc-change` to the app. Submitting the form reads the selected value through `FormData`. Reset restores the control and the displayed choice.
+
+| Environment | Production build                           | Additional checks in Chromium                                                                                                     |
+| ----------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| HTML        | Vite 8                                     | All custom elements, embedded and system fonts, every theme and mode, validation, dialog, tabs, accordion, pagination and sorting |
+| React 19    | Vite 8                                     | Strict TypeScript and JSX, property assignment and event handling after re-render                                                 |
+| Angular 21  | Angular CLI with ahead-of-time compilation | Strict templates and the optional [select value accessor](angular.md) for Angular forms                                           |
+| Svelte 5    | Svelte compiler and Vite 7                 | Type checking with `svelte-check` and reactive event updates                                                                      |
+
+These projects use the browser package without Vue. The [usage guide](usage.md#framework-examples) shows the corresponding bindings.
+
+## Server-rendered applications
+
+| Environment | Entry point                                 | Registration                                         |
+| ----------- | ------------------------------------------- | ---------------------------------------------------- |
+| Next.js 16  | App Router                                  | Client Component effect with a native event listener |
+| Nuxt 4      | Vue compiler configured for custom elements | Mounted hook with a template ref                     |
+| SvelteKit 3 | Node adapter                                | Mount hook with an element binding                   |
+
+Chromium checks the first response before registration, then verifies hydration, early property writes, edits, submission data and reset. The [server-rendering guide](ssr.md) covers the limits of initial HTML and the declarative shadow DOM experiment.
+
+## Browsers and bundle size
+
+The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It compares package colors and typography with the Storybook gallery for every theme in both modes. Individual framework apps run in Chromium.
+
+The bundle test builds the same one-button page with `defineKencana()` and `defineButton()`. It reports raw and gzipped JavaScript bytes and gzipped CSS bytes, and loads the smaller build in Chromium. Registration affects JavaScript. Both pages use the same stylesheet and fonts. See [individual registration](usage.md#register-individual-elements).
+
+## Run the matrix
+
+Use Node 24 in a checkout with npm registry access or a populated cache. The fixture manifests pin direct tool versions. Their transitive dependencies resolve at installation time.
+
+```sh
+npm ci
+npm run check
+npm run build-storybook
+npx --no-install playwright install chromium firefox webkit
+archive=$(npm pack --ignore-scripts --silent)
+npm run test:consumer -- "$archive"
+npm run test:bundle -- "$archive"
+npm run test:ssr -- "$archive"
+npm run test:accessibility -- "$archive"
+```
+
+Each test command also accepts no archive argument to pack the current build. Rebuild the package after source changes. The [compatibility workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/compatibility.yml) runs on pull requests and pushes to `main`. Publishing remains a separate version-tag workflow.

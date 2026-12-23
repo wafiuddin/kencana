@@ -1,6 +1,6 @@
 # Maintaining Kencana
 
-Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository root. The root package is `@kaikid/kencana`. Vue powers the development previews and stays out of the consumer build. See the [roadmap](../ROADMAP.md) for framework coverage and planned checks.
+Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository root. The root package is `@kaikid/kencana`. Vue powers the development previews and stays out of the consumer build. See the [compatibility matrix](compatibility.md) for framework coverage and the [roadmap](../ROADMAP.md) for planned checks.
 
 ## Source map
 
@@ -9,6 +9,8 @@ Use Node 24 and the committed npm lockfile. Run `npm ci` from the repository roo
 | `design-tokens/`                                                | Scales in `foundations.json`, Zamrud in `themes.json`, overrides in `palettes.json` and groups in `collections.json` |
 | `web/`, `integrations/react.d.ts`                               | Custom elements, shadow styles, public exports in `web/index.ts` and optional React JSX declarations                 |
 | `package.json`, `vite.config.package.ts`, `tsconfig.build.json` | Public import paths, ES module and CommonJS builds, and declaration output                                           |
+| `integrations/angular/`                                         | Optional select value accessor source for an Angular app to compile                                                  |
+| `scripts/consumers/`, `scripts/ssr/`, `scripts/accessibility/`  | Production client, server and browser fixtures for testing the archive                                               |
 | `components/`, `components/widget/`                             | Internal Vue components and widgets for Storybook and the playground                                                 |
 | `types/`, `composables/`, `utils/`                              | Shared contracts, theme state and the SVG path registry                                                              |
 | `assets/brand/`, `assets/css/`                                  | Original artwork and component styles                                                                                |
@@ -43,7 +45,7 @@ Run `npm test` to check both modes, SVG references and collection navigation. In
 
 ## Add a component
 
-Add a custom element in `web/`. Register its `kc-` tag and export its public types in `web/index.ts`. Extend the JSX declarations in `integrations/react.d.ts`. Keep reusable types in `types/` and pure behavior in `utils/`. Prefer native controls and test keyboard behavior, focus and accessible names with multiple instances on the page.
+Add a custom element in `web/`. Register its `kc-` tag, add the matching individual registration function and export its public types in `web/index.ts`. Extend the JSX declarations in `integrations/react.d.ts`. Keep reusable types in `types/` and pure behavior in `utils/`. Prefer native controls and test keyboard behavior, focus and accessible names with multiple instances on the page.
 
 Use `kc-` selectors and `--kc-` custom properties. Include new component styles in `assets/css/index.css` and `web/shadow.css`. Themes and font faces belong in the document stylesheet. Confirm that the component inherits the active palette and mode inside its shadow root.
 
@@ -55,16 +57,23 @@ Update the [usage guide](usage.md#api-guide), `stories/ui/webExamples.ts`, the r
 npm run check
 npm run build
 npm run build-storybook
-npx playwright install chromium
+npx --no-install playwright install chromium firefox webkit
 npm run test:storybook:smoke
-npm run test:consumer
-npm pack
+archive=$(npm pack --ignore-scripts --silent)
+npm run test:consumer -- "$archive"
+npm run test:bundle -- "$archive"
+npm run test:accessibility -- "$archive"
+npm run test:ssr -- "$archive"
 ```
 
 - `check` runs formatting, lint, TypeScript, unit tests, the package build and package checks. To repeat the distribution checks alone, run `npm run build:package` and then `npm run package:check`. The build checks generated tokens and writes `dist/`. The checker compares registered tags with the inventory and validates its paths, styles, stories and test references.
 - `build` produces the Nuxt server in `playground/.output/`. For a production preview, run `node playground/.output/server/index.mjs`.
-- The browser suite uses the most recent `storybook-static/` build on loopback port 4182. Rebuild it after changing stories. Chromium installation is a one-time step per browser revision.
-- `test:consumer` packs the current build and installs it in a temporary Vite application. It checks module formats, server imports, strict TypeScript and JSX, and browser behavior in HTML and React. Coverage includes fonts, theme and mode pairs, form submission, a dialog, navigation and sorting. The installation needs npm access or a populated cache.
+- The browser suite uses the most recent `storybook-static/` build on loopback port 4182. Rebuild it after changing stories. Install the browsers once per Playwright browser revision.
+- `test:consumer` builds HTML, React, Angular and Svelte examples in clean projects and checks them in Chromium. It also checks module formats, server imports, strict TypeScript and JSX, fonts, themes, form submission, a dialog, navigation and sorting.
+- `test:bundle` measures the JavaScript and CSS in a Vite production app and compares full registration with `defineButton()`.
+- `test:accessibility` checks the installed package in three browser engines and compares it with the current Storybook gallery. Follow the [screen reader procedure](accessibility.md#hands-on-checks) for spoken feedback.
+- `test:ssr` builds and serves Next.js, Nuxt and SvelteKit apps and tests their [hydration behavior](ssr.md) in Chromium.
+- All four archive checks accept an optional path. Omit it to pack the existing build. The clean installations need npm access or a populated cache. The compatibility workflow uses the same archive for all checks.
 - `npm pack` runs the build and package checks through `prepack`, then writes a local archive. Review the file list and verify the archive in a clean app before sharing.
 
 ## Check a release candidate
@@ -88,7 +97,7 @@ The dry run previews the registry submission. Neither command publishes the pack
 
 ## Publish a stable release
 
-The [npm workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/publish.yml) runs on newly pushed version tags. A push to `main` alone updates the documentation sites. Before 1.0, use a patch for compatible fixes and documentation, and a minor version for new components or breaking changes. Document any migration before releasing a breaking change.
+The [npm workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/publish.yml) runs on newly pushed version tags. A push to `main` runs compatibility checks and updates the documentation sites. Before 1.0, use a patch for compatible fixes and documentation, and a minor version for new components or breaking changes. Document any migration before releasing a breaking change.
 
 1. Run `npm version patch --no-git-tag-version` or substitute `minor` as appropriate. Review the manifest, lockfile and [agent skill](#maintain-the-agent-skill). [Prepare the notes and check the archive](#check-a-release-candidate), commit the intended changes and land them on `main`.
 2. On a clean checkout of the approved release commit, confirm its version is newer than the public `latest`. Push the matching tag only when ready to publish publicly.

@@ -83,7 +83,7 @@ Review the generated [CSS](../assets/css/tokens.css) and [TypeScript](../composa
 
 Add an original path to `utils/icons.ts` and use the resulting `IconName` type. Draw on the 24-unit grid with the renderer’s rounded stroke and `currentColor`. Keep paths unique and check familiar sizes alongside existing icons. Test search, snippet copying and the manual selection fallback when clipboard access is denied.
 
-The first eight gallery entries are `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi` and `pelita`. The remaining names sort alphabetically. Keep the reserved Bunga Emas logo, the wordmark containing it and demo screenshots out of the npm package. The large illustration and woven border support the showcase. For a new downloadable asset, review ownership, the package file list, export path and installed URL. Keep font licenses current when changing fonts.
+The first nine gallery entries are `wau`, `bunga`, `songket`, `ketupat`, `gasing`, `perahu`, `padi`, `pelita` and `anyaman`. The remaining names sort alphabetically. Keep the reserved Bunga Emas logo, the wordmark containing it and demo screenshots out of the npm package. The large illustration and woven border support the showcase. For a new downloadable asset, review ownership, the package file list, export path and installed URL. Keep font licenses current when changing fonts.
 
 <a id="components"></a>
 
@@ -99,6 +99,7 @@ The [inventory](../design-system-coverage.json) links components to their storie
 | Choose one value                    | `kc-radio-group` or `kc-select`     | String `.value` and unique `KcOption.value` strings. Use radios for a short visible list. Reserve the empty string for a select placeholder.                  |
 | Record a choice or change a setting | `kc-checkbox` or `kc-switch`        | Boolean `.checked`. Use a checkbox for a choice in a submission and a switch for a setting that takes effect immediately.                                     |
 | Group related information           | `kc-card`                           | Optional media, header and footer slots surround the body. Put actions in native controls inside the card.                                                    |
+| Mark a change of subject            | `kc-divider`                        | Add a motif when useful. Hide the separator with `decorative` when it repeats an existing heading.                                                            |
 | Identify someone or report a state  | `kc-avatar` and `kc-badge`          | Keep full names available when an image fails. Mark redundant avatars decorative. Include readable status text even with a colored dot.                       |
 | Move between related views          | `kc-tabs`                           | Accessible group label and stable item values matching named slots. An unavailable selection displays the first enabled tab.                                  |
 | Reveal an answer                    | `kc-accordion`                      | One string value identifies the expanded item. An empty string closes all. Choose the heading level to match the page.                                        |
@@ -120,7 +121,7 @@ Use `row-key` when IDs come from another field. The `cell-<key>-<id>` slot can r
 
 1. Search the component, shared type, CSS selectors, model events and callers. Review the nearest stories and tests before choosing a new prop or variant.
 2. Define defaults, native semantics, value types, slot data and events. Decide how controlled and omitted values behave. Test an external update after a user interaction.
-3. Register the custom element and export public types in `web/index.ts`. Update `integrations/react.d.ts` and the preview snippets in `stories/ui/webExamples.ts`. Keep demo code out of the public entry.
+3. Register the custom element, add its individual registration function and export public types in `web/index.ts`. Update `integrations/react.d.ts` and the preview snippets in `stories/ui/webExamples.ts`. Keep demo code out of the public entry.
 4. Add family CSS to the index and `web/shadow.css` when needed. Check all callers of a shared class in both modes, including loading, disabled, focused, empty and error states where applicable.
 5. Add an interactive story and observable tests. Update the inventory, public README list and relevant examples. Confirm any public entry and asset in an installed tarball.
 6. Run the [consumer checks](#packaging) against a fresh build and verify the example against the installed package.
@@ -199,12 +200,15 @@ npm test -- tests/web-forms.spec.ts
 npm run check
 npm run build
 npm run build-storybook
-npx playwright install chromium
+npx --no-install playwright install chromium firefox webkit
 npm run test:storybook:smoke
 npm run test:consumer
+npm run test:accessibility
+npm run test:ssr
+npm run test:bundle
 ```
 
-The first command illustrates a focused run. Install Chromium once per browser revision. [Playwright configuration](../playwright.config.ts) uses port 4182 for the local static preview. Check for a port conflict before starting another run.
+The first command illustrates a focused run. Install each browser once per browser revision. [Playwright configuration](../playwright.config.ts) uses port 4182 for the local static preview. Check for a port conflict before starting another run.
 
 - `npm run check` covers formatting, lint, TypeScript, Vitest, the package build and package checks. The library build checks for stale generated tokens. `npm run build` separately builds the Nuxt playground.
 - The Storybook smoke suite reads the existing static build. Rebuild before testing. It visits story entries at 390px, runs accessibility checks on the overview and theme gallery in both modes and exercises selected interactions. It does not compare screenshot baselines or audit every Docs page.
@@ -256,7 +260,7 @@ npm pack
 
 The dry run uses the outputs just built. Normal `npm pack` invokes `prepack` to rebuild and validate. Inspect the public declarations in `dist/web/index.d.ts`, the JSX entry, styles, license, font notices, token JSON and usage guide. Confirm that the archive excludes the reserved logo, screenshots, Vue implementation files, internal guidance, local configuration, build caches, credentials and test fixtures.
 
-[The consumer harness](../scripts/test-consumer.mjs) installs the current build in a clean Vite application. It exercises ES module and CommonJS imports, strict TypeScript and JSX, and the production build. Chromium checks the embedded fonts, system font fallbacks, HTML controls, form submission, dialog dismissal, navigation, sorting, changes to the theme and mode, and React updates.
+[The consumer harness](../scripts/test-consumer.mjs) installs one archive in clean HTML, React, Angular and Svelte projects. It exercises ES module and CommonJS imports, strict TypeScript and JSX, and the production build. Chromium checks the embedded fonts, system font fallbacks, HTML controls, form submission, dialog dismissal, navigation, sorting, changes to the theme and mode, and framework updates. See the [compatibility matrix](compatibility.md) for the separate server, accessibility and bundle checks.
 
 When validating a specific release, install that exact archive in a clean application outside the checkout. Use no repository aliases or linked dependencies. Exercise the changed API, fonts, icons, CSS, theme nesting and console or network failures. Test server rendering and hydration separately in the relevant application. The local Nuxt playground uses source components.
 

@@ -1,6 +1,6 @@
 # Use Kencana with an AI coding agent
 
-The [use-kencana skill](https://github.com/wafiuddin/kencana/blob/main/skills/use-kencana/SKILL.md) teaches a coding agent how to use Kencana in your existing app. It covers client registration, framework bindings, theme tokens, form events, dialogs, tables and browser checks. The same Markdown file works across tools that support [Agent Skills](https://agentskills.io/). It contains instructions only.
+The [use-kencana skill](https://github.com/wafiuddin/kencana/blob/main/skills/use-kencana/SKILL.md) teaches a coding agent how to use Kencana in your existing app. It covers full and individual registration, framework bindings, theme tokens, form events, dialogs, tables and browser checks. The [compatibility matrix](compatibility.md) lists the client and server examples tested with the package. The same Markdown file works across tools that support [Agent Skills](https://agentskills.io/). It contains instructions only.
 
 ## Install in your app
 

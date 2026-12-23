@@ -2,7 +2,7 @@
 
 Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its 22 components in plain HTML or a frontend framework that supports custom elements. The same 27 themes, typography and icons are also available as CSS and data.
 
-[Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) · [Roadmap](ROADMAP.md)
+[Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Compatibility matrix](docs/compatibility.md) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) · [Roadmap](ROADMAP.md)
 
 In the [Bunga Emas logo](https://github.com/wafiuddin/kencana/blob/main/assets/brand/mark.svg), four open petals alternate with four gold leaves around a diamond. The openings echo the cutouts of a carved screen. The title pairs the curved strokes of Cormorant Upright in Rumi with the diamond dots of Noto Naskh Arabic in Jawi.
 
@@ -30,6 +30,8 @@ defineKencana()
   <kc-button icon="wau">Launch</kc-button>
 </kc-theme>
 ```
+
+For a smaller JavaScript bundle, [register individual elements](docs/usage.md#register-individual-elements) with functions such as `defineTheme()` and `defineButton()`. See [server rendering](docs/ssr.md) for Next.js, Nuxt and SvelteKit.
 
 A Node server can import the modules and send the tags as HTML. The browser creates the controls when you register them. For React JSX types, Angular templates, Svelte events, forms and slots, see the [usage guide](docs/usage.md).
 
