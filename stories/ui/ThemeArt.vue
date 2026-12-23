@@ -488,6 +488,114 @@ defineProps<{ theme: ThemeName }>()
       <circle cx="85" cy="22" r="4" />
       <circle class="gilt" cx="75" cy="14" r="4" />
     </g>
+    <g v-else-if="theme === 'kebaya'">
+      <path
+        d="M44 13 22 24 9 78 23 82 36 47 30 102 60 92 90 102 84 47 97 82 111 78 98 24 76 13Q60 26 44 13Z"
+      />
+      <path
+        class="thread"
+        d="M44 13Q46 35 56 43V76L34 96M76 13Q74 35 64 43V76L86 96M33 31 37 35M87 31 83 35"
+      />
+      <path
+        v-for="y in [42, 56, 70]"
+        :key="y"
+        class="gilt"
+        :transform="'translate(60 ' + y + ')'"
+        d="M-8 0Q-5-7 0-3Q5-7 8 0L0 7Z"
+      />
+    </g>
+    <g v-else-if="theme === 'tanjak'">
+      <path
+        d="M15 65 43 13 66 47 102 28 96 69 105 80 94 96H24L13 80Z M15 65 94 96M43 13 50 55 66 47M102 28 45 76M96 69 70 86M36 73 24 96"
+      />
+      <path
+        class="thread"
+        d="M26 60 40 35 45 58 26 60 35 71M75 78 95 55 93 66M20 80 27 85M15 69 82 96"
+      />
+      <path class="gilt" d="m57 65 6 8-9 4-6-8Z" />
+    </g>
+    <g v-else-if="theme === 'kopi'">
+      <ellipse cx="55" cy="47" rx="35" ry="10" />
+      <path
+        d="M20 47Q21 84 46 88H64Q89 84 90 47M90 54C115 43 111 76 80 77M30 77C-10 86 21 101 56 100S123 86 83 77"
+      />
+      <path
+        class="thread"
+        d="M30 68Q49 77 79 68M32 74Q52 83 76 74M38 33C25 23 50 24 39 13M56 32C41 19 69 21 56 9M73 32C61 23 84 24 73 14"
+      />
+      <ellipse class="gilt" cx="55" cy="49" rx="28" ry="5" />
+    </g>
+    <g v-else-if="theme === 'lada'">
+      <path
+        d="M56 39Q55 21 78 10M58 32Q14 12 15 75Q49 84 58 32M56 39Q91 18 106 68Q75 76 56 39M58 32Q82 60 54 102"
+      />
+      <path
+        class="thread"
+        d="M58 32 20 69M40 49V35M30 59H44M61 40 100 65M81 53 82 43M90 59 79 62"
+      />
+      <g
+        v-for="i in 5"
+        :key="i"
+        :transform="'translate(' + (57 + 10 * Math.sin(i * 0.7)) + ' ' + (46 + i * 10) + ')'"
+      >
+        <circle cx="-5" r="5" />
+        <circle class="gilt" cx="5" cy="3" r="5" />
+      </g>
+    </g>
+    <g v-else-if="theme === 'limau'">
+      <circle cx="55" cy="64" r="41" />
+      <circle cx="55" cy="64" r="36" class="thread" />
+      <path
+        v-for="n in 9"
+        :key="n"
+        :transform="'rotate(' + n * 40 + ' 55 64)'"
+        d="M55 57 46 35Q55 31 64 35Z"
+      />
+      <path class="gilt" d="M67 22Q80 5 106 16Q94 38 67 22M100 75Q88 94 100 94T100 75" />
+    </g>
+    <g v-else-if="theme === 'penyu'" transform="rotate(32 60 60)">
+      <path
+        d="M50 30C45 2 75 2 70 30M34 41Q8 36 10 71Q23 55 32 58M86 41Q112 36 110 71Q97 55 88 58M39 82Q18 103 44 100L48 90M81 82Q102 103 76 100L72 90"
+      />
+      <ellipse cx="60" cy="60" rx="28" ry="35" />
+      <path
+        class="thread"
+        d="M60 36 78 47 78 72 60 85 42 72 42 47ZM60 36V25M42 47 34 44M78 47 86 44M42 72 36 77M78 72 84 77M60 85V95"
+      />
+      <path class="gilt" d="M60 46 72 55 68 69 60 75 52 69 48 55Z" />
+    </g>
+    <g v-else-if="theme === 'buluh'">
+      <path
+        d="M26 104 40 12M37 104 51 12M24 82 43 85M30 45 48 48M53 103 76 19M65 103 88 19M56 72 76 77M66 37 87 42"
+      />
+      <path
+        class="thread"
+        d="M25 78 44 81M31 41 49 44M57 68 77 73M67 33 88 38M71 75Q76 52 101 44"
+      />
+      <path
+        class="gilt"
+        d="M82 56Q109 53 109 76Q105 62 82 56M81 57Q105 66 94 96Q95 74 81 57M39 45Q21 19 10 28Q29 31 39 45M39 45Q17 32 9 55Q26 41 39 45"
+      />
+    </g>
+    <g v-else-if="theme === 'pelita'">
+      <path d="M33 66H87Q109 79 82 97H38Q11 79 33 66ZM42 66 49 58H71L78 66M60 57V47M37 102H83" />
+      <path
+        class="thread"
+        d="M26 74H94M29 87Q60 96 91 87M31 31H19M90 31H102M38 18 31 11M82 18 89 11"
+      />
+      <path
+        class="gilt"
+        d="M60 10C46 27 39 43 57 47C55 40 60 38 60 33C64 38 66 42 63 47C89 37 60 24 60 10ZM60 76l8 6-8 6-8-6Z"
+      />
+    </g>
+    <g v-else-if="theme === 'awan'">
+      <path
+        d="M12 54H50C62 54 61 41 50 41C48 20 24 21 23 40C11 37 6 50 12 54ZM58 91H101C118 90 111 70 99 74C94 55 70 57 70 76C56 72 49 84 58 91Z"
+      />
+      <path class="thread" d="M16 63H43M25 70H39M79 98H100M79 53Q66 83 47 74T24 94" />
+      <path d="M86 12 102 32 79 53 65 22ZM86 12 79 53M65 22 102 32" />
+      <path class="gilt" d="M86 12 102 32 83 27 79 53 65 22 83 27Z" />
+    </g>
   </svg>
 </template>
 

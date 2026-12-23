@@ -16,17 +16,17 @@ Each collection groups palettes by what inspired their colors. In the [playgroun
 
 Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Copy the HTML example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
 
-Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 40 scenes.
+Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 49 scenes.
 
 Pause or play the illustration with the round button beside it. A pause carries over when you change themes. With reduced motion enabled, each scene opens as a still illustration.
 
-[![Selat in Purnama with all six illustrated Nusantara palettes](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
+[![Selat in Purnama with all eight illustrated Nusantara palettes](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
 
 In Storybook, use **Collection**, **Theme** and **Mode** on any story. The **Theme** menu lists every palette with its collection so you can jump between groups. Open [Foundations → Themes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--theme) to browse, or [Compare modes](https://wafiuddin.github.io/kencana/storybook/?path=/story/design-system-foundations--modes&globals=theme:bendang) to see one theme in both modes.
 
 ## Where the colors come from
 
-The theme links open each palette in Suria. Both columns show the value of `--kc-brand`. This checkout has 40 palettes, including 13 added since version 1.0.0. Use `themeNames` from `@kaikid/kencana/tokens` to check which palettes your installed version includes.
+The theme links open each palette in Suria. Both columns show the value of `--kc-brand`. This checkout has 49 palettes, including 22 added since version 1.0.0. Use `themeNames` from `@kaikid/kencana/tokens` to check which palettes your installed version includes.
 
 ### Warisan · Textile traditions
 
@@ -40,6 +40,8 @@ The heritage here is a skill passed from hand to hand. The green of Zamrud comes
 | [Nila](https://wafiuddin.github.io/kencana/?collection=warisan&theme=nila&mode=suria#themes)       | In a piece of indigo batik, dark dye meets fine lines drawn in wax. Lavender and silver carry those lighter details into the interface.  | `#4334A0` | `#B9B0FF` |
 | [Sutera](https://wafiuddin.github.io/kencana/?collection=warisan&theme=sutera&mode=suria#themes)   | A rose silk scarf falls into soft folds. Light along the creases gives the mauve fabric a pearly peach edge.                             | `#864366` | `#F1B5D5` |
 | [Kelarai](https://wafiuddin.github.io/kencana/?collection=warisan&theme=kelarai&mode=suria#themes) | Interlaced pandan strips make a pattern of diamonds. A band of plum crosses a field of dark green and pale straw.                        | `#285B37` | `#F3D586` |
+| [Kebaya](https://wafiuddin.github.io/kencana/?collection=warisan&theme=kebaya&mode=suria#themes)   | A row of golden brooches joins the scalloped edges of an ivory blouse. Pink petals stand out against turquoise.                          | `#006669` | `#77E6E2` |
+| [Tanjak](https://wafiuddin.github.io/kencana/?collection=warisan&theme=tanjak&mode=suria#themes)   | Gold threads run up the pointed folds of a maroon headcloth. In the creases the fabric darkens to the color of wine.                     | `#771532` | `#F3C56D` |
 
 ### Nusantara · Port to port
 
@@ -53,6 +55,8 @@ Picture a port where ships, goods and ideas meet. Selat follows a trading vessel
 | [Nyonya](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=nyonya&mode=suria#themes)     | A rose-pink peony on a porcelain plate catches the eye at a market stall. Jade leaves curl around a rim of milky white glaze.                                                      | `#007048` | `#65E6A9` |
 | [Manggis](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=manggis&mode=suria#themes)   | A fruit seller sets out a bowl of mangosteens. The deep purple rind frames milky white segments under a bright green cap.                                                          | `#552477` | `#D292FE` |
 | [Tanglung](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=tanglung&mode=suria#themes) | As daylight fades, red lanterns light the quay. The folds of paper glow gold against the midnight blue of the harbor.                                                              | `#B2182C` | `#FF827E` |
+| [Kopi](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=kopi&mode=suria#themes)         | The first pour of coffee turns a porcelain cup dark brown. A little cream brings out the caramel tones along the rim.                                                              | `#4B2B1D` | `#F0CD91` |
+| [Lada](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=lada&mode=suria#themes)         | Glossy leaves frame a cluster of ripening peppercorns. Their red skin adds a bright accent against the deep green.                                                                 | `#213E2A` | `#B3DFAB` |
 
 ### Alam · Fields and gardens
 
@@ -67,6 +71,8 @@ Start with a whole field, then look at the plants themselves. [Bendang](https://
 | [Kenanga](https://wafiuddin.github.io/kencana/?collection=alam&theme=kenanga&mode=suria#themes) | The curling yellow petals of a kenanga blossom suggest honey and saffron. A leaf-green accent breaks up the warm yellows.                                                    | `#865300` | `#FFCE52` |
 | [Telang](https://wafiuddin.github.io/kencana/?collection=alam&theme=telang&mode=suria#themes)   | A butterfly pea blossom opens on a mint-green vine. Fine veins carry the pale center out into the folds of its blue petals.                                                  | `#3542C8` | `#A5B5FF` |
 | [Teratai](https://wafiuddin.github.io/kencana/?collection=alam&theme=teratai&mode=suria#themes) | The first petals of a lotus open over a jade pond. Pale blush softens the bright raspberry edges.                                                                            | `#B01460` | `#FF8FC5` |
+| [Limau](https://wafiuddin.github.io/kencana/?collection=alam&theme=limau&mode=suria#themes)     | A cut lime reveals a wheel of pale green segments. Light catches the white pith and the glossy green peel.                                                                   | `#456908` | `#C3F650` |
+| [Awan](https://wafiuddin.github.io/kencana/?collection=alam&theme=awan&mode=suria#themes)       | A line of peach at the edge of a cloud warms the clear blue of the sky. Hilltops fade to lavender in the distance.                                                           | `#415D9A` | `#B5C8FF` |
 
 ### Pesisir · Life by the sea
 
@@ -81,6 +87,7 @@ These colors come from a day spent at the water’s edge. Look below the surface
 | [Senja](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=senja&mode=suria#themes)       | The last strip of sunlight on the sea turns apricot and coral. At dusk the hills deepen to plum behind it.                                                                                                        | `#AC3628` | `#FF9C82` |
 | [Karang](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=karang&mode=suria#themes)     | Sunlight through turquoise water catches orange branches of coral. A flash of blue marks a passing reef fish.                                                                                                     | `#B13809` | `#FF9968` |
 | [Suar](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=suar&mode=suria#themes)         | A white tower stands against the deep blue sea. In Purnama the warm yellow beam lights up buttons and links.                                                                                                      | `#17377D` | `#FFDA59` |
+| [Penyu](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=penyu&mode=suria#themes)       | Blue water washes over an olive shell. Golden lines trace the plates on a sea turtle’s back.                                                                                                                      | `#0A517D` | `#67D9FF` |
 
 ### Rimba · Forests from ridge to root
 
@@ -95,6 +102,7 @@ Mist hides the higher slopes. Further down, a tree’s color runs from the canop
 | [Kelip](https://wafiuddin.github.io/kencana/?collection=rimba&theme=kelip&mode=suria#themes)     | A forest stream catches the glow of fireflies. Deep teal gives way to bright yellow-green on buttons and links in Purnama.                    | `#074950` | `#D8F96B` |
 | [Enggang](https://wafiuddin.github.io/kencana/?collection=rimba&theme=enggang&mode=suria#themes) | The hornbill’s orange bill catches the sun. A single ivory stripe breaks up the dark flight feathers.                                         | `#202429` | `#FFB034` |
 | [Embun](https://wafiuddin.github.io/kencana/?collection=rimba&theme=embun&mode=suria#themes)     | Pale blue light collects in beads of dew, each one a tiny window onto the green leaf underneath.                                              | `#00623C` | `#78EFAB` |
+| [Buluh](https://wafiuddin.github.io/kencana/?collection=rimba&theme=buluh&mode=suria#themes)     | Jade and gold follow the bands of light and shade that cross the jointed stems of a bamboo grove.                                             | `#246638` | `#97E799` |
 
 ### Pusaka · The family home
 
@@ -109,6 +117,7 @@ A family can pass down a house, a string of pearls, a favorite pot or a board ga
 | [Sayong](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=sayong&mode=suria#themes)   | A labu sayong water jar has a distinctive gourd silhouette. Warm black and smoky gray trace its curves, with copper as a small highlight.  | `#242220` | `#ECE7DC` |
 | [Ketupat](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=ketupat&mode=suria#themes) | Young coconut leaves fold over one another around a pouch of rice. Fresh green and yellow strips frame a soft ivory center.                | `#35601D` | `#B6E582` |
 | [Congkak](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=congkak&mode=suria#themes) | Light catches the blue glass marbles in a congkak board. The polished wood around each hollow shines a deep red-brown.                     | `#752E22` | `#70E0EF` |
+| [Pelita](https://wafiuddin.github.io/kencana/?collection=pusaka&theme=pelita&mode=suria#themes)   | A pool of amber light gathers around a brass oil lamp. The violet shadows behind it deepen as evening falls.                               | `#5D2C61` | `#FFBC51` |
 
 ## Compare themes and modes
 
@@ -175,7 +184,7 @@ import {
 
 const groups = collectionNames.map((name) => ({ name, themes: collections[name] }))
 const current: CollectionName = themeCollections.mahsuri // 'pesisir'
-const choices = collections[current] // ['samudera', 'lepa', 'mahsuri', 'bayu', 'senja', 'karang', 'suar']
+const choices = collections[current] // ['samudera', 'lepa', 'mahsuri', 'bayu', 'senja', 'karang', 'suar', 'penyu']
 ```
 
 The flat `themeNames` array begins with `zamrud`. Changing collection order leaves that default in place.

@@ -340,7 +340,7 @@ describe('Color tokens', () => {
 
   it('provides both modes and a distinct brand color for every theme and mode', () => {
     expect(themeCollections.ketupat).toBe('pusaka')
-    expect(themeNames).toHaveLength(40)
+    expect(themeNames).toHaveLength(49)
     expect(themeNames).toEqual(Object.keys(palettes))
     const brands = new Set<string>()
     const roles = Object.keys(palettes.zamrud.suria).sort()

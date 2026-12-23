@@ -1,6 +1,6 @@
 # Kencana
 
-Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its Web Components in plain HTML or a frontend framework that supports custom elements. The same 40 themes, typography and icons are also available as CSS and data.
+Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its Web Components in plain HTML or a frontend framework that supports custom elements. The same 49 themes, typography and icons are also available as CSS and data.
 
 [Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Compatibility matrix](docs/compatibility.md) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) · [Roadmap](ROADMAP.md)
 
@@ -74,24 +74,24 @@ Open **Get started** for installation instructions. The theme gallery and icon b
 
 Try your own Rumi and Jawi titles in the [interactive type samples](https://wafiuddin.github.io/kencana/#typography). Cormorant Garamond sets section headings, while DM Sans keeps labels, controls and paragraphs easy to read. The full stylesheet includes these four typefaces. For a handwritten signature, import `@kaikid/kencana/css/cursive.css` separately and use `<span class="kc-cursive">Terima kasih</span>`. The optional `--kc-cursive` family uses Dancing Script. See [titles in Rumi and Jawi](docs/themes.md#titles-in-rumi-and-jawi) for the CSS tokens and markup.
 
-## Six collections, 40 themes, two modes
+## Six collections, 49 themes, two modes
 
-This checkout adds 13 palettes to the 27 in version 1.0.0. Run `npm run dev` and search the [local gallery](http://localhost:3000/#themes) for `silk scarf`, `reef` or `hornbill` to find **Sutera**, **Karang** and **Enggang**.
+This checkout adds 22 palettes to the 27 in version 1.0.0. Run `npm run dev` and search the [local gallery](http://localhost:3000/#themes) for `silk scarf`, `reef` or `hornbill` to find **Sutera**, **Karang** and **Enggang**.
 
 Kencana starts with **Zamrud** in **Suria** (light). Choose a collection in the [illustrated gallery](https://wafiuddin.github.io/kencana/#themes), pick a theme and switch to **Purnama** (dark) to see it by moonlight. Try searching for `batik`, `straw gold` or a brand color like `#075449`.
 
-| Collection                                                                    | Inspiration                            | Themes                                                   |
-| ----------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------- |
-| [Warisan](https://wafiuddin.github.io/kencana/?collection=warisan#themes)     | Textile traditions                     | Zamrud, Tekat, Pua, Nila, Sutera, Kelarai                |
-| [Nusantara](https://wafiuddin.github.io/kencana/?collection=nusantara#themes) | Port towns and trade                   | Selat, Cengkih, Gambir, Nyonya, Manggis, Tanglung        |
-| [Alam](https://wafiuddin.github.io/kencana/?collection=alam#themes)           | Fields and gardens                     | Bendang, Padi, Delima, Orkid, Kenanga, Telang, Teratai   |
-| [Pesisir](https://wafiuddin.github.io/kencana/?collection=pesisir#themes)     | Life by the sea                        | Samudera, Lepa, Mahsuri, Bayu, Senja, Karang, Suar       |
-| [Rimba](https://wafiuddin.github.io/kencana/?collection=rimba#themes)         | Mountain forests, timber and mangroves | Gunung, Belian, Cengal, Bakau, Kelip, Enggang, Embun     |
-| [Pusaka](https://wafiuddin.github.io/kencana/?collection=pusaka#themes)       | The family home and its heirlooms      | Serambi, Mutiara, Timah, Tanah, Sayong, Ketupat, Congkak |
+| Collection                                                                    | Inspiration                            | Themes                                                              |
+| ----------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------- |
+| [Warisan](https://wafiuddin.github.io/kencana/?collection=warisan#themes)     | Textile traditions                     | Zamrud, Tekat, Pua, Nila, Sutera, Kelarai, Kebaya, Tanjak           |
+| [Nusantara](https://wafiuddin.github.io/kencana/?collection=nusantara#themes) | Port towns and trade                   | Selat, Cengkih, Gambir, Nyonya, Manggis, Tanglung, Kopi, Lada       |
+| [Alam](https://wafiuddin.github.io/kencana/?collection=alam#themes)           | Fields and gardens                     | Bendang, Padi, Delima, Orkid, Kenanga, Telang, Teratai, Limau, Awan |
+| [Pesisir](https://wafiuddin.github.io/kencana/?collection=pesisir#themes)     | Life by the sea                        | Samudera, Lepa, Mahsuri, Bayu, Senja, Karang, Suar, Penyu           |
+| [Rimba](https://wafiuddin.github.io/kencana/?collection=rimba#themes)         | Mountain forests, timber and mangroves | Gunung, Belian, Cengal, Bakau, Kelip, Enggang, Embun, Buluh         |
+| [Pusaka](https://wafiuddin.github.io/kencana/?collection=pusaka#themes)       | The family home and its heirlooms      | Serambi, Mutiara, Timah, Tanah, Sayong, Ketupat, Congkak, Pelita    |
 
 The [theme guide](docs/themes.md) explains the inspiration and brand colors for each palette. Collections help you browse. Set the two choices independently, for example `<kc-theme theme="selat" mode="purnama">`.
 
-[![Six Nusantara palettes in Purnama, including Manggis and Tanglung](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
+[![Eight Nusantara palettes in Purnama, including Kopi and Lada](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/themes-purnama.webp)](https://wafiuddin.github.io/kencana/?collection=nusantara&theme=selat&mode=purnama#themes)
 
 ## Storybook
 

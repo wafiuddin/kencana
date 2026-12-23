@@ -250,4 +250,49 @@ export const themeGuide: Record<ThemeName, { name: string; inspiration: string }
     inspiration:
       'Turquoise glass marbles roll into the hollows of a congkak board. Years of play have polished the mahogany rim.',
   },
+  kebaya: {
+    name: 'Kebaya',
+    inspiration:
+      'Pink petals run along the lace edges of an ivory kebaya. Three gold brooches catch the light against the turquoise silk.',
+  },
+  tanjak: {
+    name: 'Tanjak',
+    inspiration:
+      'A length of maroon brocade folds into a peaked headcloth. Antique gold threads follow the creases up to the crown.',
+  },
+  kopi: {
+    name: 'Kopi',
+    inspiration:
+      'A swirl of cream slips into dark coffee. A pale green saucer sits beneath the cup at a stall on the quay.',
+  },
+  lada: {
+    name: 'Lada',
+    inspiration:
+      'Green peppercorns ripen to red on a climbing vine. At the spice stall, a scoop holds the dark dried berries.',
+  },
+  limau: {
+    name: 'Limau',
+    inspiration:
+      'A slice of lime catches the sun. Yellow-green pulp shines through the fine white spokes inside its glossy rind.',
+  },
+  penyu: {
+    name: 'Penyu',
+    inspiration:
+      'A sea turtle glides through clear blue water. Olive and gold trace the pattern on its shell as it passes over the seagrass.',
+  },
+  buluh: {
+    name: 'Buluh',
+    inspiration:
+      'Jade stems rise through a grove of bamboo. Shafts of sunlight turn the tips of the narrow leaves pale gold.',
+  },
+  pelita: {
+    name: 'Pelita',
+    inspiration:
+      'A brass oil lamp lights the windowsill. A small amber flame glows against the violet shadows of the room.',
+  },
+  awan: {
+    name: 'Awan',
+    inspiration:
+      'High above the hills, white clouds drift across a cornflower sky. The last light of day turns their edges peach.',
+  },
 }

@@ -459,6 +459,8 @@ test('collection choices, mode and HTML example stay in sync across the toolbar 
     'Nila',
     'Sutera',
     'Kelarai',
+    'Kebaya',
+    'Tanjak',
   ])
   await expect(page.getByRole('button', { name: 'Theme Zamrud' })).toBeVisible()
   await expect(preview.getByRole('tab', { name: 'Warisan' })).toHaveAttribute(

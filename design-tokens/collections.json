@@ -1,8 +1,8 @@
 {
-  "warisan": ["zamrud", "tekat", "pua", "nila", "sutera", "kelarai"],
-  "nusantara": ["selat", "cengkih", "gambir", "nyonya", "manggis", "tanglung"],
-  "alam": ["bendang", "padi", "delima", "orkid", "kenanga", "telang", "teratai"],
-  "pesisir": ["samudera", "lepa", "mahsuri", "bayu", "senja", "karang", "suar"],
-  "rimba": ["gunung", "belian", "cengal", "bakau", "kelip", "enggang", "embun"],
-  "pusaka": ["serambi", "mutiara", "timah", "tanah", "sayong", "ketupat", "congkak"]
+  "warisan": ["zamrud", "tekat", "pua", "nila", "sutera", "kelarai", "kebaya", "tanjak"],
+  "nusantara": ["selat", "cengkih", "gambir", "nyonya", "manggis", "tanglung", "kopi", "lada"],
+  "alam": ["bendang", "padi", "delima", "orkid", "kenanga", "telang", "teratai", "limau", "awan"],
+  "pesisir": ["samudera", "lepa", "mahsuri", "bayu", "senja", "karang", "suar", "penyu"],
+  "rimba": ["gunung", "belian", "cengal", "bakau", "kelip", "enggang", "embun", "buluh"],
+  "pusaka": ["serambi", "mutiara", "timah", "tanah", "sayong", "ketupat", "congkak", "pelita"]
 }

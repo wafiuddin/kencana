@@ -169,4 +169,40 @@ export const scenes = {
     description: 'A black water jar turns on a wheel, carrying its copper motifs into view.',
     load: () => import('./art/Sayong.vue'),
   },
+  kebaya: {
+    description: 'A glint travels down the three gold brooches of an embroidered kebaya.',
+    load: () => import('./art/Kebaya.vue'),
+  },
+  tanjak: {
+    description: 'Light slips over the gold brocade on the folded peaks of a maroon tanjak.',
+    load: () => import('./art/Tanjak.vue'),
+  },
+  kopi: {
+    description: 'Steam curls above freshly poured coffee in a cup on a pale green saucer.',
+    load: () => import('./art/Kopi.vue'),
+  },
+  lada: {
+    description: 'Clusters of peppercorns sway against the broad leaves of a pepper vine.',
+    load: () => import('./art/Lada.vue'),
+  },
+  limau: {
+    description: 'A drop of juice gathers at the edge of a freshly cut lime and falls.',
+    load: () => import('./art/Limau.vue'),
+  },
+  penyu: {
+    description: 'A green sea turtle sweeps its spotted flippers and glides above the seagrass.',
+    load: () => import('./art/Penyu.vue'),
+  },
+  buluh: {
+    description: 'Slender bamboo leaves sway as a single leaf drifts through the mist.',
+    load: () => import('./art/Buluh.vue'),
+  },
+  pelita: {
+    description: 'A flame flickers above a brass oil lamp, casting a pool of light on the sill.',
+    load: () => import('./art/Pelita.vue'),
+  },
+  awan: {
+    description: 'Clouds drift past a diamond kite above the hills.',
+    load: () => import('./art/Awan.vue'),
+  },
 } satisfies Record<IllustratedTheme, { description: string; load: AsyncComponentLoader }>
