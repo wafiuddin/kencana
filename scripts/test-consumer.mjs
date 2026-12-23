@@ -162,7 +162,7 @@ function buildApp() {
     'vite.config.mjs',
     "export default {build:{rolldownOptions:{input:['index.html','partial.html','workshop.html','react.html']}}}",
   )
-  const specimen = `<h1 class="kc-title">
+  const specimen = `<h1 class="kc-theme kc-title">
     <span id="rumi">Kencana</span>
     <bdi id="jawi" lang="ms-Arab" dir="rtl">کنچان</bdi>
     <bdi id="letters" lang="ms-Arab" dir="rtl">چ ڠ ڤ ڽ ݢ ۏ</bdi>

@@ -1,0 +1,13 @@
+[data-kc-theme],
+[data-kc-mode='suria'] {
+  color-scheme: light;
+}
+[data-kc-mode='purnama'] {
+  color-scheme: dark;
+}
+.kc-theme {
+  background: var(--kc-canvas);
+  color: var(--kc-ink);
+  font: 400 1rem/1.5 var(--kc-font);
+  -webkit-font-smoothing: antialiased;
+}

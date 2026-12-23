@@ -1,5 +1,5 @@
 /* The document stylesheet supplies the font faces and the inherited design tokens. */
-@import '../assets/css/base.css';
+@import '../assets/css/shared.css';
 @import '../assets/css/icon.css';
 @import '../assets/css/actions.css';
 @import '../assets/css/content.css';
