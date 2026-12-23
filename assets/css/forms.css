@@ -297,7 +297,8 @@
   inset-block-start: calc(100% + var(--kc-space-1));
   margin: 0;
   padding: var(--kc-space-1);
-  max-height: min(15rem, 40dvh);
+  box-sizing: border-box;
+  max-height: min(15rem, 40dvh, var(--kc-autocomplete-space, 40dvh));
   overflow: auto;
   overscroll-behavior: contain;
   list-style: none;
@@ -306,6 +307,11 @@
   border: 1px solid var(--kc-edge);
   border-radius: var(--kc-radius);
   box-shadow: var(--kc-shadow);
+}
+
+.kc-autocomplete__list[data-above] {
+  inset-block-start: auto;
+  inset-block-end: calc(100% + var(--kc-space-1));
 }
 
 .kc-autocomplete__option {

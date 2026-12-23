@@ -4,6 +4,8 @@
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
+Upgrading an existing application? See the [1.0 migration guide](migration.md) for compatibility, public entry points and checks to run against your app.
+
 ## Start with HTML
 
 Install Kencana in your application.

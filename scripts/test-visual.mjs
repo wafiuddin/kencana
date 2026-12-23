@@ -35,7 +35,9 @@ for (const dependency of [
 mount('storybook-static')
 mount('tests/visual')
 mount(baselines, update)
-mount(results, true)
+// Docker Desktop can see a newly created results directory a moment after Node.
+// A volume bind can create that output path while all source mounts stay strict.
+mounts.push('--volume', realpathSync(results) + ':/work/' + results)
 const result = spawnSync(
   'docker',
   [

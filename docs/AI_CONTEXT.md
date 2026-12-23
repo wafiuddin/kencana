@@ -6,7 +6,7 @@ Start with the [README](../README.md) for setup, [roadmap](../ROADMAP.md) for pl
 
 **Current implementation** · [Identity](#identity) · [Source map](#source-map) · [Foundations](#foundations) · [Components](#components) · [Accessibility](#accessibility) · [Storybook](#storybook) · [Verification](#verification) · [Packaging](#packaging)
 
-**Future practices** · [Design audits](#design-audits) · [Visual regression](#visual-regression) · [Delivery](#delivery) · [AI tools and handoff](#handoff)
+**Design reviews and delivery** · [Design audits](#design-audits) · [Visual regression](#visual-regression) · [Delivery](#delivery) · [AI tools and handoff](#handoff)
 
 <a id="identity"></a>
 
@@ -204,6 +204,8 @@ npm run build
 npm run build-storybook
 npx --no-install playwright install chromium firefox webkit
 npm run test:storybook:smoke
+npm run test:visual
+npm run test:templates
 npm run test:consumer
 npm run test:accessibility
 npm run test:ssr
@@ -214,7 +216,7 @@ The first command illustrates a focused run. Install each browser once per brows
 
 - `npm run check` covers formatting, lint, TypeScript, Vitest, the package build and package checks. The library build checks for stale generated tokens. `npm run build` separately builds the Nuxt playground.
 - The Storybook smoke suite reads the existing static build. Rebuild before testing. It visits story entries at 390px, runs accessibility checks on the overview and theme gallery in both modes and exercises selected interactions. It does not compare screenshot baselines or audit every Docs page.
-- The package checker compares registered element names with the inventory. Check the linked source, story and test files when adding an element. Review the actual assertions and variants before claiming coverage.
+- The package checker compares registered element names with the inventory and verifies the [public API baseline](maintenance.md#protect-the-public-api). Check the linked source, story and test files when adding an element. Review the actual assertions and variants before claiming coverage.
 - Test production behavior when development and production differ. A browser running against the source checkout cannot establish what a clean installation receives.
 
 ### Recognize recurring failures
@@ -240,6 +242,8 @@ The root package `@kaikid/kencana` has no runtime dependencies or framework peer
 | `@kaikid/kencana`                | Registration, tag names, types, icons and design tokens |
 | `@kaikid/kencana/react`          | Same runtime with React JSX declarations                |
 | `@kaikid/kencana/css`            | Complete stylesheet with embedded fonts                 |
+| `@kaikid/kencana/css/core.css`   | Tokens and base styles for Web Components               |
+| `@kaikid/kencana/css/body.css`   | Optional DM Sans font subsets                           |
 | `@kaikid/kencana/css/index.css`  | Family styles and tokens with app-managed fonts         |
 | `@kaikid/kencana/css/tokens.css` | CSS variables for a custom surface                      |
 | `@kaikid/kencana/tokens`         | Foundation, palette and collection data                 |

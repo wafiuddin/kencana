@@ -74,6 +74,11 @@ function checkArchive(packed) {
     'THIRD-PARTY-NOTICES.md',
     'docs/agents.md',
     'docs/angular.md',
+    'docs/migration.md',
+    'docs/usage.md',
+    'docs/accessibility.md',
+    'docs/templates.md',
+    'docs/releases/v' + manifest.version + '.md',
     adapter,
     'skills/use-kencana/SKILL.md',
   ])
@@ -112,6 +117,7 @@ function checkModules() {
     '--jsx',
     'react-jsx',
     'app.tsx',
+    'contracts.tsx',
   )
 }
 

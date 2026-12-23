@@ -15,17 +15,20 @@ npm run test:accessibility
 
 The last command packs the existing build. To inspect a release candidate, pass its path with `npm run test:accessibility -- ./kencana.tgz`. Build Storybook from the same checkout so its palette list matches the candidate.
 
-Chromium, Firefox and WebKit run the following checks in Suria and Purnama.
+Chromium, Firefox and WebKit run the following checks in Suria and Purnama. The automated page adds a catalogue below the workshop. The test compares every rendered custom element with the packed `tagNames` inventory. Missing entries or unregistered tags fail the test.
 
-| Area            | What the test exercises                                                                                                                                                                                                                              |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Keyboard        | Tab to the required field, toggle the switch with Space and submit with Enter. Follow focus through the modal and back to the opener. Move between tabs with ArrowRight and Home, skipping a disabled tab.                                           |
-| Errors          | Submit an empty name. The example handles the native invalid event, sets the field's error and focuses it. Check the accessible hint, separate error relation and invalid state. Correct the name and verify the hint remains.                       |
-| Shadow DOM      | Run axe on the page while the error is visible and again with the modal open. Chromium also checks its accessibility tree for the named required and invalid field, checked switch, modal and inert background.                                      |
-| Motion and size | Emulate reduced motion and check spinner animation and switch transitions. Apply 200% CSS zoom in a 640-pixel viewport. Check that the button doubles in height, the page and dialog avoid horizontal overflow, and the footer action returns focus. |
-| Theme gallery   | For every theme, compare the rendered button, field and hint with the corresponding Storybook tile. Check brand, on-brand, paper, ink, muted text and font family.                                                                                   |
+| Area            | What the test exercises                                                                                                                                                                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Keyboard        | Tab to the required field, toggle the switch with Space and submit with Enter. Follow focus through the modal and back to the opener. Move between tabs with ArrowRight and Home, skipping a disabled tab.                                                      |
+| Errors          | Submit an empty name. The example handles the native invalid event, sets the field's error and focuses it. Check the accessible hint, separate error relation and invalid state. Correct the name and verify the hint remains.                                  |
+| Shadow DOM      | Run axe on seven page states covering validation, dialog, autocomplete suggestions, tooltip, dropdown menu, drawer and toast. Chromium also checks its accessibility tree for the required and invalid field, checked switch, both modals and inert background. |
+| Pickers         | Tab to the date input and check its range. Open the file chooser with Enter and select an in-memory file. Use arrow keys to skip a disabled suggestion, verify active descendant and confirm the choice.                                                        |
+| Navigation      | Check the expanded accordion and active step. Verify keyboard movement across disabled steps, arrow key selection in a radio group, table row selection, sort state and pagination focus.                                                                       |
+| Overlays        | Inspect the tooltip description on focus, menu keyboard navigation and Escape handling. Verify focus enters and leaves the drawer. Check the toast status and dismiss it by keyboard.                                                                           |
+| Motion and size | Emulate reduced motion and check spinner animation and switch transitions. Apply 200% CSS zoom in a 640-pixel viewport. Check that the button doubles in height, the page and dialog avoid horizontal overflow, and the footer action returns focus.            |
+| Theme gallery   | For every theme, compare the rendered button, field and hint with the corresponding Storybook tile. Check brand, on-brand, paper, ink, muted text and font family.                                                                                              |
 
-The interaction tests use Zamrud. The gallery comparison covers computed styles across all themes. It does not measure every contrast pair or compare screenshots.
+The suite also checks late autocomplete results near the viewport edge, tooltip dismissal while focus is elsewhere and stepper focus after the active step becomes disabled. The interaction tests use Zamrud. The gallery comparison covers computed styles across all themes. It does not measure every contrast pair or compare screenshots.
 
 ## Field validation
 
@@ -55,6 +58,8 @@ Start the same form on a temporary loopback URL. Add a candidate archive after `
 ```sh
 npm run test:accessibility -- --serve
 ```
+
+The printed URL serves the original workshop. Append `?catalogue&mode=purnama` to include every control, including the pickers and overlays.
 
 Open the printed URL in Safari with VoiceOver and in Firefox or Chrome with NVDA. Repeat with `?theme=nila&mode=purnama`. In Safari, use Option-Tab if Tab skips buttons. Use the screen reader's interaction mode when testing control keys.
 

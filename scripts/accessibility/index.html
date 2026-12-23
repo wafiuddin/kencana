@@ -14,6 +14,11 @@
         margin: auto;
         overflow-wrap: anywhere;
       }
+      section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+      }
       form {
         display: grid;
         gap: 1rem;
@@ -51,5 +56,56 @@
         <kc-spinner label="Loading schedule"></kc-spinner>
       </main>
     </kc-theme>
+    <template id="catalogue">
+      <section>
+        <h2>Workshop guide</h2>
+        <kc-breadcrumb label="Workshop location"></kc-breadcrumb>
+        <kc-card>
+          <strong slot="header">Kite making</strong>
+          <kc-avatar name="Hana Ismail"></kc-avatar>
+          <kc-badge>Available</kc-badge>
+          <kc-icon name="wau" label="Kite"></kc-icon>
+          <kc-icon-button icon="heart" label="Save workshop"></kc-icon-button>
+          <kc-progress label="Registration progress" value="30"></kc-progress>
+        </kc-card>
+        <kc-divider motif="anyaman"></kc-divider>
+        <kc-alert>Registration closes on Friday.</kc-alert>
+        <kc-skeleton label="Loading attendees"></kc-skeleton>
+        <kc-accordion><span slot="kit">Materials are included.</span></kc-accordion>
+        <kc-stepper label="Registration steps">
+          <span slot="choose">Choose a workshop.</span>
+          <span slot="confirm">Check your details.</span>
+        </kc-stepper>
+      </section>
+      <section>
+        <h2>Visit details</h2>
+        <kc-select label="Session" name="session" value="am"></kc-select>
+        <kc-radio-group label="Transport" name="transport" value="bus"></kc-radio-group>
+        <kc-checkbox label="Bring a guest" name="guest"></kc-checkbox>
+        <kc-textarea label="Requests" name="requests"></kc-textarea>
+        <kc-date-picker
+          label="Arrival"
+          name="arrival"
+          min="2028-02-01"
+          max="2028-02-29"
+        ></kc-date-picker>
+        <kc-file-upload label="Receipt" name="receipt" accept=".txt"></kc-file-upload>
+        <kc-autocomplete label="Meeting point" name="place"></kc-autocomplete>
+      </section>
+      <section>
+        <h2>Booking tools</h2>
+        <kc-tooltip label="You can change your date until Friday.">Change date</kc-tooltip>
+        <kc-dropdown label="Booking actions"></kc-dropdown>
+        <kc-button id="details">View details</kc-button>
+        <kc-drawer title="Your booking">
+          <p>Two places reserved.</p>
+          <kc-button slot="footer">Done</kc-button>
+        </kc-drawer>
+        <kc-button id="save">Save changes</kc-button>
+        <kc-toast dismiss-label="Dismiss confirmation">Changes saved.</kc-toast>
+        <kc-data-table caption="Attendees" selectable sticky></kc-data-table>
+        <kc-pagination pages="3" label="Attendee pages"></kc-pagination>
+      </section>
+    </template>
   </body>
 </html>

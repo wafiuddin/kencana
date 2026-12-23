@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Nuxt generate links this path to the public output.
+/playground/dist
 .nuxt/
 .output/
 storybook-static/

@@ -552,6 +552,20 @@ export class KcAutocomplete extends Field<HTMLInputElement> {
   private filtered: readonly KcOption[] = []
   private query?: string
   private current = -1
+  private suggesting = false
+  private readonly reposition = () => {
+    const rect = this.control.getBoundingClientRect()
+    const viewport = window.visualViewport
+    const top = viewport?.offsetTop ?? 0
+    const above = rect.top - top
+    const below = top + (viewport?.height ?? innerHeight) - rect.bottom
+    const up = below < this.list.scrollHeight + 8 && above > below
+    this.list.toggleAttribute('data-above', up)
+    this.list.style.setProperty(
+      '--kc-autocomplete-space',
+      Math.max(0, (up ? above : below) - 8) + 'px',
+    )
+  }
 
   get options() {
     return this.choices
@@ -569,6 +583,9 @@ export class KcAutocomplete extends Field<HTMLInputElement> {
     this.close()
     super.formResetCallback()
   }
+  disconnectedCallback() {
+    this.close()
+  }
 
   protected build(caption: HTMLElement) {
     const input = this.control
@@ -585,6 +602,7 @@ export class KcAutocomplete extends Field<HTMLInputElement> {
       this.commit(input.value)
       if (!(event instanceof InputEvent && event.isComposing)) this.suggest()
     })
+    input.addEventListener('compositionstart', () => this.close())
     input.addEventListener('compositionend', () => this.suggest())
     input.addEventListener('click', () => this.suggest())
     input.addEventListener('blur', () => this.close())
@@ -602,10 +620,15 @@ export class KcAutocomplete extends Field<HTMLInputElement> {
     this.control.placeholder = this.attr('placeholder')
     this.list.setAttribute('aria-label', this.attr('label'))
     if (this.control.disabled) this.close()
-    else if (!this.list.hidden) this.suggest()
+    else if (this.suggesting) this.suggest()
   }
 
   private close() {
+    this.suggesting = false
+    window.removeEventListener('scroll', this.reposition, true)
+    window.removeEventListener('resize', this.reposition)
+    window.visualViewport?.removeEventListener('resize', this.reposition)
+    window.visualViewport?.removeEventListener('scroll', this.reposition)
     this.current = -1
     this.list.hidden = true
     this.control.setAttribute('aria-expanded', 'false')
@@ -615,6 +638,8 @@ export class KcAutocomplete extends Field<HTMLInputElement> {
   private suggest() {
     this.close()
     if (this.control.disabled) return
+    // An empty response can be followed by asynchronously supplied options.
+    this.suggesting = true
     const query = this.query?.trim().toLowerCase() ?? ''
     this.filtered = this.options.filter(
       (item) =>
@@ -635,6 +660,11 @@ export class KcAutocomplete extends Field<HTMLInputElement> {
     if (!this.filtered.length) return
     this.list.hidden = false
     this.control.setAttribute('aria-expanded', 'true')
+    this.reposition()
+    window.addEventListener('scroll', this.reposition, true)
+    window.addEventListener('resize', this.reposition)
+    window.visualViewport?.addEventListener('resize', this.reposition)
+    window.visualViewport?.addEventListener('scroll', this.reposition)
   }
 
   private choose(item: KcOption) {
@@ -647,8 +677,8 @@ export class KcAutocomplete extends Field<HTMLInputElement> {
 
   private keydown(event: KeyboardEvent) {
     if (event.isComposing) return
-    if (event.key === 'Escape' && !this.list.hidden) {
-      event.preventDefault()
+    if (event.key === 'Escape' && this.suggesting) {
+      if (!this.list.hidden) event.preventDefault()
       this.close()
     } else if (event.key === 'Enter' && this.current !== -1) {
       event.preventDefault()

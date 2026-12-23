@@ -13,7 +13,7 @@ Every row exercises the same workshop. A named header slot displays the title. S
 | Angular 21  | Angular CLI with ahead-of-time compilation | Strict templates and the optional [forms value accessor](angular.md) for Angular forms                                            |
 | Svelte 5    | Svelte compiler and Vite 7                 | Type checking with `svelte-check` and reactive event updates                                                                      |
 
-These projects use the browser package without Vue. The [usage guide](usage.md#framework-examples) shows the corresponding bindings.
+These projects use the browser package without Vue. The four [starter pages](templates.md) also run from the installed package at 320 and 1280 CSS pixels in Chromium. The [usage guide](usage.md#framework-examples) shows the corresponding bindings.
 
 ## Server-rendered applications
 
@@ -27,9 +27,11 @@ Chromium checks the first response before registration, then verifies hydration,
 
 ## Browsers and bundle size
 
-The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It compares package colors and typography with the Storybook gallery for every theme in both modes. Individual framework apps run in Chromium.
+The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It checks all 32 custom elements and runs axe in seven states per mode. It compares package colors and typography with the Storybook gallery for every theme in both modes. Individual framework apps run in Chromium.
 
 The bundle test builds the same one-button page with `defineKencana()` and `defineButton()`. It reports raw and gzipped JavaScript bytes and gzipped CSS bytes, and loads the smaller build in Chromium. The gzip limits for this fixture are 25,000 bytes for all registrations and 15,000 for the button. CSS limits are 240,000 bytes with the full fonts, 10,000 for core and 11,000 for core plus body. The optional DM Sans subsets have a combined limit of 75,000 bytes. Chromium verifies the Latin example requests just one subset. See [individual registration](usage.md#register-individual-elements).
+
+The [visual regression suite](visual.md) checks Storybook separately in pinned Linux Chromium with Docker.
 
 ## Run the matrix
 
@@ -46,6 +48,8 @@ npm run test:templates -- "$archive"
 npm run test:bundle -- "$archive"
 npm run test:ssr -- "$archive"
 npm run test:accessibility -- "$archive"
+npm run test:storybook:smoke
+npm run test:visual
 ```
 
 Each test command also accepts no archive argument to pack the current build. Rebuild the package after source changes. The [compatibility workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/compatibility.yml) runs on pull requests and pushes to `main`. Publishing remains a separate version-tag workflow.

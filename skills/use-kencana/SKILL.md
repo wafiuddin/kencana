@@ -10,6 +10,8 @@ Work in the consuming app. Follow its existing framework, package manager, styli
 
 For upgrades, check the target package’s `docs/releases/vX.Y.Z.md` files when available. Apply migration steps for the versions crossed. If the project copied this skill, compare it with the target package’s `skills/use-kencana/SKILL.md` and preserve local customizations.
 
+For a move to 1.x, read the installed `docs/migration.md` first. Keep existing imports and user data intact. Check exhaustive theme, icon and tag mappings for additions. Load one package version per document and test a full page reload after upgrading. Use the documented slots, properties, events and tokens. Shadow markup and demo components are internal.
+
 ## Find the public API
 
 The installed package includes `docs/usage.md` (examples, events and slots), `docs/themes.md` (palette names and tokens) and types in `dist/web/index.d.ts`. Check these when the requested behavior depends on a particular release. From the app root, discover available tags, themes and icon names without a browser.

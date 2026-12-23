@@ -58,10 +58,12 @@ abstract class Panels extends KcElement {
     this.root.replaceChildren(wrapper)
     this.updateSelection()
     if (focused instanceof HTMLButtonElement) {
-      const buttons = wrapper.querySelectorAll<HTMLButtonElement>('button:enabled')
-      Array.from(buttons)
-        .find((button) => button.value === focused.value)
-        ?.focus()
+      const buttons = Array.from(wrapper.querySelectorAll<HTMLButtonElement>('button:enabled'))
+      const target =
+        buttons.find((button) => button.value === focused.value) ??
+        buttons.find((button) => button.value === this.value) ??
+        buttons[0]
+      target?.focus()
     }
   }
 }

@@ -1,0 +1,733 @@
+{
+  "name": "@kaikid/kencana",
+  "exports": {
+    ".": {
+      "values": {
+        "collectionNames": "list",
+        "collections": "map",
+        "defineAccordion": "() => void",
+        "defineAlert": "() => void",
+        "defineAutocomplete": "() => void",
+        "defineAvatar": "() => void",
+        "defineBadge": "() => void",
+        "defineBreadcrumb": "() => void",
+        "defineButton": "() => void",
+        "defineCard": "() => void",
+        "defineCheckbox": "() => void",
+        "defineDataTable": "() => void",
+        "defineDatePicker": "() => void",
+        "defineDialog": "() => void",
+        "defineDivider": "() => void",
+        "defineDrawer": "() => void",
+        "defineDropdown": "() => void",
+        "defineFileUpload": "() => void",
+        "defineIcon": "() => void",
+        "defineIconButton": "() => void",
+        "defineKencana": "() => void",
+        "definePagination": "() => void",
+        "defineProgress": "() => void",
+        "defineRadioGroup": "() => void",
+        "defineSelect": "() => void",
+        "defineSkeleton": "() => void",
+        "defineSpinner": "() => void",
+        "defineStepper": "() => void",
+        "defineSwitch": "() => void",
+        "defineTabs": "() => void",
+        "defineTextField": "() => void",
+        "defineTextarea": "() => void",
+        "defineTheme": "() => void",
+        "defineToast": "() => void",
+        "defineTooltip": "() => void",
+        "foundations": "map",
+        "icons": "map",
+        "palettes": "map",
+        "tagNames": "list",
+        "themeCollections": "map",
+        "themeNames": "list"
+      },
+      "types": [
+        "BreadcrumbItem",
+        "ButtonVariant",
+        "CollectionName",
+        "IconName",
+        "KcColumn",
+        "KcOption",
+        "KcRow",
+        "KcSort",
+        "KencanaElements",
+        "KencanaTag",
+        "Mode",
+        "NavigationItem",
+        "Size",
+        "ThemeName",
+        "Tone"
+      ]
+    },
+    "./css": "asset",
+    "./css/*.css": "asset",
+    "./css/body.css": "asset",
+    "./icons": { "values": { "icons": "map" }, "types": ["IconName"] },
+    "./package.json": "asset",
+    "./react": "same exports as .",
+    "./tokens": {
+      "values": {
+        "collectionNames": "list",
+        "collections": "map",
+        "foundations": "map",
+        "palettes": "map",
+        "themeCollections": "map",
+        "themeNames": "list"
+      },
+      "types": ["CollectionName", "Mode", "ThemeName"]
+    },
+    "./tokens/*.json": "asset"
+  },
+  "types": {
+    "BreadcrumbItem": { "href?": "string", "label": "string" },
+    "ButtonVariant": ["danger", "ghost", "primary", "secondary"],
+    "CollectionName": ["alam", "nusantara", "pesisir", "pusaka", "rimba", "warisan"],
+    "IconName": [
+      "alert",
+      "anyaman",
+      "arrow-left",
+      "arrow-right",
+      "arrow-up-right",
+      "bell",
+      "book",
+      "bookmark",
+      "bunga",
+      "calendar",
+      "check",
+      "check-circle",
+      "chevron-down",
+      "chevron-left",
+      "chevron-right",
+      "chevron-up",
+      "clock",
+      "close",
+      "cloud",
+      "code",
+      "compass",
+      "copy",
+      "download",
+      "edit",
+      "eye",
+      "eye-off",
+      "filter",
+      "gasing",
+      "grid",
+      "heart",
+      "home",
+      "image",
+      "info",
+      "ketupat",
+      "kite",
+      "layers",
+      "link",
+      "lock",
+      "mail",
+      "menu",
+      "minus",
+      "moon",
+      "more",
+      "padi",
+      "pause",
+      "pelita",
+      "perahu",
+      "play",
+      "plus",
+      "search",
+      "send",
+      "settings",
+      "songket",
+      "sparkles",
+      "star",
+      "sun",
+      "trash",
+      "upload",
+      "user",
+      "wau",
+      "wind"
+    ],
+    "KcColumn": {
+      "align?": "'end' | 'start'",
+      "key": "string",
+      "label": "string",
+      "sortable?": "boolean"
+    },
+    "KcOption": { "disabled?": "boolean", "label": "string", "value": "string" },
+    "KcRow": "{ [x: string]: string | number | boolean | null | undefined; }",
+    "KcSort": "{ key: string; direction: 'asc' | 'desc'; } | null",
+    "Mode": ["purnama", "suria"],
+    "NavigationItem": { "disabled?": "boolean", "label": "string", "value": "string" },
+    "Size": ["lg", "md", "sm"],
+    "ThemeName": [
+      "bakau",
+      "bayu",
+      "belian",
+      "bendang",
+      "cengal",
+      "cengkih",
+      "delima",
+      "gambir",
+      "gunung",
+      "kenanga",
+      "ketupat",
+      "lepa",
+      "mahsuri",
+      "mutiara",
+      "nila",
+      "nyonya",
+      "orkid",
+      "padi",
+      "pua",
+      "samudera",
+      "sayong",
+      "selat",
+      "serambi",
+      "tanah",
+      "tekat",
+      "timah",
+      "zamrud"
+    ],
+    "Tone": ["brand", "caution", "danger", "good", "neutral"]
+  },
+  "foundations": [
+    "display",
+    "duration",
+    "ease",
+    "font",
+    "jawi",
+    "mono",
+    "radius",
+    "radius-lg",
+    "radius-sm",
+    "round",
+    "space-1",
+    "space-10",
+    "space-12",
+    "space-16",
+    "space-2",
+    "space-3",
+    "space-4",
+    "space-5",
+    "space-6",
+    "space-8",
+    "text-2xl",
+    "text-3xl",
+    "text-lg",
+    "text-md",
+    "text-sm",
+    "text-xl",
+    "text-xs",
+    "title"
+  ],
+  "colors": [
+    "brand",
+    "brand-hover",
+    "canvas",
+    "caution",
+    "caution-soft",
+    "clay",
+    "danger",
+    "danger-hover",
+    "danger-soft",
+    "edge",
+    "focus",
+    "gold",
+    "gold-ink",
+    "good",
+    "good-soft",
+    "ink",
+    "line",
+    "muted",
+    "on-brand",
+    "on-danger",
+    "paper",
+    "shadow",
+    "soft",
+    "tint"
+  ],
+  "elements": {
+    "kc-accordion": {
+      "attributes": "heading-level value",
+      "members": { "items": "readonly NavigationItem[]", "value": "string" },
+      "react": {
+        "heading-level?": "number",
+        "items": "readonly NavigationItem[]",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "value?": "string"
+      }
+    },
+    "kc-alert": {
+      "attributes": "dismiss-label dismissible title tone urgent",
+      "members": {},
+      "react": {
+        "dismiss-label?": "string",
+        "dismissible?": "boolean",
+        "onkc-dismiss?": "(event: CustomEvent) => void",
+        "tone?": "Tone",
+        "urgent?": "boolean"
+      }
+    },
+    "kc-autocomplete": {
+      "attributes": "disabled error error-live hint label name placeholder required value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "options": "readonly KcOption[]",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "options": "readonly KcOption[]",
+        "placeholder?": "string",
+        "required?": "boolean",
+        "value?": "string"
+      }
+    },
+    "kc-avatar": {
+      "attributes": "decorative name size src tone",
+      "members": {},
+      "react": {
+        "decorative?": "boolean",
+        "name": "string",
+        "size?": "Size",
+        "src?": "string",
+        "tone?": "Tone"
+      }
+    },
+    "kc-badge": {
+      "attributes": "dot tone",
+      "members": {},
+      "react": { "dot?": "boolean", "tone?": "Tone" }
+    },
+    "kc-breadcrumb": {
+      "attributes": "label",
+      "members": { "items": "readonly BreadcrumbItem[]" },
+      "react": { "items": "readonly BreadcrumbItem[]", "label?": "string" }
+    },
+    "kc-button": {
+      "attributes": "aria-label disabled icon label loading size trailing-icon type variant",
+      "formAssociated": true,
+      "members": { "click": "() => void", "disabled": "boolean", "loading": "boolean" },
+      "react": {
+        "disabled?": "boolean",
+        "icon?": "IconName",
+        "label?": "string",
+        "loading?": "boolean",
+        "size?": "Size",
+        "trailing-icon?": "IconName",
+        "type?": "'button' | 'reset' | 'submit'",
+        "variant?": "ButtonVariant"
+      }
+    },
+    "kc-card": { "attributes": "raised", "members": {}, "react": { "raised?": "boolean" } },
+    "kc-checkbox": {
+      "attributes": "checked disabled error error-live hint label name required value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "checked": "boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "checked?": "boolean",
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<boolean>) => void",
+        "required?": "boolean",
+        "value?": "string"
+      }
+    },
+    "kc-data-table": {
+      "attributes": "caption empty-text filter row-key selectable sticky",
+      "members": {
+        "columns": "readonly KcColumn[]",
+        "filter": "string",
+        "rows": "readonly KcRow[]",
+        "selectable": "boolean",
+        "selected": "readonly string[]",
+        "sort": "KcSort",
+        "sticky": "boolean"
+      },
+      "react": {
+        "caption": "string",
+        "columns": "readonly KcColumn[]",
+        "empty-text?": "string",
+        "filter?": "string",
+        "onkc-change?": "(event: CustomEvent<KcSort>) => void",
+        "onkc-selection?": "(event: CustomEvent<readonly string[]>) => void",
+        "row-key?": "string",
+        "rows": "readonly KcRow[]",
+        "selectable?": "boolean",
+        "selected?": "readonly string[]",
+        "sort?": "KcSort",
+        "sticky?": "boolean"
+      }
+    },
+    "kc-date-picker": {
+      "attributes": "disabled error error-live hint label max min name readonly required value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "max": "string",
+        "min": "string",
+        "name": "string",
+        "readOnly": "boolean",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "max?": "string",
+        "min?": "string",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "readonly?": "boolean",
+        "required?": "boolean",
+        "value?": "string"
+      }
+    },
+    "kc-dialog": {
+      "attributes": "open title",
+      "members": { "close": "() => void", "open": "boolean", "showModal": "() => void" },
+      "react": {
+        "onkc-close?": "(event: CustomEvent) => void",
+        "open?": "boolean",
+        "title": "string"
+      }
+    },
+    "kc-divider": {
+      "attributes": "decorative motif",
+      "members": {},
+      "react": { "decorative?": "boolean", "motif?": "IconName" }
+    },
+    "kc-drawer": {
+      "attributes": "open side title",
+      "members": { "close": "() => void", "open": "boolean", "showModal": "() => void" },
+      "react": {
+        "onkc-close?": "(event: CustomEvent) => void",
+        "open?": "boolean",
+        "side?": "'end' | 'start'",
+        "title": "string"
+      }
+    },
+    "kc-dropdown": {
+      "attributes": "disabled label",
+      "members": { "disabled": "boolean", "items": "readonly NavigationItem[]" },
+      "react": {
+        "disabled?": "boolean",
+        "items": "readonly NavigationItem[]",
+        "label": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void"
+      }
+    },
+    "kc-file-upload": {
+      "attributes": "accept disabled error error-live hint label multiple name required value",
+      "formAssociated": true,
+      "members": {
+        "accept": "string",
+        "checkValidity": "() => boolean",
+        "clear": "() => void",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "multiple": "boolean",
+        "name": "string",
+        "readonly files": "readonly File[]",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "accept?": "string",
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "multiple?": "boolean",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<readonly File[]>) => void",
+        "required?": "boolean"
+      }
+    },
+    "kc-icon": {
+      "attributes": "label name size",
+      "members": {},
+      "react": { "label?": "string", "name": "IconName", "size?": "number" }
+    },
+    "kc-icon-button": {
+      "attributes": "aria-label disabled icon label loading size trailing-icon type variant",
+      "formAssociated": true,
+      "members": { "click": "() => void", "disabled": "boolean", "loading": "boolean" },
+      "react": {
+        "disabled?": "boolean",
+        "icon": "IconName",
+        "label": "string",
+        "loading?": "boolean",
+        "size?": "Size",
+        "type?": "'button' | 'reset' | 'submit'",
+        "variant?": "ButtonVariant"
+      }
+    },
+    "kc-pagination": {
+      "attributes": "disabled label pages value",
+      "members": { "disabled": "boolean", "pages": "number", "value": "number" },
+      "react": {
+        "disabled?": "boolean",
+        "label?": "string",
+        "onkc-change?": "(event: CustomEvent<number>) => void",
+        "pages": "number",
+        "value?": "number"
+      }
+    },
+    "kc-progress": {
+      "attributes": "hide-value label tone value",
+      "members": { "value": "number" },
+      "react": { "hide-value?": "boolean", "label": "string", "tone?": "Tone", "value": "number" }
+    },
+    "kc-radio-group": {
+      "attributes": "disabled error error-live hint label name required value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "options": "readonly KcOption[]",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "options": "readonly KcOption[]",
+        "required?": "boolean",
+        "value?": "string"
+      }
+    },
+    "kc-select": {
+      "attributes": "disabled error error-live hint label name placeholder required value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "options": "readonly KcOption[]",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "options": "readonly KcOption[]",
+        "placeholder?": "string",
+        "required?": "boolean",
+        "value?": "string"
+      }
+    },
+    "kc-skeleton": {
+      "attributes": "label lines",
+      "members": {},
+      "react": { "label?": "string", "lines?": "number" }
+    },
+    "kc-spinner": {
+      "attributes": "label size",
+      "members": {},
+      "react": { "label?": "string", "size?": "number" }
+    },
+    "kc-stepper": {
+      "attributes": "label value",
+      "members": { "items": "readonly NavigationItem[]", "value": "string" },
+      "react": {
+        "items": "readonly NavigationItem[]",
+        "label": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "value?": "string"
+      }
+    },
+    "kc-switch": {
+      "attributes": "checked disabled error error-live hint label name required value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "checked": "boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "checked?": "boolean",
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<boolean>) => void",
+        "required?": "boolean",
+        "value?": "string"
+      }
+    },
+    "kc-tabs": {
+      "attributes": "label value",
+      "members": { "items": "readonly NavigationItem[]", "value": "string" },
+      "react": {
+        "items": "readonly NavigationItem[]",
+        "label": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "value?": "string"
+      }
+    },
+    "kc-text-field": {
+      "attributes": "autocomplete disabled error error-live hint icon inputmode label maxlength minlength name pattern placeholder readonly required type value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "autocomplete?": "string",
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "icon?": "IconName",
+        "inputmode?": "string",
+        "label": "string",
+        "maxlength?": "number",
+        "minlength?": "number",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "pattern?": "string",
+        "placeholder?": "string",
+        "readonly?": "boolean",
+        "required?": "boolean",
+        "type?": "string",
+        "value?": "string"
+      }
+    },
+    "kc-textarea": {
+      "attributes": "autocomplete disabled error error-live hint inputmode label maxlength minlength name placeholder readonly required rows value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "string"
+      },
+      "react": {
+        "autocomplete?": "string",
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "inputmode?": "string",
+        "label": "string",
+        "maxlength?": "number",
+        "minlength?": "number",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "placeholder?": "string",
+        "readonly?": "boolean",
+        "required?": "boolean",
+        "rows?": "number",
+        "value?": "string"
+      }
+    },
+    "kc-theme": {
+      "attributes": "mode theme",
+      "members": { "mode": "Mode", "theme": "ThemeName" },
+      "react": { "mode?": "Mode", "theme?": "ThemeName" }
+    },
+    "kc-toast": {
+      "attributes": "dismiss-label open",
+      "members": { "open": "boolean" },
+      "react": {
+        "dismiss-label?": "string",
+        "onkc-dismiss?": "(event: CustomEvent) => void",
+        "open?": "boolean"
+      }
+    },
+    "kc-tooltip": { "attributes": "label", "members": {}, "react": { "label": "string" } }
+  }
+}

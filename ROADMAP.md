@@ -27,10 +27,12 @@ Check the [release notes](https://github.com/wafiuddin/kencana/tree/main/docs/re
 
 ## Release milestones
 
+Each milestone describes a local source version. A [tagged release](https://github.com/wafiuddin/kencana/releases) and the corresponding npm archive establish availability. See the [1.x compatibility policy](docs/migration.md#compatibility-in-1x) and [recorded accessibility limitations](docs/accessibility.md#screen-reader-findings).
+
 | Version                          | Scope                                                                                                                 |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | [0.2.0](docs/releases/v0.2.0.md) | Compatibility checks, optional styles, Angular forms, breadcrumbs, dropdowns, drawers, skeletons, toasts and tooltips |
 | [0.3.0](docs/releases/v0.3.0.md) | Date and file inputs, autocomplete, stepper and advanced data tables                                                  |
 | [0.4.0](docs/releases/v0.4.0.md) | Application templates for a dashboard, sign-in, settings and onboarding                                               |
 | [0.5.0](docs/releases/v0.5.0.md) | Theme builder and visual regression tests                                                                             |
-| 1.0.0                            | Stable public API, migration guide and accessibility validation                                                       |
+| [1.0.0](docs/releases/v1.0.0.md) | Stable public API, migration guide and accessibility validation                                                       |

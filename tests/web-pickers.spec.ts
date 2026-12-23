@@ -210,3 +210,51 @@ it('handles pointer selection, free text, replacement options, Escape, blur and 
   expect(input.disabled).toBe(true)
   expect(list.hidden).toBe(true)
 })
+
+it('shows late matches for an active query and respects Escape and blur while waiting', () => {
+  const search = document.createElement('kc-autocomplete')
+  document.body.append(search)
+  const root = search.shadowRoot!
+  const input = root.querySelector('input')!
+  const list = root.querySelector('ul')!
+  const options = [{ label: 'Kuala Lumpur', value: 'KUL' }]
+  const type = () => {
+    input.focus()
+    input.value = 'Kua'
+    input.dispatchEvent(new Event('input'))
+  }
+  type()
+  expect(list.hidden).toBe(true)
+  search.options = options
+  expect(list.hidden).toBe(false)
+  expect(input.getAttribute('aria-expanded')).toBe('true')
+  search.options = []
+  input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+  search.options = options
+  expect(list.hidden).toBe(true)
+  search.options = []
+  type()
+  input.blur()
+  search.options = options
+  expect(list.hidden).toBe(true)
+  expect(input.getAttribute('aria-expanded')).toBe('false')
+})
+
+it('moves suggestions above the field near the bottom edge and back on resize', () => {
+  const search = document.createElement('kc-autocomplete')
+  search.options = [{ label: 'Kuala Lumpur', value: 'KUL' }]
+  document.body.append(search)
+  const input = search.shadowRoot!.querySelector('input')!
+  const list = search.shadowRoot!.querySelector('ul')!
+  const bounds = vi.spyOn(input, 'getBoundingClientRect')
+  bounds.mockReturnValue(new DOMRect(0, innerHeight - 40, 200, 40))
+  input.click()
+  expect(list.hasAttribute('data-above')).toBe(true)
+  bounds.mockReturnValue(new DOMRect(0, 0, 200, 40))
+  window.dispatchEvent(new Event('resize'))
+  expect(list.hasAttribute('data-above')).toBe(false)
+  search.remove()
+  bounds.mockClear()
+  window.dispatchEvent(new Event('resize'))
+  expect(bounds).not.toHaveBeenCalled()
+})

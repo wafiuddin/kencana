@@ -78,3 +78,24 @@ it('kc-skeleton caps the number of lines and only exposes named loading states',
     'Fetching',
   )
 })
+
+it('limits tooltip hover to the trigger and panel and respects Escape with focus elsewhere', () => {
+  const before = document.createElement('button')
+  const hint = document.createElement('kc-tooltip')
+  hint.setAttribute('label', 'Details')
+  document.body.append(before, hint)
+  const trigger = hint.shadowRoot!.querySelector('button')!
+  const panel = hint.shadowRoot!.getElementById('panel')!
+  before.focus()
+  hint.dispatchEvent(new Event('pointerenter'))
+  expect(panel.hidden).toBe(true)
+  trigger.dispatchEvent(new Event('pointerenter'))
+  expect(panel.hidden).toBe(false)
+  before.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+  expect(panel.hidden).toBe(true)
+  expect(document.activeElement).toBe(before)
+  trigger.dispatchEvent(new Event('pointerenter'))
+  hint.remove()
+  const escape = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+  expect(before.dispatchEvent(escape)).toBe(true)
+})

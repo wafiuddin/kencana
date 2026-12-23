@@ -51,6 +51,12 @@ Use `kc-` selectors and `--kc-` custom properties. Include new component styles 
 
 Update the [usage guide](usage.md#api-guide), `stories/ui/webExamples.ts`, the relevant Storybook story and the component inventory. Keep the Vue previews consistent with the packaged behavior. Add unit tests for the custom element and exercise it in the packed app in `scripts/test-consumer.mjs`. Verify long labels, focus outlines, disabled states, both modes and a narrow viewport.
 
+## Protect the public API
+
+Run `npm run build:package` and `npm run api:check` on Node 24. The check compares [the public baseline](../tests/api.json) with the compiled entry points, declarations, registration metadata and opt-in React bindings. It runs as part of `npm run package:check`, including before packing. Review differences against the [1.x compatibility policy](migration.md#compatibility-in-1x). Test slot, event and styling behavior in the browser as well. The snapshot checks names and types, with separate tests for runtime behavior and color values.
+
+For a deliberate API change, rebuild, run `node scripts/check-api.mjs --update`, inspect the diff and rerun `npm run check`. Include any consumer changes in release notes, guides and the portable skill. An unexpected change should be resolved in the source.
+
 ## Visual checks
 
 Follow the [visual regression guide](visual.md) to run the same browser and font rasterizer on Linux and macOS via Docker. After intentional changes, review the screenshots, changed pixel counts and axe output before committing updated references. The compatibility workflow collects failure artifacts.
@@ -80,10 +86,12 @@ npm run test:ssr -- "$archive"
 - `build` produces the Nuxt server in `playground/.output/`. For a production preview, run `node playground/.output/server/index.mjs`.
 - The browser suite uses the most recent `storybook-static/` build on loopback port 4182. Rebuild it after changing stories. Install the browsers once per Playwright browser revision.
 - `test:consumer` builds HTML, React, Angular and Svelte examples in clean projects and checks them in Chromium. It also checks module formats, server imports, strict TypeScript and JSX, fonts, themes, form submission, a dialog, navigation and sorting.
-- `test:bundle` measures the JavaScript and CSS in a Vite production app and compares full registration with `defineButton()`.
+- `test:templates` builds all four starter pages from the archive and verifies keyboard interaction, layout and axe results at two widths.
+- `test:visual` uses Docker and the production Storybook build to compare the [reference screenshots](visual.md).
+- `test:bundle` measures JavaScript, CSS and optional font files in a Vite production app and compares full registration with `defineButton()`.
 - `test:accessibility` checks the installed package in three browser engines and compares it with the current Storybook gallery. Follow the [screen reader procedure](accessibility.md#hands-on-checks) for spoken feedback.
 - `test:ssr` builds and serves Next.js, Nuxt and SvelteKit apps and tests their [hydration behavior](ssr.md) in Chromium.
-- All four archive checks accept an optional path. Omit it to pack the existing build. The clean installations need npm access or a populated cache. The compatibility workflow uses the same archive for all checks.
+- All five archive checks accept an optional path. Omit it to pack the existing build. The clean installations need npm access or a populated cache. The compatibility workflow uses the same archive for all checks.
 - `npm pack` runs the build and package checks through `prepack`, then writes a local archive. Review the file list and verify the archive in a clean app before sharing.
 
 ## Check a release candidate

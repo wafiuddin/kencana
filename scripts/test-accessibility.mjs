@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { chromium, expect, firefox, webkit } from '@playwright/test'
 import { build, preview } from 'vite'
+import { checkInteractions } from './check-interactions.mjs'
 import { consumerArchive } from './consumer-archive.mjs'
 
 async function scan(page, state) {
@@ -20,7 +21,10 @@ async function scan(page, state) {
     'axe violations in ' + state,
   )
   // Check Chromium's computed accessibility tree in addition to Playwright's DOM locators.
-  if (page.context().browser().browserType() === chromium) {
+  if (
+    ['validation', 'dialog', 'drawer'].includes(state) &&
+    page.context().browser().browserType() === chromium
+  ) {
     const client = await page.context().newCDPSession(page)
     const { nodes } = await client.send('Accessibility.getFullAXTree')
     await client.detach()
@@ -38,7 +42,11 @@ async function scan(page, state) {
       assert.equal(input.invalid, 'true')
       assert.equal(properties('switch', 'Workshop reminders').checked, 'true')
     } else {
-      assert.equal(properties('dialog', 'Review your registration').modal, true)
+      assert.equal(
+        properties('dialog', state === 'drawer' ? 'Your booking' : 'Review your registration')
+          .modal,
+        true,
+      )
       assert.ok(
         !exposed.some((node) => node.role.value === 'textbox'),
         'Background form should be inert',
@@ -101,6 +109,143 @@ async function checkControls(page, tab) {
   await expect(page.getByText('Teluk Bahang, by the entrance.')).toBeVisible()
   await page.keyboard.press('Home')
   await expect(when).toBeFocused()
+}
+
+async function checkCatalogue(page, tab) {
+  const { tags, rendered, missing } = await page.evaluate(() => {
+    const hosts = [...document.querySelectorAll('*')].filter((node) =>
+      node.localName.startsWith('kc-'),
+    )
+    return {
+      tags: window.tags,
+      rendered: [...new Set(hosts.map((node) => node.localName))],
+      missing: hosts
+        .filter((node) => !node.shadowRoot?.childElementCount)
+        .map((node) => node.localName),
+    }
+  })
+  assert.ok(tags.length > 0)
+  assert.deepEqual(rendered.sort(), tags.sort(), 'Packed element coverage')
+  assert.deepEqual(missing, [], 'Missing shadow content')
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  await expect(page.getByRole('navigation', { name: 'Workshop location' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Hana Ismail' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Kite' })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: 'Registration progress' })).toHaveAttribute(
+    'aria-valuenow',
+    '30',
+  )
+  await expect(page.getByRole('status', { name: 'Loading attendees' })).toBeVisible()
+  await expect(page.getByRole('separator')).toBeVisible()
+  await button('Save workshop').focus()
+  await expect(button('Save workshop')).toBeFocused()
+  await button('Materials').press('Enter')
+  await expect(page.getByRole('region', { name: 'Materials' })).toBeVisible()
+
+  await button('Choose').press('ArrowRight')
+  await expect(button('Confirm')).toBeFocused()
+  await expect(button('Confirm')).toHaveAttribute('aria-current', 'step')
+  await expect(page.getByRole('region', { name: 'Confirm' })).toBeVisible()
+  await page.keyboard.press('Home')
+  await expect(button('Choose')).toBeFocused()
+  await expect(button('Choose')).toHaveAttribute('aria-current', 'step')
+
+  await page.getByRole('combobox', { name: 'Session' }).selectOption('pm')
+  await page.getByRole('radio', { name: 'Bus' }).press('ArrowRight')
+  await expect(page.getByRole('radio', { name: 'Train' })).toBeChecked()
+  const guest = page.getByRole('checkbox', { name: 'Bring a guest' })
+  await guest.press('Space')
+  await expect(guest).toBeChecked()
+  await page.getByRole('textbox', { name: 'Requests' }).press(tab)
+  const date = page.locator('kc-date-picker input')
+  await expect(date).toBeFocused()
+  await expect(date).toHaveAccessibleName('Arrival')
+  await date.fill('2028-03-01')
+  assert.equal(await date.evaluate((input) => input.validity.rangeOverflow), true)
+  await date.fill('2028-02-29')
+  assert.equal(await date.evaluate((input) => input.validity.valid), true)
+  const upload = page.locator('kc-file-upload input')
+  await expect(upload).toHaveAccessibleName('Receipt')
+  const [chooser] = await Promise.all([
+    page.waitForEvent('filechooser', { timeout: 5000 }),
+    upload.press('Enter'),
+  ])
+  await chooser.setFiles({
+    name: 'booking.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('Booked'),
+  })
+  assert.equal(
+    await page.locator('kc-file-upload').evaluate((field) => field.files[0].name),
+    'booking.txt',
+  )
+
+  const place = page.getByRole('combobox', { name: 'Meeting point' })
+  await place.fill('Main')
+  await place.press('ArrowDown')
+  await page.keyboard.press('ArrowDown')
+  await expect(place).toBeFocused()
+  const option = page.getByRole('option', { name: 'Main gate', selected: true })
+  await expect(option).toBeVisible()
+  await expect(place).toHaveAttribute('aria-activedescendant', await option.getAttribute('id'))
+  await scan(page, 'suggestions')
+  await place.press('Enter')
+  await expect(place).toHaveValue('Main gate')
+  await expect(place).toHaveAttribute('aria-expanded', 'false')
+
+  const help = button('Change date')
+  await help.focus()
+  await expect(help).toHaveAccessibleDescription('You can change your date until Friday.')
+  await expect(page.getByRole('tooltip')).toBeVisible()
+  await scan(page, 'tooltip')
+  await help.press('Escape')
+  await expect(page.getByRole('tooltip')).toBeHidden()
+  await expect(help).toBeFocused()
+
+  const actions = button('Booking actions')
+  await actions.press('ArrowDown')
+  await expect(page.getByRole('menuitem', { name: 'Print' })).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(page.getByRole('menuitem', { name: 'Download' })).toBeFocused()
+  await scan(page, 'menu')
+  await page.keyboard.press('Escape')
+  await expect(actions).toBeFocused()
+  await expect(actions).toHaveAttribute('aria-expanded', 'false')
+
+  await button('View details').press('Enter')
+  const drawer = page.getByRole('dialog', { name: 'Your booking' })
+  await expect(drawer).toBeVisible()
+  await expect(button('Close dialog')).toBeFocused()
+  await scan(page, 'drawer')
+  await page.keyboard.press(tab)
+  await expect(button('Done')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(drawer).toBeHidden()
+  await expect(button('View details')).toBeFocused()
+
+  await button('Save changes').press('Enter')
+  const confirmation = page.locator('kc-toast').getByRole('status')
+  await expect(confirmation).toBeVisible()
+  assert.match(await confirmation.ariaSnapshot(), /Changes saved\./)
+  await scan(page, 'toast')
+  await button('Dismiss confirmation').press('Enter')
+  await expect(confirmation).toBeHidden()
+
+  await page.getByRole('checkbox', { name: 'Select row 1' }).press('Space')
+  await expect(page.getByRole('checkbox', { name: 'Select all visible rows' })).toHaveJSProperty(
+    'indeterminate',
+    true,
+  )
+  await button('Seats').press('Enter')
+  await expect(button('Seats')).toBeFocused()
+  await expect(page.getByRole('columnheader', { name: 'Seats' })).toHaveAttribute(
+    'aria-sort',
+    'ascending',
+  )
+  await button('Next page').press('Enter')
+  await expect(button('Page 2')).toHaveAttribute('aria-current', 'page')
+  await expect(button('Next page')).toBeFocused()
+  console.log('Checked all ' + tags.length + ' custom elements')
 }
 
 async function checkMotionAndZoom(page) {
@@ -185,8 +330,10 @@ async function checkBrowser(engine, url, storybook) {
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', (error) => errors.push(error.message))
-      await page.goto(url + '?mode=' + mode)
+      await page.goto(url + '?catalogue&mode=' + mode)
       await checkControls(page, tab)
+      await checkCatalogue(page, tab)
+      await checkInteractions(page)
       await checkMotionAndZoom(page)
       await checkGallery(page, storybook, mode)
       assert.deepEqual(errors, [])

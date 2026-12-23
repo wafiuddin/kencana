@@ -43,3 +43,21 @@ it('moves keyboard focus past disabled steps and handles an empty sequence', () 
   stepper.items = []
   expect(stepper.value).toBe('')
 })
+
+it('restores keyboard focus to the active step when a focused step becomes unavailable', () => {
+  const stepper = setup()
+  const root = stepper.shadowRoot!
+  root.querySelector('button')!.focus()
+  stepper.items = [{ ...items[0], disabled: true }, items[1], items[2]]
+  expect(root.activeElement).toBe(root.querySelector('[aria-current=step]'))
+  expect(stepper.value).toBe('send')
+  stepper.items = [items[0]]
+  expect(root.activeElement).toBe(root.querySelector('button'))
+  expect(stepper.value).toBe('address')
+
+  const elsewhere = document.createElement('button')
+  document.body.append(elsewhere)
+  elsewhere.focus()
+  stepper.items = items
+  expect(document.activeElement).toBe(elsewhere)
+})

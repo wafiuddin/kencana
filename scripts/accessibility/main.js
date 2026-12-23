@@ -1,5 +1,5 @@
 import '@kaikid/kencana/css'
-import { defineKencana, themeNames } from '@kaikid/kencana'
+import { defineKencana, tagNames, themeNames } from '@kaikid/kencana'
 
 defineKencana()
 const params = new URLSearchParams(location.search)
@@ -50,3 +50,46 @@ window.sampleThemes = () =>
       ]
     }),
   )
+
+if (params.has('catalogue')) {
+  document.querySelector('main').append(document.querySelector('#catalogue').content)
+  const get = (tag) => document.querySelector('kc-' + tag)
+  get('breadcrumb').items = [{ label: 'Workshops', href: '/workshops' }, { label: 'Kite making' }]
+  get('accordion').items = [{ label: 'Materials', value: 'kit' }]
+  get('stepper').items = [
+    { label: 'Choose', value: 'choose' },
+    { label: 'Extras', value: 'extras', disabled: true },
+    { label: 'Confirm', value: 'confirm' },
+  ]
+  get('select').options = [
+    { label: 'Morning', value: 'am' },
+    { label: 'Afternoon', value: 'pm' },
+  ]
+  get('radio-group').options = [
+    { label: 'Bus', value: 'bus' },
+    { label: 'Train', value: 'train' },
+  ]
+  get('autocomplete').options = [
+    { label: 'Main hall', value: 'hall' },
+    { label: 'Main pier', value: 'pier', disabled: true },
+    { label: 'Main gate', value: 'gate' },
+  ]
+  get('dropdown').items = [
+    { label: 'Print', value: 'print' },
+    { label: 'Cancel', value: 'cancel', disabled: true },
+    { label: 'Download', value: 'download' },
+  ]
+  const drawer = get('drawer')
+  document.querySelector('#details').onclick = () => drawer.showModal()
+  drawer.querySelector('kc-button').onclick = () => drawer.close()
+  document.querySelector('#save').onclick = () => (get('toast').open = true)
+  get('data-table').columns = [
+    { key: 'name', label: 'Guest' },
+    { key: 'seats', label: 'Seats', sortable: true },
+  ]
+  get('data-table').rows = [
+    { id: 1, name: 'Hana', seats: 2 },
+    { id: 2, name: 'Mira', seats: 1 },
+  ]
+  window.tags = tagNames
+}

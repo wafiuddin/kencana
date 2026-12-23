@@ -8,6 +8,10 @@ In the [Bunga Emas logo](https://github.com/wafiuddin/kencana/blob/main/assets/b
 
 [![Kencana playground in Suria with a wau bulan flying above a riverside village](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
 
+## Upgrading to 1.0
+
+Read the [migration guide](docs/migration.md) for the supported package surface, the upgrade from 0.1.1 and the 1.x compatibility policy. The [release notes](docs/releases/v1.0.0.md) summarize changes. Check [browser and assistive technology results](docs/accessibility.md) for the combinations tested.
+
 ## Install in a web application
 
 Install [`@kaikid/kencana`](https://www.npmjs.com/package/@kaikid/kencana) in your app. It has no runtime dependencies or framework peers.

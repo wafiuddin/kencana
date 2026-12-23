@@ -90,8 +90,11 @@ abstract class Popup extends KcElement {
 export class KcTooltip extends Popup {
   static observedAttributes = ['label']
   private pending?: number
-  private cancelHide() {
-    window.clearTimeout(this.pending)
+  private readonly escape = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      this.dismiss()
+    }
   }
   constructor() {
     super()
@@ -99,23 +102,26 @@ export class KcTooltip extends Popup {
     this.trigger.setAttribute('aria-describedby', this.panel.id)
     this.panel.setAttribute('role', 'tooltip')
     this.panel.classList.add('kc-tip')
-    this.trigger.onfocus = this.trigger.onclick = () => {
-      this.cancelHide()
+    const reveal = () => {
+      window.clearTimeout(this.pending)
       this.show()
+      document.addEventListener('keydown', this.escape)
     }
+    this.trigger.onfocus = this.trigger.onclick = reveal
+    this.trigger.addEventListener('pointerenter', reveal)
     this.trigger.onblur = () => this.dismiss()
-    this.onpointerenter = () => {
-      this.cancelHide()
-      this.show()
-    }
-    this.onpointerleave = () => {
+    this.panel.addEventListener('pointerenter', () => window.clearTimeout(this.pending))
+    const leave = () => {
       if (this.root.activeElement !== this.trigger)
         this.pending = window.setTimeout(() => this.dismiss(), 180)
     }
+    this.trigger.addEventListener('pointerleave', leave)
+    this.panel.addEventListener('pointerleave', leave)
   }
-  disconnectedCallback() {
-    this.cancelHide()
-    super.disconnectedCallback()
+  protected dismiss() {
+    window.clearTimeout(this.pending)
+    document.removeEventListener('keydown', this.escape)
+    super.dismiss()
   }
   protected render() {
     this.panel.textContent = this.attr('label')
