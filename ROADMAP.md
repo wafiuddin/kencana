@@ -1,6 +1,6 @@
 # Kencana roadmap
 
-**Current update** — The [component catalogue](docs/usage.md#explore-the-playground) now covers 64 elements in this checkout. The 28 latest additions include [workshop kit controls](docs/usage.md#assemble-a-workshop-kit), navigation, [collections and charts](docs/usage.md#content-and-collections) and [responsive layouts](docs/usage.md#layout-and-surfaces). Open a guide from the playground to compare two examples of each new element. Try the [visit form](docs/usage.md#plan-a-visit) under **Components → Guides → Workshop** in Storybook.
+**Current update** — The local [component catalogue](docs/usage.md#explore-the-playground) now covers 82 elements. The 64 core controls include the [workshop kit](docs/usage.md#assemble-a-workshop-kit) and [visit form](docs/usage.md#plan-a-visit). The [optional entry](docs/plus.md) adds eight chart and graph controls, six conversation controls and four content and feedback controls. It also brings the icon gallery to 180 glyphs, including 19 Malaysian motifs. Try the optional Dancing Script signature in Typography.
 
 The checkout now includes [51 themes](docs/themes.md). The latest eleven span all six collections. Try searching for `coffee`, `bamboo` or `clouds` in the gallery to explore Kopi, Buluh and Awan in both modes.
 
@@ -9,6 +9,28 @@ The checkout now includes [51 themes](docs/themes.md). The latest eleven span al
 - **Published on npm.** [Kencana 1.0.0](docs/releases/v1.0.0.md) ships [32 Web Components](docs/usage.md#api-guide), [27 themes across six collections](docs/themes.md), 61 icons and Rumi and Jawi typography. The browser package has no runtime dependencies. The [compatibility checks](docs/compatibility.md) cover four client applications and [server rendering](docs/ssr.md) in Next.js, Nuxt and SvelteKit.
 - **Deployed since 1.0.0.** The [playground](https://wafiuddin.github.io/kencana/) and [Storybook](https://wafiuddin.github.io/kencana/storybook/) now accommodate enlarged text, keep examples within narrow screens and restore keyboard focus when a linked heading appears late. These changes require no application upgrade.
 - **Before each Pages deployment.** The [static site checks](docs/maintenance.md#test-the-pages-export) exercise [Typography](https://wafiuddin.github.io/kencana/#typography) links, focus and browser history, expand the Icons code example at 320px and filter the Rumah Seni dashboard in Chromium, Firefox and WebKit.
+
+## Capacity and expansion
+
+Run `npm run build:package` followed by `npm run test:bundle` to repeat these measurements. They cover production builds of the same page against an installed archive, using Node 24 and the locked Vite version. Sizes below are gzip bytes. Each optional row measures the change from registering the 64 core controls. Shared code and compression make the changes nonadditive.
+
+| Registration                                 | JavaScript bytes | Change from core |
+| -------------------------------------------- | ---------------: | ---------------: |
+| Core                                         |           33,582 |                0 |
+| Core and line chart                          |           35,610 |            2,028 |
+| Core and relationship graph                  |           35,381 |            1,799 |
+| Core and conversation                        |           35,783 |            2,201 |
+| Core and all eight charts and graph controls |           37,173 |            3,591 |
+| Core and six chat controls                   |           36,452 |            2,870 |
+| Core and four content and feedback controls  |           34,580 |              998 |
+| Core and the extra icon paths                |           37,602 |            4,020 |
+| All 82 controls and 180 icons                |           45,122 |           11,540 |
+
+The 35,000-byte core limit leaves **1,418 bytes**. The original 36 registrations use 24,861 of 25,000 and a single button uses 10,740 of 15,000. Keep future families independently importable. At the measured family averages of about 250–478 bytes per control, another 10 related controls would add roughly 2.5–4.8 kB to a page importing all of them. Another 20 would add 5.0–9.6 kB, bringing the complete build to roughly 50–55 kB. A standalone complex control can cost more, as the graph shows. Measure each proposed family before deciding how to ship it.
+
+**51 bundled themes** is the practical limit for this palette set. Core CSS uses 9,959 of 10,000 bytes. Pasir and Durian fit after grouping repeated declarations and similar canvas colors in the generated CSS. A 52nd two-mode trial, Ros, reached 10,127 bytes. Keep future palettes in a separate optional stylesheet if they exceed the remaining 41 bytes. The full stylesheet uses 236,876 of 240,000 bytes. Core plus the optional body font uses 10,318 of 11,000 CSS bytes.
+
+The optional cursive stylesheet adds 508 compressed CSS bytes to the full build. Its three WOFF2 files total 73,072 bytes on disk. The Latin subset is 42,708 bytes. The browser selects the subsets used on the page.
 
 ## Proposed 1.x releases
 

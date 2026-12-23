@@ -11,7 +11,7 @@ import { consumerArchive } from './consumer-archive.mjs'
 const root = mkdtempSync(join(tmpdir(), 'kencana-bundle-'))
 
 // Compare registrations on the same page. Count every emitted JS chunk and report CSS separately.
-async function measure(entry, styles = ['css']) {
+async function measure(entry, styles = ['css'], plus = []) {
   const registrations = Array.isArray(entry) ? entry : [entry]
   writeFileSync(
     join(root, 'index.html'),
@@ -21,12 +21,34 @@ async function measure(entry, styles = ['css']) {
     <script type="module">
       ${styles.map((style) => "import '@kaikid/kencana/" + style + "'").join('\n')}
       import { ${registrations.join(', ')} } from '@kaikid/kencana'
-      ${registrations.map((name) => name + '()').join('\n')}
+      ${plus.length ? `import { ${plus.join(', ')} } from '@kaikid/kencana/plus'` : ''}
+      ${[...plus, ...registrations].map((name) => name + '()').join('\n')}
     </script>`,
   )
   const { output } = await build({ root, configFile: false, logLevel: 'warn' })
   const sizes = { js: 0, jsGzip: 0, cssGzip: 0, fontBytes: 0 }
   for (const file of output) {
+    const source =
+      file.type === 'chunk'
+        ? file.code
+        : file.fileName.endsWith('.css')
+          ? Buffer.from(file.source).toString()
+          : file.fileName
+    if (!plus.length)
+      assert.doesNotMatch(
+        source,
+        /kc-chart|kc-line-chart|kc-graph|kc-chat|kc-stat|bunga-raya/,
+        'Plus code in core',
+      )
+    if (plus.length && !plus.includes('defineKencanaPlus')) {
+      if (!plus.includes('defineExtraIcons')) assert.doesNotMatch(source, /bunga-raya/)
+      if (!plus.includes('defineChat')) assert.doesNotMatch(source, /kc-chat-log/)
+      if (!plus.includes('defineGraph') && !plus.includes('defineLineChart'))
+        assert.doesNotMatch(source, /kc-chart__network/)
+      if (!plus.includes('defineStat')) assert.doesNotMatch(source, /kc-code__head/)
+    }
+    if (!styles.includes('css/cursive.css'))
+      assert.doesNotMatch(source, /kc-cursive|dancing-script/i, 'Cursive font in base styles')
     if (file.type === 'chunk') {
       sizes.js += Buffer.byteLength(file.code)
       sizes.jsGzip += gzipSync(file.code).length
@@ -35,6 +57,56 @@ async function measure(entry, styles = ['css']) {
   }
   assert.ok(sizes.js && sizes.cssGzip)
   return sizes
+}
+
+// All additions share the same installed core, so common chunks count just once.
+async function measureAdditions(core) {
+  const groups = {
+    defineKencanaPlus: ['defineKencanaPlus'],
+    defineLineChart: ['defineLineChart'],
+    defineGraph: ['defineGraph'],
+    defineChat: ['defineChat'],
+    defineExtraIcons: ['defineExtraIcons'],
+    charts: [
+      'defineLineChart',
+      'defineAreaChart',
+      'defineSparkline',
+      'defineDonutChart',
+      'definePieChart',
+      'defineScatterChart',
+      'defineGauge',
+      'defineGraph',
+    ],
+    chat: [
+      'defineChat',
+      'defineChatMessage',
+      'defineChatComposer',
+      'definePresence',
+      'defineTypingIndicator',
+      'defineReactions',
+    ],
+    tools: ['defineStat', 'defineEmptyState', 'defineCodeBlock', 'defineHighlight'],
+  }
+  const additions = {}
+  for (const [name, plus] of Object.entries(groups)) {
+    const result = await measure('defineKencana', ['css'], plus)
+    assert.equal(result.cssGzip, core.cssGzip)
+    assert.ok(result.jsGzip > core.jsGzip, `Missing ${name} registration`)
+    additions[name] = result
+  }
+  additions.cursive = await measure('defineKencana', ['css', 'css/cursive.css'])
+  assert.ok(additions.cursive.fontBytes > core.fontBytes, 'Missing cursive font')
+  assert.equal(additions.cursive.jsGzip, core.jsGzip, 'Unexpected script for cursive font')
+  console.table({ coreWithPlus: additions.defineKencanaPlus })
+  console.log('Additional bytes over defineKencana with the default stylesheet')
+  console.table(
+    Object.entries(additions).map(([name, size]) => ({
+      name,
+      jsGzip: size.jsGzip - core.jsGzip,
+      cssGzip: size.cssGzip - core.cssGzip,
+      fontBytes: size.fontBytes - core.fontBytes,
+    })),
+  )
 }
 
 async function checkButton() {
@@ -117,6 +189,7 @@ try {
   ])
   const button = await measure('defineButton')
   const system = await measure('defineButton', ['css/core.css'])
+  await measureAdditions(all)
   const body = await measure('defineButton', ['css/core.css', 'css/body.css'])
   console.table({ defineKencana: all, original, defineButton: button, system, body })
   assert.ok(

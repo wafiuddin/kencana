@@ -6,12 +6,12 @@ The checks install one Kencana npm archive in separate temporary projects. Each 
 
 Every row exercises the same workshop. A named header slot displays the title. Switching to Purnama replaces the select’s options array and changes the rendered colors. Selecting a workshop sends `kc-change` to the app. Submitting the form reads the selected value through `FormData`. Reset restores the control and the displayed choice.
 
-| Environment | Production build                           | Additional checks in Chromium                                                                                                     |
-| ----------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| HTML        | Vite 8                                     | All custom elements, embedded and system fonts, every theme and mode, validation, dialog, tabs, accordion, pagination and sorting |
-| React 19    | Vite 8                                     | Strict TypeScript and JSX, property assignment and event handling after re-render                                                 |
-| Angular 21  | Angular CLI with ahead-of-time compilation | Strict templates and the optional [forms value accessor](angular.md) for Angular forms                                            |
-| Svelte 5    | Svelte compiler and Vite 7                 | Type checking with `svelte-check` and reactive event updates                                                                      |
+| Environment | Production build                           | Additional checks in Chromium                                                                                                                |
+| ----------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| HTML        | Vite 8                                     | Core custom elements, embedded, optional and system fonts, every theme and mode, validation, dialog, tabs, accordion, pagination and sorting |
+| React 19    | Vite 8                                     | Strict TypeScript and JSX, property assignment and event handling after re-render                                                            |
+| Angular 21  | Angular CLI with ahead-of-time compilation | Strict templates and the optional [forms value accessor](angular.md) for Angular forms                                                       |
+| Svelte 5    | Svelte compiler and Vite 7                 | Type checking with `svelte-check` and reactive event updates                                                                                 |
 
 These projects use the browser package without Vue. The four [starter pages](templates.md) also run from the installed package at 320 and 1280 CSS pixels in Chromium. The [usage guide](usage.md#framework-examples) shows the corresponding bindings.
 
@@ -31,9 +31,11 @@ Chromium checks the first response before registration, then verifies hydration,
 
 ## Browsers and bundle size
 
-The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It checks all 64 custom elements and runs axe in fourteen states per mode. It compares package colors and typography with the Storybook gallery for every theme in both modes. The four workshop integrations run in Chromium. The print studio runs in all three engines.
+The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It checks all 82 custom elements and runs axe in fourteen states per mode. It compares package colors and typography with the Storybook gallery for every theme in both modes. The four workshop integrations run in Chromium. The print studio runs in all three engines.
 
-The bundle test builds the same one-button page with `defineKencana()`, a fixed set of 36 individual registrations and `defineButton()`. It reports raw and gzipped JavaScript bytes and gzipped CSS bytes, and loads the smaller build in Chromium. The JavaScript gzip limits are 35,000 bytes for all 64 elements, 25,000 for the earlier set of 36 and 15,000 for the button. The additional families load their own shadow styles so an individual button can omit them. CSS limits are 240,000 bytes with the full fonts, 10,000 for core and 11,000 for core plus body. The optional DM Sans subsets have a combined limit of 75,000 bytes. Chromium verifies the Latin example requests just one subset. See [individual registration](usage.md#register-individual-elements).
+The bundle test builds the same one-button page with `defineKencana()`, a fixed set of 36 individual registrations and `defineButton()`. It reports raw and gzipped JavaScript bytes and gzipped CSS bytes, and loads the smaller build in Chromium. The JavaScript gzip limits are 35,000 bytes for the 64 core elements, 25,000 for the earlier set of 36 and 15,000 for the button. The additional families load their own shadow styles so an individual button can omit them. CSS limits are 240,000 bytes with the full fonts, 10,000 for core and 11,000 for core plus body. The optional DM Sans subsets have a combined limit of 75,000 bytes. Chromium verifies the Latin example requests just one subset. See [individual registration](usage.md#register-individual-elements).
+
+The same test measures [optional registrations](plus.md) over the core build and checks for code from unused families, additional icons or cursive styles in the wrong bundles. See [capacity and expansion](../ROADMAP.md#capacity-and-expansion) for measured costs. The optional cursive stylesheet adds three self-hosted WOFF2 subsets. The clean HTML consumer checks actual rendered glyphs for Dancing Script through Chromium.
 
 The [visual regression suite](visual.md) checks Storybook separately in pinned Linux Chromium with Docker.
 
