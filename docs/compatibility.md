@@ -41,7 +41,9 @@ The [visual regression suite](visual.md) checks Storybook separately in pinned L
 
 The Storybook smoke suite checks each story at 390px and each component Docs page at 320px before and after opening its code example. The overview checks cover keyboard navigation to Color palette and Typography, enlarged text, spacing samples and editable hex values.
 
-The standalone playground runs from a production Nuxt build at `/kencana/` on loopback. At 320px in Chromium, Firefox and WebKit, the test opens a Typography link in Purnama, tabs into the samples, increases the text size to 150% and changes scenes. Back and Forward must restore the section and selected theme. This check uses the Nuxt server. GitHub Pages serves a static export.
+The standalone playground runs at `/kencana/` on loopback. At 320px in Chromium, Firefox and WebKit, the test opens a Typography link in Purnama, tabs into the samples, increases the text size to 150% and changes scenes. Back and Forward must restore the section and selected theme. A delayed load also checks that a late heading receives focus only if the visitor has not already moved it.
+
+These checks run against both the Nuxt server and the [assembled Pages export](maintenance.md#test-the-pages-export). Before uploading the static site, the Pages workflow also opens the Icons code example and filters the Rumah Seni dashboard by studio. Uncaught errors and HTTP error responses fail the tests.
 
 ## Run the matrix
 

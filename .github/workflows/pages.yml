@@ -39,6 +39,10 @@ jobs:
           cp THIRD-PARTY-NOTICES.md playground/.output/public/THIRD-PARTY-NOTICES.txt
           test -s playground/.output/public/index.html
           test -s playground/.output/public/storybook/iframe.html
+      - name: Test the assembled site under the Pages path
+        run: |
+          npx --no-install playwright install --with-deps chromium firefox webkit
+          npm run test:pages
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: playground/.output/public

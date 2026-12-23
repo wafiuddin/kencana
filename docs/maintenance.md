@@ -65,6 +65,21 @@ Follow the [visual regression guide](visual.md) to run the same browser and font
 
 The package ships the editable [Rumah Seni examples](templates.md) from `templates/`. Check an installed archive with `npm run test:templates`. To preview the Pages build, run `npm run build:package`, `npx --offline nuxt generate playground` and then `npm run build:templates`. Serve `playground/.output/public` and open `templates/index.html`. Vite resolves the package’s own built exports in this checkout.
 
+## Test the Pages export
+
+Run the same checks as the Pages workflow with the three Playwright browsers installed. The export replaces the Nuxt server output, so run `npm run build` again before switching back to `test:playground`.
+
+```sh
+npm run build:package
+NUXT_APP_BASE_URL=/kencana/ npx --offline nuxt generate playground
+npm run build:templates
+npm run build-storybook -- --output-dir playground/.output/public/storybook
+cp THIRD-PARTY-NOTICES.md playground/.output/public/THIRD-PARTY-NOTICES.txt
+npm run test:pages
+```
+
+The suite serves `playground/.output/public` under `/kencana/` on loopback port 4184. It reuses the navigation tests and checks both the Storybook preview and the dashboard in the generated directory.
+
 ## Validate changes
 
 ```sh

@@ -82,6 +82,7 @@
     "test": "vitest run",
     "test:storybook:smoke": "playwright test",
     "test:playground": "playwright test --config tests/playground/playwright.config.ts",
+    "test:pages": "playwright test --config tests/playground/pages.config.ts",
     "build:package": "npm run tokens:check && vite build --config vite.config.package.ts && tsc -p tsconfig.build.json && node scripts/build-fonts.mjs",
     "api:check": "node scripts/check-api.mjs",
     "package:check": "node scripts/check-package.mjs && npm run api:check",

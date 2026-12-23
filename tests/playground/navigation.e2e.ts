@@ -1,36 +1,45 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './site'
 import { collections } from '../../composables/generated/tokens'
 
-test('a fragment that mounts during load receives focus when the browser misses it', async ({
-  page,
-}) => {
-  // Hold load open while Nuxt mounts the section after the browser's fragment lookup.
-  await page.addInitScript(() => {
-    const image = new Image()
-    image.src = '/kencana/slow-image.png'
-  })
-  const heading = page.getByRole('heading', { name: 'Typography', exact: true })
-  await page.route('**/slow-image.png', async (route) => {
-    await heading.waitFor()
-    await route.fulfill({ status: 204 })
-  })
-  await page.goto('./?theme=ketupat', { waitUntil: 'domcontentloaded' })
-  await expect(page.locator('.showcase')).toHaveAttribute('data-kc-theme', 'ketupat')
-  expect(await page.evaluate(() => document.readyState)).toBe('interactive')
-  await page.evaluate(() => {
-    location.hash = 'typography'
-  })
-  await page.waitForLoadState('load')
-  await expect(heading).toBeFocused()
-  await expect(heading).toBeInViewport({ ratio: 1 })
-})
+for (const moved of [false, true]) {
+  test(
+    'a late fragment ' + (moved ? 'respects existing focus' : 'receives focus'),
+    async ({ page }) => {
+      // Hold load open while Nuxt mounts the section after the browser's fragment lookup.
+      await page.addInitScript(() => {
+        const image = new Image()
+        image.src = '/kencana/slow-image.png'
+      })
+      const heading = page.getByRole('heading', { name: 'Typography', exact: true })
+      await page.route('**/slow-image.png', async (route) => {
+        await heading.waitFor()
+        if (moved) await page.getByRole('button', { name: 'Reset samples' }).focus()
+        await route.fulfill({ status: 204 })
+      })
+      await page.goto('./?theme=ketupat', { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('.showcase')).toHaveAttribute('data-kc-theme', 'ketupat')
+      expect(await page.evaluate(() => document.readyState)).toBe('interactive')
+      await page.evaluate(() => {
+        location.hash = 'typography'
+      })
+      await page.waitForLoadState('load')
+      // Allow the load handler's scheduled frame to run before checking focus.
+      await page.evaluate(
+        () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())),
+      )
+      if (moved) await expect(page.getByRole('button', { name: 'Reset samples' })).toBeFocused()
+      else {
+        await expect(heading).toBeFocused()
+        await expect(heading).toBeInViewport({ ratio: 1 })
+      }
+    },
+  )
+}
 
 test('standalone links restore the section, theme and mode across history', async ({
   page,
   browserName,
 }) => {
-  const errors: string[] = []
-  page.on('pageerror', (error) => errors.push(error.message))
   const app = page.locator('.showcase')
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   const typography = page.getByRole('heading', { name: 'Typography', exact: true })
@@ -64,5 +73,4 @@ test('standalone links restore the section, theme and mode across history', asyn
   await expect(page).toHaveURL(scene.href)
   await expect(app).toHaveAttribute('data-kc-theme', next)
   await expect(button('Next scene')).toBeVisible()
-  expect(errors).toEqual([])
 })
