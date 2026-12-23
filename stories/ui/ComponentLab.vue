@@ -326,7 +326,8 @@ function save() {
 .groups button {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  min-width: 2.75rem;
   min-height: 2.75rem;
   font: 550 0.9375rem/1.4 var(--kc-font);
   cursor: pointer;
@@ -380,6 +381,9 @@ function save() {
   .groups svg {
     display: block;
     color: var(--kc-gold-ink);
+  }
+  .groups button {
+    justify-content: space-between;
   }
   .groups button[aria-pressed='true'] {
     text-decoration: none;

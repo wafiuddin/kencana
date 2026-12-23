@@ -164,4 +164,14 @@ button:focus-visible {
     height: 2.5rem;
   }
 }
+@container (width < 20rem) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .turn {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
 </style>

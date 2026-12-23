@@ -34,7 +34,7 @@ const scale = Object.entries(foundations).filter(([key]) => key.startsWith('spac
       Type and spacing scale with the browser’s base font size. Colors follow the selected theme
       and mode.
     </p>
-    <h2 id="colors">
+    <h2 id="colors" tabindex="-1">
       Color · {{ themeGuide[theme].name }} · {{ mode === 'suria' ? 'Suria' : 'Purnama' }}
     </h2>
     <p>
@@ -56,7 +56,7 @@ const scale = Object.entries(foundations).filter(([key]) => key.startsWith('spac
       </button>
     </div>
     <ThemeBuilder :theme="theme" :mode="mode" />
-    <h2 id="typography">Typography</h2>
+    <h2 id="typography" tabindex="-1">Typography</h2>
     <TypeSpecimen />
     <h2>Spacing</h2>
     <div class="spacing">
@@ -117,7 +117,8 @@ button {
 button:hover {
   border-color: var(--kc-brand);
 }
-button:focus-visible {
+button:focus-visible,
+h2:focus-visible {
   outline: 3px solid var(--kc-focus);
   outline-offset: 2px;
 }
@@ -136,7 +137,8 @@ button:focus-visible {
   margin: 0.75rem 0 0.25rem;
 }
 .spacing {
-  padding: 1.25rem;
+  container-type: inline-size;
+  padding: min(1.25rem, 5%);
 }
 .spacing > div {
   display: grid;
@@ -149,6 +151,18 @@ button:focus-visible {
   background: var(--kc-brand);
   display: block;
   height: 0.875rem;
+}
+/* Keep the 4rem sample at its actual size when the labels need their own line. */
+@container (width < 15.5rem) {
+  .spacing > div {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.25rem;
+    padding-block: 0.5rem;
+  }
+  .spacing span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 .shapes div {
   display: grid;

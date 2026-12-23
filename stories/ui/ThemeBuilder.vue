@@ -172,16 +172,18 @@ const saved = ref(false)
   display: flex;
   gap: 0.75rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 .actions {
   margin: 1rem 0;
-  flex-wrap: wrap;
 }
 a {
   color: var(--kc-brand);
   font-weight: 650;
 }
 label {
+  /* Keep room for a complete hex value beside the color picker or on its own line. */
+  flex: 1 1 5.5rem;
   font-size: 0.875rem;
   font-weight: 600;
   min-width: 0;

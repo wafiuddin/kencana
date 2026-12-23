@@ -28,3 +28,7 @@ body.sb-show-main {
   overflow: auto;
   max-width: 100%;
 }
+.sbdocs-content p > code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

@@ -7,6 +7,13 @@ import manifest from '../../package.json' with { type: 'json' }
 const entries: Record<string, { id: string; type: string; importPath: string }> = JSON.parse(
   readFileSync('storybook-static/index.json', 'utf8'),
 ).entries
+async function checkPageWidth(page: Page) {
+  await page.evaluate(() => document.fonts.ready)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    page.viewportSize()!.width,
+  )
+}
+
 async function visit(page: Page, id: string, mode = 'suria') {
   await page.goto('/iframe.html?id=' + id + '&viewMode=story&globals=mode:' + mode)
   await expect(page.locator('#storybook-root .kc-story').first()).toBeVisible()
@@ -18,10 +25,7 @@ for (const entry of Object.values(entries).filter((e) => e.type === 'story')) {
     page.on('pageerror', (e) => errors.push(e.message))
     await page.setViewportSize({ width: 390, height: 844 })
     await visit(page, entry.id)
-    await page.evaluate(() => document.fonts.ready)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-      390,
-    )
+    await checkPageWidth(page)
     expect(errors).toEqual([])
   })
 }
@@ -36,15 +40,20 @@ for (const entry of Object.values(entries).filter((e) => e.type === 'docs')) {
     )
     if (!name) throw new Error('Missing inventory entry for ' + entry.importPath)
     const tag = name.replace(/[A-Z]/g, (letter) => '-' + letter.toLowerCase()).slice(1)
+    await page.setViewportSize({ width: 320, height: 844 })
     await page.goto('/iframe.html?viewMode=docs&id=' + entry.id)
     const docs = page.locator('#storybook-docs')
-    await docs.getByText('Show code', { exact: true }).first().click()
+    const show = docs.getByText('Show code', { exact: true }).first()
+    await expect(show).toBeVisible()
+    await checkPageWidth(page)
+    await show.click()
     const example = docs
       .locator('pre')
       .filter({ hasText: '<' + tag })
       .first()
     await expect(example).toBeVisible()
     await expect(example).not.toContainText(/<Kc[A-Z]|v-model|v-bind/)
+    await checkPageWidth(page)
   })
 }
 
@@ -136,6 +145,45 @@ test('the wau follows the motion preference and can be paused and played', async
   await expect.poll(states).toEqual(['running'])
 })
 
+test('enlarged text keeps navigation and spacing samples within the page', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 })
+  await visit(page, 'overview-welcome--explore', 'purnama')
+  await page.addStyleTag({ content: 'html { font-size: 150% }' })
+  const menu = page.getByRole('button', { name: 'Navigation menu' })
+  await checkPageWidth(page)
+  await expect(menu).toBeInViewport({ ratio: 1 })
+  await menu.press('Enter')
+  await checkPageWidth(page)
+  await page.getByRole('navigation').getByRole('button', { name: 'Foundations' }).press('Enter')
+  const sample = page.locator('.spacing > div').filter({ hasText: 'space-16' })
+  await expect(sample.locator('code').last()).toHaveText('4rem')
+  await expect(sample.locator('span')).toHaveCSS('width', '96px')
+  await checkPageWidth(page)
+  await page.addStyleTag({ content: 'html { font-size: 200% }' })
+  const brand = page.getByRole('textbox', { name: 'Brand', exact: true })
+  await expect(brand).toHaveValue(/^#[0-9a-f]{6}$/i)
+  expect(await brand.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+  await checkPageWidth(page)
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await checkPageWidth(page)
+})
+
+for (const [link, heading, next] of [
+  ['Typography', 'Typography', 'Reset samples'],
+  ['Color palette', 'Color · Zamrud · Suria', 'Copy --kc-canvas'],
+]) {
+  test('keyboard shortcut to ' + link + ' continues inside the section', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await visit(page, 'overview-welcome--explore')
+    await page.getByRole('button', { name: link, exact: true }).press('Enter')
+    const target = page.getByRole('heading', { name: heading, exact: true })
+    await expect(target).toBeFocused()
+    await expect(target).toBeInViewport({ ratio: 1 })
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: next, exact: true })).toBeFocused()
+  })
+}
+
 test('mobile navigation keeps the theme and opens a family of examples', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await visit(page, 'overview-welcome--explore')
@@ -152,6 +200,8 @@ test('mobile navigation keeps the theme and opens a family of examples', async (
   await page.getByRole('navigation').getByRole('button', { name: 'Components' }).click()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('.showcase')).toHaveAttribute('data-kc-theme', 'tekat')
+  const all = page.getByRole('button', { name: 'All', exact: true })
+  expect(await all.evaluate((el) => el.clientWidth)).toBeGreaterThanOrEqual(44)
   await page.getByRole('button', { name: 'Forms', exact: true }).click()
   await page.getByRole('button', { name: 'Show Form controls code' }).click()
   await expect(page.locator('.showcase pre')).toContainText('<kc-switch')

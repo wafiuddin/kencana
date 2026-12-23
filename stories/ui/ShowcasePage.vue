@@ -121,6 +121,11 @@ function updateLink() {
   url.searchParams.set('mode', mode.value)
   window.history.replaceState(window.history.state, '', url)
 }
+function showSection(section: 'colors' | 'typography') {
+  const heading = main.value?.querySelector<HTMLElement>('#' + section)
+  heading?.focus({ preventScroll: true })
+  heading?.scrollIntoView()
+}
 function fromLocation() {
   menuOpen.value = false
   const { hash, searchParams } = new URL(window.location.href)
@@ -130,7 +135,9 @@ function fromLocation() {
   const slug = hash.slice(1)
   if (slug === 'typography' || slug === 'colors') {
     page.value = 'foundations'
-    void nextTick(() => document.getElementById(slug)?.scrollIntoView())
+    // The browser handles the initial fragment during load. Focusing it twice can
+    // send the next Tab to the top of the page in Firefox.
+    if (document.readyState === 'complete') void nextTick(() => showSection(slug))
     return
   }
   page.value = Object.hasOwn(items, slug) ? (slug as Page) : 'overview'
@@ -154,9 +161,9 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
   const hash = '#' + (section ?? dest)
   if (props.standalone && window.location.hash !== hash) window.history.pushState(null, '', hash)
   await nextTick()
+  if (section) return showSection(section)
   main.value?.focus({ preventScroll: true })
-  if (section) document.getElementById(section)?.scrollIntoView()
-  else window.scrollTo(0, 0)
+  window.scrollTo(0, 0)
 }
 </script>
 <template>
@@ -339,6 +346,7 @@ async function go(dest: Page, section?: 'colors' | 'typography') {
 </template>
 <style scoped>
 .showcase {
+  container: showcase / inline-size;
   min-height: 100vh;
   overflow-wrap: anywhere;
 }
@@ -700,7 +708,7 @@ footer span {
 footer code {
   font: 0.8rem var(--kc-mono);
 }
-@media (max-width: 78rem) {
+@container showcase (max-width: 78rem) {
   .mode span {
     display: none;
   }
@@ -711,7 +719,7 @@ footer code {
     gap: 1.1rem;
   }
 }
-@media (max-width: 72rem) {
+@container showcase (max-width: 72rem) {
   .top {
     width: 89%;
     flex-wrap: wrap;
@@ -748,7 +756,7 @@ footer code {
     font-size: 0.875rem;
   }
 }
-@media (max-width: 48rem) {
+@container showcase (max-width: 48rem) {
   .top {
     display: grid;
     grid-template-columns: 1fr auto auto auto;
@@ -911,7 +919,7 @@ footer code {
     padding-top: 1.5rem;
   }
 }
-@media (max-width: 26rem) {
+@container showcase (max-width: 26rem) {
   .theme-name {
     display: none;
   }
@@ -921,7 +929,7 @@ footer code {
     gap: 0.375rem;
   }
 }
-@media (max-width: 25rem) {
+@container showcase (max-width: 25rem) {
   .actions .kc-button {
     padding-inline: 0.78rem;
     min-height: 2.75rem;
@@ -942,6 +950,28 @@ footer code {
   }
   nav button:not(.kc-button) {
     font-size: 0.8rem;
+  }
+}
+@container showcase (width < 20rem) {
+  .top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    row-gap: 0.375rem;
+  }
+  .top .brand {
+    grid-column: 1 / -1;
+  }
+  .expanded nav {
+    justify-self: stretch;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.75rem), 1fr));
+  }
+  .specimens button {
+    flex-direction: column;
+  }
+  .sample,
+  .caption {
+    width: 100%;
+    justify-content: center;
   }
 }
 </style>
