@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kencana workshop registration</title>
+    <script type="module" src="./main.js"></script>
+    <style>
+      kc-theme {
+        padding: 1rem;
+      }
+      main {
+        max-width: 36rem;
+        margin: auto;
+        overflow-wrap: anywhere;
+      }
+      form {
+        display: grid;
+        gap: 1rem;
+        justify-items: start;
+        margin-block: 2rem;
+      }
+      kc-text-field {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <kc-theme>
+      <main>
+        <h1>Workshop registration</h1>
+        <form>
+          <kc-text-field
+            name="name"
+            label="Name"
+            hint="As it should appear on your badge."
+            required
+          ></kc-text-field>
+          <kc-switch name="updates" label="Workshop reminders"></kc-switch>
+          <kc-button type="submit">Review</kc-button>
+        </form>
+        <kc-dialog title="Review your registration">
+          <p></p>
+          <kc-button slot="footer">Edit registration</kc-button>
+        </kc-dialog>
+        <kc-tabs label="Workshop details">
+          <span slot="time">Saturday at 3 pm.</span>
+          <span slot="place">Teluk Bahang, by the entrance.</span>
+        </kc-tabs>
+        <kc-spinner label="Loading schedule"></kc-spinner>
+      </main>
+    </kc-theme>
+  </body>
+</html>

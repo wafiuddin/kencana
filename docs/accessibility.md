@@ -1,0 +1,52 @@
+# Accessibility and browser checks
+
+The workshop form runs against a clean installation of the npm archive. It uses the same Web Components, shadow DOM and styles as a consumer application. Storybook serves the comparison gallery separately.
+
+## Automated checks
+
+From a checkout with `npm ci` completed, run the following commands.
+
+```sh
+npx --no-install playwright install chromium firefox webkit
+npm run build:package
+npm run build-storybook
+npm run test:accessibility
+```
+
+The last command packs the existing build. To inspect a release candidate, pass its path with `npm run test:accessibility -- ./kencana.tgz`. Build Storybook from the same checkout so its palette list matches the candidate.
+
+Chromium, Firefox and WebKit run the following checks in Suria and Purnama.
+
+| Area            | What the test exercises                                                                                                                                                                                                                              |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Keyboard        | Tab to the required field, toggle the switch with Space and submit with Enter. Follow focus through the modal and back to the opener. Move between tabs with ArrowRight and Home, skipping a disabled tab.                                           |
+| Errors          | Submit an empty name. The example handles the native invalid event, sets the field's error and focuses it. Check the accessible hint and error, invalid state and alert. Correct the name and verify the hint remains.                               |
+| Shadow DOM      | Run axe on the page while the error is visible and again with the modal open. Chromium also checks its accessibility tree for the named required and invalid field, checked switch, modal and inert background.                                      |
+| Motion and size | Emulate reduced motion and check spinner animation and switch transitions. Apply 200% CSS zoom in a 640-pixel viewport. Check that the button doubles in height, the page and dialog avoid horizontal overflow, and the footer action returns focus. |
+| Theme gallery   | For every theme, compare the rendered button, field and hint with the corresponding Storybook tile. Check brand, on-brand, paper, ink, muted text and font family.                                                                                   |
+
+The interaction tests use Zamrud. The gallery comparison covers computed styles across all themes. It does not measure every contrast pair or compare screenshots.
+
+## Screen reader findings
+
+We checked the packed workshop in Nila and Purnama with Orca 46.1 and Firefox 155 on Ubuntu 24.04. We used a virtual display and inspected Orca’s speech output log. The log included the required field, switch state changes, error and hint, dialog title and buttons, focus returning to Review after Escape, and the When and Where tabs and location text.
+
+**Known issue.** When the empty form submitted, Orca logged “Enter your name” as an alert and again as part of the focused field’s description. Reordering the updates or moving focus on the next frame still produced repetition. The example keeps immediate feedback and focus on the field. Check for repeated announcements when evaluating other screen reader combinations.
+
+## Hands-on checks
+
+Start the same form on a temporary loopback URL. Add a candidate archive after `--serve` to review a specific build. Press Control-C when finished.
+
+```sh
+npm run test:accessibility -- --serve
+```
+
+Open the printed URL in Safari with VoiceOver and in Firefox or Chrome with NVDA. Repeat with `?theme=nila&mode=purnama`. In Safari, use Option-Tab if Tab skips buttons. Use the screen reader's interaction mode when testing control keys.
+
+1. Move to **Name**. Listen for the label, required state and badge hint. Toggle **Workshop reminders** and confirm its state is announced.
+2. Activate **Review** with an empty name. Confirm focus returns to the field and the error is understandable in context. Enter a name and check that the stale error disappears.
+3. Activate **Review** again. Check the dialog title, submitted name, close control and footer action. Confirm the background form is unavailable. Dismiss with Escape and verify focus returns to **Review**. Repeat using **Edit registration**.
+4. Navigate **Workshop details**. Check selection and panel announcements when moving from **When** to **Where** and back. Confirm the disabled tab is skipped.
+5. Repeat with the browser's own zoom at 200% and 400% and with reduced motion enabled in the operating system. Check visible focus, text wrapping, clipping and whether each action remains reachable.
+
+Record the archive version, operating system, browser and screen reader versions, expected and heard announcements and any issues. The Playwright suite does not run Orca, VoiceOver or NVDA. Speech logs and CSS zoom checks still need follow-up with audible speech and the browser’s own zoom.

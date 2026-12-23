@@ -1,0 +1,232 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { once } from 'node:events'
+import { cpSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import AxeBuilder from '@axe-core/playwright'
+import { chromium, expect, firefox, webkit } from '@playwright/test'
+import { build, preview } from 'vite'
+import { consumerArchive } from './consumer-archive.mjs'
+
+async function scan(page, state) {
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  assert.deepEqual(
+    violations.map(({ id, nodes }) => [
+      id,
+      nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+    ]),
+    [],
+    'axe violations in ' + state,
+  )
+  // Check Chromium's computed accessibility tree in addition to Playwright's DOM locators.
+  if (page.context().browser().browserType() === chromium) {
+    const client = await page.context().newCDPSession(page)
+    const { nodes } = await client.send('Accessibility.getFullAXTree')
+    await client.detach()
+    const exposed = nodes.filter((node) => !node.ignored)
+    const properties = (role, name) => {
+      const found = exposed.filter(
+        (node) => node.role.value === role && node.name?.value === name,
+      )
+      assert.equal(found.length, 1, 'Expected one accessible ' + role + ' named ' + name)
+      return Object.fromEntries(found[0].properties.map(({ name, value }) => [name, value.value]))
+    }
+    if (state === 'validation') {
+      const input = properties('textbox', 'Name')
+      assert.equal(input.required, true)
+      assert.equal(input.invalid, 'true')
+      assert.equal(properties('switch', 'Workshop reminders').checked, 'true')
+    } else {
+      assert.equal(properties('dialog', 'Review your registration').modal, true)
+      assert.ok(
+        !exposed.some((node) => node.role.value === 'textbox'),
+        'Background form should be inert',
+      )
+    }
+  }
+}
+
+async function checkControls(page, tab) {
+  const input = page.getByRole('textbox', { name: 'Name' })
+  const reminder = page.getByRole('switch', { name: 'Workshop reminders' })
+  const review = page.getByRole('button', { name: 'Review' })
+  const dialog = page.getByRole('dialog', { name: 'Review your registration' })
+  const hint = 'As it should appear on your badge.'
+  await page.keyboard.press(tab)
+  await expect(input).toBeFocused()
+  await expect(input).toHaveAccessibleDescription(hint)
+  await expect(input).toHaveJSProperty('required', true)
+  await page.keyboard.press(tab)
+  await expect(reminder).toBeFocused()
+  await page.keyboard.press('Space')
+  await expect(reminder).toBeChecked()
+  await page.keyboard.press(tab)
+  await expect(review).toBeFocused()
+  await expect(review).toHaveCSS('outline-style', 'solid')
+  await page.keyboard.press('Enter')
+  await expect(input).toBeFocused()
+  await expect(input).toHaveAttribute('aria-invalid', 'true')
+  await expect(input).toHaveAccessibleDescription(hint + ' Enter your name.')
+  await expect(page.getByRole('alert')).toHaveText('Enter your name.')
+  await expect(dialog).toBeHidden()
+  await scan(page, 'validation')
+
+  await input.fill('Aina')
+  await expect(input).not.toHaveAttribute('aria-invalid', 'true')
+  await expect(input).toHaveAccessibleDescription(hint)
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await review.press('Enter')
+  await expect(dialog).toBeVisible()
+  await expect(page.getByText('Aina', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Close dialog' })).toBeFocused()
+  await scan(page, 'dialog')
+  await page.keyboard.press(tab)
+  await expect(page.getByRole('button', { name: 'Edit registration' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(review).toBeFocused()
+
+  await page.keyboard.press(tab)
+  const when = page.getByRole('tab', { name: 'When' })
+  const where = page.getByRole('tab', { name: 'Where' })
+  await expect(when).toBeFocused()
+  await page.keyboard.press('ArrowRight')
+  await expect(where).toBeFocused()
+  await expect(where).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel', { name: 'Where' })).toBeVisible()
+  await expect(page.getByText('Teluk Bahang, by the entrance.')).toBeVisible()
+  await page.keyboard.press('Home')
+  await expect(when).toBeFocused()
+}
+
+async function checkMotionAndZoom(page) {
+  const spinner = page.locator('kc-spinner svg')
+  await expect(spinner).toHaveCSS('animation-name', 'kc-spin')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(spinner).toHaveCSS('animation-name', 'none')
+  await expect(page.locator('kc-switch .kc-choice__face')).toHaveCSS(
+    'transition-duration',
+    /^0s(, 0s)*$/,
+  )
+  // 640px at 2x CSS zoom gives the controls 320 CSS pixels of layout space.
+  await page.setViewportSize({ width: 640, height: 900 })
+  const button = page.getByRole('button', { name: 'Review' })
+  const height = await button.evaluate((el) => el.getBoundingClientRect().height)
+  await page.evaluate(() => {
+    document.body.style.zoom = '2'
+  })
+  assert.equal(await button.evaluate((el) => el.getBoundingClientRect().height), height * 2)
+  assert.ok(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    'Page overflows at 2x zoom',
+  )
+  await button.press('Enter')
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  assert.ok(
+    await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    'Dialog overflows at 2x zoom',
+  )
+  await page.getByRole('button', { name: 'Edit registration' }).press('Enter')
+  await expect(dialog).toBeHidden()
+  await expect(button).toBeFocused()
+}
+
+async function checkGallery(page, storybook, mode) {
+  const samples = await page.evaluate(() => window.sampleThemes())
+  const names = Object.keys(samples)
+  assert.ok(names.length > 0)
+  await page.goto(
+    storybook +
+      'iframe.html?id=design-system-foundations--theme&viewMode=story&globals=mode:' +
+      mode,
+  )
+  const tiles = page.locator('.theme-gallery .tile')
+  await expect(tiles).toHaveCount(names.length)
+  const gallery = await tiles.evaluateAll((tiles) =>
+    Object.fromEntries(
+      tiles.map((tile) => {
+        const art = getComputedStyle(tile.querySelector('.art'))
+        const inspiration = getComputedStyle(tile.querySelector('.inspiration'))
+        return [
+          tile.dataset.kcTheme,
+          {
+            mode: tile.dataset.kcMode,
+            brand: art.backgroundColor,
+            onBrand: art.color,
+            paper: getComputedStyle(tile.querySelector('.preview')).backgroundColor,
+            ink: getComputedStyle(tile).color,
+            muted: inspiration.color,
+            font: inspiration.fontFamily,
+          },
+        ]
+      }),
+    ),
+  )
+  for (const name of names) {
+    assert.equal(samples[name].mode, mode)
+    assert.deepEqual(samples[name], gallery[name], 'Storybook mismatch for ' + name + ' ' + mode)
+  }
+  console.log('Checked ' + names.length + ' themes in ' + mode)
+}
+
+async function checkBrowser(engine, url, storybook) {
+  const browser = await engine.launch()
+  try {
+    console.log(engine.name(), browser.version())
+    // macOS WebKit uses Option-Tab to include buttons and switches.
+    const tab = engine === webkit && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
+    const context = await browser.newContext({ reducedMotion: 'no-preference' })
+    for (const mode of ['suria', 'purnama']) {
+      const page = await context.newPage()
+      const errors = []
+      page.on('pageerror', (error) => errors.push(error.message))
+      await page.goto(url + '?mode=' + mode)
+      await checkControls(page, tab)
+      await checkMotionAndZoom(page)
+      await checkGallery(page, storybook, mode)
+      assert.deepEqual(errors, [])
+      await page.close()
+    }
+  } finally {
+    await browser.close()
+  }
+}
+
+const serve = process.argv[2] === '--serve'
+const root = mkdtempSync(join(tmpdir(), 'kencana-accessibility-'))
+let app
+let storybook
+try {
+  const { archive } = consumerArchive(root, process.argv[serve ? 3 : 2] ?? '')
+  cpSync('scripts/accessibility', root, { recursive: true })
+  writeFileSync(join(root, 'package.json'), JSON.stringify({ private: true, type: 'module' }))
+  execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', archive], {
+    cwd: root,
+    stdio: 'inherit',
+  })
+  const config = { root, configFile: false, preview: { host: '127.0.0.1', port: 0 } }
+  await build(config)
+  app = await preview(config)
+  if (serve) {
+    app.printUrls()
+    await once(process, 'SIGINT')
+  } else {
+    assert.ok(
+      existsSync('storybook-static/iframe.html'),
+      'Build Storybook with npm run build-storybook first',
+    )
+    storybook = await preview({
+      ...config,
+      root: process.cwd(),
+      build: { outDir: 'storybook-static' },
+    })
+    for (const engine of [webkit, firefox, chromium]) {
+      await checkBrowser(engine, app.resolvedUrls.local[0], storybook.resolvedUrls.local[0])
+    }
+  }
+} finally {
+  await Promise.all([app?.close(), storybook?.close()])
+  rmSync(root, { recursive: true, force: true })
+}
