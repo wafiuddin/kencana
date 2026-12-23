@@ -1,41 +1,65 @@
 # Kencana roadmap
 
-Kencana brings Malaysian craft to web interfaces. A team should be able to change its frontend framework and keep its colors, typography, icons and interaction patterns.
+**Current update** — Bring the curves of the wau and the woven diamonds of songket into everyday controls. Try the weaving kit under **Components → Guides → Workshop** in a local Storybook build.
 
-## In this checkout
+## Where we are
 
-| Area           | What works                                                                                                                                                |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foundations    | Six collections and 27 themes in Suria and Purnama, Rumi and Jawi typography, and 61 icons. The demos use the reserved Bunga Emas logo.                   |
-| Web Components | [One package](docs/usage.md) registers 32 custom elements without runtime dependencies. React JSX declarations are opt-in.                                |
-| Demos          | The playground and Storybook share examples and independent theme and mode controls. Vue stays internal to the demos.                                     |
-| Agent skill    | [use-kencana](docs/agents.md) is available through the Skills CLI and as a portable Markdown file in the package.                                         |
-| npm releases   | [Version tags](docs/maintenance.md#publish-a-stable-release) trigger archive checks, trusted publishing with provenance and public download verification. |
+- **Published on npm.** [Kencana 1.0.0](docs/releases/v1.0.0.md) ships [32 Web Components](docs/usage.md#api-guide), [27 themes across six collections](docs/themes.md), 61 icons and Rumi and Jawi typography. The browser package has no runtime dependencies. The [compatibility checks](docs/compatibility.md) cover four client applications and [server rendering](docs/ssr.md) in Next.js, Nuxt and SvelteKit.
+- **Deployed since 1.0.0.** The [playground](https://wafiuddin.github.io/kencana/) and [Storybook](https://wafiuddin.github.io/kencana/storybook/) now accommodate enlarged text, keep examples within narrow screens and restore keyboard focus when a linked heading appears late. These changes require no application upgrade.
+- **Before each Pages deployment.** The [static site checks](docs/maintenance.md#test-the-pages-export) exercise [Typography](https://wafiuddin.github.io/kencana/#typography) links, focus and browser history, expand the Icons code example at 320px and filter the Rumah Seni dashboard in Chromium, Firefox and WebKit.
 
-Check the [release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) for the features in an installed version.
+## Proposed 1.x releases
 
-## After 1.0.0
+These targets are in priority order. Scope and version numbers may change as we try the examples. Check the [release notes](https://github.com/wafiuddin/kencana/releases) before using a proposed API.
 
-### Playground and Storybook accessibility
+### 1.1.0 · English and Bahasa Melayu
 
-The playground keeps navigation, spacing samples and color values readable with enlarged text. The Color palette and Typography shortcuts move keyboard focus to the selected section. Storybook checks every component Docs page at 320px with the example code closed and open.
+Start with the labels an application cannot currently translate, including **Close dialog**, **Next page** and **Select row**. Establish how controls accept translated text before adding more fields and table actions.
 
-The [browser checks](docs/compatibility.md#playground-and-storybook) cover the standalone playground separately so changes to the shared examples also exercise direct links and browser history.
+- [ ] Add optional labels for dialogs, drawers, pagination and row selection. Keep English defaults and support page numbers and row names in the translated text.
+- [ ] Switch languages midway through a booking. Verify accessible names change while focus, field values, selected IDs and submitted data stay intact.
+- [ ] Add a [Jawi example](docs/themes.md#titles-in-rumi-and-jawi) with right-to-left text alongside Rumi. Check arrow keys, directional icons and mixed-script labels at phone width in Suria and Purnama.
 
-## Compatibility and design milestones
+### 1.2.0 · Booking and order forms
 
-| Milestone              | Implementation and verification                                                                                                                                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework tests        | [Four production clients](docs/compatibility.md#client-applications) exercise properties, custom events, named slots, submission and reset. The compatibility workflow tests one archive on pull requests and pushes to `main`. |
-| Accessibility          | [Keyboard, focus, validation, reduced motion and zoom checks](docs/accessibility.md) run in Chromium, Firefox and WebKit. Each browser compares the installed controls with all 54 Storybook theme and mode combinations.       |
-| Server rendering       | [Next.js, Nuxt and SvelteKit](docs/ssr.md) test initial HTML, registration, hydration, delayed content and navigation. A SvelteKit example explores a declarative shadow root for temporary content.                            |
-| Bundle size            | [Individual registration](docs/usage.md#register-individual-elements) lets bundlers remove unused code. A one-button production build checks JavaScript, CSS and font budgets and checks the selected element in Chromium.      |
-| Framework integrations | An optional [Angular value accessor](docs/angular.md) connects the form fields to reactive and template-driven forms. Shared behavior stays in the Web Component.                                                               |
-| Design expansion       | The [Ketupat theme](docs/themes.md#pusaka--the-family-home) adds woven palm colors and a playground scene. A new `kc-divider` separator accepts a motif, including the `anyaman` basket icon.                                   |
+Give visitors a way to choose several workshops and print staff a way to enter a quantity. The proposed controls are separate from the existing single-value fields.
+
+- [ ] Try `kc-multi-select` in Rumah Seni. Select two workshops, remove one by keyboard and reset the form. Verify `FormData.getAll()` returns the selected values and disabled options cannot be added.
+- [ ] Try `kc-number-field` in [Ruang Cetak](https://github.com/wafiuddin/kencana/tree/main/examples/print-studio). Distinguish an empty field from zero. Test minimum, maximum and step rules against the studio’s 1–9,999 whole-number range.
+- [ ] Check both controls with native form submission, strict React types and [Angular forms](docs/angular.md). Keep the existing `kc-select` and `kc-text-field` contracts intact.
+
+### 1.3.0 · Server-driven tables
+
+Let a booking dashboard sort and filter records across pages while the server owns the result order.
+
+- [ ] Add an opt-in mode that reports sort changes without reordering the returned page. Keep [local sorting and filtering](docs/usage.md#present-data) as the default.
+- [ ] Connect `kc-data-table` and `kc-pagination` to a delayed sample service. Show loading, empty and retry states. Return two requests out of order and verify that the latest result wins.
+- [ ] Select rows on two pages, retry a failed request and clear the visible selection. Check that selections on other pages survive and keyboard focus stays usable.
+
+### 1.4.0 · Lighter Rumi and Jawi typography
+
+Expand the [optional font strategy](docs/usage.md#choose-a-font-strategy) beyond DM Sans so an application can load only the title fonts it uses.
+
+- [ ] Offer separate Rumi and Jawi title styles alongside the existing full stylesheet. Include the font licenses and document how to serve the files.
+- [ ] Compare a Rumi-only booking page with a mixed-script page. Check the rendered fonts and transferred bytes. The Rumi-only page should make no Jawi font request, and the mixed page should render the additional Jawi letters correctly.
+
+## Work that can ship independently
+
+| When                        | Update                                                                                                      | How to verify it                                                                                                                                 |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Before the next npm release | Automate the clean install performed for 1.0.0                                                              | Install the public version with an empty cache, compare integrity with the tested archive and verify provenance against the release commit.      |
+| Alongside 1.1               | Add a standalone Vue 3 and Vite client to the [framework checks](docs/compatibility.md#client-applications) | Run strict `vue-tsc` against the packed library. Replace options, handle `kc-change`, submit and reset without importing the internal Vue demos. |
+| After the bilingual example | Save both modes in one [theme builder](docs/themes.md#theme-builder) project                                | Export and reimport a JSON draft, reject invalid data without losing edits and apply both CSS rules without changing a sibling theme.            |
+
+## Releasing an update
+
+Follow the [1.x compatibility policy](docs/migration.md#compatibility-in-1x). Use a patch for a compatible fix and a minor release for an optional API. Reserve breaking changes for a major release. Site-only changes can deploy from `main` independently.
+
+For each npm release, review the public API diff, run all six [archive suites](docs/maintenance.md#validate-changes) on the same build and check the [accessibility findings](docs/accessibility.md#screen-reader-findings). Write release notes with upgrade steps, review the [portable skill](docs/agents.md) and update its examples and setup guide when consumer behavior changes. Follow the [publishing checklist](docs/maintenance.md#publish-a-stable-release) to verify the public download and release notes.
 
 ## Release milestones
 
-Each milestone describes a local source version. A [tagged release](https://github.com/wafiuddin/kencana/releases) and the corresponding npm archive establish availability. See the [1.x compatibility policy](docs/migration.md#compatibility-in-1x) and [recorded accessibility limitations](docs/accessibility.md#screen-reader-findings).
+Versions 0.2.0 through 0.5.0 describe development milestones. Their features first reached npm in 1.0.0.
 
 | Version                          | Scope                                                                                                                 |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
