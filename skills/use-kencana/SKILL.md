@@ -57,7 +57,7 @@ defineKencana()
 - **Extra icons and type** — 1.1.0 adds 119 optional paths to the 61 core icons. Call `defineExtraIcons()` from the optional entry before registering controls that use these paths. `defineKencanaPlus()` includes this step. Import the type `KencanaIconName` from `@kaikid/kencana/plus` for all 180 names. For a short Latin-script signature, import `@kaikid/kencana/css/cursive.css` separately and apply `class="kc-cursive"`. Keep body and Jawi typography unchanged.
 - **Individual elements** — if the installed version provides named registrations and the app only needs a few tags, import and call functions such as `defineTheme()` and `defineButton()` instead of `defineKencana()`. Include any custom elements in slots.
 - **React 19 with TypeScript** — import `defineKencana` or an individual core registration from `@kaikid/kencana/react` to enable JSX types. In 1.1.0 the declarations cover both sets of elements. Import optional registrations from `@kaikid/kencana/plus`. Use `onkc-change={(event) => setChoice(event.detail)}` and pass arrays as props.
-- **Vue** — configure the template compiler to recognize `kc-` tags as custom elements. Bind arrays with `:options.prop="choices"` and handle `@kc-change="choice = $event.detail"`.
+- **Vue 3 and Vite** — set `template.compilerOptions.isCustomElement` in the Vue plugin to `name => name.startsWith('kc-')`. Bind arrays with `:options.prop="choices"` and handle `@kc-change` as a native event. Check replacement options, submission and reset with strict `vue-tsc` and a browser.
 - **Angular** — add `CUSTOM_ELEMENTS_SCHEMA` to the relevant component or module. Use `[options]="choices"` and `(kc-change)="choose($event)"`. Import the CSS in the global styles file. Native forms work directly. For Angular forms, check the installed `docs/angular.md` for the optional standalone value accessor.
 - **Svelte 5** — register before mount and use `onkc-change` with a typed `CustomEvent`. For other renderers, set properties on element refs and clean up listeners on unmount.
 - **SSR** — render the host tags and register on the client. A server call to `defineKencana()` does nothing. Set complex properties in the browser and verify hydration with the actual framework. For a hydrated Next.js select, bind a native `kc-change` listener in an effect and remove it on cleanup. Keep Nuxt's value binding in sync with edits. See the installed `docs/ssr.md` when available.
@@ -70,7 +70,7 @@ Check `themeNames` from `@kaikid/kencana/tokens` before choosing a newer palette
 
 ## Customize colors
 
-The theme builder under Foundations (0.5 and later) exports scoped CSS. Load it after the Kencana stylesheet, add `class="studio"` to the matching `kc-theme` host, and keep the theme and mode explicit. Export each mode separately. Review contrast warnings, keyboard focus and disabled states in the actual layout. Keep generated package tokens intact.
+The theme builder under Foundations (0.5 and later) exports scoped CSS. Load it after the Kencana stylesheet, add `class="studio"` to the matching `kc-theme` host, and keep the theme and mode explicit. In 1.1.0 export each mode separately. Review contrast warnings, keyboard focus and disabled states in the actual layout. Keep generated package tokens intact.
 
 ## Adapt a starter page
 
@@ -98,6 +98,17 @@ The following controls joined the core in 1.1.0. Check `tagNames` before using t
 - Group actions in `kc-button-group`. Give `kc-fab` an accessible label. Bind `kc-toggle-button` to a boolean via `.checked`. For `kc-slider` and `kc-rating` use string values. For `kc-transfer-list`, set `.options` and `.defaultValue`, then read committed IDs from `kc-change` or `FormData.getAll(name)`.
 - Use `kc-link` for a destination. Assign `.items` to `kc-menubar`, `kc-speed-dial` and `kc-bottom-navigation` and handle their `kc-change` values. Change the current view in the application. Keep short details in `kc-popover`. Use `kc-backdrop` for a busy region and place cancel controls outside it. Label `kc-circular-progress`.
 - Update application filters when a removable `kc-chip` sends `kc-remove`. Slot named avatars into `kc-avatar-group`. Provide labelled `.items` for `kc-list`, `kc-timeline` and `kc-bar-chart`. Chart values are numbers. Use stable unique IDs throughout `kc-tree-view`. Handle `kc-expand` for open branches and `kc-change` for the selected ID.
+
+## Work with a preview build
+
+The following additions are absent from the published 1.1.0 package. A local archive may carry the same version. Check the installed declarations, CSS files and guides before using a preview feature. Keep existing 1.1.0 integrations on the supported APIs above unless the project uses a preview build.
+
+- **Languages** — use `docs/languages.md` for picker actions, `close-label`, `page-label="Halaman {page}"` and `select-row-label="Pilih {row}"` with `row-label-key`. Set `lang="ms"` on date controls and supply translated labels separately. Keep controls mounted and preserve drafts, focus and IDs. Isolate Jawi with `<bdi lang="ms-Arab" dir="rtl">` and test mirrored navigation.
+- **Server tables** — set `table.server = true` to keep incoming order and skip local filtering. Send the sort from `kc-change`, query and page together. Apply only the latest response or error. Keep off-page IDs in `.selected` across retries.
+- **Type and colors** — after `@kaikid/kencana/css/core.css`, import `@kaikid/kencana/css/rumi.css` or `@kaikid/kencana/css/jawi.css` as needed. Serve the referenced WOFF2 files. Load `@kaikid/kencana/css/kebun.css` after core or full CSS for `ros`, `melur` and `pudina`. Use a plain wrapper with `data-kc-theme` and `data-kc-mode`. The `kc-theme` element still takes the 51 core names.
+- **Theme projects** — follow `docs/theme-projects.md` to save both modes in one builder JSON file, reimport it for the same theme and export both CSS rules. Check a sibling outside the override.
+- **Live charts** — set `.series` on `kc-line-chart` to an array of `{ label, items }` entries with distinct labels. Match readings by label, use `null` for gaps and replace the array on updates. Verify the keyboard legend and units in **View data**.
+- **Delivery** — set `chat.pending` during a send. Use a stable message `id`, `own: true` and `delivery` of `pending`, `failed` or `sent`. Retry the same ID from `kc-retry` in your transport. Update the existing message and clear only an unchanged draft after success. See `docs/plus.md`.
 
 ## Check the result
 

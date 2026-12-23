@@ -32,7 +32,7 @@ npx skills add wafiuddin/kencana --skill use-kencana -a claude-code cursor githu
 
 The GitHub command follows the repository’s default branch. Starting with version 0.1.1, the npm package also includes the skill. To stay on your installed version or skip the external installer, copy `node_modules/@kaikid/kencana/skills/use-kencana/SKILL.md` into the project location above. Create the directory first. Review any existing copy before replacing it. Refresh the copy when you upgrade Kencana.
 
-If your assistant only accepts files or text, attach that Markdown file to the task or paste its contents as project instructions. You can also [open the raw skill](https://raw.githubusercontent.com/wafiuddin/kencana/main/skills/use-kencana/SKILL.md). The skill adds no browser code and requires no API key.
+If your assistant only accepts files or text, attach that Markdown file to the task or paste its contents as project instructions. You can also [open the 1.1.0 skill](https://raw.githubusercontent.com/wafiuddin/kencana/v1.1.0/skills/use-kencana/SKILL.md). The skill adds no browser code and requires no API key.
 
 ## Try a first prompt
 
@@ -42,10 +42,23 @@ Start a new session in your project so the agent can discover the skill. Ask for
 
 In Claude Code you can start with `/use-kencana`. In Codex use `$use-kencana`. With other tools, mention the skill by name or use the tool’s skill picker.
 
+## Try the local preview
+
+The published 1.1.0 package predates these additions. A local archive can still report 1.1.0. For preview work, use the skill from the same checkout and have the agent confirm the installed declarations and stylesheets before editing. The release workflow checks a fresh public install against the tested archive and verifies signed provenance for the release commit.
+
+| Task                                                                                                  | What to ask the agent to verify                                                                                             |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [Bilingual booking](languages.md)                                                                     | Switch between English and Bahasa Melayu without losing edits, selected IDs or focus. Try the Jawi layout at phone width.   |
+| [Server-driven table](usage.md#present-data)                                                          | Use `server`, return two requests out of order and preserve selections across retries and page changes.                     |
+| [Title fonts](themes.md#load-title-fonts-separately) and [Kebun](themes.md#optional-kebun-collection) | Check font requests for Rumi alone and alongside Jawi. Apply the optional palettes on plain wrappers and test nested modes. |
+| [Theme project](theme-projects.md)                                                                    | Save and reimport both modes, reject a malformed draft and check that the scoped CSS leaves a sibling unchanged.            |
+| [Line comparisons](plus.md#compare-live-readings) and [chat retries](plus.md#retry-a-failed-message)  | Toggle lines by keyboard and inspect missing readings. Retry a failed message with the same ID and keep newer edits.        |
+
 ## Check the result
 
 - Confirm the agent used the [public Web Components](usage.md) and your installed version. Run `npm ls @kaikid/kencana` from the app to see the version.
 - Check that the elements are registered once in the browser and the CSS loads. The full stylesheet includes four typefaces. Dancing Script requires a separate `@kaikid/kencana/css/cursive.css` import in 1.1.0.
+- In a [Vue 3 and Vite app](compatibility.md#client-applications), run strict `vue-tsc` and check option replacement, `kc-change`, form submission and reset against the public Web Components.
 - For [new palettes](themes.md), check the installed `themeNames` from `@kaikid/kencana/tokens`. If Suar is available, switch from Suria to Purnama. The primary button should change from blue to yellow, with dark text on the yellow background.
 - Try the form with a keyboard. Check what is submitted and whether the dialog returns focus when it closes. Compare the palette in the [playground](https://wafiuddin.github.io/kencana/?theme=selat&mode=purnama#themes).
 - For the [1.1.0 visit form](usage.md#plan-a-visit), read all selected IDs with `FormData.getAll()`, distinguish a blank quantity from zero and check both dates and the local time after reset.

@@ -153,6 +153,8 @@ The full CSS entry `@kaikid/kencana/css` embeds the four core typefaces. Import 
 
 ### Load title fonts separately
 
+The separate title styles and Kebun palettes below require a build from this checkout. They are absent from npm version 1.1.0.
+
 For a booking page with system body text and a Rumi title, load the core styles and the Latin title faces. Add the Jawi import for a bilingual title.
 
 ```js

@@ -8,6 +8,10 @@ In the [Bunga Emas logo](https://github.com/wafiuddin/kencana/blob/main/assets/b
 
 [![Kencana playground in Suria with a wau bulan flying above a riverside village](https://raw.githubusercontent.com/wafiuddin/kencana/main/docs/images/playground-suria.webp)](https://wafiuddin.github.io/kencana/)
 
+## Preview the next update
+
+Run `npm run dev` in this checkout and open [Workshop examples](http://localhost:3000/#examples) to try a [bilingual booking](docs/languages.md), [server-driven table](docs/usage.md#present-data), [live chart and chat retries](docs/plus.md#compare-live-readings) and the [Kebun palettes](docs/themes.md#optional-kebun-collection). Open Foundations to [save both modes as one theme project](docs/theme-projects.md). The [roadmap](ROADMAP.md) tracks these additions separately from the published 1.1.0 package.
+
 ## Upgrading to 1.1
 
 Read the [1.1.0 release notes](docs/releases/v1.1.0.md) for new components, opt-in imports and upgrade steps. The [migration guide](docs/migration.md) covers earlier versions and the 1.x compatibility policy. Check [browser and assistive technology results](docs/accessibility.md) for the combinations tested.

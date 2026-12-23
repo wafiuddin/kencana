@@ -2,7 +2,7 @@
 
 **Current release · [Kencana 1.1.0](docs/releases/v1.1.0.md)**
 
-The [component catalogue](https://wafiuddin.github.io/kencana/#components) now includes 64 core elements and [18 optional elements](docs/plus.md). The next priority is bilingual controls. The proposed milestones below describe the work and the checks that would make each update ready to ship.
+The [component catalogue](https://wafiuddin.github.io/kencana/#components) now includes 64 core elements and [18 optional elements](docs/plus.md). This checkout implements all four planned 1.x milestones. They are available for local review while the published version stays at 1.1.0.
 
 ## Completed in 1.1.0
 
@@ -12,49 +12,43 @@ The [component catalogue](https://wafiuddin.github.io/kencana/#components) now i
 - [x] **Themes, icons and type** — Offer [51 illustrated themes](docs/themes.md) across six collections, 180 icons including 19 Malaysian motifs, and optional Dancing Script for signatures. Each theme includes Suria and Purnama.
 - [x] **Documentation and testing** — Publish a searchable [playground](https://wafiuddin.github.io/kencana/) and [Storybook](https://wafiuddin.github.io/kencana/storybook/) with copyable examples. Verify both the static export and the server build in three browser engines, including enlarged text, keyboard focus and shared links.
 
-## Proposed 1.x releases
+## Implemented in this checkout
 
-These targets are in priority order. Scope and version numbers may change as we try the examples. Check the [release notes](https://github.com/wafiuddin/kencana/releases) before using a proposed API.
+The numbers below identify the original roadmap milestones. They remain release proposals. Run `npm run dev` and visit [Examples](http://localhost:3000/#examples) to try the changes locally. The sample service and chat transport run in memory.
 
 ### 1.2.0 · English and Bahasa Melayu
 
-Start with the labels an application cannot currently translate, including **Close dialog**, **Next page** and **Select row**. Establish how controls accept translated text before adding more fields and table actions.
-
-- [ ] Add optional labels for calendar and time picker actions, dialogs, drawers, pagination and row selection. Keep English defaults and support page numbers and row names in the translated text.
-- [ ] Switch languages midway through a booking. Verify accessible names change while focus, field values, selected IDs and submitted data stay intact.
-- [ ] Add a [Jawi example](docs/themes.md#titles-in-rumi-and-jawi) with right-to-left text alongside Rumi. Check arrow keys, directional icons and mixed-script labels at phone width in Suria and Purnama.
+- [x] Add [translated labels](docs/languages.md) for calendar and time picker actions, dialogs, drawers, pagination, sorting and row selection. Existing controls keep English defaults.
+- [x] Switch languages in the [booking form](http://localhost:3000/#examples/booking) while keeping focus, edited values, selected workshops and form data.
+- [x] Display Jawi alongside Rumi. Check calendar arrow keys, directional icons and mixed-script labels at phone width in Suria and Purnama.
 
 ### 1.3.0 · Server-driven tables
 
-Let a booking dashboard sort and filter records across pages while the server owns the result order.
-
-- [ ] Add an opt-in mode that reports sort changes without reordering the returned page. Keep [local sorting and filtering](docs/usage.md#present-data) as the default.
-- [ ] Connect `kc-data-table` and `kc-pagination` to a delayed sample service. Show loading, empty and retry states. Return two requests out of order and verify that the latest result wins.
-- [ ] Select rows on two pages, retry a failed request and clear the visible selection. Check that selections on other pages survive and keyboard focus stays usable.
+- [x] Let `kc-data-table` report sort changes and preserve the order of an incoming page with `server`. Keep [local sorting and filtering](docs/usage.md#present-data) as the default.
+- [x] Connect the [booking dashboard](http://localhost:3000/#examples/dashboard) to a delayed sample service. Show loading, empty and retry states and ignore late responses.
+- [x] Select rows on two pages, retry a failed request and clear visible rows while preserving other selections and keyboard focus.
 
 ### 1.4.0 · Optional type and theme packs
 
-Expand the [optional font strategy](docs/usage.md#choose-a-font-strategy) beyond DM Sans so an application can load only the title fonts it uses.
-
-- [ ] Offer separate Rumi and Jawi title styles alongside the existing full stylesheet. Include the font licenses and document how to serve the files.
-- [ ] Compare a Rumi-only booking page with a mixed-script page. Check the rendered fonts and transferred bytes. The Rumi-only page should make no Jawi font request, and the mixed page should render the additional Jawi letters correctly.
-- [ ] Prototype a separately imported collection of new palettes. Check nested themes, both modes and existing brand overrides. A page importing only core CSS must stay below 10,000 compressed bytes and retain the 51 existing themes.
+- [x] Provide [Rumi and Jawi title styles](docs/themes.md#load-title-fonts-separately) with licensed WOFF2 files and deployment guidance.
+- [x] Verify actual font use in a packed booking page. The Rumi example requests 34,624 font bytes, with no Jawi file. Adding Jawi brings the two requests to 91,160 bytes.
+- [x] Add the optional [Kebun collection](docs/themes.md#optional-kebun-collection). Try [Ros, Melur and Pudina](http://localhost:3000/#examples/kebun) in both modes. Check nested themes, brand overrides, contrast and the existing 51-theme core budget.
 
 ### 1.5.0 · Live charts and conversations
 
-Build on the new [optional entry](docs/plus.md) with examples that update while a reader is using them.
+- [x] Compare two labelled series in a [live chart](http://localhost:3000/#examples/chart) with keyboard-accessible controls and a data table. Exercise missing samples, negative values, changing data and narrow layouts.
+- [x] Show [pending, failed and retried messages](http://localhost:3000/#examples/chat). Preserve drafts, prevent duplicate replies and keep the reading position stable on delayed arrivals.
+- [x] Measure [optional imports](docs/plus.md) and check single-component builds for unrelated code.
 
-- [ ] Compare two labelled series in a chart with a keyboard-accessible legend. Show the same values and units in a text alternative. Exercise missing samples, negative values and narrow layouts.
-- [ ] Demonstrate pending, failed and retried messages with an application-owned transport. Keep the draft on failure and avoid duplicate replies. Test delayed arrivals while reading an earlier part of a conversation.
-- [ ] Measure the cost of each import and verify that single-component consumers can omit the other families.
+## Independent work
 
-## Work that can ship independently
+- [x] **Release verification** — Add a clean public install, lockfile integrity comparison and signed provenance checks to the [release workflow](.github/workflows/publish.yml). The script was tested locally against 1.1.0. Its first hosted run will be on the next release.
+- [x] **Vue 3 and Vite** — Run strict `vue-tsc` against the [standalone client](scripts/consumers/vue) and test property changes, events, submission and reset in Chromium.
+- [x] **Theme builder** — [Save both modes in one JSON project](docs/theme-projects.md), restore both drafts, reject invalid imports and verify the exported CSS leaves sibling themes unchanged.
 
-| When                        | Update                                                                                                      | How to verify it                                                                                                                                 |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Release automation          | Add a fresh public install to the existing download and checksum workflow                                   | Install the public version with an empty cache, compare integrity with the tested archive and verify provenance against the release commit.      |
-| Alongside 1.2               | Add a standalone Vue 3 and Vite client to the [framework checks](docs/compatibility.md#client-applications) | Run strict `vue-tsc` against the packed library. Replace options, handle `kc-change`, submit and reset without importing the internal Vue demos. |
-| After the bilingual example | Save both modes in one [theme builder](docs/themes.md#theme-builder) project                                | Export and reimport a JSON draft, reject invalid data without losing edits and apply both CSS rules without changing a sibling theme.            |
+## Before the next release
+
+Review the combined API changes and choose the release version. Update the [migration guide](docs/migration.md) and write upgrade steps for users on 1.1.0. Check the examples against the final archive, then follow the [release checklist](docs/maintenance.md#publish-a-stable-release).
 
 ## Capacity and expansion
 
@@ -62,21 +56,23 @@ Run `npm run build:package` followed by `npm run test:bundle` to repeat these me
 
 | Registration                                 | JavaScript bytes | Change from core |
 | -------------------------------------------- | ---------------: | ---------------: |
-| Core                                         |           33,582 |                0 |
-| Core and line chart                          |           35,610 |            2,028 |
-| Core and relationship graph                  |           35,381 |            1,799 |
-| Core and conversation                        |           35,783 |            2,201 |
-| Core and all eight charts and graph controls |           37,173 |            3,591 |
-| Core and six chat controls                   |           36,452 |            2,870 |
-| Core and four content and feedback controls  |           34,580 |              998 |
-| Core and the extra icon paths                |           37,602 |            4,020 |
-| All 82 controls and 180 icons                |           45,122 |           11,540 |
+| Core                                         |           33,765 |                0 |
+| Core and line chart                          |           36,786 |            3,021 |
+| Core and relationship graph                  |           35,502 |            1,737 |
+| Core and conversation                        |           36,182 |            2,417 |
+| Core and all eight charts and graph controls |           38,339 |            4,574 |
+| Core and six chat controls                   |           36,859 |            3,094 |
+| Core and four content and feedback controls  |           34,741 |              976 |
+| Core and the extra icon paths                |           37,782 |            4,017 |
+| All 82 controls and 180 icons                |           46,509 |           12,744 |
 
-The 35,000-byte core limit leaves **1,418 bytes**. The original 36 registrations use 24,861 of 25,000 and a single button uses 10,740 of 15,000. Keep future families independently importable. At the measured family averages of about 250–478 bytes per control, another 10 related controls would add roughly 2.5–4.8 kB to a page importing all of them. Another 20 would add 5.0–9.6 kB, bringing the complete build to roughly 50–55 kB. A standalone complex control can cost more, as the graph shows. Measure each proposed family before deciding how to ship it.
+With no core registration the line chart uses 12,349 JavaScript bytes, the graph 11,128, the conversation 11,838 and the composer 10,679. Each figure includes the shared code for that page.
 
-**51 bundled themes** is the practical limit for this palette set. Core CSS uses 9,959 of 10,000 bytes. Pasir and Durian fit after grouping repeated declarations and similar canvas colors in the generated CSS. A 52nd two-mode trial, Ros, reached 10,127 bytes. Keep future palettes in a separate optional stylesheet if they exceed the remaining 41 bytes. The full stylesheet uses 236,876 of 240,000 bytes. Core plus the optional body font uses 10,318 of 11,000 CSS bytes.
+The 35,000-byte core limit leaves **1,235 bytes**. The earlier 36 registrations use 24,987 of 25,000 and a single button uses 10,612 of 15,000. Keep future features independently importable and measure changes to shared code. At the measured family averages of about 244–572 bytes per control, another ten related controls could add roughly 2.4–5.7 kB to a page that imports them all. Twenty would add about 4.9–11.4 kB. A standalone complex control can cost more.
 
-The optional cursive stylesheet adds 508 compressed CSS bytes to the full build. Its three WOFF2 files total 73,072 bytes on disk. The Latin subset is 42,708 bytes. The browser selects the subsets used on the page.
+The **51 bundled themes** use 9,959 of 10,000 compressed core CSS bytes. Extra palettes ship separately. Kebun adds three for a total of 54 when imported. The full stylesheet uses 236,995 of 240,000 bytes. Core plus the optional body font uses 10,318 of 11,000 CSS bytes.
+
+The optional cursive stylesheet adds 369 compressed CSS bytes to the full build. Its three WOFF2 files total 73,072 bytes on disk. The Latin subset is 42,708 bytes. The browser selects the subsets used on the page.
 
 ## Releasing an update
 

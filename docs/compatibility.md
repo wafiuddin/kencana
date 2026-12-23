@@ -32,7 +32,7 @@ Chromium checks the first response before registration, then verifies hydration,
 
 ## Browsers and bundle size
 
-The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It checks all 82 custom elements and runs axe in fourteen states per mode. It compares package colors and typography with the Storybook gallery for every theme in both modes. The four workshop integrations run in Chromium. The print studio runs in all three engines.
+The [accessibility suite](accessibility.md) runs a separate HTML workshop in Chromium, Firefox and WebKit. It checks all 82 custom elements and runs axe in fourteen states per mode. It compares package colors and typography with the Storybook gallery for every theme in both modes. The five workshop clients run in Chromium. The print studio runs in all three engines.
 
 The bundle test builds the same one-button page with `defineKencana()`, a fixed set of 36 individual registrations and `defineButton()`. It reports raw and gzipped JavaScript bytes and gzipped CSS bytes, and loads the smaller build in Chromium. The JavaScript gzip limits are 35,000 bytes for the 64 core elements, 25,000 for the earlier set of 36 and 15,000 for the button. The additional families load their own shadow styles so an individual button can omit them. CSS limits are 240,000 bytes with the full fonts, 10,000 for core and 11,000 for core plus body. The optional DM Sans subsets have a combined limit of 75,000 bytes. Chromium verifies the Latin example requests just one subset. See [individual registration](usage.md#register-individual-elements).
 
