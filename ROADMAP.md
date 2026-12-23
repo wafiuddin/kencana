@@ -2,7 +2,61 @@
 
 **Current release · [Kencana 1.1.0](docs/releases/v1.1.0.md)**
 
-The [component catalogue](https://wafiuddin.github.io/kencana/#components) now includes 64 core elements and [18 optional elements](docs/plus.md). This checkout implements all four planned 1.x milestones. They are available for local review while the published version stays at 1.1.0.
+The [component catalogue](https://wafiuddin.github.io/kencana/#components) includes 64 core elements and [18 optional elements](docs/plus.md). The [previous four milestones](#implemented-in-this-checkout) are ready to try in the [workshop examples](https://wafiuddin.github.io/kencana/#examples). The published package remains at 1.1.0.
+
+## Next milestones
+
+These are proposed priorities. The numbers indicate the order of work. We’ll choose release versions when we review the changes for publication.
+
+### 1 · Make room for new components
+
+The [current measurements](#capacity-and-expansion) leave just 13 compressed bytes for the original 36 components and 41 for core CSS. Start here so a small shared change can fit without raising either limit.
+
+- [ ] Compare shared styles and JavaScript across the original controls. Target at most 24,500 gzip bytes for those 36 registrations and 9,800 for core CSS. Retain all 51 core themes.
+- [ ] Show the size and remaining allowance for each build in the [bundle checks](scripts/test-bundle.mjs). Check that a button-only app loads no chart, chat or optional palette code.
+- [ ] Compare the installed archive with the existing API and visual baselines. Keep the current public imports and run the [framework checks](docs/compatibility.md#run-the-matrix).
+
+### 2 · Book an available session
+
+Extend the [bilingual booking form](stories/ui/BilingualBooking.vue) so a visitor can choose a workshop, date and available time in one flow.
+
+- [ ] Add an optional session picker showing local start times, places left and sold-out sessions. Submit a stable session ID. Use labels alongside color to distinguish availability.
+- [ ] Simulate a slow lookup and a last seat taken before submission. Ignore results for earlier dates, preserve the visitor’s other answers and offer another session.
+- [ ] Complete and reset a booking by keyboard at 320px in English and Bahasa Melayu. Check focus and navigation with the Jawi layout in both modes.
+
+### 3 · Edit bookings across pages
+
+Give staff a way to correct individual bookings and move a group to another session from the [booking dashboard](stories/ui/ServerBookings.vue).
+
+- [ ] Edit a seat count in a drawer. Cancel without changing the record and return focus to the originating row, or to the table if that row has moved off the page.
+- [ ] Preview a bulk change with the number of selected bookings across all pages and the remaining capacity at the destination.
+- [ ] Simulate a partial failure. Keep only failed IDs selected, explain each failure and retry without applying successful changes twice.
+
+### 4 · Send attachments in chat
+
+Combine the file picker and progress controls with the [chat delivery example](stories/ui/LiveConversation.vue) so a visitor can send a design reference to an instructor.
+
+- [ ] Show each file’s name, size, progress and status. Give each attachment its own ID so files with identical names can be cancelled or retried independently.
+- [ ] Keep file transfer in the application. Use simulated uploads in the playground and show how to handle a rejected file without losing the message draft.
+- [ ] Verify that late completions after cancellation or reset have no effect. Retry one failed attachment and deliver exactly one message.
+
+### 5 · Explore bookings across charts, graphs and tables
+
+Help a coordinator investigate a change in attendance using the [line chart](docs/plus.md#compare-live-readings), [relationship graph](docs/plus.md#explore-connections) and booking table together.
+
+- [ ] Choose a day from a chart or its data table to filter the bookings. Select an instructor in the graph to narrow the results to their workshops.
+- [ ] Keep the filters in a shareable URL. Restore them on reload and browser Back, and offer a single action to clear them.
+- [ ] Check that the totals, highlighted connections and rows agree after updates. Exercise missing samples, zero bookings and empty results using only the keyboard.
+
+### 6 · Review a theme before exporting it
+
+Let a designer inspect a [two-mode project](docs/theme-projects.md) on real controls before sharing it.
+
+- [ ] Preview the same booking form, chart and conversation side by side in Suria and Purnama. Stack the previews on small screens.
+- [ ] Link each contrast warning to the affected control and color pair. Include text, focus indicators and error states in the review.
+- [ ] Reopen an existing project and apply its exported CSS in a clean app. Compare both modes with the previews and verify that a neighboring theme stays unchanged.
+
+For each new control, document individual imports, include a keyboard example and measure its cost in an installed app. Keep larger additions optional. The dashboard and reporting examples can reuse existing components.
 
 ## Completed in 1.1.0
 
