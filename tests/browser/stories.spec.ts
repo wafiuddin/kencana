@@ -128,6 +128,32 @@ for (const mode of ['suria', 'purnama']) {
     ).toEqual([])
   })
 }
+test('a workshop plan submits multiple IDs and resets all three fields', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 })
+  await visit(page, 'components-guides-workshop--plan-a-visit', 'purnama')
+  const workshops = page.getByRole('combobox', { name: 'Workshops' })
+  const end = page.getByLabel('End date')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await workshops.click()
+  await page.getByRole('option', { name: 'Batik painting' }).click()
+  await workshops.press('Escape')
+  await end.fill('2027-06-08')
+  await button('Increase Guests').click()
+  await button('Review plan').click()
+  await expect(page.locator('output')).toHaveText(
+    '2 workshops for 3 guests · 2027-06-07 to 2027-06-08',
+  )
+  await checkPageWidth(page)
+  await button('Reset').click()
+  await expect(page.locator('kc-multi-select')).toHaveJSProperty('value', ['pandan'])
+  await expect(end).toHaveValue('2027-06-09')
+  await expect(page.getByRole('spinbutton', { name: 'Guests' })).toHaveValue('2')
+  await expect(page.locator('output')).toBeHidden()
+  await button('Remove Pandan weaving').press('Enter')
+  await button('Review plan').click()
+  await expect(workshops).toBeFocused()
+})
+
 test('the weaving kit works without background patterns in forced colors', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' })
   await page.setViewportSize({ width: 320, height: 844 })

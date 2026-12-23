@@ -54,17 +54,25 @@ function Editor({
     const form = event.currentTarget
     const data = new FormData(form)
     const read = (key: string) => String(data.get(key) ?? '').trim()
-    const quantity = read('quantity')
+    const pieces = form.elements.namedItem('quantity') as KencanaElements['kc-number-field']
     const errors = [
       ['title', read('title') ? '' : 'Enter an order name.'],
       ['customer', read('customer') ? '' : 'Enter a customer name.'],
-      ['quantity', /^[1-9]\d{0,3}$/.test(quantity) ? '' : 'Enter a whole number from 1 to 9999.'],
+      [
+        'quantity',
+        !pieces.value
+          ? 'Enter the number of pieces.'
+          : pieces.validity.valid
+            ? ''
+            : 'Enter a whole number from 1 to 9999.',
+      ],
       ['due', read('due') ? '' : 'Choose a due date.'],
     ]
     for (const [name, message] of errors) {
       if (!message) continue
       const field = form.elements.namedItem(name) as
         | KencanaElements['kc-text-field']
+        | KencanaElements['kc-number-field']
         | KencanaElements['kc-date-picker']
       const value = field.value
       const show = () => field.setAttribute('error', message)
@@ -80,7 +88,7 @@ function Editor({
       ...order,
       title: read('title'),
       customer: read('customer'),
-      quantity: Number(quantity),
+      quantity: Number(read('quantity')),
       due: read('due'),
       product: products.find((product) => product === read('product')) ?? order.product,
       stage: stages.find((stage) => stage === read('stage')) ?? order.stage,
@@ -96,7 +104,8 @@ function Editor({
         if (
           event.key === 'Enter' &&
           !event.nativeEvent.isComposing &&
-          (event.target as HTMLElement).matches('kc-text-field')
+          (event.target as HTMLElement).matches('kc-text-field, kc-number-field') &&
+          event.nativeEvent.composedPath()[0] instanceof HTMLInputElement
         ) {
           event.preventDefault()
           event.currentTarget.requestSubmit()
@@ -122,11 +131,13 @@ function Editor({
         onkc-change={clearError}
       />
       <kc-select name="product" label="Product" options={productOptions} value={order.product} />
-      <kc-text-field
+      <kc-number-field
         name="quantity"
         label="Pieces"
         required
-        inputmode="numeric"
+        min={1}
+        max={9999}
+        step={1}
         value={String(order.quantity)}
         error-live="polite"
         onkc-change={clearError}

@@ -1,6 +1,6 @@
 # Kencana
 
-Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its 32 components in plain HTML or a frontend framework that supports custom elements. The same 27 themes, typography and icons are also available as CSS and data.
+Kencana is a design system for the web inspired by Malaysian textiles and the wau bulan. Use its Web Components in plain HTML or a frontend framework that supports custom elements. The same 27 themes, typography and icons are also available as CSS and data.
 
 [Get started](#install-in-a-web-application) · [AI agent skill](#use-with-an-ai-coding-agent) · [Compatibility matrix](docs/compatibility.md) · [Framework examples](docs/usage.md#framework-examples) · [Component API](docs/usage.md#api-guide) · [Release notes](https://github.com/wafiuddin/kencana/tree/main/docs/releases) · [Roadmap](ROADMAP.md)
 
@@ -111,15 +111,17 @@ Open [Foundations](https://wafiuddin.github.io/kencana/#foundations) or the [The
 
 ## Components
 
-| Area       | Custom elements                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Actions    | `kc-button`, `kc-icon-button`, `kc-dropdown`                                                                                                     |
-| Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-switch`, `kc-textarea`, `kc-text-field`, `kc-date-picker`, `kc-file-upload`, `kc-autocomplete` |
-| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-divider`, `kc-icon`, `kc-tooltip`                                                                        |
-| Navigation | `kc-accordion`, `kc-tabs`, `kc-breadcrumb`, `kc-drawer`, `kc-stepper`                                                                            |
-| Feedback   | `kc-alert`, `kc-dialog`, `kc-progress`, `kc-spinner`, `kc-skeleton`, `kc-toast`                                                                  |
-| Widgets    | `kc-data-table`, `kc-pagination`                                                                                                                 |
-| Theme      | `kc-theme`                                                                                                                                       |
+This checkout contains 35 elements. The [multi-select, number field and date range](docs/usage.md#plan-a-visit) are additions since 1.0.0. Use a local build to try them in Storybook under **Components → Guides → Workshop → Plan A Visit**.
+
+| Area       | Custom elements                                                                                                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions    | `kc-button`, `kc-icon-button`, `kc-dropdown`                                                                                                                                                            |
+| Forms      | `kc-checkbox`, `kc-radio-group`, `kc-select`, `kc-multi-select`, `kc-switch`, `kc-textarea`, `kc-text-field`, `kc-number-field`, `kc-date-picker`, `kc-date-range`, `kc-file-upload`, `kc-autocomplete` |
+| Content    | `kc-avatar`, `kc-badge`, `kc-card`, `kc-divider`, `kc-icon`, `kc-tooltip`                                                                                                                               |
+| Navigation | `kc-accordion`, `kc-tabs`, `kc-breadcrumb`, `kc-drawer`, `kc-stepper`                                                                                                                                   |
+| Feedback   | `kc-alert`, `kc-dialog`, `kc-progress`, `kc-spinner`, `kc-skeleton`, `kc-toast`                                                                                                                         |
+| Widgets    | `kc-data-table`, `kc-pagination`                                                                                                                                                                        |
+| Theme      | `kc-theme`                                                                                                                                                                                              |
 
 Import `@kaikid/kencana/tokens` for palette and foundation data and `@kaikid/kencana/icons` for SVG paths. Use `@kaikid/kencana/css` for all styles and fonts, `@kaikid/kencana/css/index.css` when providing your own fonts, or `@kaikid/kencana/css/tokens.css` for variables alone.
 

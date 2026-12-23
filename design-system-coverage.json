@@ -254,5 +254,29 @@
     "demoTest": "tests/samples.spec.ts",
     "story": "stories/Stepper.stories.ts",
     "css": "assets/css/navigation.css"
+  },
+  "KcMultiSelect": {
+    "component": "web/forms.ts",
+    "test": "tests/web-advanced-fields.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/MultiSelect.stories.ts",
+    "css": "assets/css/forms.css"
+  },
+  "KcNumberField": {
+    "component": "web/forms.ts",
+    "test": "tests/web-advanced-fields.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/NumberField.stories.ts",
+    "css": "assets/css/forms.css"
+  },
+  "KcDateRange": {
+    "component": "web/date-range.ts",
+    "test": "tests/web-date-range.spec.ts",
+    "demo": "stories/ui/WebSample.ts",
+    "demoTest": "tests/samples.spec.ts",
+    "story": "stories/DateRange.stories.ts",
+    "css": "assets/css/date-range.css"
   }
 }

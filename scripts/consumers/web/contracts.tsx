@@ -10,6 +10,44 @@ export function Review(props: {
   return (
     <>
       <kc-autocomplete label="City" options={steps} onkc-change={(e) => props.choose(e.detail)} />
+      <kc-multi-select
+        label="Workshops"
+        name="workshops"
+        options={steps}
+        value={['preview']}
+        defaultValue={[]}
+        empty-text="No workshops"
+        remove-label="Drop"
+        onkc-change={(e) => props.select(e.detail)}
+      />
+      <kc-number-field
+        label="Copies"
+        name="copies"
+        value="0"
+        min="0"
+        max={9999}
+        step={1}
+        increment-label="Add a copy"
+        decrement-label="Remove a copy"
+        onkc-change={(e) => props.choose(e.detail)}
+      />
+      <kc-date-range
+        label="Stay"
+        start-name="arrival"
+        end-name="departure"
+        start-label="Arrive"
+        end-label="Leave"
+        start="2027-02-01"
+        end="2027-02-03"
+        onkc-change={(e) => {
+          props.choose(e.detail.start)
+          props.choose(e.detail.end)
+        }}
+      />
+      {/* @ts-expect-error Selections are arrays of IDs even for a single workshop. */}
+      <kc-multi-select label="Workshops" options={steps} value="preview" />
+      {/* @ts-expect-error Numeric inputs use strings so an empty value stays distinct from zero. */}
+      <kc-number-field label="Copies" value={0} />
       <kc-date-picker
         label="Visit"
         min="2027-02-01"

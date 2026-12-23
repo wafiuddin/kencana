@@ -91,6 +91,19 @@
         ></kc-date-picker>
         <kc-file-upload label="Receipt" name="receipt" accept=".txt"></kc-file-upload>
         <kc-autocomplete label="Meeting point" name="place"></kc-autocomplete>
+        <kc-multi-select label="Workshops" name="workshops" required></kc-multi-select>
+        <kc-number-field
+          label="Tickets"
+          name="tickets"
+          value="1"
+          min="1"
+          max="4"
+        ></kc-number-field>
+        <kc-date-range
+          label="Visit dates"
+          start-name="arrival"
+          end-name="departure"
+        ></kc-date-range>
       </section>
       <section>
         <h2>Booking tools</h2>

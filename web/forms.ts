@@ -1,5 +1,6 @@
 import type { KcOption } from '../types/forms.js'
 import { KcElement, el, icon } from './base.js'
+import { Suggestions } from './suggestions.js'
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
 
@@ -14,7 +15,7 @@ function choice(input: HTMLInputElement, kind: 'checkbox' | 'switch' | 'radio') 
 }
 
 /** Keep the actual control mounted while the user types or a framework updates a label. */
-abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement {
+abstract class FieldFrame<T extends Control | HTMLFieldSetElement> extends KcElement {
   static formAssociated = true
   static observedAttributes = [
     'name',
@@ -23,17 +24,15 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
     'error',
     'required',
     'disabled',
-    'value',
     'error-live',
   ]
-  static upgradeProperties = ['name', 'disabled', 'required', 'value']
+  static upgradeProperties = ['name', 'disabled', 'required']
   private readonly internals = this.attachInternals()
   private readonly frame = el('div', 'kc-field')
   private readonly caption = el('span')
   private readonly hintBox = el('div', 'kc-field__hint')
   private readonly errorBox = el('div', 'kc-field__error')
   private disabledByForm = false
-  private editedValue?: string
   protected abstract readonly control: T
 
   get form() {
@@ -70,26 +69,10 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
   set required(value: boolean) {
     this.toggleAttribute('required', value)
   }
-  get value() {
-    return this.editedValue ?? this.attr('value')
-  }
-  set value(value: string) {
-    this.editedValue = String(value ?? '')
-    this.refresh()
-  }
-
   formDisabledCallback(disabled: boolean) {
     this.disabledByForm = disabled
     this.refresh()
   }
-  formResetCallback() {
-    this.editedValue = undefined
-    this.refresh()
-  }
-  formStateRestoreCallback(state: string) {
-    this.value = state
-  }
-
   protected abstract build(caption: HTMLElement): Node[]
   protected abstract update(): void
   protected get active(): Control | null {
@@ -108,17 +91,7 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
     return this.active?.value ?? null
   }
 
-  protected get restoreState() {
-    return this.value
-  }
-
-  protected commit(value: string, previous = this.value) {
-    // Multiline paste can deliver several input events with the same final value.
-    if (previous === value) return
-    this.editedValue = value
-    this.syncForm()
-    this.emit('kc-change', value)
-  }
+  protected abstract get restoreState(): string
 
   protected syncForm() {
     const input = this.active
@@ -189,6 +162,45 @@ abstract class Field<T extends Control | HTMLFieldSetElement> extends KcElement 
   }
 }
 
+// Defer array spreads so a bundler can drop whole field classes during individual registration.
+abstract class Field<T extends Control | HTMLFieldSetElement> extends FieldFrame<T> {
+  static get observedAttributes() {
+    return [...FieldFrame.observedAttributes, 'value']
+  }
+  static get upgradeProperties() {
+    return [...FieldFrame.upgradeProperties, 'value']
+  }
+  private editedValue?: string
+
+  get value() {
+    return this.editedValue ?? this.attr('value')
+  }
+  set value(value: string) {
+    this.editedValue = String(value ?? '')
+    this.refresh()
+  }
+
+  formResetCallback() {
+    this.editedValue = undefined
+    this.refresh()
+  }
+  formStateRestoreCallback(state: string) {
+    this.value = state
+  }
+
+  protected get restoreState() {
+    return this.value
+  }
+
+  protected commit(value: string, previous = this.value) {
+    // Multiline paste can deliver several input events with the same final value.
+    if (previous === value) return
+    this.editedValue = value
+    this.syncForm()
+    this.emit('kc-change', value)
+  }
+}
+
 function label(caption: HTMLElement) {
   const label = el('label', 'kc-field__label', caption)
   label.htmlFor = 'control'
@@ -204,7 +216,9 @@ const attributes = [
   'inputmode',
 ]
 abstract class TextField<T extends HTMLInputElement | HTMLTextAreaElement> extends Field<T> {
-  static observedAttributes = [...Field.observedAttributes, ...attributes]
+  static get observedAttributes() {
+    return [...Field.observedAttributes, ...attributes]
+  }
   get value() {
     // Native inputs sanitize line breaks and trim email and URL values before submission.
     return this.isConnected ? this.control.value : super.value
@@ -226,7 +240,9 @@ abstract class TextField<T extends HTMLInputElement | HTMLTextAreaElement> exten
 }
 
 export class KcTextField extends TextField<HTMLInputElement> {
-  static observedAttributes = [...TextField.observedAttributes, 'type', 'icon', 'pattern']
+  static get observedAttributes() {
+    return [...TextField.observedAttributes, 'type', 'icon', 'pattern']
+  }
   protected readonly control = el('input', 'kc-control')
   private readonly box = el('div', 'kc-field__box', this.control)
   protected build(caption: HTMLElement) {
@@ -251,7 +267,9 @@ export class KcTextField extends TextField<HTMLInputElement> {
 }
 
 export class KcTextarea extends TextField<HTMLTextAreaElement> {
-  static observedAttributes = [...TextField.observedAttributes, 'rows']
+  static get observedAttributes() {
+    return [...TextField.observedAttributes, 'rows']
+  }
   protected readonly control = el('textarea', 'kc-control kc-control--area')
   protected update() {
     this.control.setAttribute('rows', this.attr('rows', '4'))
@@ -260,8 +278,12 @@ export class KcTextarea extends TextField<HTMLTextAreaElement> {
 }
 
 export class KcCheckbox extends Field<HTMLInputElement> {
-  static observedAttributes = [...Field.observedAttributes, 'checked']
-  static upgradeProperties = [...Field.upgradeProperties, 'checked']
+  static get observedAttributes() {
+    return [...Field.observedAttributes, 'checked']
+  }
+  static get upgradeProperties() {
+    return [...Field.upgradeProperties, 'checked']
+  }
   protected readonly control = el('input')
   protected readonly kind: 'checkbox' | 'switch' = 'checkbox'
   private editedChecked?: boolean
@@ -314,7 +336,9 @@ export class KcSwitch extends KcCheckbox {
 }
 
 abstract class OptionField<T extends HTMLSelectElement | HTMLFieldSetElement> extends Field<T> {
-  static upgradeProperties = [...Field.upgradeProperties, 'options']
+  static get upgradeProperties() {
+    return [...Field.upgradeProperties, 'options']
+  }
   private choices: readonly KcOption[] = []
   get options() {
     return this.choices
@@ -337,7 +361,9 @@ abstract class OptionField<T extends HTMLSelectElement | HTMLFieldSetElement> ex
 }
 
 export class KcSelect extends OptionField<HTMLSelectElement> {
-  static observedAttributes = [...Field.observedAttributes, 'placeholder']
+  static get observedAttributes() {
+    return [...Field.observedAttributes, 'placeholder']
+  }
   protected readonly control = el('select', 'kc-control kc-control--select')
   private readonly empty = el('option')
   protected build(caption: HTMLElement) {
@@ -420,16 +446,14 @@ export class KcRadioGroup extends OptionField<HTMLFieldSetElement> {
   }
 }
 
-/** Calendar dates use the native input's local display and timezone-free wire value. */
-export class KcDatePicker extends Field<HTMLInputElement> {
-  static observedAttributes = [...Field.observedAttributes, 'min', 'max', 'readonly']
-  static upgradeProperties = [...Field.upgradeProperties, 'min', 'max', 'readOnly']
-  protected readonly control = el('input', 'kc-control kc-control--date')
-
-  constructor() {
-    super()
-    this.control.type = 'date'
+abstract class BoundedField extends Field<HTMLInputElement> {
+  static get observedAttributes() {
+    return [...Field.observedAttributes, 'min', 'max', 'readonly']
   }
+  static get upgradeProperties() {
+    return [...Field.upgradeProperties, 'min', 'max', 'readOnly']
+  }
+  protected readonly control = el('input', 'kc-control')
 
   get min() {
     return this.attr('min')
@@ -458,10 +482,16 @@ export class KcDatePicker extends Field<HTMLInputElement> {
     super.value = this.control.value
   }
 
-  protected build(caption: HTMLElement) {
+  formResetCallback() {
+    // A partial date or a lone minus sign can be invalid even with value === ''.
+    this.control.value = this.attr('value')
+    super.formResetCallback()
+  }
+
+  protected build(caption: HTMLElement): Node[] {
     const change = () => {
       const value = this.control.value
-      // A partial edit can change badInput without changing the exposed date.
+      // A partial edit can change badInput without changing the exposed value.
       if (value === super.value) this.syncForm()
       else {
         super.value = value
@@ -481,9 +511,85 @@ export class KcDatePicker extends Field<HTMLInputElement> {
   }
 }
 
+/** Native calendar display with timezone-free wire values. */
+export class KcDatePicker extends BoundedField {
+  constructor() {
+    super()
+    this.control.type = 'date'
+    this.control.classList.add('kc-control--date')
+  }
+}
+
+/** Let the native number input handle decimals, range limits and keyboard stepping. */
+export class KcNumberField extends BoundedField {
+  static get observedAttributes() {
+    return [
+      ...BoundedField.observedAttributes,
+      'step',
+      'placeholder',
+      'increment-label',
+      'decrement-label',
+    ]
+  }
+  static get upgradeProperties() {
+    return [...BoundedField.upgradeProperties, 'step']
+  }
+  private readonly less = el('button', 'kc-number__step', icon('minus'))
+  private readonly more = el('button', 'kc-number__step', icon('plus'))
+
+  constructor() {
+    super()
+    this.control.type = 'number'
+  }
+
+  get step() {
+    return this.attr('step')
+  }
+  set step(value: string) {
+    this.setAttribute('step', value)
+  }
+
+  protected build(caption: HTMLElement) {
+    const [title] = super.build(caption)
+    for (const button of [this.less, this.more]) {
+      button.type = 'button'
+      button.onclick = () => {
+        const previous = this.value
+        if (button === this.more) this.control.stepUp()
+        else this.control.stepDown()
+        if (this.value !== previous) this.commit(this.value, previous)
+      }
+    }
+    return [title, el('div', 'kc-number', this.less, this.control, this.more)]
+  }
+
+  protected update() {
+    // Without a min the value attribute sets the native step base.
+    if (this.control.defaultValue !== this.attr('value'))
+      this.control.defaultValue = this.attr('value')
+    this.control.step = this.step
+    this.control.placeholder = this.attr('placeholder')
+    super.update()
+    this.less.setAttribute(
+      'aria-label',
+      this.attr('decrement-label') || 'Decrease ' + this.attr('label'),
+    )
+    this.more.setAttribute(
+      'aria-label',
+      this.attr('increment-label') || 'Increase ' + this.attr('label'),
+    )
+    this.less.disabled = this.more.disabled =
+      this.control.disabled || this.readOnly || this.step.toLowerCase() === 'any'
+  }
+}
+
 export class KcFileUpload extends Field<HTMLInputElement> {
-  static observedAttributes = [...Field.observedAttributes, 'accept', 'multiple']
-  static upgradeProperties = [...Field.upgradeProperties, 'accept', 'multiple', 'files']
+  static get observedAttributes() {
+    return [...Field.observedAttributes, 'accept', 'multiple']
+  }
+  static get upgradeProperties() {
+    return [...Field.upgradeProperties, 'accept', 'multiple', 'files']
+  }
   protected readonly control = el('input', 'kc-control kc-control--file')
 
   constructor() {
@@ -553,34 +659,40 @@ export class KcFileUpload extends Field<HTMLInputElement> {
 
 /** Editable combobox. A suggestion displays its label and submits its value. */
 export class KcAutocomplete extends Field<HTMLInputElement> {
-  static observedAttributes = [...Field.observedAttributes, 'placeholder']
-  static upgradeProperties = [...Field.upgradeProperties, 'options']
+  static get observedAttributes() {
+    return [...Field.observedAttributes, 'placeholder']
+  }
+  static get upgradeProperties() {
+    return [...Field.upgradeProperties, 'options']
+  }
   protected readonly control = el('input', 'kc-control')
-  private readonly list = el('ul', 'kc-autocomplete__list')
-  private choices: readonly KcOption[] = []
-  private filtered: readonly KcOption[] = []
   private query?: string
-  private current = -1
-  private suggesting = false
-  private readonly reposition = () => {
-    const rect = this.control.getBoundingClientRect()
-    const viewport = window.visualViewport
-    const top = viewport?.offsetTop ?? 0
-    const above = rect.top - top
-    const below = top + (viewport?.height ?? innerHeight) - rect.bottom
-    const up = below < this.list.scrollHeight + 8 && above > below
-    this.list.toggleAttribute('data-above', up)
-    this.list.style.setProperty(
-      '--kc-autocomplete-space',
-      Math.max(0, (up ? above : below) - 8) + 'px',
+  private readonly suggestions: Suggestions
+
+  constructor() {
+    super()
+    this.control.addEventListener('input', () => {
+      this.query = this.control.value
+      this.commit(this.query)
+    })
+    this.suggestions = new Suggestions(
+      this.control,
+      () => this.query ?? '',
+      (item) => {
+        if (this.control.disabled) return
+        this.suggestions.close()
+        this.query = undefined
+        this.control.value = item.label
+        this.commit(item.value)
+      },
     )
   }
 
   get options() {
-    return this.choices
+    return this.suggestions.options
   }
   set options(options: readonly KcOption[]) {
-    this.choices = Array.isArray(options) ? options : []
+    this.suggestions.options = Array.isArray(options) ? options : []
     this.refresh()
   }
   protected get submission() {
@@ -589,131 +701,174 @@ export class KcAutocomplete extends Field<HTMLInputElement> {
 
   formResetCallback() {
     this.query = undefined
-    this.close()
+    this.suggestions.close()
     super.formResetCallback()
   }
   disconnectedCallback() {
-    this.close()
+    this.suggestions.close()
   }
-
   protected build(caption: HTMLElement) {
-    const input = this.control
-    this.list.id = 'suggestions'
-    this.list.hidden = true
-    this.list.setAttribute('role', 'listbox')
-    input.autocomplete = 'off'
-    input.setAttribute('role', 'combobox')
-    input.setAttribute('aria-autocomplete', 'list')
-    input.setAttribute('aria-controls', this.list.id)
-    input.setAttribute('aria-expanded', 'false')
-    // A change listener can move focus or remove the field before composition ends.
-    const suggestWhileFocused = () => {
-      if (this.root.activeElement === input) this.suggest()
-    }
-    input.addEventListener('input', (event) => {
-      this.query = input.value
-      this.commit(input.value)
-      if (!(event instanceof InputEvent && event.isComposing)) suggestWhileFocused()
-    })
-    input.addEventListener('compositionstart', () => this.close())
-    input.addEventListener('compositionend', suggestWhileFocused)
-    input.addEventListener('click', () => this.suggest())
-    input.addEventListener('blur', () => this.close())
-    input.addEventListener('keydown', (event) => this.keydown(event))
-    // Keep focus on the input so the list survives until the click, including touch.
-    this.list.addEventListener('pointerdown', (event) => event.preventDefault())
-    return [label(caption), el('div', 'kc-field__box', input, this.list)]
+    return [label(caption), el('div', 'kc-field__box', this.control, this.suggestions.list)]
   }
-
   protected update() {
     if (this.query !== this.value) this.query = undefined
     const selected = this.value && this.options.find((item) => item.value === this.value)
     const display = this.query ?? (selected ? selected.label : this.value)
     if (this.control.value !== display) this.control.value = display
     this.control.placeholder = this.attr('placeholder')
-    this.list.setAttribute('aria-label', this.attr('label'))
-    if (this.control.disabled) this.close()
-    else if (this.suggesting) this.suggest()
+    this.suggestions.update(this.attr('label'))
   }
+}
 
-  private close() {
-    this.suggesting = false
-    window.removeEventListener('scroll', this.reposition, true)
-    window.removeEventListener('resize', this.reposition)
-    window.visualViewport?.removeEventListener('resize', this.reposition)
-    window.visualViewport?.removeEventListener('scroll', this.reposition)
-    this.current = -1
-    this.list.hidden = true
-    this.control.setAttribute('aria-expanded', 'false')
-    this.control.removeAttribute('aria-activedescendant')
+function uniqueValues(values: readonly string[]) {
+  return Object.freeze(Array.isArray(values) ? [...new Set<string>(values)] : [])
+}
+
+/** Text filters the list. Only enabled choices take part in form submission. */
+export class KcMultiSelect extends FieldFrame<HTMLInputElement> {
+  static get observedAttributes() {
+    return [...FieldFrame.observedAttributes, 'placeholder', 'remove-label', 'empty-text']
   }
+  static get upgradeProperties() {
+    return [...FieldFrame.upgradeProperties, 'options', 'defaultValue', 'value']
+  }
+  protected readonly control = el('input', 'kc-control kc-control--multi')
+  private readonly chips = el('div', 'kc-multi__chips')
+  private readonly suggestions = new Suggestions(
+    this.control,
+    () => this.control.value,
+    (item) => this.toggle(item.value),
+    (id) => this.value.includes(id),
+  )
+  private readonly enabled = new Map<string, KcOption>()
+  private defaults: readonly string[] = Object.freeze([])
+  private edited?: readonly string[]
+  private selection = this.defaults
 
-  private suggest() {
-    this.close()
-    if (this.control.disabled) return
-    // An empty response can be followed by asynchronously supplied options.
-    this.suggesting = true
-    const query = this.query?.trim().toLowerCase() ?? ''
-    this.filtered = this.options.filter(
-      (item) =>
-        item.value &&
-        (item.label.toLowerCase().includes(query) || item.value.toLowerCase().includes(query)),
+  get options() {
+    return this.suggestions.options
+  }
+  set options(options: readonly KcOption[]) {
+    this.enabled.clear()
+    const seen = new Set<string>()
+    this.suggestions.options = (Array.isArray(options) ? options : []).filter(
+      (item: KcOption) => {
+        if (!item.value || seen.has(item.value)) return false
+        seen.add(item.value)
+        if (!item.disabled) this.enabled.set(item.value, item)
+        return true
+      },
     )
-    this.list.replaceChildren(
-      ...this.filtered.map((item, index) => {
-        const row = el('li', 'kc-autocomplete__option', item.label)
-        row.id = 'suggestion-' + index
-        row.setAttribute('role', 'option')
-        row.setAttribute('aria-selected', 'false')
-        if (item.disabled) row.setAttribute('aria-disabled', 'true')
-        else row.addEventListener('click', () => this.choose(item))
-        return row
-      }),
-    )
-    if (!this.filtered.length) return
-    this.list.hidden = false
-    this.control.setAttribute('aria-expanded', 'true')
-    this.reposition()
-    window.addEventListener('scroll', this.reposition, true)
-    window.addEventListener('resize', this.reposition)
-    window.visualViewport?.addEventListener('resize', this.reposition)
-    window.visualViewport?.addEventListener('scroll', this.reposition)
+    // A removed or newly disabled default should only return on an explicit reset.
+    if (this.selection.some((id) => !this.enabled.has(id)))
+      this.edited = this.selection.filter((id) => this.enabled.has(id))
+    this.resolve()
+  }
+  get defaultValue() {
+    return this.defaults
+  }
+  set defaultValue(values: readonly string[]) {
+    this.defaults = uniqueValues(values)
+    this.resolve()
+  }
+  get value() {
+    return this.selection
+  }
+  set value(values: readonly string[]) {
+    this.edited = uniqueValues(values)
+    this.resolve()
   }
 
-  private choose(item: KcOption) {
-    if (item.disabled || this.control.disabled) return
-    this.close()
-    this.query = undefined
-    this.control.value = item.label
-    this.commit(item.value)
+  private resolve() {
+    const requested = this.edited ?? this.defaults
+    this.selection = Object.freeze(requested.filter((id) => this.enabled.has(id)))
+    // Properties may be assigned before the first batch of options arrives.
+    if (this.edited && this.options.length) this.edited = this.selection
+    this.refresh()
   }
 
-  private keydown(event: KeyboardEvent) {
-    if (event.isComposing) return
-    if (event.key === 'Escape' && this.suggesting) {
-      if (!this.list.hidden) event.preventDefault()
-      this.close()
-    } else if (event.key === 'Enter' && this.current !== -1) {
-      event.preventDefault()
-      this.choose(this.filtered[this.current])
-    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (this.list.hidden) this.suggest()
-      const count = this.filtered.length
-      if (!count || this.list.hidden) return
-      event.preventDefault()
-      const step = event.key === 'ArrowDown' ? 1 : -1
-      let next = this.current < 0 && step < 0 ? 0 : this.current
-      for (let i = 0; i < count; i++) {
-        next = (next + step + count) % count
-        if (this.filtered[next].disabled) continue
-        this.list.children[this.current]?.setAttribute('aria-selected', 'false')
-        this.current = next
-        const row = this.list.children[next]
-        row.setAttribute('aria-selected', 'true')
-        this.control.setAttribute('aria-activedescendant', row.id)
-        row.scrollIntoView?.({ block: 'nearest' })
-        return
-      }
+  protected get submission() {
+    if (!this.selection.length) return null
+    const data = new FormData()
+    if (this.name) for (const id of this.selection) data.append(this.name, id)
+    return data
+  }
+  protected get restoreState() {
+    return JSON.stringify(this.selection)
+  }
+  formResetCallback() {
+    this.control.value = ''
+    this.suggestions.close()
+    this.edited = undefined
+    this.resolve()
+  }
+  formStateRestoreCallback(state: string) {
+    this.formResetCallback()
+    try {
+      this.value = JSON.parse(state)
+    } catch {
+      // Ignore browser autofill text. Free text is never a selection.
     }
+  }
+  disconnectedCallback() {
+    this.suggestions.close()
+  }
+
+  private toggle(id: string) {
+    if (this.control.disabled || !this.enabled.has(id)) return
+    this.control.value = ''
+    this.value = this.value.includes(id)
+      ? this.value.filter((value) => value !== id)
+      : [...this.value, id]
+    this.emit('kc-change', this.value)
+  }
+
+  protected build(caption: HTMLElement) {
+    const input = this.control
+    input.addEventListener('keydown', (event) => {
+      if (event.isComposing) return
+      if (event.key === 'Escape') input.value = ''
+      if (event.key === 'Backspace' && !input.value && this.value.length && !event.repeat) {
+        event.preventDefault()
+        this.toggle(this.value[this.value.length - 1])
+      }
+    })
+    input.addEventListener('blur', () => {
+      input.value = ''
+    })
+    const arrow = icon('chevron-down', 18)
+    arrow.classList.add('kc-field__trailing')
+    return [
+      label(caption),
+      el('div', 'kc-field__box', input, arrow, this.suggestions.list),
+      this.chips,
+    ]
+  }
+
+  protected update() {
+    // The search box can be empty when the required field has a value.
+    this.control.required = false
+    this.control.setAttribute('aria-required', String(this.required))
+    this.control.placeholder = this.attr('placeholder')
+    this.suggestions.emptyText = this.attr('empty-text', 'No matches')
+    this.chips.hidden = !this.selection.length
+    const focused = this.root.activeElement
+    const previous = focused instanceof HTMLButtonElement ? focused.value : undefined
+    const buttons = this.selection.map((id) => {
+      const item = this.enabled.get(id)!
+      const chip = el('button', 'kc-multi__chip', el('span', '', item.label), icon('close', 14))
+      chip.type = 'button'
+      chip.value = id
+      chip.disabled = this.control.disabled
+      chip.setAttribute('aria-label', this.attr('remove-label', 'Remove') + ' ' + item.label)
+      chip.onclick = () => {
+        this.focus()
+        this.toggle(id)
+      }
+      return chip
+    })
+    this.chips.replaceChildren(...buttons)
+    if (previous) (buttons.find((button) => button.value === previous) ?? this.control).focus()
+    this.suggestions.update(this.attr('label'))
   }
 }

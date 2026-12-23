@@ -197,6 +197,10 @@ function buildApp() {
         <kc-text-field label="Name" name="name" required></kc-text-field>
         <kc-textarea label="Message" name="message"></kc-textarea>
         <kc-select label="Craft" name="craft" value="wau"></kc-select>
+        <kc-multi-select label="Activities" name="activities"></kc-multi-select>
+        <kc-number-field label="Copies" name="copies" value="0" min="0" max="4"></kc-number-field>
+        <kc-date-range label="Visit" start-label="Arrival" end-label="Departure"
+          start-name="arrival" end-name="departure" start="2027-06-01" end="2027-06-02"></kc-date-range>
         <kc-radio-group label="Kit" name="kit" value="wau"></kc-radio-group>
         <kc-checkbox name="paid" label="Paid"></kc-checkbox>
         <kc-switch name="alerts" label="Alerts" checked></kc-switch>
@@ -224,6 +228,9 @@ function buildApp() {
     get('autocomplete').options = [{value:'KUL',label:'Kuala Lumpur'}]
     get('stepper').items = [{value:'choose',label:'Choose'},{value:'finish',label:'Finish'}]
     get('select').options = options
+    get('multi-select').options = options
+    get('multi-select').defaultValue = ['boat']
+    get('multi-select').value = ['boat', 'missing']
     defineKencana()
     defineKencana()
     get('radio-group').options = get('tabs').items = get('accordion').items = options
@@ -239,7 +246,8 @@ function buildApp() {
     get('text-field').addEventListener('invalid', () => window.invalidField = true)
     document.querySelector('form').onsubmit = e => {
       e.preventDefault()
-      window.submission = Object.fromEntries(new FormData(e.target))
+      const data = new FormData(e.target)
+      window.submission = {...Object.fromEntries(data), activities: data.getAll('activities')}
       get('dialog').showModal()
     }
     window.missing = tagNames.filter(tag => !document.querySelector(tag)?.shadowRoot?.childElementCount)
@@ -320,6 +328,10 @@ async function checkAngularForms(page) {
   await expect(pattern).toHaveValue('perahu')
 
   const guest = page.getByRole('textbox', { name: 'Guest' })
+  const activities = page.getByRole('combobox', { name: 'Activities' })
+  const guests = page.getByRole('spinbutton', { name: 'Guests' })
+  const start = page.getByLabel('Start date')
+  const end = page.getByLabel('End date')
   const notes = page.getByRole('textbox', { name: 'Notes' })
   const kite = page.getByRole('radio', { name: 'Kite' })
   const boat = page.getByRole('radio', { name: 'Boat' })
@@ -327,9 +339,18 @@ async function checkAngularForms(page) {
   const updates = page.getByRole('switch', { name: 'Updates' })
   const values = () => page.locator('#fields').evaluate((node) => JSON.parse(node.textContent))
   const data = () =>
-    page.locator('form').evaluate((form) => Object.fromEntries(new FormData(form)))
+    page.locator('form').evaluate((form) => {
+      const values = new FormData(form)
+      const submitted = Object.fromEntries(values)
+      if (values.has('activities')) submitted.activities = values.getAll('activities')
+      return submitted
+    })
   const toggleForm = page.getByRole('button', { name: 'Toggle form' })
   await page.getByRole('button', { name: 'Load guest' }).click()
+  await expect(page.locator('kc-multi-select')).toHaveJSProperty('value', ['wau'])
+  await expect(guests).toHaveValue('0')
+  await expect(start).toHaveValue('2028-02-28')
+  await expect(end).toHaveValue('2028-02-29')
   await expect(guest).toHaveValue('Hana')
   await expect(notes).toHaveValue('Morning')
   await expect(kite).toBeChecked()
@@ -337,10 +358,16 @@ async function checkAngularForms(page) {
   await expect(updates).not.toBeChecked()
   assert.equal((await data()).member, 'paid')
   await toggleForm.click()
-  for (const input of [guest, notes, kite, boat, member, updates])
+  for (const input of [activities, guests, start, end, guest, notes, kite, boat, member, updates])
     await expect(input).toBeDisabled()
   assert.deepEqual(await data(), {})
   await toggleForm.click()
+  await activities.fill('Bo')
+  await activities.press('ArrowDown')
+  await activities.press('Enter')
+  await activities.press('Escape')
+  await page.getByRole('button', { name: 'Increase Guests' }).click()
+  await end.fill('2028-03-01')
   await guest.fill('Aina')
   await notes.fill('Batik')
   await boat.check()
@@ -348,6 +375,9 @@ async function checkAngularForms(page) {
   await updates.press('Space')
   await expect.poll(values).toEqual({
     motif: 'wau',
+    visit: { start: '2028-02-28', end: '2028-03-01' },
+    activities: ['wau', 'perahu'],
+    guests: '1',
     guest: 'Aina',
     notes: 'Batik',
     kit: 'perahu',
@@ -356,6 +386,10 @@ async function checkAngularForms(page) {
   })
   assert.deepEqual(await data(), {
     motif: 'wau',
+    start: '2028-02-28',
+    end: '2028-03-01',
+    activities: ['wau', 'perahu'],
+    guests: '1',
     guest: 'Aina',
     notes: 'Batik',
     kit: 'perahu',
@@ -366,6 +400,9 @@ async function checkAngularForms(page) {
   await page.getByRole('button', { name: 'Reset', exact: true }).click()
   await expect.poll(values).toEqual({
     motif: '',
+    visit: { start: '', end: '' },
+    activities: [],
+    guests: '',
     guest: '',
     notes: '',
     kit: '',
@@ -375,6 +412,10 @@ async function checkAngularForms(page) {
   await expect(member).not.toBeChecked()
   await expect(updates).toBeChecked()
   await expect(boat).not.toBeChecked()
+  await expect(page.locator('kc-multi-select')).toHaveJSProperty('value', [])
+  await expect(guests).toHaveValue('')
+  await expect(start).toHaveValue('')
+  await expect(end).toHaveValue('')
   await expect(guest).toHaveValue('')
   await expect(notes).toHaveValue('')
   await page.getByRole('checkbox', { name: 'Reminder' }).press('Space')
@@ -481,6 +522,22 @@ async function checkWeb(page, url) {
   await page.locator('kc-text-field input').fill('Aina')
   await page.locator('textarea').fill('Hello')
   await page.locator('select').selectOption('boat')
+  const activities = page.getByRole('combobox', { name: 'Activities' })
+  await expect(button('Remove Boat')).toBeVisible()
+  await activities.fill('Ki')
+  await activities.press('ArrowDown')
+  await activities.press('Enter')
+  await activities.press('Escape')
+  assert.deepEqual(await page.evaluate(() => window.changes.at(-1)), ['boat', 'wau'])
+  const copies = page.getByRole('spinbutton', { name: 'Copies' })
+  await button('Increase Copies').click()
+  await expect(copies).toHaveValue('1')
+  const departure = page.locator('kc-date-range').getByLabel('Departure')
+  await departure.fill('2027-06-03')
+  assert.deepEqual(await page.evaluate(() => window.changes.at(-1)), {
+    start: '2027-06-01',
+    end: '2027-06-03',
+  })
   await page.getByRole('radio', { name: 'Boat' }).check()
   await page.getByText('Paid').click()
   // The click travels from a native shadow button through the host to the app.
@@ -496,6 +553,10 @@ async function checkWeb(page, url) {
     name: 'Aina',
     message: 'Hello',
     craft: 'boat',
+    activities: ['boat', 'wau'],
+    copies: '1',
+    arrival: '2027-06-01',
+    departure: '2027-06-03',
     kit: 'boat',
     paid: 'on',
     alerts: 'on',
@@ -505,6 +566,9 @@ async function checkWeb(page, url) {
   await expect(button('Join')).toBeFocused()
   await button('Reset').click()
   await expect(page.locator('select')).toHaveValue('wau')
+  await expect(page.locator('kc-multi-select')).toHaveJSProperty('value', ['boat'])
+  await expect(copies).toHaveValue('0')
+  await expect(departure).toHaveValue('2027-06-02')
   await button('Dismiss').click()
   await expect(page.locator('kc-alert')).toHaveCount(0)
   await page.getByRole('tab', { name: 'Kite' }).press('ArrowRight')

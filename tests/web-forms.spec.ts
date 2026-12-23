@@ -22,6 +22,8 @@ describe('Kencana form elements', () => {
     'kc-date-picker',
     'kc-file-upload',
     'kc-autocomplete',
+    'kc-multi-select',
+    'kc-number-field',
   ] as const)(
     '%s separates a focus-driven error from the hint and restores live alerts',
     (tag) => {

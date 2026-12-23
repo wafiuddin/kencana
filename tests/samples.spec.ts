@@ -4,6 +4,9 @@ import { expect, it } from 'vitest'
 import WebSample from '../stories/ui/WebSample'
 import { webExamples } from '../stories/ui/webExamples'
 const samples = {
+  multiSelect: 'KcMultiSelect',
+  numberField: 'KcNumberField',
+  dateRange: 'KcDateRange',
   advancedTable: 'KcDataTable',
   stepper: 'KcStepper',
   autocomplete: 'KcAutocomplete',

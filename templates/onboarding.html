@@ -11,8 +11,8 @@
     <main id="main" class="wrap flow narrow" tabindex="-1">
       <div>
         <p class="eyebrow">Studio onboarding</p>
-        <h1 class="kc-title">Find your first class</h1>
-        <p>Plan a visit with a sample profile. This demo keeps your choices on this page.</p>
+        <h1 class="kc-title">Plan a studio visit</h1>
+        <p>Use a sample profile to explore workshops. Your choices stay on this page.</p>
       </div>
       <form class="stack panel" novalidate>
         <kc-progress hide-value></kc-progress>
@@ -35,8 +35,14 @@
           ></kc-select>
         </section>
         <section class="stack" hidden>
-          <h2 tabindex="-1">Choose your class</h2>
-          <kc-radio-group name="workshop" label="Workshop" required></kc-radio-group>
+          <h2 tabindex="-1">Choose your workshops</h2>
+          <kc-multi-select
+            name="workshop"
+            label="Workshops"
+            placeholder="Search classes"
+            hint="Choose one or more classes at this studio."
+            required
+          ></kc-multi-select>
           <kc-checkbox
             name="kit"
             label="Include a starter kit"
@@ -55,7 +61,7 @@
               <dd id="studio"></dd>
             </div>
             <div>
-              <dt>Class</dt>
+              <dt>Workshops</dt>
               <dd id="workshop"></dd>
             </div>
             <div>

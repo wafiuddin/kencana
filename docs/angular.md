@@ -5,6 +5,8 @@ Use the [Angular DOM bindings](usage.md#angular-21) for ordinary properties and 
 | Fields                                                                           | Angular model                               | Host property |
 | -------------------------------------------------------------------------------- | ------------------------------------------- | ------------- |
 | `kc-text-field`, `kc-textarea`, `kc-select`, `kc-radio-group`, `kc-autocomplete` | String                                      | `.value`      |
+| `kc-multi-select`                                                                | `readonly string[]` in selection order      | `.value`      |
+| `kc-number-field`                                                                | Numeric string or `''`                      | `.value`      |
 | `kc-date-picker`                                                                 | Calendar date string in `YYYY-MM-DD` format | `.value`      |
 | `kc-file-upload`                                                                 | `readonly File[]`                           | `.files`      |
 | `kc-checkbox`, `kc-switch`                                                       | Boolean                                     | `.checked`    |
@@ -83,9 +85,38 @@ Use `form.controls.motif.setValue('wau')`, `disable()` and `enable()` to update 
 
 The `name` attribute includes enabled selections in native `FormData`. A browser reset restores the element's `value` or `checked` attribute while Angular resets the model. Match the attribute to the non-nullable `FormControl` default. For example, pair a `checked` attribute with `new FormControl(true, { nonNullable: true })`. Omit the attribute for a false default.
 
+## Multiple selections and quantities
+
+Use a string array for the selected IDs. Bind `[options]` to the same option shape as `kc-select`. The model changes when someone adds or removes a selection. Typing in the search box only filters the list. Read every submitted ID with `new FormData(formElement).getAll('activities')`.
+
+```ts
+readonly activities = new FormControl<readonly string[]>([], { nonNullable: true })
+readonly guests = new FormControl('', { nonNullable: true })
+```
+
+```html
+<kc-multi-select
+  label="Activities"
+  name="activities"
+  [options]="options"
+  [formControl]="activities"
+></kc-multi-select>
+<kc-number-field
+  label="Guests"
+  name="guests"
+  min="0"
+  max="4"
+  [formControl]="guests"
+></kc-number-field>
+```
+
+For an initial selection, bind `[defaultValue]` to the same array used to initialize the non-nullable Angular control. The number field preserves the difference between an empty string and `'0'`. Check for a blank value before converting to a number.
+
 ## Date and file fields
 
 Use a string for dates to avoid time zone conversion. Use an empty file list as the initial model. Reset the Angular control to clear both the selection and the model. Assigning a different nonempty list programmatically raises `InvalidStateError`.
+
+For `kc-date-range`, bind `[start]`, `[end]` and `(kc-change)` directly. The value accessor covers individual date pickers. The range submits two entries through `start-name` and `end-name`.
 
 ```ts
 const arrival = new FormControl('2028-02-29', { nonNullable: true })

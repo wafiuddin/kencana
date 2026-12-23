@@ -235,6 +235,15 @@ function save() {
         <SpecimenBox v-if="visible('Forms')" label="Autocomplete" :code="webExamples.autocomplete"
           ><WebSample kind="autocomplete"
         /></SpecimenBox>
+        <SpecimenBox v-if="visible('Forms')" label="MultiSelect" :code="webExamples.multiSelect">
+          <WebSample kind="multiSelect" />
+        </SpecimenBox>
+        <SpecimenBox v-if="visible('Forms')" label="NumberField" :code="webExamples.numberField">
+          <WebSample kind="numberField" />
+        </SpecimenBox>
+        <SpecimenBox v-if="visible('Forms')" label="DateRange" :code="webExamples.dateRange">
+          <WebSample kind="dateRange" />
+        </SpecimenBox>
         <SpecimenBox v-if="visible('Navigation')" label="Stepper" :code="webExamples.stepper"
           ><WebSample kind="stepper"
         /></SpecimenBox>

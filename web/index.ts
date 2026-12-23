@@ -2,8 +2,11 @@ import { KcButton, KcIcon, KcIconButton, KcSpinner } from './actions.js'
 import { KcBadge, KcCard, KcProgress, KcAvatar, KcAlert, KcDialog } from './content.js'
 import { KcDivider } from './divider.js'
 import { KcTheme } from './theme.js'
+import { KcDateRange } from './date-range.js'
 import {
   KcCheckbox,
+  KcMultiSelect,
+  KcNumberField,
   KcRadioGroup,
   KcSelect,
   KcSwitch,
@@ -25,6 +28,9 @@ export type * from '../types/table.js'
 export type { Size, Tone, ButtonVariant } from '../types/appearance.js'
 
 const definitions = {
+  'kc-multi-select': KcMultiSelect,
+  'kc-number-field': KcNumberField,
+  'kc-date-range': KcDateRange,
   'kc-stepper': KcStepper,
   'kc-autocomplete': KcAutocomplete,
   'kc-file-upload': KcFileUpload,
@@ -112,6 +118,9 @@ export const defineSkeleton = () => register('kc-skeleton', KcSkeleton)
 export const defineDrawer = () => register('kc-drawer', KcDrawer)
 export const defineToast = () => register('kc-toast', KcToast)
 export const defineDatePicker = () => register('kc-date-picker', KcDatePicker)
+export const defineDateRange = () => register('kc-date-range', KcDateRange)
+export const defineMultiSelect = () => register('kc-multi-select', KcMultiSelect)
+export const defineNumberField = () => register('kc-number-field', KcNumberField)
 export const defineFileUpload = () => register('kc-file-upload', KcFileUpload)
 export const defineAutocomplete = () => register('kc-autocomplete', KcAutocomplete)
 export const defineStepper = () => register('kc-stepper', KcStepper)

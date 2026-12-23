@@ -1,6 +1,6 @@
 # Using Kencana
 
-`@kaikid/kencana` provides 32 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+This build of `@kaikid/kencana` provides 35 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
@@ -63,7 +63,7 @@ Without a bundler, serve the contents of `node_modules/@kaikid/kencana/dist/` un
 
 Use a button to run an action and an icon button for a compact action with a clear accessible label. A checkbox records an independent choice. A switch changes a setting immediately. For one choice from a short list, use a radio group. A select accommodates a longer list in a small space.
 
-Listen for `kc-change` to react to an edit before submission. Selects, autocomplete, dates, radio groups, text fields and textareas report strings. File upload reports an array of files. Use a multipart form or send the FormData directly to upload the bytes. Switches and checkboxes report booleans. Assign the corresponding property to update a field from your app.
+Listen for `kc-change` to react to an edit before submission. Single selects, autocomplete, single dates, radio groups, number fields, text fields and textareas report strings. Multi-select reports an array of IDs and date range reports a pair of dates. File upload reports an array of files. Use a multipart form or send the FormData directly to upload the bytes. Switches and checkboxes report booleans. Assign the corresponding property to update a field from your app.
 
 ```js
 workshop.addEventListener('kc-change', (event) => {
@@ -71,6 +71,57 @@ workshop.addEventListener('kc-change', (event) => {
   dialog.title = choice ? 'Review ' + choice.label : 'Your booking'
 })
 ```
+
+## Plan a visit
+
+The following example uses three additions since 1.0.0. In a build that includes them, call `defineKencana()` or register `defineMultiSelect()`, `defineNumberField()` and `defineDateRange()` alongside `defineButton()`.
+
+```html
+<form id="visit">
+  <kc-multi-select name="workshop" label="Workshops" required></kc-multi-select>
+  <kc-date-range
+    label="Visit dates"
+    start-name="arrival"
+    end-name="departure"
+    required
+  ></kc-date-range>
+  <kc-number-field
+    name="guests"
+    label="Guests"
+    min="1"
+    max="8"
+    value="2"
+    required
+  ></kc-number-field>
+  <kc-button type="submit">Review</kc-button>
+  <kc-button type="reset" variant="ghost">Reset</kc-button>
+  <output></output>
+</form>
+```
+
+```js
+const visit = document.querySelector('#visit')
+const workshops = visit.querySelector('kc-multi-select')
+workshops.options = [
+  { label: 'Pandan weaving', value: 'pandan' },
+  { label: 'Wau making (full)', value: 'wau', disabled: true },
+  { label: 'Batik painting', value: 'batik' },
+]
+workshops.defaultValue = ['pandan']
+visit.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const data = new FormData(visit)
+  const classes = data.getAll('workshop').join(', ')
+  visit.querySelector('output').value =
+    `${classes} · ${data.get('guests')} guests · ${data.get('arrival')} to ${data.get('departure')}`
+})
+```
+
+Type to filter the list. Up and Down move the highlight and skip disabled options. Enter toggles the highlighted option. Escape closes the list. With an empty search, Backspace removes the last choice. Each selected item also has a removal button. Only selected IDs count toward `required`. Use `.value` for current IDs and `.defaultValue` for form reset. Replacing options drops unavailable selections. Assign new arrays instead of editing existing ones.
+
+Keep a number field’s value as a string while editing. Check for `''` before converting, since `Number('')` returns zero. The native input checks `min`, `max` and `step`. Setting `step="any"` permits arbitrary precision and disables the step buttons.
+
+The range submits each named endpoint as a calendar string. A blank optional endpoint submits `''`. The end can equal the start. An earlier end stays visible and fails validation. Setting `required` requires both endpoints. Reset restores the `start` and `end` attributes.
 
 ## Register individual elements
 
@@ -177,7 +228,7 @@ Register before `mount`. Bind data as properties and listen with the lowercase e
 
 ## API guide
 
-Use attributes for strings and numbers. Boolean attributes such as `disabled` are true when present. Remove them to turn them off. Use properties for arrays and objects, replacing the array when it changes. For form controls, the `value` and `checked` attributes specify reset defaults. The properties hold current values. Set a visible `label` and a `name` on each submitted field. Use `hint` for help and `error` for validation feedback.
+Use attributes for strings and numbers. Boolean attributes such as `disabled` are true when present. Remove them to turn them off. Use properties for arrays and objects, replacing the array when it changes. The `value` and `checked` attributes specify reset defaults for single-value fields. The properties hold current values. Give each field a visible `label` and each submitted value a `name`. A date range uses `start-name` and `end-name`. Use `hint` for help and `error` for validation feedback.
 
 | Element                        | Inputs, content and events                                                                                                                                                                                                                   |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -186,6 +237,9 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 | `kc-icon`, `kc-spinner`        | Use numeric `size` and an accessible `label` for meaningful graphics. An icon takes a `name` such as `wau`. Unlabelled graphics are decorative.                                                                                              |
 | `kc-text-field`, `kc-textarea` | Read or set the string `.value`. For a field use `type`, `icon` and `pattern`. For a textarea use `rows`.                                                                                                                                    |
 | `kc-select`, `kc-radio-group`  | Assign `.options` as an array of objects with a unique string `value`, a `label` and optional `disabled`. Use `.value` for the selection.                                                                                                    |
+| `kc-multi-select`              | Supply `.options`, `.value` and `.defaultValue` as arrays. `kc-change` supplies the selected string IDs in selection order. Localize with `placeholder`, `empty-text` and the `remove-label` prefix.                                         |
+| `kc-number-field`              | The string `.value` preserves zero and blank. Supports `min`, `max`, `step`, `readonly`, `placeholder`, `increment-label` and `decrement-label`.                                                                                             |
+| `kc-date-range`                | Read or set `.start` and `.end`. Listen for `kc-change` with `{ start, end }`. Use `start-name`, `end-name`, `start-label`, `end-label`, `min` and `max`.                                                                                    |
 | `kc-switch`, `kc-checkbox`     | Use boolean `.checked`. The form receives the checked control’s `value` or `on` by default.                                                                                                                                                  |
 | `kc-divider`                   | A horizontal separator. Use `motif="ketupat"` or another icon name for decoration. Add `decorative` to hide a redundant separator from assistive technology.                                                                                 |
 | `kc-breadcrumb`                | Assign `.items` with labels and optional HTTP(S) or relative links. The last item marks the current page. Supply a unique `label` for each trail.                                                                                            |
@@ -207,7 +261,7 @@ Use attributes for strings and numbers. Boolean attributes such as `disabled` ar
 | `kc-pagination`                | Set `pages` and a one-based `.value`. Supply a unique `label` for multiple pagers.                                                                                                                                                           |
 | `kc-data-table`                | Supply a `caption`, `.columns` with `key`, `label` and optional `sortable`, and `.rows` with unique `id` values. Set `row-key` for another identifier. Use `slot="cell-name-7"` for the name cell of row 7 or `slot="empty"` for no results. |
 
-The `kc-change` event bubbles and crosses shadow boundaries. Read `event.detail` for the string value, array of files, boolean checked state or page number. For tables the detail matches `.sort`, either `{ key, direction: 'asc' | 'desc' }` or `null` to restore the supplied order. Handle user changes in your state and assign new values back to the element.
+The `kc-change` event bubbles and crosses shadow boundaries. Read `event.detail` for the string value, selected IDs, date pair, files, checked state or page number. For tables the detail matches `.sort`, either `{ key, direction: 'asc' | 'desc' }` or `null` to restore the supplied order. Handle user changes in your state and assign new values back to the element.
 
 Read a mounted text control’s `.value` for the string that goes into the form. The underlying input normalizes values such as email addresses with surrounding spaces and textarea line endings. A disabled field is omitted from `FormData`.
 

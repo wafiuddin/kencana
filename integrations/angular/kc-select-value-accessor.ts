@@ -6,13 +6,23 @@ type Field = KencanaElements[
   | 'kc-date-picker'
   | 'kc-file-upload'
   | 'kc-autocomplete'
+  | 'kc-multi-select'
+  | 'kc-number-field'
   | 'kc-select'
   | 'kc-text-field'
   | 'kc-textarea'
   | 'kc-radio-group'
   | 'kc-checkbox'
   | 'kc-switch']
-type Value = string | boolean | readonly File[]
+type Value = string | boolean | readonly File[] | readonly string[]
+
+function isMultiSelect(field: Field): field is KencanaElements['kc-multi-select'] {
+  return field.localName === 'kc-multi-select'
+}
+
+function isSelection(value: unknown): value is readonly string[] {
+  return Array.isArray(value) && value.every((id) => typeof id === 'string')
+}
 
 /** Copy into your Angular app so its own compiler builds the directive. */
 @Directive({
@@ -21,6 +31,8 @@ type Value = string | boolean | readonly File[]
     kc-date-picker[formControl], kc-date-picker[formControlName], kc-date-picker[ngModel],
     kc-file-upload[formControl], kc-file-upload[formControlName], kc-file-upload[ngModel],
     kc-autocomplete[formControl], kc-autocomplete[formControlName], kc-autocomplete[ngModel],
+    kc-multi-select[formControl], kc-multi-select[formControlName], kc-multi-select[ngModel],
+    kc-number-field[formControl], kc-number-field[formControlName], kc-number-field[ngModel],
     kc-select[formControl], kc-select[formControlName], kc-select[ngModel],
     kc-text-field[formControl], kc-text-field[formControlName], kc-text-field[ngModel],
     kc-textarea[formControl], kc-textarea[formControlName], kc-textarea[ngModel],
@@ -58,6 +70,10 @@ export class KcValueAccessor implements ControlValueAccessor {
         throw new DOMException('Only the user can select files.', 'InvalidStateError')
       return
     }
+    if (isMultiSelect(this.field)) {
+      this.field.value = isSelection(value) ? value : []
+      return
+    }
     // Checkbox value is the string submitted by FormData. Angular owns its checked state.
     if ('checked' in this.field) this.field.checked = value === true
     else this.field.value = String(value ?? '')
@@ -79,7 +95,9 @@ export class KcValueAccessor implements ControlValueAccessor {
     if (event.target !== this.field || this.field.disabled) return
     const value = (event as CustomEvent<unknown>).detail
     if ('files' in this.field) this.change?.(this.field.files)
-    else if ('checked' in this.field) {
+    else if (isMultiSelect(this.field)) {
+      if (isSelection(value)) this.change?.(value)
+    } else if ('checked' in this.field) {
       if (typeof value === 'boolean') this.change?.(value)
     } else if (typeof value === 'string') this.change?.(value)
   }

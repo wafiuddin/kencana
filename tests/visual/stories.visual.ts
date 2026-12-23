@@ -7,6 +7,20 @@ const message =
 
 const cases: { story: string; args?: string; prepare: (page: Page) => Promise<void> }[] = [
   {
+    story: 'components-guides-workshop--plan-a-visit',
+    async prepare(page) {
+      const search = page.getByRole('combobox', { name: 'Workshops' })
+      await search.fill('batik')
+      await search.press('ArrowDown')
+      await search.press('Enter')
+      await search.press('Escape')
+      await expect(page.getByRole('button', { name: 'Remove Batik painting' })).toBeVisible()
+      await page.getByRole('button', { name: 'Increase Guests' }).press('Space')
+      await expect(page.getByRole('spinbutton', { name: 'Guests' })).toHaveValue('3')
+      await expect(page.getByLabel('End date')).toHaveValue('2027-06-09')
+    },
+  },
+  {
     story: 'components-guides-workshop--weaving-kit',
     async prepare(page) {
       const item = page.getByRole('checkbox', { name: 'Bamboo ruler' })

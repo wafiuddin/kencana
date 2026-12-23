@@ -24,6 +24,28 @@ if (KcValueAccessor !== KcSelectValueAccessor) throw new Error('Incompatible acc
             [options]="options"
             formControlName="motif"
           ></kc-select>
+          <kc-multi-select
+            label="Activities"
+            name="activities"
+            [options]="options"
+            formControlName="activities"
+          ></kc-multi-select>
+          <kc-number-field
+            label="Guests"
+            name="guests"
+            min="0"
+            max="4"
+            formControlName="guests"
+          ></kc-number-field>
+          <kc-date-range
+            label="Studio visit"
+            start-name="start"
+            end-name="end"
+            [start]="visit.value.start"
+            [end]="visit.value.end"
+            [disabled]="visit.disabled"
+            (kc-change)="updateVisit($event)"
+          ></kc-date-range>
           <kc-text-field label="Guest" name="guest" formControlName="guest"></kc-text-field>
           <kc-textarea label="Notes" name="notes" formControlName="notes"></kc-textarea>
           <kc-radio-group
@@ -83,8 +105,12 @@ class Workshop {
   mode: Mode = 'suria'
   options: KcOption[] = [{ value: 'wau', label: 'Kite' }]
   readonly motif = new FormControl('', { nonNullable: true })
+  readonly visit = new FormControl({ start: '', end: '' }, { nonNullable: true })
   readonly form = new FormGroup({
     motif: this.motif,
+    visit: this.visit,
+    activities: new FormControl<readonly string[]>([], { nonNullable: true }),
+    guests: new FormControl('', { nonNullable: true }),
     guest: new FormControl('', { nonNullable: true }),
     notes: new FormControl('', { nonNullable: true }),
     kit: new FormControl('', { nonNullable: true }),
@@ -119,8 +145,15 @@ class Workshop {
     return JSON.stringify(this.form.getRawValue())
   }
 
+  updateVisit(event: Event) {
+    this.visit.setValue((event as CustomEvent<{ start: string; end: string }>).detail)
+  }
+
   load() {
     this.form.patchValue({
+      visit: { start: '2028-02-28', end: '2028-02-29' },
+      activities: ['wau'],
+      guests: '0',
       guest: 'Hana',
       notes: 'Morning',
       kit: 'wau',

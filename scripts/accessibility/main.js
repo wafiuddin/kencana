@@ -84,6 +84,11 @@ if (params.has('catalogue')) {
     { label: 'Main pier', value: 'pier', disabled: true },
     { label: 'Main gate', value: 'gate' },
   ]
+  get('multi-select').options = [
+    { label: 'Batik painting', value: 'batik' },
+    { label: 'Wau making', value: 'wau', disabled: true },
+    { label: 'Pandan weaving', value: 'pandan' },
+  ]
   get('dropdown').items = [
     { label: 'Print', value: 'print' },
     { label: 'Cancel', value: 'cancel', disabled: true },

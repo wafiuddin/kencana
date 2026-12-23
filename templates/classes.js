@@ -8,7 +8,7 @@ export const classes = [
     seats: 16,
   },
   { id: 2, workshop: 'Pandan weaving', studio: 'Kuching', day: '07 Jun', booked: 8, seats: 12 },
-  { id: 3, workshop: 'Wau making', studio: 'Kota Bharu', day: '12 Jun', booked: 9, seats: 10 },
+  { id: 3, workshop: 'Wau making', studio: 'Kota Bharu', day: '12 Jun', booked: 10, seats: 10 },
   {
     id: 4,
     workshop: 'Woodblock printing',

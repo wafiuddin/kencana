@@ -2,6 +2,40 @@ import { defineComponent, h, onMounted, ref, type PropType } from 'vue'
 import { defineKencana } from '../../web/index'
 
 const examples = {
+  multiSelect: () =>
+    h('kc-multi-select', {
+      label: 'Workshops',
+      name: 'workshop',
+      placeholder: 'Find a workshop',
+      hint: 'Choose one or more. Use Backspace to remove the last choice.',
+      options: [
+        { label: 'Pandan weaving', value: 'pandan' },
+        { label: 'Wau making (full)', value: 'wau', disabled: true },
+        { label: 'Batik painting', value: 'batik' },
+        { label: 'Woodblock printing', value: 'print' },
+      ],
+      defaultValue: ['pandan'],
+    }),
+  numberField: () =>
+    h('kc-number-field', {
+      label: 'Copies',
+      name: 'copies',
+      min: '1',
+      max: '9999',
+      step: '1',
+      '^value': '24',
+      hint: 'Choose between 1 and 9,999 prints.',
+    }),
+  dateRange: () =>
+    h('kc-date-range', {
+      label: 'Studio visit',
+      'start-name': 'arrival',
+      'end-name': 'departure',
+      '^start': '2027-06-07',
+      '^end': '2027-06-09',
+      required: true,
+      hint: 'Choose the same date twice for a day trip.',
+    }),
   datePicker: () =>
     h('kc-date-picker', {
       label: 'Workshop date',

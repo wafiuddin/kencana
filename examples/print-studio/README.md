@@ -23,7 +23,7 @@ Open the address Vite prints. The app uses a separate browser store for each ori
 ## Try the workflow
 
 1. Search by customer, order name or ID. Choose a product to narrow the board.
-2. Create an order. Try an empty name or zero pieces, then correct the field and save.
+2. Create an order. Clear **Pieces**, then try zero. The `kc-number-field` submits a string so the editor can distinguish these cases. Use the step buttons or type a whole number from 1 to 9,999, then save.
 3. Open the order, edit a field, press Escape and immediately reopen it. The saved details should be intact.
 4. Change the status to **Collected**. Find the order in **All orders**, sort by quantity and reload. Reopen the order and change its status to **Ready** to put it back on the board.
 
@@ -31,4 +31,4 @@ The sample starts with eight fictional records. Changes are stored locally under
 
 ## Reproduce the audit
 
-From the Kencana checkout, run `npm run test:studio -- ./kaikid-kencana-1.0.0.tgz` with the desired archive and Playwright browsers installed. The runner copies only the sources and archive to a new temporary directory, checks TypeScript, builds the app and serves it on loopback. It exercises the workflow in Chromium, Firefox and WebKit at 1280 and 320 CSS pixels, checks axe results on the board, invalid form and sorted table, and tests storage denial. The runner removes its own temporary project when it exits.
+From the Kencana checkout, run `npm run test:studio -- ./kencana.tgz` with a build that includes `kc-number-field` and the Playwright browsers installed. The runner copies only the sources and archive to a new temporary directory, checks TypeScript, builds the app and serves it on loopback. It exercises the workflow in Chromium, Firefox and WebKit at 1280 and 320 CSS pixels, checks axe results on the board, invalid form and sorted table, and tests storage denial. The runner removes its own temporary project when it exits.

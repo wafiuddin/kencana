@@ -1,6 +1,6 @@
 # Moving to Kencana 1.0
 
-The published 0.1.1 entry points and component names carry forward. The package now registers 32 custom elements and includes 27 themes and 61 icons. Existing apps can adopt the additional components, font choices and tools individually.
+The published 0.1.1 entry points and component names carry forward. Version 1.0.0 registers 32 custom elements and includes 27 themes and 61 icons. Existing apps can adopt the additional components, font choices and tools individually.
 
 ## Upgrade an application
 

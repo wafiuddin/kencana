@@ -1,6 +1,6 @@
 # Kencana roadmap
 
-**Current update** — Bring the curves of the wau and the woven diamonds of songket into everyday controls. Try the weaving kit under **Components → Guides → Workshop** in a local Storybook build.
+**Current update** — Try the weaving kit and **Plan a Visit** under **Components → Guides → Workshop** in a local Storybook build. The [visit form](docs/usage.md#plan-a-visit) brings three new controls together. All 35 elements are available in this checkout.
 
 ## Where we are
 
@@ -22,11 +22,12 @@ Start with the labels an application cannot currently translate, including **Clo
 
 ### 1.2.0 · Booking and order forms
 
-Give visitors a way to choose several workshops and print staff a way to enter a quantity. The proposed controls are separate from the existing single-value fields.
+The new controls are implemented locally and are awaiting release. Existing forms can adopt them individually.
 
-- [ ] Try `kc-multi-select` in Rumah Seni. Select two workshops, remove one by keyboard and reset the form. Verify `FormData.getAll()` returns the selected values and disabled options cannot be added.
-- [ ] Try `kc-number-field` in [Ruang Cetak](https://github.com/wafiuddin/kencana/tree/main/examples/print-studio). Distinguish an empty field from zero. Test minimum, maximum and step rules against the studio’s 1–9,999 whole-number range.
-- [ ] Check both controls with native form submission, strict React types and [Angular forms](docs/angular.md). Keep the existing `kc-select` and `kc-text-field` contracts intact.
+- [x] Try `kc-multi-select` in Rumah Seni. Select two workshops, remove one by keyboard and reset the form. Verify `FormData.getAll()` returns the selected values and disabled options cannot be added.
+- [x] Try `kc-number-field` in [Ruang Cetak](https://github.com/wafiuddin/kencana/tree/main/examples/print-studio). Distinguish an empty field from zero. Test minimum, maximum and step rules against the studio’s 1–9,999 whole-number range.
+- [x] Link the start and end dates in `kc-date-range`. Allow day trips and flag end dates that precede the start. Submit each date under its own name.
+- [x] Check native form submission, strict React types and [Angular bindings](docs/angular.md). Keep the existing `kc-select` and `kc-text-field` contracts intact.
 
 ### 1.3.0 · Server-driven tables
 

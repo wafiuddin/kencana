@@ -1,5 +1,24 @@
 // Each fragment can go in an HTML page after the registration step in Get started.
 export const webExamples = {
+  multiSelect: `<kc-multi-select id="workshops" label="Workshops" name="workshop"
+  placeholder="Find a workshop"
+  hint="Choose one or more. Use Backspace to remove the last choice."></kc-multi-select>
+<script type="module">
+  const workshops = document.querySelector('#workshops')
+  workshops.options = [
+    { label: 'Pandan weaving', value: 'pandan' },
+    { label: 'Wau making (full)', value: 'wau', disabled: true },
+    { label: 'Batik painting', value: 'batik' },
+    { label: 'Woodblock printing', value: 'print' }
+  ]
+  workshops.defaultValue = ['pandan']
+</script>`,
+  numberField: `<kc-number-field label="Copies" name="copies"
+  min="1" max="9999" step="1" value="24"
+  hint="Choose between 1 and 9,999 prints."></kc-number-field>`,
+  dateRange: `<kc-date-range label="Studio visit" start-name="arrival" end-name="departure"
+  start="2027-06-07" end="2027-06-09" required
+  hint="Choose the same date twice for a day trip."></kc-date-range>`,
   advancedTable: `<kc-text-field id="filter" label="Filter workshops"></kc-text-field>
 <kc-data-table id="classes" caption="Upcoming workshops" sticky selectable></kc-data-table>
 <output id="count">0 selected</output>

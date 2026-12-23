@@ -16,6 +16,7 @@
         "defineCheckbox": "() => void",
         "defineDataTable": "() => void",
         "defineDatePicker": "() => void",
+        "defineDateRange": "() => void",
         "defineDialog": "() => void",
         "defineDivider": "() => void",
         "defineDrawer": "() => void",
@@ -24,6 +25,8 @@
         "defineIcon": "() => void",
         "defineIconButton": "() => void",
         "defineKencana": "() => void",
+        "defineMultiSelect": "() => void",
+        "defineNumberField": "() => void",
         "definePagination": "() => void",
         "defineProgress": "() => void",
         "defineRadioGroup": "() => void",
@@ -425,6 +428,40 @@
         "value?": "string"
       }
     },
+    "kc-date-range": {
+      "attributes": "disabled end end-label end-name error hint label max min required start start-label start-name",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "end": "string",
+        "focus": "(options?: FocusOptions) => void",
+        "max": "string",
+        "min": "string",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "start": "string"
+      },
+      "react": {
+        "disabled?": "boolean",
+        "end-label?": "string",
+        "end-name?": "string",
+        "end?": "string",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "max?": "string",
+        "min?": "string",
+        "onkc-change?": "(event: CustomEvent<{ start: string; end: string; }>) => void",
+        "required?": "boolean",
+        "start-label?": "string",
+        "start-name?": "string",
+        "start?": "string"
+      }
+    },
     "kc-dialog": {
       "attributes": "open title",
       "members": { "close": "() => void", "open": "boolean", "showModal": "() => void" },
@@ -508,6 +545,78 @@
         "size?": "Size",
         "type?": "'button' | 'reset' | 'submit'",
         "variant?": "ButtonVariant"
+      }
+    },
+    "kc-multi-select": {
+      "attributes": "disabled empty-text error error-live hint label name placeholder remove-label required",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "defaultValue": "readonly string[]",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "name": "string",
+        "options": "readonly KcOption[]",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "value": "readonly string[]"
+      },
+      "react": {
+        "defaultValue?": "readonly string[] & (string | number | readonly string[])",
+        "disabled?": "boolean",
+        "empty-text?": "string",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "label": "string",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<readonly string[]>) => void",
+        "options": "readonly KcOption[]",
+        "placeholder?": "string",
+        "remove-label?": "string",
+        "required?": "boolean",
+        "value?": "readonly string[]"
+      }
+    },
+    "kc-number-field": {
+      "attributes": "decrement-label disabled error error-live hint increment-label label max min name placeholder readonly required step value",
+      "formAssociated": true,
+      "members": {
+        "checkValidity": "() => boolean",
+        "disabled": "boolean",
+        "focus": "(options?: FocusOptions) => void",
+        "max": "string",
+        "min": "string",
+        "name": "string",
+        "readOnly": "boolean",
+        "readonly form": "HTMLFormElement | null",
+        "readonly validationMessage": "string",
+        "readonly validity": "ValidityState",
+        "reportValidity": "() => boolean",
+        "required": "boolean",
+        "step": "string",
+        "value": "string"
+      },
+      "react": {
+        "decrement-label?": "string",
+        "disabled?": "boolean",
+        "error-live?": "'assertive' | 'polite'",
+        "error?": "string",
+        "hint?": "string",
+        "increment-label?": "string",
+        "label": "string",
+        "max?": "string | number",
+        "min?": "string | number",
+        "name?": "string",
+        "onkc-change?": "(event: CustomEvent<string>) => void",
+        "placeholder?": "string",
+        "readonly?": "boolean",
+        "required?": "boolean",
+        "step?": "string | number",
+        "value?": "string"
       }
     },
     "kc-pagination": {

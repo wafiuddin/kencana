@@ -54,6 +54,36 @@ interface Attributes {
   'kc-stepper': Panels & { label: string }
   'kc-autocomplete': Field &
     Change<string> & { options: readonly KcOption[]; placeholder?: string }
+  'kc-multi-select': Omit<Field, 'value'> &
+    Change<readonly string[]> & {
+      options: readonly KcOption[]
+      value?: readonly string[]
+      defaultValue?: readonly string[]
+      placeholder?: string
+      'empty-text'?: string
+      'remove-label'?: string
+    }
+  'kc-number-field': Field &
+    Change<string> & {
+      min?: number | string
+      max?: number | string
+      step?: number | string
+      placeholder?: string
+      readonly?: boolean
+      'increment-label'?: string
+      'decrement-label'?: string
+    }
+  'kc-date-range': Omit<Field, 'name' | 'value' | 'error-live'> &
+    Change<{ start: string; end: string }> & {
+      start?: string
+      end?: string
+      min?: string
+      max?: string
+      'start-label'?: string
+      'end-label'?: string
+      'start-name'?: string
+      'end-name'?: string
+    }
   'kc-file-upload': Omit<Field, 'value'> &
     Change<readonly File[]> & { multiple?: boolean; accept?: string }
   'kc-date-picker': Field & Change<string> & { min?: string; max?: string; readonly?: boolean }

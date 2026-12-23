@@ -1,0 +1,23 @@
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import WebSample from './ui/WebSample'
+import { webExamples } from './ui/webExamples'
+
+const meta = {
+  title: 'Components/Forms/Date Range',
+  component: WebSample,
+  tags: ['autodocs'],
+  args: { kind: 'dateRange' },
+  argTypes: { kind: { table: { disable: true } } },
+  parameters: {
+    docs: {
+      source: { code: webExamples.dateRange, language: 'html' },
+      description: {
+        component:
+          'Use separate form names for the start and end. The end can match the start. An earlier end remains visible for correction.',
+      },
+    },
+  },
+} satisfies Meta<typeof WebSample>
+
+export default meta
+export const KcDateRange: StoryObj<typeof meta> = { name: 'Playground' }
