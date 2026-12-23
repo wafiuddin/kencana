@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    %sveltekit.head%
+  </head>
+  <body>
+    <!-- A parser-created shadow root outside the hydrated subtree. -->
+    <kc-card id="probe">
+      <template shadowrootmode="open">
+        <span>Loading</span>
+        <slot></slot>
+      </template>
+      <p>Booking guide</p>
+    </kc-card>
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>
