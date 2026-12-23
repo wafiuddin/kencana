@@ -44,17 +44,13 @@ Use Node 24 in a checkout with npm registry access or a populated cache. The fix
 ```sh
 npm ci
 npm run check
-npm run build-storybook
 npx --no-install playwright install chromium firefox webkit
 archive=$(npm pack --ignore-scripts --silent)
-npm run test:consumer -- "$archive"
-npm run test:studio -- "$archive"
-npm run test:templates -- "$archive"
-npm run test:bundle -- "$archive"
-npm run test:ssr -- "$archive"
-npm run test:accessibility -- "$archive"
+npm run test:archive -- "$archive"
 npm run test:storybook:smoke
 npm run test:visual
 ```
 
-The six installed-package checks can also pack the current build if you omit the archive. The Storybook and visual checks use the existing static site. Rebuild the package after source changes. The [compatibility workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/compatibility.yml) runs on pull requests and pushes to `main`. Publishing remains a separate version-tag workflow.
+Both the [compatibility workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/compatibility.yml) and the [release workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/publish.yml) run `test:archive`. It builds Storybook before the accessibility suite and stops if any step fails or changes the archive. On pull requests and pushes to `main`, the Storybook smoke and visual suites reuse that build. A version tag starts the separate release workflow.
+
+For a focused run, pass the archive to an [individual suite](maintenance.md#validate-changes) or omit the path to pack the current build. Rebuild the package after source changes.

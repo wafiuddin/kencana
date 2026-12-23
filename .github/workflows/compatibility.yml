@@ -32,13 +32,7 @@ jobs:
           archive=$(npm pack --ignore-scripts --silent)
           mv "$archive" kencana.tgz
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
-      - run: npm run test:consumer -- ./kencana.tgz
-      - run: npm run test:studio -- ./kencana.tgz
-      - run: npm run test:templates -- ./kencana.tgz
-      - run: npm run test:bundle -- ./kencana.tgz
-      - run: npm run test:ssr -- ./kencana.tgz
-      - run: npm run build-storybook
-      - run: npm run test:accessibility -- ./kencana.tgz
+      - run: npm run test:archive -- ./kencana.tgz
       - run: npm run test:storybook:smoke
       - run: npm run test:visual
       - name: Save visual differences

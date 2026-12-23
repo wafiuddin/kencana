@@ -201,21 +201,18 @@ Use the Node version in [the version file](../.nvmrc) and install from the lockf
 npm test -- tests/web-forms.spec.ts
 npm run check
 npm run build
-npm run build-storybook
 npx --no-install playwright install chromium firefox webkit
+archive=$(npm pack --ignore-scripts --silent)
+npm run test:archive -- "$archive"
 npm run test:storybook:smoke
 npm run test:visual
-npm run test:templates
-npm run test:consumer
-npm run test:accessibility
-npm run test:ssr
-npm run test:bundle
 ```
 
 The first command illustrates a focused run. Install each browser once per browser revision. [Playwright configuration](../playwright.config.ts) uses port 4182 for the local static preview. Check for a port conflict before starting another run.
 
 - `npm run check` covers formatting, lint, TypeScript, Vitest, the package build and package checks. The library build checks for stale generated tokens. `npm run build` separately builds the Nuxt playground.
-- The Storybook smoke suite reads the existing static build. Rebuild before testing. It visits story entries at 390px, runs accessibility checks on the overview and theme gallery in both modes and exercises selected interactions. It does not compare screenshot baselines or audit every Docs page.
+- `test:archive` runs the consumer, print studio, template, bundle, SSR and accessibility checks on one tarball. It builds Storybook before comparing the installed controls with the theme gallery.
+- The Storybook smoke suite reads that static build. It visits story entries at 390px, runs accessibility checks on the overview and theme gallery in both modes and exercises selected interactions. It does not compare screenshot baselines or audit every Docs page.
 - The package checker compares registered element names with the inventory and verifies the [public API baseline](maintenance.md#protect-the-public-api). Check the linked source, story and test files when adding an element. Review the actual assertions and variants before claiming coverage.
 - Test production behavior when development and production differ. A browser running against the source checkout cannot establish what a clean installation receives.
 
@@ -260,8 +257,8 @@ Update the skill alongside changes to components, events, themes, styling, insta
 npm run build:package
 npm run package:check
 npm pack --ignore-scripts --dry-run
-npm run test:consumer
-npm pack
+archive=$(npm pack --ignore-scripts --silent)
+npm run test:consumer -- "$archive"
 ```
 
 The dry run uses the outputs just built. Normal `npm pack` invokes `prepack` to rebuild and validate. Inspect the public declarations in `dist/web/index.d.ts`, the JSX entry, styles, license, font notices, token JSON and usage guide. Confirm that the archive excludes the reserved logo, screenshots, Vue implementation files, internal guidance, local configuration, build caches, credentials and test fixtures.

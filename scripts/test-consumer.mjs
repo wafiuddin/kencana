@@ -74,6 +74,8 @@ function checkArchive(packed) {
     'THIRD-PARTY-NOTICES.md',
     'docs/agents.md',
     'docs/angular.md',
+    'docs/compatibility.md',
+    'docs/maintenance.md',
     'docs/migration.md',
     'docs/usage.md',
     'docs/accessibility.md',

@@ -53,7 +53,7 @@ Update the [usage guide](usage.md#api-guide), `stories/ui/webExamples.ts`, the r
 
 ## Protect the public API
 
-Run `npm run build:package` and `npm run api:check` on Node 24. The check compares [the public baseline](../tests/api.json) with the compiled entry points, declarations, registration metadata and opt-in React bindings. It runs as part of `npm run package:check`, including before packing. Review differences against the [1.x compatibility policy](migration.md#compatibility-in-1x). Test slot, event and styling behavior in the browser as well. The snapshot checks names and types, with separate tests for runtime behavior and color values.
+Run `npm run build:package` and `npm run api:check` on Node 24. The check compares [the public baseline](https://github.com/wafiuddin/kencana/blob/main/tests/api.json) with the compiled entry points, declarations, registration metadata and opt-in React bindings. It runs as part of `npm run package:check`, including before packing. Review differences against the [1.x compatibility policy](migration.md#compatibility-in-1x). Test slot, event and styling behavior in the browser as well. The snapshot checks names and types, with separate tests for runtime behavior and color values.
 
 For a deliberate API change, rebuild, run `node scripts/check-api.mjs --update`, inspect the diff and rerun `npm run check`. Include any consumer changes in release notes, guides and the portable skill. An unexpected change should be resolved in the source.
 
@@ -70,17 +70,11 @@ The package ships the editable [Rumah Seni examples](templates.md) from `templat
 ```sh
 npm run check
 npm run build
-npm run build-storybook
 npx --no-install playwright install chromium firefox webkit
+archive=$(npm pack --ignore-scripts --silent)
+npm run test:archive -- "$archive"
 npm run test:storybook:smoke
 npm run test:visual
-archive=$(npm pack --ignore-scripts --silent)
-npm run test:consumer -- "$archive"
-npm run test:studio -- "$archive"
-npm run test:templates -- "$archive"
-npm run test:bundle -- "$archive"
-npm run test:accessibility -- "$archive"
-npm run test:ssr -- "$archive"
 ```
 
 - `check` runs formatting, lint, TypeScript, unit tests, the package build and package checks. To repeat the distribution checks alone, run `npm run build:package` and then `npm run package:check`. The build checks generated tokens and writes `dist/`. The checker compares registered tags with the inventory and validates its paths, styles, stories and test references.
@@ -93,7 +87,7 @@ npm run test:ssr -- "$archive"
 - `test:bundle` measures JavaScript, CSS and optional font files in a Vite production app and compares full registration with `defineButton()`.
 - `test:accessibility` checks the installed package in three browser engines and compares it with the current Storybook gallery. Follow the [screen reader procedure](accessibility.md#hands-on-checks) for spoken feedback.
 - `test:ssr` builds and serves Next.js, Nuxt and SvelteKit apps and tests their [hydration behavior](ssr.md) in Chromium.
-- All six archive checks accept an optional path. Omit it to pack the existing build. The clean installations need npm access or a populated cache. The compatibility workflow uses the same archive for all checks.
+- `test:archive` requires one tarball and runs all six installed-package suites against it. It builds Storybook before the accessibility checks and compares the archive’s SHA-512 after each step. Both the compatibility and release workflows use this command. Each individual suite can also pack the existing build if you omit the path. Clean installations need npm access or a populated cache.
 - `npm pack` runs the build and package checks through `prepack`, then writes a local archive. Review the file list and verify the archive in a clean app before sharing.
 
 ## Check a release candidate
@@ -103,24 +97,24 @@ Write `docs/releases/vX.Y.Z.md` for the version in `package.json`. Use [0.1.1](r
 Run these commands from the repository root using Node 24.
 
 ```sh
-npm pack
+npx --no-install playwright install chromium firefox webkit
+npm run check
 version=$(node -p "require('./package.json').version")
-archive="./kaikid-kencana-$version.tgz"
+archive=$(npm pack --ignore-scripts --silent)
 tar -xOzf "$archive" "package/docs/releases/v$version.md"
-npm run test:consumer -- "$archive"
-npm run test:templates -- "$archive"
-npm publish "$archive" --access public --dry-run
+npm run test:archive -- "$archive"
+npm publish "./$archive" --ignore-scripts --access public --dry-run
 ```
 
 The consumer test installs the specified archive in a temporary app. It verifies the [MIT License](../LICENSE) and font notices and fails if the archive contains brand files or demo screenshots. Keep the Bunga Emas logo and the wordmark that includes it in the demos.
 
-The dry run previews the registry submission. Neither command publishes the package or establishes permission to publish under the npm scope.
+The dry run previews the registry submission. It leaves the registry unchanged and does not confirm publishing permissions.
 
 ## Publish a stable release
 
 The [npm workflow](https://github.com/wafiuddin/kencana/blob/main/.github/workflows/publish.yml) runs on newly pushed version tags. A push to `main` runs compatibility checks and updates the documentation sites. Before 1.0, use a patch for compatible fixes and documentation, and a minor version for new components or breaking changes. Document any migration before releasing a breaking change.
 
-1. Run `npm version patch --no-git-tag-version` or substitute `minor` as appropriate. Review the manifest, lockfile and [agent skill](#maintain-the-agent-skill). [Prepare the notes and check the archive](#check-a-release-candidate), commit the intended changes and land them on `main`.
+1. If the manifest and lockfile already specify the intended release, keep that version. Otherwise choose the next version using the [compatibility policy](migration.md#compatibility-in-1x) and run `npm version <version> --no-git-tag-version`. Review the manifest, lockfile and [agent skill](#maintain-the-agent-skill). [Prepare the notes and check the archive](#check-a-release-candidate), commit the intended changes and land them on `main`.
 2. On a clean checkout of the approved release commit, confirm its version is newer than the public `latest`. Push the matching tag only when ready to publish publicly.
 
 ```sh
@@ -129,7 +123,7 @@ git tag "v$version"
 git push origin "refs/tags/v$version"
 ```
 
-3. Follow the [publish run](https://github.com/wafiuddin/kencana/actions/workflows/publish.yml). The tag must match `vX.Y.Z`, the package version and the lockfile, and point to a commit on `main`. The check job builds and tests a single archive in Chromium. Only the publish job in the tag-restricted `npm` environment receives OIDC permission. It verifies the checksum and publishes that archive with provenance. The verify job waits for the public download, compares its SHA-512 checksum and checks `latest`.
+3. Follow the [publish run](https://github.com/wafiuddin/kencana/actions/workflows/publish.yml). The tag must match `vX.Y.Z`, the package version and the lockfile, and point to a commit on `main`. The check job runs all six installed-package suites on one archive, including the three-browser accessibility and print studio checks. Only the publish job in the tag-restricted `npm` environment receives OIDC permission. It verifies the checksum and publishes that archive with provenance. The verify job waits for the public download, compares its SHA-512 checksum and checks `latest`.
 4. If verification fails after upload, inspect the registry version and run logs first. [Registry scanning](https://blog.github.com/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata/) can delay downloads. Rerun only failed jobs after confirming the version exists. Correct published contents with a new version and tag.
 5. Check the [GitHub Release](https://github.com/wafiuddin/kencana/releases) for the tag. The workflow checks for nonempty notes in the archive before publishing to npm and posts those notes after the download passes verification. If only the release job fails, rerun that job. It preserves existing releases and leaves any draft for manual review.
 
