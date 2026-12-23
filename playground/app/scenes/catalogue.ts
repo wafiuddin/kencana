@@ -56,6 +56,10 @@ export const scenes = {
     description: 'Pollen drifts past the curling petals of yellow kenanga blossoms.',
     load: () => import('./art/Kenanga.vue'),
   },
+  telang: {
+    description: 'Blue butterfly pea blossoms nod in turn along a swaying vine.',
+    load: () => import('./art/Telang.vue'),
+  },
   samudera: {
     description: 'The bow of a fishing boat rises and falls as waves wash up on a sandy shore.',
     load: () => import('./art/Samudera.vue'),
@@ -72,6 +76,10 @@ export const scenes = {
     description: 'The wind sweeps long curls of cloud above rolling waves.',
     load: () => import('./art/Bayu.vue'),
   },
+  senja: {
+    description: 'Terns glide past the setting sun as its reflection shimmers on the sea.',
+    load: () => import('./art/Senja.vue'),
+  },
   gunung: {
     description: 'Mist rises through layers of mountain ridges above a winding river.',
     load: () => import('./art/Gunung.vue'),
@@ -87,6 +95,10 @@ export const scenes = {
   bakau: {
     description: 'The tide slips between arching mangrove roots.',
     load: () => import('./art/Bakau.vue'),
+  },
+  kelip: {
+    description: 'Fireflies drift above a forest stream, their lights pulsing between the ferns.',
+    load: () => import('./art/Kelip.vue'),
   },
   serambi: {
     description: 'A curtain stirs above the polished wooden steps of a verandah.',

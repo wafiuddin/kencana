@@ -30,14 +30,14 @@ export const collectionGuide: Record<
     name: 'Pesisir',
     title: 'Life by the sea',
     introduction:
-      'Stand on the shore and watch the wind lift a sail. Beyond the boats, a quiet island holds a story of its own.',
+      'Stand on the shore and watch the wind lift a sail. Beyond the boats, a quiet island slips into shadow at sunset.',
     icon: 'perahu',
   },
   rimba: {
     name: 'Rimba',
     title: 'Forests from ridge to root',
     introduction:
-      'Walk from a misty mountain forest to a stand of mangroves. Watch how the light changes on the canopy, bark and exposed roots.',
+      'Walk from a misty mountain forest to a stand of mangroves. As the light fades on the canopy and roots, tiny lights appear between the ferns.',
     icon: 'cloud',
   },
   pusaka: {
@@ -184,5 +184,20 @@ export const themeGuide: Record<ThemeName, { name: string; inspiration: string }
     name: 'Bayu',
     inspiration:
       'A sea breeze draws long curls of white across a clear blue sky. A golden yellow sun shines through the gaps.',
+  },
+  telang: {
+    name: 'Telang',
+    inspiration:
+      'Fine veins fan out across the blue petals of a butterfly pea flower. A curl of mint green follows the vine.',
+  },
+  senja: {
+    name: 'Senja',
+    inspiration:
+      'At sunset, an apricot sun scatters coral light across the water. The headlands turn a dusky plum.',
+  },
+  kelip: {
+    name: 'Kelip',
+    inspiration:
+      'Fireflies blink between the ferns. Pinpoints of yellow-green light reflect in the deep teal of a forest stream.',
   },
 }

@@ -332,12 +332,15 @@ describe('Color tokens', () => {
     expect(themeCollections.zamrud).toBe('warisan')
     expect(themeCollections.nila).toBe(themeCollections.pua)
     expect(themeCollections.delima).toBe('alam')
+    expect(themeCollections.telang).toBe('alam')
+    expect(themeCollections.senja).toBe('pesisir')
+    expect(themeCollections.kelip).toBe('rimba')
     expect(themeCollections.tanah).toBe(themeCollections.sayong)
   })
 
   it('provides both modes and a distinct brand color for every theme and mode', () => {
     expect(themeCollections.ketupat).toBe('pusaka')
-    expect(themeNames).toHaveLength(27)
+    expect(themeNames).toHaveLength(30)
     expect(themeNames).toEqual(Object.keys(palettes))
     const brands = new Set<string>()
     const roles = Object.keys(palettes.zamrud.suria).sort()

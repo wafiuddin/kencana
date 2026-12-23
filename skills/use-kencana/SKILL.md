@@ -50,6 +50,8 @@ defineKencana()
 
 Keep the palette and mode independent. Defaults are `zamrud` and `suria` (light). Use `purnama` for dark mode. Compose layouts with tokens such as `--kc-space-4`, `--kc-paper` and `--kc-ink`. Pair `--kc-brand` with `--kc-on-brand`. Use the public tokens and slots for styling across shadow boundaries.
 
+Check `themeNames` from `@kaikid/kencana/tokens` before choosing a newer palette such as `telang` (blue and mint), `senja` (coral and apricot) or `kelip` (teal and yellow-green). Use `collections` for a grouped picker and keep the current mode when switching palettes.
+
 ## Customize colors
 
 The theme builder under Foundations (0.5 and later) exports scoped CSS. Load it after the Kencana stylesheet, add `class="studio"` to the matching `kc-theme` host, and keep the theme and mode explicit. Export each mode separately. Review contrast warnings, keyboard focus and disabled states in the actual layout. Keep generated package tokens intact.

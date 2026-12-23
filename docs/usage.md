@@ -1,6 +1,6 @@
 # Using Kencana
 
-This build of `@kaikid/kencana` provides 64 custom elements, 27 Malaysian-inspired themes, Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
+This build of `@kaikid/kencana` provides 64 custom elements, [30 Malaysian-inspired themes](themes.md), Rumi and Jawi typefaces, icons and design tokens. It has no runtime dependencies or framework peers.
 
 If you use a coding assistant, the optional [use-kencana skill](agents.md) provides setup instructions and examples for Claude Code, Cursor, GitHub Copilot, Codex and other agents.
 
@@ -12,7 +12,7 @@ Open [Components](https://wafiuddin.github.io/kencana/#components) and search by
 
 The 28 additions in this update each have a second example. Compare the expanded and collapsed tree, or switch the [bar chart](https://wafiuddin.github.io/kencana/#components/kc-bar-chart) from total bookings to gains and losses. Change the theme and switch between Suria and Purnama to check the result.
 
-The playground and npm package can update separately. Check `tagNames` in your installed version before adopting a new element. To try this checkout, run `npm run dev` from the repository and visit [local Components](http://localhost:3000/#components).
+The playground and npm package can update separately. Check `tagNames` and `themeNames` in your installed version before adopting a new element or palette. To try this checkout, run `npm run dev` from the repository and visit [local Components](http://localhost:3000/#components).
 
 ## Start with HTML
 

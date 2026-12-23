@@ -16,7 +16,7 @@ Each collection groups palettes by what inspired their colors. In the [playgroun
 
 Search within the selected collection by theme name, inspiration or the current mode’s brand hex. Try `velvet`, `mangrove` or `#132F61` in Suria. Copy the HTML example beside the heading or open **Foundations** to copy a CSS variable. Share the address to reopen the same collection, theme, mode and page.
 
-Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 27 scenes.
+Select **Bendang** and choose **View Bendang scene** to see its inspiration in motion on the [playground overview](https://wafiuddin.github.io/kencana/?collection=alam&theme=bendang). The sky ripples in flooded fields. Use the right arrow to move to **Padi**, where a breeze bends the heads of grain. The arrows wrap within your collection. Choose **All collections** to step through all 30 scenes.
 
 Pause or play the illustration with the round button beside it. A pause carries over when you change themes. With reduced motion enabled, each scene opens as a still illustration.
 
@@ -26,7 +26,7 @@ In Storybook, use **Collection**, **Theme** and **Mode** on any story. The **The
 
 ## Where the colors come from
 
-The theme links open each palette in Suria. Both columns show the value of `--kc-brand`.
+The theme links open each palette in Suria. Both columns show the value of `--kc-brand`. Telang, Senja and Kelip are new since 1.0.0. Use `themeNames` from `@kaikid/kencana/tokens` to check which palettes your installed version includes.
 
 ### Warisan · Textile traditions
 
@@ -52,7 +52,7 @@ Picture a port where ships, goods and ideas meet. Selat follows a trading vessel
 
 ### Alam · Fields and gardens
 
-Start with a whole field, then look at the plants themselves. [Bendang](https://prpm.dbp.gov.my/Cari1?d=244840&keyword=bendang) takes its name from the flooded rice field. Padi takes its colors from a single stalk. Delima, Orkid and Kenanga bring the garden into view.
+Start with a whole field, then look at the plants themselves. [Bendang](https://prpm.dbp.gov.my/Cari1?d=244840&keyword=bendang) takes its name from the flooded rice field. Padi takes its colors from a single stalk. Delima, Orkid, Kenanga and Telang bring the garden into view.
 
 | Theme                                                                                           | Inspiration                                                                                                                                                                  | Suria     | Purnama   |
 | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------- |
@@ -61,6 +61,7 @@ Start with a whole field, then look at the plants themselves. [Bendang](https://
 | [Delima](https://wafiuddin.github.io/kencana/?collection=alam&theme=delima&mode=suria#themes)   | A split pomegranate reveals bright ruby seeds inside a burgundy rind. Champagne accents catch the light like the edges of the seeds.                                         | `#951240` | `#FF91B2` |
 | [Orkid](https://wafiuddin.github.io/kencana/?collection=alam&theme=orkid&mode=suria#themes)     | The eye travels from the soft pink edges of an orchid through magenta petals to a deep plum center. That shift in intensity separates quiet surfaces from prominent actions. | `#9A196F` | `#FF9CDE` |
 | [Kenanga](https://wafiuddin.github.io/kencana/?collection=alam&theme=kenanga&mode=suria#themes) | The curling yellow petals of a kenanga blossom suggest honey and saffron. A leaf-green accent breaks up the warm yellows.                                                    | `#865300` | `#FFCE52` |
+| [Telang](https://wafiuddin.github.io/kencana/?collection=alam&theme=telang&mode=suria#themes)   | A butterfly pea blossom opens on a mint-green vine. Fine veins carry the pale center out into the folds of its blue petals.                                                  | `#3542C8` | `#A5B5FF` |
 
 ### Pesisir · Life by the sea
 
@@ -72,6 +73,7 @@ These colors come from a day spent at the water’s edge. The wind, boats, open 
 | [Lepa](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=lepa&mode=suria#themes)         | At a regatta, bright pennants fly above the hull of a lepa. Cobalt water makes their red and yellow stand out from a distance.                                                                                    | `#1543C2` | `#85A0FF` |
 | [Mahsuri](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=mahsuri&mode=suria#themes)   | An [island legend](https://www.lada.gov.my/ybhg-dato-kpe-lada-mendekati-budaya-dan-kisah-legenda-di-kota-mahsuri/) suggests a still night on the water. A pearl-white reflection shimmers across a turquoise bay. | `#007164` | `#4CEFD6` |
 | [Bayu](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=bayu&mode=suria#themes)         | A breeze stretches white clouds into long curves. Clear sky blue and a burst of sunlit yellow keep the mood bright.                                                                                               | `#006B8B` | `#52E4FF` |
+| [Senja](https://wafiuddin.github.io/kencana/?collection=pesisir&theme=senja&mode=suria#themes)       | The last strip of sunlight on the sea turns apricot and coral. At dusk the hills deepen to plum behind it.                                                                                                        | `#AC3628` | `#FF9C82` |
 
 ### Rimba · Forests from ridge to root
 
@@ -83,6 +85,7 @@ Mist hides the higher slopes. Further down, a tree’s color runs from the canop
 | [Belian](https://wafiuddin.github.io/kencana/?collection=rimba&theme=belian&mode=suria#themes) | Light breaks through the canopy and falls on the posts of a raised house. Copper traces the edges of the ironwood, nearly black in the shade. | `#321F2D` | `#D3B7BE` |
 | [Cengal](https://wafiuddin.github.io/kencana/?collection=rimba&theme=cengal&mode=suria#themes) | Sunlight cuts through a carved timber screen. Deep brown and honey follow the curling leaves in the grain of the wood.                        | `#57310F` | `#DCA964` |
 | [Bakau](https://wafiuddin.github.io/kencana/?collection=rimba&theme=bakau&mode=suria#themes)   | At low tide, copper-colored mangrove roots rise out of a dark teal channel. Glints of sea green on the water inspire the lighter accents.     | `#006771` | `#67DEDF` |
+| [Kelip](https://wafiuddin.github.io/kencana/?collection=rimba&theme=kelip&mode=suria#themes)   | A forest stream catches the glow of fireflies. Deep teal gives way to bright yellow-green on buttons and links in Purnama.                    | `#074950` | `#D8F96B` |
 
 ### Pusaka · The family home
 
@@ -162,7 +165,7 @@ import {
 
 const groups = collectionNames.map((name) => ({ name, themes: collections[name] }))
 const current: CollectionName = themeCollections.mahsuri // 'pesisir'
-const choices = collections[current] // ['samudera', 'lepa', 'mahsuri', 'bayu']
+const choices = collections[current] // ['samudera', 'lepa', 'mahsuri', 'bayu', 'senja']
 ```
 
 The flat `themeNames` array begins with `zamrud`. Changing collection order leaves that default in place.
